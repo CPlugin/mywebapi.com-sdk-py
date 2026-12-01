@@ -12,7 +12,7 @@ Real-time clients that survive a dropped connection, and the MT5 record events. 
 - Subscriptions survive a reconnect: every active `subscribe_to_*` call is sent again before the "reconnected" notification, and `unsubscribe_from_*` removes the record. `subscribe_to_*` calls made before `start()` are sent when the connection opens.
 - Streams survive a reconnect: `stream_*` re-invokes the stream method on the new connection and keeps calling the same `next` callback. The returned `RealtimeStream` keeps the `.subscribe({"next", "complete", "error"})` surface of `signalrcore` and adds `.cancel()`. `complete` and `error` are optional.
 - Notifications `on_reconnecting`, `on_reconnected` and `on_closed`; property `connected`.
-- MT5 events and subscriptions for users, deals, orders, positions and symbols: `on_user`, `on_deal`, `on_deal_clean`, `on_order`, `on_order_clean`, `on_order_sync`, `on_position`, `on_position_clean`, `on_position_sync`, `on_symbol`, `on_symbol_sync`, and `subscribe_to_*` / `unsubscribe_from_*` for users, deals, orders, positions and symbols.
+- MT5 events and subscriptions for users, deals, orders, positions and symbols: `on_user`, `on_deal`, `on_deal_clean`, `on_order`, `on_order_clean`, `on_order_sync`, `on_position`, `on_position_clean`, `on_position_sync`, `on_symbol`, `on_symbol_sync`, and `subscribe_to_*` / `unsubscribe_from_*` for users, deals, orders, positions and symbols, plus `subscribe_to_all_ticks` / `unsubscribe_from_all_ticks`.
 - `cplugin_webapi_sdk.realtime_payloads`: `TypedDict` payload types for every MT5 hub event and `MT5UpdateKind`. `kind` of the record updates is delivered as a name (a string enum); the hub sends the number today and the SDK accepts the number or the name.
 
 ### Changed

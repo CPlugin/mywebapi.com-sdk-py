@@ -761,3 +761,25 @@ def test_token_provider_failure_is_a_failed_attempt_not_a_crash(world):
 
     assert wait_for(lambda: rt.connected and calls["n"] >= 3)
     rt.stop()
+
+
+def test_all_ticks_subscription_is_recorded_replayed_and_removed(world):
+    rt = make(MT5RealtimeClient)
+    rt.start()
+    rt.subscribe_to_all_ticks()
+    assert world.conns[0].sent == [("SubscribeToAllTicks", [])]
+
+    world.conns[0].drop()
+    assert wait_for(lambda: rt.connected and len(world.conns) == 2)
+    assert world.conns[1].sent == [("SubscribeToAllTicks", [])]
+
+    rt.unsubscribe_from_all_ticks()
+    assert world.conns[1].sent[-1] == ("UnsubscribeFromAllTicks", [])
+    world.conns[1].drop()
+    assert wait_for(lambda: rt.connected and len(world.conns) == 3)
+    assert world.conns[2].sent == []
+    rt.stop()
+
+
+def test_all_ticks_is_mt5_only():
+    assert not hasattr(MT4RealtimeClient, "subscribe_to_all_ticks")

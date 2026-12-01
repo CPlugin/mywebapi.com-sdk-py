@@ -369,6 +369,7 @@ rt.subscribe_to_orders()
 | `subscribe_to_orders()` / `unsubscribe_from_orders()` | `on_order`, `on_order_clean`, `on_order_sync` |
 | `subscribe_to_positions()` / `unsubscribe_from_positions()` | `on_position`, `on_position_clean`, `on_position_sync` |
 | `subscribe_to_symbols()` / `unsubscribe_from_symbols()` | `on_symbol`, `on_symbol_sync` |
+| `subscribe_to_all_ticks()` / `unsubscribe_from_all_ticks()` | `on_tick` for every symbol of the platform |
 
 - The record events (`on_user`, `on_deal`, `on_order`, `on_position`, `on_symbol`) carry a `kind`: `Added`, `Updated` or `Deleted` (users also `Archived` and `Restored`). It arrives as `MT5UpdateKind`, a string enum, so `payload["kind"] == "Added"` works. The server sends a number today; the SDK accepts the number or the name.
 - `*_clean`: all cached records of one account (`login`) were dropped. Forget what you hold for that login until new records arrive.

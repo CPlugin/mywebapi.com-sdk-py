@@ -796,6 +796,7 @@ class MT5RealtimeClient(_BaseRealtimeClient):
                     OnSymbol, OnSymbolSync
         Invokes:    SubscribeToTicks, UnsubscribeFromTicks,
                     SubscribeToTicksBatch, UnsubscribeFromTicksBatch,
+                    SubscribeToAllTicks, UnsubscribeFromAllTicks,
                     SubscribeToUsers, SubscribeToDeals, SubscribeToOrders,
                     SubscribeToPositions, SubscribeToSymbols
                     (and the matching UnsubscribeFrom*)
@@ -943,6 +944,17 @@ class MT5RealtimeClient(_BaseRealtimeClient):
     def unsubscribe_from_symbols(self) -> None:
         """Stop receiving symbol events."""
         self._unsubscribe(("symbols",), "UnsubscribeFromSymbols", [])
+
+    def subscribe_to_all_ticks(self) -> None:
+        """Start receiving ``OnTick`` events for every symbol of the platform.
+
+        Restored automatically after a reconnect.
+        """
+        self._subscribe(("all_ticks",), "SubscribeToAllTicks", [])
+
+    def unsubscribe_from_all_ticks(self) -> None:
+        """Stop receiving ``OnTick`` events for every symbol."""
+        self._unsubscribe(("all_ticks",), "UnsubscribeFromAllTicks", [])
 
     # * --- server-streaming methods -----------------------------------------
 
