@@ -76,7 +76,7 @@ def _has_signalr() -> bool:
 def test_mt4_realtime_connect_live() -> None:
     """Open a WebSocket connection to the MT4 v2 hub and verify it stays open.
 
-    ! EXPERIMENTAL — requires signalrcore and a live staging server.
+    Requires signalrcore and a live staging server.
 
     Only asserts that the connect/disconnect cycle completes without raising an
     exception. Does not assert on received events (hub may or may not broadcast

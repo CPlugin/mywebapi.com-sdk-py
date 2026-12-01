@@ -23,15 +23,19 @@ jobs:
 
       - name: Install package + test deps
         # * Editable install so the package imports as `cplugin_webapi_sdk`.
-        #   signalrcore is NOT installed: the realtime unit tests monkeypatch the
-        #   lazy import, so they run without the optional extra.
-        run: python -m pip install --upgrade pip && python -m pip install -e ".[test]"
+        #   The [signalr] extra and websockets (the local test server) are installed
+        #   so the real-signalrcore integration test runs instead of skipping.
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[test,signalr]" websockets
 
       - name: Run tests
         # * The e2e suite is double-gated (WEBAPI_E2E + credentials, and signalrcore
         #   for the SignalR smoke); with neither present it skips cleanly, so unit
         #   and contract tests run hermetically in CI with no extra setup.
         run: python -m pytest -q
+
+      - name: Real signalrcore integration test must run
+        # * Fails if the test is skipped (missing dependency), so CI cannot lose it silently.
+        run: python -m pytest -v -rs tests/test_realtime_signalrcore_integration.py | tee integration.log && grep -q " PASSED" integration.log
 
   build:
     name: Build sdist + wheel

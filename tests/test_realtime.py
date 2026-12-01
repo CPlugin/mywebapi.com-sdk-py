@@ -64,6 +64,10 @@ def _fake_signalr_capturing(events: list):
     class _FakeConn:
         def on(self, event, handler):
             events.append(event)
+        def on_open(self, cb):
+            pass
+        def on_close(self, cb):
+            pass
 
         def send(self, *a):
             pass
@@ -186,6 +190,8 @@ def test_realtime_namespace_mt4_constructs_correct_client(monkeypatch):
         def build(self):
             class _FakeConn:
                 def on(self, *a): pass
+                def on_open(self, cb): pass
+                def on_close(self, cb): pass
                 def send(self, *a): pass
                 def stream(self, *a): pass
                 def start(self): pass
@@ -214,6 +220,8 @@ def test_realtime_namespace_mt5_constructs_correct_client(monkeypatch):
         def build(self):
             class _Conn:
                 def on(self, *a): pass
+                def on_open(self, cb): pass
+                def on_close(self, cb): pass
                 def stream(self, *a): pass
                 def start(self): pass
                 def stop(self): pass
@@ -250,6 +258,8 @@ def test_realtime_namespace_binds_token_factory(monkeypatch):
         def build(self):
             class _Conn:
                 def on(self, *a): pass
+                def on_open(self, cb): pass
+                def on_close(self, cb): pass
                 def stream(self, *a): pass
                 def start(self): pass
                 def stop(self): pass
