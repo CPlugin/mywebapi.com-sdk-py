@@ -60,6 +60,8 @@ from .realtime_payloads import (
     MT5SymbolUpdatePayload,
     MT5SyncPayload,
     MT5UpdateKind,
+    MT4_STREAM_ENUM_FIELDS,
+    convert_enum_fields,
     MT5UserUpdatePayload,
 )
 
@@ -190,10 +192,17 @@ class RealtimeStream:
     when you call :meth:`cancel` or stop the client.
     """
 
-    def __init__(self, client: _BaseRealtimeClient, method: str, args: list) -> None:
+    def __init__(
+        self,
+        client: _BaseRealtimeClient,
+        method: str,
+        args: list,
+        enum_fields: dict | None = None,
+    ) -> None:
         self._client = client
         self.method = method
         self.args = args
+        self._enum_fields = enum_fields or {}
         self._next: Callable[[Any], None] = _ignore
         self._complete: Callable[[Any], None] = _ignore
         self._error: Callable[[Any], None] = _ignore
@@ -245,7 +254,7 @@ class RealtimeStream:
 
         def on_next(item: Any) -> None:
             if alive():
-                self._next(item)
+                self._next(convert_enum_fields(item, self._enum_fields))
 
         def on_complete(message: Any) -> None:
             if alive():
@@ -284,6 +293,8 @@ class _BaseRealtimeClient:
     _PLATFORM: str = ""
     # * Hub event name of the connection-status push, set by each subclass.
     _CONNECTION_STATUS_EVENT: str = ""
+    # * Enum fields of the stream items, per stream method (number or name on the wire).
+    _STREAM_ENUM_FIELDS: dict = {}
 
     def __init__(
         self,
@@ -584,7 +595,9 @@ class _BaseRealtimeClient:
 
     def _stream(self, method: str, args: list | None = None) -> RealtimeStream:
         """Create a stream handle; it opens on ``subscribe()`` and survives reconnects."""
-        stream = RealtimeStream(self, method, list(args or []))
+        stream = RealtimeStream(
+            self, method, list(args or []), self._STREAM_ENUM_FIELDS.get(method)
+        )
         with self._lock:
             self._streams.append(stream)
         return stream
@@ -695,8 +708,8 @@ def _with_named_kind(args: Any) -> Any:
     The hub sends the number of the enum member; a server that sends the name
     works too. The received payload is copied, not changed.
     """
-    if isinstance(args, list) and args and isinstance(args[0], dict) and "kind" in args[0]:
-        return [{**args[0], "kind": MT5UpdateKind.from_wire(args[0]["kind"])}, *args[1:]]
+    if isinstance(args, list) and args:
+        return [convert_enum_fields(args[0], {"kind": MT5UpdateKind}), *args[1:]]
     return args
 
 
@@ -729,6 +742,7 @@ class MT4RealtimeClient(_BaseRealtimeClient):
 
     _PLATFORM = "mt4"
     _CONNECTION_STATUS_EVENT = "OnMT4ConnectionStatus"
+    _STREAM_ENUM_FIELDS = MT4_STREAM_ENUM_FIELDS
 
     def on_mt4_connection_status(self, handler: Callable[[Any], None]) -> None:
         """Register a callback for ``OnMT4ConnectionStatus`` events from the hub.

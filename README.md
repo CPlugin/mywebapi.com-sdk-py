@@ -126,7 +126,7 @@ pip install mywebapi-sdk            # REST client
 pip install "mywebapi-sdk[signalr]" # plus the real-time client
 ```
 
-The package is on [PyPI](https://pypi.org/project/mywebapi-sdk/) and needs Python 3.10 or later. The distribution is `mywebapi-sdk`; the import name is `cplugin_webapi_sdk`. While it is at `0.x`, a minor release may break compatibility, so pin an exact version (`mywebapi-sdk==0.7.0`).
+The package is on [PyPI](https://pypi.org/project/mywebapi-sdk/) and needs Python 3.10 or later. The distribution is `mywebapi-sdk`; the import name is `cplugin_webapi_sdk`. While it is at `0.x`, a minor release may break compatibility, so pin an exact version (`mywebapi-sdk==0.7.1`).
 
 To work on the SDK itself, install from a checkout of this repository:
 
@@ -346,6 +346,8 @@ If the connection drops, the client reconnects by itself, which is on by default
 Three notifications tell you what happens: `on_reconnecting(cb)`, `on_reconnected(cb)` and `on_closed(cb)` (after `stop()`, or after a drop when `reconnect` is off). Callbacks take no arguments.
 
 > **Events that happen while the connection is down are not replayed.** The server does not buffer them. Treat `on_reconnected` as the signal to reconcile: read the current state (trades, positions, orders, users, symbols) over REST, and from then on trust the pushed events.
+
+Enum values in hub payloads (`kind`, `cmd`, `tradeMode`, `controllingType`, `levelType`) arrive by name as `str` enums such as `MT4TradeCommand` (numbers from older servers are accepted too); an unknown value is passed through unchanged.
 
 ### MT5 events
 
