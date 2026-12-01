@@ -123,10 +123,10 @@ unwrap(client.mt4.raw(symbol_patch, trade_platform=tp, symbol="EURUSD",
 
 ```bash
 pip install mywebapi-sdk            # REST client
-pip install "mywebapi-sdk[signalr]" # plus the experimental real-time client
+pip install "mywebapi-sdk[signalr]" # plus the real-time client
 ```
 
-The package is on [PyPI](https://pypi.org/project/mywebapi-sdk/) and needs Python 3.10 or later. The distribution is `mywebapi-sdk`; the import name is `cplugin_webapi_sdk`. While it is at `0.x`, a minor release may break compatibility, so pin an exact version (`mywebapi-sdk==0.6.0`).
+The package is on [PyPI](https://pypi.org/project/mywebapi-sdk/) and needs Python 3.10 or later. The distribution is `mywebapi-sdk`; the import name is `cplugin_webapi_sdk`. While it is at `0.x`, a minor release may break compatibility, so pin an exact version (`mywebapi-sdk==0.7.0`).
 
 To work on the SDK itself, install from a checkout of this repository:
 
@@ -312,28 +312,71 @@ Async equivalents: `paginate_async` / `collect_all_async`.
 
 ## Real-time / SignalR
 
-Real-time streaming is available via the optional `signalr` extra, which installs the community `signalrcore` library (`pip install "mywebapi-sdk[signalr]"`). The `.realtime` accessor is **EXPERIMENTAL**:
+Real-time streaming is available via the optional `signalr` extra, which installs the community `signalrcore` library (`pip install "mywebapi-sdk[signalr]"`). The REST client works without it.
 
 ```python
 rt = client.realtime.mt4(trade_platform)   # or client.realtime.mt5(trade_platform)
+rt.on_reconnected(lambda: print("back online: re-read the state over REST"))
 rt.start()
-rt.stream_ticks("EURUSD").subscribe({
-    "next": lambda tick: print(tick),
-    "complete": lambda: print("done"),
-    "error": lambda err: print("error:", err),
+rt.subscribe_to_ticks("EURUSD")
+rt.stream_trades().subscribe({
+    "next": lambda trade: print(trade),
+    "complete": lambda msg: print("done"),
+    "error": lambda msg: print("error:", msg),
 })
 ...
 rt.stop()
 ```
 
+`start()` waits until the connection is open and raises `ConnectionError` if it cannot be opened. The client is also a context manager (`with rt: ...`). Event callbacks receive the argument list of the event, so the payload is `args[0]`.
+
 Both hubs stream ticks and margin-call updates; the `mt4` hub also streams trades, user updates and symbol config changes.
 
-Push callbacks are registered per platform — `rt.on_mt4_connection_status(handler)` for the MT4 hub
-(`OnMT4ConnectionStatus` events) and `rt.on_mt5_connection_status(handler)` for the MT5 hub
-(`OnMT5ConnectionStatus` events). The server sends one event right after the handshake, so register
-the callback before `rt.start()`.
+Push callbacks are registered per platform: `rt.on_mt4_connection_status(handler)` for the MT4 hub (`OnMT4ConnectionStatus` events) and `rt.on_mt5_connection_status(handler)` for the MT5 hub (`OnMT5ConnectionStatus` events); both hubs also have `on_tick` and `on_ticks_batch`. The server sends one connection-status event right after each handshake.
 
-> **Note:** The `realtime` namespace requires `signalrcore` to be installed. The REST surface (`mt4`, `mt5`, `list_trade_platforms`) works without it.
+### Reconnect, resubscribe and streams
+
+If the connection drops, the client reconnects by itself, which is on by default (`client.realtime.mt5(tp, reconnect=False)` turns it off):
+
+- It waits 0 s, 2 s, 10 s and 30 s before the attempts, then retries every 30 s until it succeeds or you call `stop()`.
+- Every attempt asks the client's token provider for a **fresh access token**, so a token that expired while the connection was down does not block the reconnect.
+- Your callbacks stay attached. Every `subscribe_to_*` call that is still active is sent again, and every open stream is started again on the new connection and keeps calling the same `next` callback. All of this happens before `on_reconnected` fires. `unsubscribe_from_*` removes the record, so a subscription you cancelled does not come back; so does `stream.cancel()`.
+- A stream ends only when the server completes it or fails it (`complete` / `error`), when you call `cancel()`, or when you call `stop()`.
+
+Three notifications tell you what happens: `on_reconnecting(cb)`, `on_reconnected(cb)` and `on_closed(cb)` (after `stop()`, or after a drop when `reconnect` is off). Callbacks take no arguments.
+
+> **Events that happen while the connection is down are not replayed.** The server does not buffer them. Treat `on_reconnected` as the signal to reconcile: read the current state (trades, positions, orders, users, symbols) over REST, and from then on trust the pushed events.
+
+### MT5 events
+
+The MT5 hub pushes changes to users, deals, orders, positions and symbols. Register the callbacks, then subscribe:
+
+```python
+rt = client.realtime.mt5(trade_platform)
+rt.on_deal(lambda args: print(args[0]["kind"].value, args[0]["deal"], args[0]["profit"]))
+rt.on_position(lambda args: print(args[0]["position"], args[0]["volume"]))
+rt.on_order_sync(lambda args: print("order snapshot complete"))
+rt.start()
+rt.subscribe_to_deals()
+rt.subscribe_to_positions()
+rt.subscribe_to_orders()
+```
+
+| Subscribe / unsubscribe | Events delivered |
+|---|---|
+| `subscribe_to_users()` / `unsubscribe_from_users()` | `on_user` |
+| `subscribe_to_deals()` / `unsubscribe_from_deals()` | `on_deal`, `on_deal_clean` |
+| `subscribe_to_orders()` / `unsubscribe_from_orders()` | `on_order`, `on_order_clean`, `on_order_sync` |
+| `subscribe_to_positions()` / `unsubscribe_from_positions()` | `on_position`, `on_position_clean`, `on_position_sync` |
+| `subscribe_to_symbols()` / `unsubscribe_from_symbols()` | `on_symbol`, `on_symbol_sync` |
+
+- The record events (`on_user`, `on_deal`, `on_order`, `on_position`, `on_symbol`) carry a `kind`: `Added`, `Updated` or `Deleted` (users also `Archived` and `Restored`). It arrives as `MT5UpdateKind`, a string enum, so `payload["kind"] == "Added"` works. The server sends a number today; the SDK accepts the number or the name.
+- `*_clean`: all cached records of one account (`login`) were dropped. Forget what you hold for that login until new records arrive.
+- `*_sync`: the trade server finished pushing the full snapshot, so your view is complete from here on.
+- A closed position arrives as a `Deleted` update with zero volume and open price. User updates never carry passwords, OTP secrets or MQID.
+- The payload types are `TypedDict` classes in `cplugin_webapi_sdk.realtime_payloads` (`MT5DealUpdatePayload` and so on); keys are the camelCase wire names and dates are ISO 8601 strings.
+
+> **Note:** The `realtime` namespace requires `signalrcore` to be installed. The REST surface (`mt4`, `mt5`, `list_trade_platforms`) works without it. The reconnect logic is tested against `signalrcore` 1.1.0.
 
 ## Regenerate
 
@@ -381,7 +424,7 @@ WEBAPI_E2E=1 \
 │   ├── errors.py          # ApiError exception type
 │   ├── flags.py           # flag-field helpers
 │   ├── pagination.py      # paginate_sync/async, collect_all_sync/async
-│   ├── realtime.py        # experimental SignalR clients
+│   ├── realtime.py        # SignalR clients (reconnect, resubscribe, MT5 events)
 │   ├── timeouts.py        # request timeouts, error codes, retry classification
 │   └── unwrap.py          # envelope unwrap helpers
 ├── examples/

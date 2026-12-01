@@ -2,6 +2,31 @@
 
 All notable changes to `mywebapi-sdk` (import name `cplugin_webapi_sdk`). The package follows [semver](https://semver.org/); while it is at `0.x`, a minor release may contain breaking changes.
 
+## [0.7.0]
+
+Real-time clients that survive a dropped connection, and the MT5 record events. Versions move together with the JavaScript, .NET and PowerShell SDKs.
+
+### Added
+
+- Automatic reconnect for `client.realtime.mt4(...)` and `client.realtime.mt5(...)`, on by default (`reconnect=False` turns it off). Waits 0 s, 2 s, 10 s and 30 s, then retries every 30 s until it succeeds or `stop()` is called. Every attempt asks the token provider for a fresh access token.
+- Subscriptions survive a reconnect: every active `subscribe_to_*` call is sent again before the "reconnected" notification, and `unsubscribe_from_*` removes the record. `subscribe_to_*` calls made before `start()` are sent when the connection opens.
+- Streams survive a reconnect: `stream_*` re-invokes the stream method on the new connection and keeps calling the same `next` callback. The returned `RealtimeStream` keeps the `.subscribe({"next", "complete", "error"})` surface of `signalrcore` and adds `.cancel()`. `complete` and `error` are optional.
+- Notifications `on_reconnecting`, `on_reconnected` and `on_closed`; property `connected`.
+- MT5 events and subscriptions for users, deals, orders, positions and symbols: `on_user`, `on_deal`, `on_deal_clean`, `on_order`, `on_order_clean`, `on_order_sync`, `on_position`, `on_position_clean`, `on_position_sync`, `on_symbol`, `on_symbol_sync`, and `subscribe_to_*` / `unsubscribe_from_*` for users, deals, orders, positions and symbols.
+- `cplugin_webapi_sdk.realtime_payloads`: `TypedDict` payload types for every MT5 hub event and `MT5UpdateKind`. `kind` of the record updates is delivered as a name (a string enum); the hub sends the number today and the SDK accepts the number or the name.
+
+### Changed
+
+- `start()` waits until the connection is open and raises `ConnectionError` if it cannot be opened within 30 s (`connect_timeout`). Before, it returned at once.
+- `stream_*` returns a `RealtimeStream` instead of the `signalrcore` handler, and the stream is opened by `.subscribe()`. Before, it was opened at once and could be opened only after `start()`.
+- `subscribe_to_*` and `unsubscribe_from_*` no longer raise when the connection is down; the call is recorded and sent when the connection is back.
+- The real-time clients are no longer labelled experimental.
+
+### Known limits
+
+- Events that happen while the connection is down are not replayed by the server. Read the state over REST when `on_reconnected` fires.
+- The reconnect logic is tested against `signalrcore` 1.1.0 (with a local SignalR server) and against a fake connection; `signalrcore` 0.9.5, the lowest version the extra allows, is covered by the fake connection only.
+
 ## [0.6.1]
 
 ### Fixed
