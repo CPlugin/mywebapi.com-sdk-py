@@ -2,6 +2,19 @@
 
 All notable changes to `mywebapi-sdk` (import name `cplugin_webapi_sdk`). The package follows [semver](https://semver.org/); while it is at `0.x`, a minor release may contain breaking changes.
 
+## [0.7.1]
+
+Hub enums by name. The v2 hubs will send every enum by name, as v2 REST does; today they send numbers. This release accepts both, so it works before and after the server change. Versions move together with the JavaScript, .NET and PowerShell SDKs.
+
+### Added
+
+- MT4 stream items (`stream_trades`, `stream_user_updates`, `stream_symbol_updates`, `stream_margin_call_updates`): `kind`, `cmd`, `tradeMode`, `controllingType` and `levelType` are delivered as the `str` enums `MT4UpdateKind`, `MT4TradeCommand`, `MT4TradeMode`, `MT4MarginControllingType` and `MT4MarginLevelType` (in `cplugin_webapi_sdk.realtime_payloads`). A number or a name, in any letter case, is accepted. A value the SDK does not know is passed through unchanged (the raw number or string), so a stream never stops on a new member. The received item is copied, not changed.
+
+### Changed
+
+- The MT5 `kind` conversion of 0.7.0 now matches names in any letter case; its behaviour is otherwise the same.
+- Compatibility: the new enums are `str` enums, so code that compared these fields with the names (`item["kind"] == "Added"`) keeps working after the server change. Code that compared them with the numbers the hub sends today (`item["cmd"] == 0`) must compare with the enum or the name instead.
+
 ## [0.7.0]
 
 Real-time clients that survive a dropped connection, and the MT5 record events. Versions move together with the JavaScript, .NET and PowerShell SDKs.

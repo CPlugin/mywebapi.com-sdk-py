@@ -14,7 +14,14 @@ import pytest
 
 from cplugin_webapi_sdk import realtime
 from cplugin_webapi_sdk.realtime import MT4RealtimeClient, MT5RealtimeClient
-from cplugin_webapi_sdk.realtime_payloads import MT5UpdateKind
+from cplugin_webapi_sdk.realtime_payloads import (
+    MT4MarginControllingType,
+    MT4MarginLevelType,
+    MT4TradeCommand,
+    MT4TradeMode,
+    MT4UpdateKind,
+    MT5UpdateKind,
+)
 
 
 class FakeStreamHandler:
@@ -783,3 +790,86 @@ def test_all_ticks_subscription_is_recorded_replayed_and_removed(world):
 
 def test_all_ticks_is_mt5_only():
     assert not hasattr(MT4RealtimeClient, "subscribe_to_all_ticks")
+
+
+# ---------------------------------------------------------------------------
+# MT4 stream enums: number, name, lower-case name, unknown
+# ---------------------------------------------------------------------------
+
+MT4_ENUM_CASES = [
+    ("stream_trades", "kind", MT4UpdateKind, ["Added", "Updated", "Deleted"]),
+    (
+        "stream_trades",
+        "cmd",
+        MT4TradeCommand,
+        ["Buy", "Sell", "BuyLimit", "SellLimit", "BuyStop", "SellStop", "Balance", "Credit"],
+    ),
+    ("stream_user_updates", "kind", MT4UpdateKind, ["Added", "Updated", "Deleted"]),
+    ("stream_symbol_updates", "kind", MT4UpdateKind, ["Added", "Updated", "Deleted"]),
+    ("stream_symbol_updates", "tradeMode", MT4TradeMode, ["No", "Close", "Full"]),
+    ("stream_margin_call_updates", "controllingType", MT4MarginControllingType, ["Percent", "Currency"]),
+    ("stream_margin_call_updates", "levelType", MT4MarginLevelType, ["Ok", "MarginCall", "StopOut"]),
+]
+
+
+def _mt4_item(world, method, field, wire):
+    rt = make(MT4RealtimeClient)
+    got = []
+    getattr(rt, method)().subscribe({"next": got.append})
+    rt.start()
+    world.conns[0].streams[0].callbacks["next"]({field: wire, "other": 1})
+    rt.stop()
+    return got[0]
+
+
+@pytest.mark.parametrize(("method", "field", "enum_cls", "names"), MT4_ENUM_CASES)
+def test_mt4_stream_enum_from_number_name_lowercase_and_unknown(world, method, field, enum_cls, names):
+    for number, name in enumerate(names):
+        for wire in (number, name, name.lower()):
+            world.conns.clear()
+            item = _mt4_item(world, method, field, wire)
+            assert item[field] is enum_cls(name), (field, wire)
+            assert item[field] == name
+            assert item["other"] == 1
+    for unknown in (len(names), 99, "Frozen"):
+        world.conns.clear()
+        assert _mt4_item(world, method, field, unknown)[field] == unknown
+
+
+def test_mt4_stream_item_is_copied_and_missing_field_is_fine(world):
+    rt = make(MT4RealtimeClient)
+    got = []
+    rt.stream_trades().subscribe({"next": got.append})
+    rt.start()
+    original = {"kind": 1, "cmd": 0}
+    world.conns[0].streams[0].callbacks["next"](original)
+    world.conns[0].streams[0].callbacks["next"]({"ticket": 5})
+    world.conns[0].streams[0].callbacks["next"]("not a dict")
+
+    assert original == {"kind": 1, "cmd": 0}
+    assert got[0] == {"kind": MT4UpdateKind.UPDATED, "cmd": MT4TradeCommand.BUY}
+    assert got[1] == {"ticket": 5}
+    assert got[2] == "not a dict"
+    rt.stop()
+
+
+def test_mt4_stream_enums_are_converted_after_a_reconnect(world):
+    rt = make(MT4RealtimeClient)
+    got = []
+    rt.stream_trades().subscribe({"next": got.append})
+    rt.start()
+    world.conns[0].drop()
+    assert wait_for(lambda: rt.connected and len(world.conns) == 2)
+    world.conns[1].streams[0].callbacks["next"]({"kind": "deleted", "cmd": 7})
+    assert got[0] == {"kind": MT4UpdateKind.DELETED, "cmd": MT4TradeCommand.CREDIT}
+    rt.stop()
+
+
+def test_mt5_streams_are_not_converted(world):
+    rt = make(MT5RealtimeClient)
+    got = []
+    rt.stream_margin_call_updates().subscribe({"next": got.append})
+    rt.start()
+    world.conns[0].streams[0].callbacks["next"]({"login": 1, "type": "MarginCall", "levelType": 1})
+    assert got[0]["levelType"] == 1
+    rt.stop()
