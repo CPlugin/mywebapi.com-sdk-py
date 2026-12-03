@@ -105,11 +105,21 @@ class MT4MarginLevelType(_WireEnum):
     STOP_OUT = "StopOut"
 
 
-#: Fields of an MT4 stream item that arrive as enums, per stream method.
+class MT4TransactionType(_WireEnum):
+    """``type`` of an MT4 ``OnOnlineUpdate`` event: what happened to the account."""
+
+    ADD = "Add"
+    DELETE = "Delete"
+    UPDATE = "Update"
+    CHANGE_GRP = "ChangeGrp"
+
+
+#: Fields of an MT4 hub payload that arrive as enums, per stream method or push event.
 MT4_STREAM_ENUM_FIELDS: dict[str, dict[str, type[_WireEnum]]] = {
     "StreamTrades": {"kind": MT4UpdateKind, "cmd": MT4TradeCommand},
     "StreamUserUpdates": {"kind": MT4UpdateKind},
     "StreamSymbolUpdates": {"kind": MT4UpdateKind, "tradeMode": MT4TradeMode},
+    "OnOnlineUpdate": {"type": MT4TransactionType},
     "StreamMarginCallUpdates": {
         "controllingType": MT4MarginControllingType,
         "levelType": MT4MarginLevelType,
@@ -345,7 +355,104 @@ class MT5SymbolUpdatePayload(TypedDict):
     timeExpiration: str | None
 
 
+class MT4TickPayload(TypedDict):
+    symbol: str
+    bid: float
+    ask: float
+    lastTime: str | None
+
+
+class MT4TicksPayload(TypedDict):
+    """``OnTicks``: ticks of every symbol, oldest first, never empty."""
+
+    ticks: list[MT4TickPayload]
+
+
+class MT4BidAskPayload(TypedDict):
+    bid: float
+    ask: float
+
+
+class MT4OhlcPayload(TypedDict):
+    """One candle; bid and ask are aggregated separately, so a pair may not come from one tick."""
+
+    symbol: str
+    open: MT4BidAskPayload
+    maximum: MT4BidAskPayload
+    minimum: MT4BidAskPayload
+    close: MT4BidAskPayload
+    lastTime: str | None
+    #: Number of ticks the candle was built from.
+    volume: int
+
+
+class MT4TicksOhlcPayload(TypedDict):
+    """``OnTicksOHLC``: a candle for every symbol that ticked during the period, never empty."""
+
+    ticks: list[MT4OhlcPayload]
+
+
+class MT4MarginCallPayload(TypedDict):
+    login: int
+    group: str | None
+    leverage: int
+    updated: int
+    balance: float
+    equity: float
+    volumeLots: float
+    margin: float
+    free: float
+    level: float
+    controllingType: MT4MarginControllingType
+    levelType: MT4MarginLevelType
+
+
+class MT4MarginUpdatesPayload(TypedDict):
+    """``OnMarginUpdate``: margin snapshots of several accounts, once per second."""
+
+    margins: list[MT4MarginCallPayload]
+
+
+class MT4OnlineUpdatePayload(TypedDict):
+    """``OnOnlineUpdate``: ``type`` says whether the account went online or offline."""
+
+    type: MT4TransactionType
+    login: int
+
+
+class MT4SymbolUpdatePayload(TypedDict):
+    kind: MT4UpdateKind
+    symbol: str
+    description: str
+    currency: str
+    digits: int
+    tradeMode: MT4TradeMode
+    spread: int
+    stopsLevel: int
+    freezeLevel: int
+    contractSize: float
+    tickValue: float
+    tickSize: float
+    marginInitial: float
+    marginMaintenance: float
+
+
 __all__ = [
+    "MT4BidAskPayload",
+    "MT4MarginCallPayload",
+    "MT4MarginControllingType",
+    "MT4MarginLevelType",
+    "MT4MarginUpdatesPayload",
+    "MT4OhlcPayload",
+    "MT4OnlineUpdatePayload",
+    "MT4SymbolUpdatePayload",
+    "MT4TickPayload",
+    "MT4TicksOhlcPayload",
+    "MT4TicksPayload",
+    "MT4TradeCommand",
+    "MT4TransactionType",
+    "MT4TradeMode",
+    "MT4UpdateKind",
     "MT5CleanPayload",
     "MT5ConnectionStatusPayload",
     "MT5DealUpdatePayload",

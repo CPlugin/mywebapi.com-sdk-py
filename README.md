@@ -21,7 +21,7 @@ for p in positions:
     print(p["login"], p["symbol"], p["volume"], p["profit"])
 ```
 
-**Stream trades in real time** (SignalR, `pip install "mywebapi-sdk[signalr]"`; the MT4 hub streams trades, ticks, account and symbol changes and margin calls):
+**Stream trades in real time** (SignalR, `pip install "mywebapi-sdk[signalr]"`; the MT4 hub streams trades, ticks, candles, account and symbol changes, margin levels and accounts going online; the MT5 hub streams deals, orders, positions and more):
 
 ```python
 rt = client.realtime.mt4(tp)
@@ -126,7 +126,7 @@ pip install mywebapi-sdk            # REST client
 pip install "mywebapi-sdk[signalr]" # plus the real-time client
 ```
 
-The package is on [PyPI](https://pypi.org/project/mywebapi-sdk/) and needs Python 3.10 or later. The distribution is `mywebapi-sdk`; the import name is `cplugin_webapi_sdk`. While it is at `0.x`, a minor release may break compatibility, so pin an exact version (`mywebapi-sdk==0.7.1`).
+The package is on [PyPI](https://pypi.org/project/mywebapi-sdk/) and needs Python 3.10 or later. The distribution is `mywebapi-sdk`; the import name is `cplugin_webapi_sdk`. While it is at `0.x`, a minor release may break compatibility, so pin an exact version (`mywebapi-sdk==0.8.0`).
 
 To work on the SDK itself, install from a checkout of this repository:
 
@@ -161,8 +161,8 @@ from cplugin_webapi_sdk import CPluginWebApiClient, ApiError
 # * transparently — pass credentials once, call methods on .mt4 / .mt5.
 with CPluginWebApiClient(
     env="staging",
-    client_id=os.environ["WEBAPI_CLIENT_ID"],
-    client_secret=os.environ["WEBAPI_CLIENT_SECRET"],
+    client_id=os.environ["CPLUGIN_WEBAPI_CLIENT_ID"],
+    client_secret=os.environ["CPLUGIN_WEBAPI_CLIENT_SECRET"],
 ) as client:
     # Discover configured trade platforms
     platforms = client.list_trade_platforms()
@@ -202,8 +202,8 @@ from cplugin_webapi_sdk import CPluginWebApiAsyncClient
 async def main():
     async with CPluginWebApiAsyncClient(
         env="staging",
-        client_id=os.environ["WEBAPI_CLIENT_ID"],
-        client_secret=os.environ["WEBAPI_CLIENT_SECRET"],
+        client_id=os.environ["CPLUGIN_WEBAPI_CLIENT_ID"],
+        client_secret=os.environ["CPLUGIN_WEBAPI_CLIENT_SECRET"],
     ) as client:
         t = await client.mt4.get_server_time(tp)
         print(t)
@@ -289,8 +289,8 @@ from cplugin_webapi_sdk import CPluginWebApiClient, paginate_sync, collect_all_s
 
 with CPluginWebApiClient(
     env="staging",
-    client_id=os.environ["WEBAPI_CLIENT_ID"],
-    client_secret=os.environ["WEBAPI_CLIENT_SECRET"],
+    client_id=os.environ["CPLUGIN_WEBAPI_CLIENT_ID"],
+    client_secret=os.environ["CPLUGIN_WEBAPI_CLIENT_SECRET"],
 ) as client:
     tp = client.list_trade_platforms()[0]["id"]
 
@@ -330,9 +330,38 @@ rt.stop()
 
 `start()` waits until the connection is open and raises `ConnectionError` if it cannot be opened. The client is also a context manager (`with rt: ...`). Event callbacks receive the argument list of the event, so the payload is `args[0]`.
 
-Both hubs stream ticks and margin-call updates; the `mt4` hub also streams trades, user updates and symbol config changes.
+### What you can stream
 
-Push callbacks are registered per platform: `rt.on_mt4_connection_status(handler)` for the MT4 hub (`OnMT4ConnectionStatus` events) and `rt.on_mt5_connection_status(handler)` for the MT5 hub (`OnMT5ConnectionStatus` events); both hubs also have `on_tick` and `on_ticks_batch`. The server sends one connection-status event right after each handshake.
+Subscribe calls are plain methods (`rt.subscribe_to_*()`); each has a matching `unsubscribe_from_*()`. A stream (`rt.stream_*()`) returns a handle whose `.subscribe({"next": ...})` opens it.
+
+**MT4 hub** (`client.realtime.mt4(tp)`):
+
+| What | Subscribe | Callback / stream |
+|---|---|---|
+| Ticks of one symbol | `subscribe_to_ticks(symbol)` | `on_tick` |
+| Ticks of one symbol, batched | `subscribe_to_ticks_batch(symbol, interval_ms=200, max_batch_size=200)` | `on_ticks_batch` |
+| Ticks of every symbol, batched by the server | `subscribe_to_all_ticks()` | `on_ticks` |
+| OHLC candles of every symbol that ticked | `subscribe_to_ticks_ohlc(period_seconds=60)` (1-60) | `on_ticks_ohlc` |
+| Margin levels of accounts, once per second | `subscribe_to_margin_updates()` | `on_margin_update` |
+| Accounts going online or offline | `subscribe_to_online_updates()` | `on_online_update` |
+| Symbol configuration changes | `subscribe_to_symbols()` | `on_symbol_update` |
+| Ticks of one symbol / of every symbol | | `stream_ticks(symbol)` / `stream_all_ticks()` |
+| Trades, user and symbol changes, margin calls | | `stream_trades()`, `stream_user_updates()`, `stream_symbol_updates()`, `stream_margin_call_updates()` |
+
+**MT5 hub** (`client.realtime.mt5(tp)`):
+
+| What | Subscribe | Callback / stream |
+|---|---|---|
+| Ticks of one symbol | `subscribe_to_ticks(symbol)` | `on_tick` |
+| Ticks of one symbol, batched | `subscribe_to_ticks_batch(symbol, interval_ms=200, max_batch_size=200)` | `on_ticks_batch` |
+| Ticks of every symbol | `subscribe_to_all_ticks()` | `on_tick` |
+| Users, deals, orders, positions, symbols | `subscribe_to_users()`, `subscribe_to_deals()`, `subscribe_to_orders()`, `subscribe_to_positions()`, `subscribe_to_symbols()` | see [MT5 events](#mt5-events) |
+| Ticks of one symbol / of every symbol | | `stream_ticks(symbol)` / `stream_ticks()` |
+| Margin calls | | `stream_margin_call_updates()` |
+
+MT4 candles carry `open`, `maximum`, `minimum` and `close` as bid/ask pairs, aggregated separately, so a pair may not come from one tick. Runnable examples are in [`examples/`](examples/): live ticks and MT5 deals and positions.
+
+Push callbacks are registered per platform: `rt.on_mt4_connection_status(handler)` for the MT4 hub (`OnMT4ConnectionStatus` events) and `rt.on_mt5_connection_status(handler)` for the MT5 hub (`OnMT5ConnectionStatus` events); both hubs also have `on_tick` and `on_ticks_batch`; the MT4 hub has the further callbacks listed above. The server sends one connection-status event right after each handshake.
 
 ### Reconnect, resubscribe and streams
 
@@ -345,9 +374,9 @@ If the connection drops, the client reconnects by itself, which is on by default
 
 Three notifications tell you what happens: `on_reconnecting(cb)`, `on_reconnected(cb)` and `on_closed(cb)` (after `stop()`, or after a drop when `reconnect` is off). Callbacks take no arguments.
 
-> **Events that happen while the connection is down are not replayed.** The server does not buffer them. Treat `on_reconnected` as the signal to reconcile: read the current state (trades, positions, orders, users, symbols) over REST, and from then on trust the pushed events.
+> **Events that happen while the connection is down are not replayed.** The server does not buffer them. Treat `on_reconnected` as the signal to reconcile: read the current state (trades, positions, orders, users, symbols, margin levels) over REST, and from then on trust the pushed events.
 
-Enum values in hub payloads (`kind`, `cmd`, `tradeMode`, `controllingType`, `levelType`) arrive by name as `str` enums such as `MT4TradeCommand` (numbers from older servers are accepted too); an unknown value is passed through unchanged.
+Enum values in hub payloads (`kind`, `cmd`, `tradeMode`, `controllingType`, `levelType`; also in the pushed `OnSymbolUpdate` and `OnMarginUpdate` events) arrive by name as `str` enums such as `MT4TradeCommand` (numbers from older servers are accepted too); an unknown value is passed through unchanged.
 
 ### MT5 events
 
@@ -406,11 +435,13 @@ python -m pytest -q
 
 # Run the gated staging E2E (requires live credentials)
 WEBAPI_E2E=1 \
-  WEBAPI_CLIENT_ID=your-id \
-  WEBAPI_CLIENT_SECRET=your-secret \
+  CPLUGIN_WEBAPI_CLIENT_ID=your-id \
+  CPLUGIN_WEBAPI_CLIENT_SECRET=your-secret \
   WEBAPI_TRADE_PLATFORM=your-tp-uuid \
   python -m pytest e2e -q
 ```
+
+The E2E suite also reads the older `WEBAPI_CLIENT_ID` / `WEBAPI_CLIENT_SECRET` when the `CPLUGIN_WEBAPI_*` names are not set.
 
 ## Layout
 
@@ -427,11 +458,13 @@ WEBAPI_E2E=1 \
 │   ├── errors.py          # ApiError exception type
 │   ├── flags.py           # flag-field helpers
 │   ├── pagination.py      # paginate_sync/async, collect_all_sync/async
-│   ├── realtime.py        # SignalR clients (reconnect, resubscribe, MT5 events)
+│   ├── realtime.py        # SignalR clients (reconnect, resubscribe, MT4 and MT5 events)
 │   ├── timeouts.py        # request timeouts, error codes, retry classification
 │   └── unwrap.py          # envelope unwrap helpers
 ├── examples/
-│   └── 01_hello.py        # runnable quickstart
+│   ├── 01_hello.py        # runnable quickstart
+│   ├── 02_realtime_ticks.py             # live MT4 ticks
+│   └── 03_mt5_deals_and_positions.py    # MT5 deals and positions as they happen
 ├── e2e/
 │   └── test_e2e.py        # gated staging E2E test
 ├── tests/                 # hermetic unit and contract tests

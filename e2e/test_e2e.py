@@ -4,8 +4,11 @@ Skipped unless WEBAPI_E2E=1 and credentials are present. REST checks only;
 the optional SignalR smoke (Task 9) is appended below and gated on signalrcore.
 
 Run:
-    WEBAPI_E2E=1 WEBAPI_CLIENT_ID=... WEBAPI_CLIENT_SECRET=... \\
+    WEBAPI_E2E=1 CPLUGIN_WEBAPI_CLIENT_ID=... CPLUGIN_WEBAPI_CLIENT_SECRET=... \\
         WEBAPI_TRADE_PLATFORM=... python -m pytest e2e -q
+
+The old names WEBAPI_CLIENT_ID / WEBAPI_CLIENT_SECRET are still read when the
+CPLUGIN_WEBAPI_* ones are not set.
 """
 from __future__ import annotations
 
@@ -15,14 +18,21 @@ import pytest
 
 from cplugin_webapi_sdk import CPluginWebApiClient, ApiError
 
+
+
+def _credential(name: str) -> str:
+    """CPLUGIN_WEBAPI_<name> first, then the older WEBAPI_<name>."""
+    return os.environ.get(f"CPLUGIN_WEBAPI_{name}") or os.environ.get(f"WEBAPI_{name}", "")
+
+
 # * Skip the entire module when the gating env vars are absent.
 # * This keeps the hermetic suite output clean — e2e tests never fail due to
 # * missing credentials; they simply do not run.
 pytestmark = pytest.mark.skipif(
     os.environ.get("WEBAPI_E2E") != "1"
-    or not os.environ.get("WEBAPI_CLIENT_ID")
-    or not os.environ.get("WEBAPI_CLIENT_SECRET"),
-    reason="set WEBAPI_E2E=1 and WEBAPI_CLIENT_ID/SECRET to run E2E against staging",
+    or not _credential("CLIENT_ID")
+    or not _credential("CLIENT_SECRET"),
+    reason="set WEBAPI_E2E=1 and CPLUGIN_WEBAPI_CLIENT_ID/SECRET to run E2E against staging",
 )
 
 
@@ -30,8 +40,8 @@ def _client() -> CPluginWebApiClient:
     # * Always targets staging — no production data is touched in e2e runs.
     return CPluginWebApiClient(
         env="staging",
-        client_id=os.environ["WEBAPI_CLIENT_ID"],
-        client_secret=os.environ["WEBAPI_CLIENT_SECRET"],
+        client_id=_credential("CLIENT_ID"),
+        client_secret=_credential("CLIENT_SECRET"),
     )
 
 

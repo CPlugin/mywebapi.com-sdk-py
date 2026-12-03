@@ -19,6 +19,7 @@ from cplugin_webapi_sdk.realtime_payloads import (
     MT4MarginLevelType,
     MT4TradeCommand,
     MT4TradeMode,
+    MT4TransactionType,
     MT4UpdateKind,
     MT5UpdateKind,
 )
@@ -494,11 +495,19 @@ def test_stream_without_subscribe_is_not_opened(world):
     rt.stop()
 
 
-def test_mt5_stream_ticks_without_symbol_sends_no_arguments(world):
-    rt = make(MT5RealtimeClient)
+@pytest.mark.parametrize("cls", [MT4RealtimeClient, MT5RealtimeClient])
+def test_stream_ticks_without_symbol_sends_none(world, cls):
+    # * SignalR does not apply C# default parameter values: every argument is sent.
+    rt = make(cls)
     rt.start()
     rt.stream_ticks().subscribe({"next": lambda i: None})
-    assert (world.conns[0].streams[0].method, world.conns[0].streams[0].args) == ("StreamTicks", [])
+    rt.stream_ticks("EURUSD").subscribe({"next": lambda i: None})
+    sent = [(st.method, st.args) for st in world.conns[0].streams]
+    assert sent == [("StreamTicks", [None]), ("StreamTicks", ["EURUSD"])]
+
+    world.conns[0].drop()
+    assert wait_for(lambda: rt.connected and len(world.conns) == 2)
+    assert [(st.method, st.args) for st in world.conns[1].streams] == sent
     rt.stop()
 
 
@@ -788,10 +797,6 @@ def test_all_ticks_subscription_is_recorded_replayed_and_removed(world):
     rt.stop()
 
 
-def test_all_ticks_is_mt5_only():
-    assert not hasattr(MT4RealtimeClient, "subscribe_to_all_ticks")
-
-
 # ---------------------------------------------------------------------------
 # MT4 stream enums: number, name, lower-case name, unknown
 # ---------------------------------------------------------------------------
@@ -872,4 +877,256 @@ def test_mt5_streams_are_not_converted(world):
     rt.start()
     world.conns[0].streams[0].callbacks["next"]({"login": 1, "type": "MarginCall", "levelType": 1})
     assert got[0]["levelType"] == 1
+    rt.stop()
+
+
+# ---------------------------------------------------------------------------
+# MT4 push subscriptions and events (realtime parity)
+# ---------------------------------------------------------------------------
+
+MT4_SUBSCRIPTIONS = {
+    "all_ticks": ("SubscribeToAllTicks", "UnsubscribeFromAllTicks"),
+    "margin_updates": ("SubscribeToMarginUpdates", "UnsubscribeFromMarginUpdates"),
+    "online_updates": ("SubscribeToOnlineUpdates", "UnsubscribeFromOnlineUpdates"),
+    "symbols": ("SubscribeToSymbols", "UnsubscribeFromSymbols"),
+}
+
+
+@pytest.mark.parametrize("name", sorted(MT4_SUBSCRIPTIONS))
+def test_mt4_subscriptions_invoke_the_hub_methods(world, name):
+    sub, unsub = MT4_SUBSCRIPTIONS[name]
+    rt = make(MT4RealtimeClient)
+    rt.start()
+
+    getattr(rt, f"subscribe_to_{name}")()
+    getattr(rt, f"unsubscribe_from_{name}")()
+
+    assert world.conns[0].sent == [(sub, []), (unsub, [])]
+    rt.stop()
+
+
+def test_mt4_ohlc_subscription_sends_the_period_and_unsubscribes(world):
+    rt = make(MT4RealtimeClient)
+    rt.start()
+
+    rt.subscribe_to_ticks_ohlc()
+    rt.subscribe_to_ticks_ohlc(5)
+    rt.unsubscribe_from_ticks_ohlc()
+
+    assert world.conns[0].sent == [
+        ("SubscribeToTicksOHLC", [60]),
+        ("SubscribeToTicksOHLC", [5]),
+        ("UnsubscribeFromTicksOHLC", []),
+    ]
+    rt.stop()
+
+
+@pytest.mark.parametrize("period", [0, 61, -1, 1.5, "5", True])
+def test_mt4_ohlc_period_is_validated_like_the_server(world, period):
+    rt = make(MT4RealtimeClient)
+    with pytest.raises(ValueError, match="period_seconds"):
+        rt.subscribe_to_ticks_ohlc(period)
+    assert world.conns == [] or world.conns[0].sent == []
+
+
+@pytest.mark.parametrize("period", [1, 60])
+def test_mt4_ohlc_period_bounds_are_accepted(world, period):
+    rt = make(MT4RealtimeClient)
+    rt.start()
+    rt.subscribe_to_ticks_ohlc(period)
+    assert world.conns[0].sent == [("SubscribeToTicksOHLC", [period])]
+    rt.stop()
+
+
+def test_every_mt4_push_subscription_is_replayed_after_a_reconnect(world):
+    rt = make(MT4RealtimeClient)
+    rt.start()
+    rt.subscribe_to_all_ticks()
+    rt.subscribe_to_ticks_ohlc(5)
+    rt.subscribe_to_margin_updates()
+    rt.subscribe_to_online_updates()
+    rt.subscribe_to_symbols()
+    expected = [
+        ("SubscribeToAllTicks", []),
+        ("SubscribeToTicksOHLC", [5]),
+        ("SubscribeToMarginUpdates", []),
+        ("SubscribeToOnlineUpdates", []),
+        ("SubscribeToSymbols", []),
+    ]
+    assert world.conns[0].sent == expected
+
+    world.conns[0].drop()
+    assert wait_for(lambda: rt.connected and len(world.conns) == 2)
+    assert world.conns[1].sent == expected
+
+    rt.unsubscribe_from_ticks_ohlc()
+    world.conns[1].drop()
+    assert wait_for(lambda: rt.connected and len(world.conns) == 3)
+    assert ("SubscribeToTicksOHLC", [5]) not in world.conns[2].sent
+    assert len(world.conns[2].sent) == 4
+    rt.stop()
+
+
+MT4_EVENTS = {
+    "on_ticks": "OnTicks",
+    "on_ticks_ohlc": "OnTicksOHLC",
+}
+
+
+@pytest.mark.parametrize(("method", "event"), sorted(MT4_EVENTS.items()))
+def test_mt4_event_callbacks_bind_the_hub_event_names(world, method, event):
+    rt = make(MT4RealtimeClient)
+    got = []
+    getattr(rt, method)(got.append)
+    rt.start()
+
+    world.conns[0].fire(event, {"login": 1})
+    world.conns[0].drop()
+    assert wait_for(lambda: rt.connected and len(world.conns) == 2)
+    world.conns[1].fire(event, {"login": 2})
+
+    assert got == [[{"login": 1}], [{"login": 2}]]
+    rt.stop()
+
+
+@pytest.mark.parametrize("wire", [1, "Updated", "updated"])
+def test_mt4_symbol_update_enums_are_converted(world, wire):
+    rt = make(MT4RealtimeClient)
+    got = []
+    rt.on_symbol_update(got.append)
+    rt.start()
+    payload = {"kind": wire, "tradeMode": 2, "symbol": "EURUSD"}
+
+    world.conns[0].fire("OnSymbolUpdate", payload)
+
+    item = got[0][0]
+    assert item["kind"] is MT4UpdateKind.UPDATED
+    assert item["tradeMode"] is MT4TradeMode.FULL
+    assert payload["kind"] == wire  # the received payload is not changed
+    rt.stop()
+
+
+def test_mt4_margin_update_converts_every_snapshot(world):
+    rt = make(MT4RealtimeClient)
+    got = []
+    rt.on_margin_update(got.append)
+    rt.start()
+    payload = {
+        "margins": [
+            {"login": 1, "controllingType": 0, "levelType": "StopOut"},
+            {"login": 2, "controllingType": "currency", "levelType": 1},
+        ]
+    }
+
+    world.conns[0].fire("OnMarginUpdate", payload)
+
+    first, second = got[0][0]["margins"]
+    assert first["controllingType"] is MT4MarginControllingType.PERCENT
+    assert first["levelType"] is MT4MarginLevelType.STOP_OUT
+    assert second["controllingType"] is MT4MarginControllingType.CURRENCY
+    assert second["levelType"] is MT4MarginLevelType.MARGIN_CALL
+    assert payload["margins"][0]["controllingType"] == 0
+    rt.stop()
+
+
+def test_mt4_margin_update_without_a_margin_list_is_passed_through(world):
+    rt = make(MT4RealtimeClient)
+    got = []
+    rt.on_margin_update(got.append)
+    rt.start()
+
+    world.conns[0].fire("OnMarginUpdate", {"other": 1})
+
+    assert got == [[{"other": 1}]]
+    rt.stop()
+
+
+def test_mt4_stream_all_ticks_opens_the_hub_stream_and_resumes(world):
+    rt = make(MT4RealtimeClient)
+    got = []
+    rt.stream_all_ticks().subscribe({"next": got.append})
+    rt.start()
+    assert [(st.method, st.args) for st in world.conns[0].streams] == [("StreamAllTicks", [])]
+
+    world.conns[0].streams[0].callbacks["next"]({"symbol": "EURUSD"})
+    world.conns[0].drop()
+    assert wait_for(lambda: rt.connected and len(world.conns) == 2)
+    world.conns[1].streams[0].callbacks["next"]({"symbol": "GBPUSD"})
+
+    assert got == [{"symbol": "EURUSD"}, {"symbol": "GBPUSD"}]
+    rt.stop()
+
+
+def test_mt5_has_no_mt4_only_methods():
+    for name in ("subscribe_to_ticks_ohlc", "subscribe_to_margin_updates",
+                 "subscribe_to_online_updates", "stream_all_ticks", "on_ticks_ohlc"):
+        assert not hasattr(MT5RealtimeClient, name)
+
+
+@pytest.mark.parametrize("wire", [0, "Add", "add"])
+def test_mt4_online_update_type_is_converted(world, wire):
+    rt = make(MT4RealtimeClient)
+    got = []
+    rt.on_online_update(got.append)
+    rt.start()
+
+    world.conns[0].fire("OnOnlineUpdate", {"type": wire, "login": 7})
+
+    assert got[0][0]["type"] is MT4TransactionType.ADD
+    assert got[0][0]["login"] == 7
+    rt.stop()
+
+
+def test_mt4_online_update_type_numbers_and_unknown(world):
+    rt = make(MT4RealtimeClient)
+    got = []
+    rt.on_online_update(got.append)
+    rt.start()
+    for wire in (1, 2, 3, 9, "Whatever"):
+        world.conns[0].fire("OnOnlineUpdate", {"type": wire, "login": 1})
+
+    assert [g[0]["type"] for g in got] == [
+        MT4TransactionType.DELETE, MT4TransactionType.UPDATE, MT4TransactionType.CHANGE_GRP,
+        9, "Whatever",
+    ]
+    rt.stop()
+
+
+# * Parameter count of every hub method the SDK invokes, as the server declares it
+# *   (defaults included): SignalR binds arguments by position and ignores C# defaults.
+HUB_ARITY = {
+    "SubscribeToTicks": 1, "UnsubscribeFromTicks": 1,
+    "SubscribeToTicksBatch": 3, "UnsubscribeFromTicksBatch": 1,
+    "SubscribeToTicksOHLC": 1, "StreamTicks": 1,
+}
+
+
+def _call_every_hub_method(rt):
+    rt.subscribe_to_ticks("EURUSD")
+    rt.unsubscribe_from_ticks("EURUSD")
+    rt.subscribe_to_ticks_batch("EURUSD")
+    rt.unsubscribe_from_ticks_batch("EURUSD")
+    for name in dir(rt):
+        if name.startswith(("subscribe_to_", "unsubscribe_from_")) and name not in (
+            "subscribe_to_ticks", "unsubscribe_from_ticks",
+            "subscribe_to_ticks_batch", "unsubscribe_from_ticks_batch",
+        ):
+            getattr(rt, name)()
+    rt.stream_ticks().subscribe({"next": lambda i: None}) if isinstance(rt, MT5RealtimeClient) \
+        else rt.stream_ticks("EURUSD").subscribe({"next": lambda i: None})
+
+
+@pytest.mark.parametrize("cls", [MT4RealtimeClient, MT5RealtimeClient])
+def test_every_hub_call_passes_all_declared_parameters(world, cls):
+    rt = make(cls)
+    rt.start()
+    _call_every_hub_method(rt)
+    calls = [*world.conns[0].sent, *((s.method, s.args) for s in world.conns[0].streams)]
+    assert len(calls) > 10
+    for method, args in calls:
+        assert len(args) == HUB_ARITY.get(method, 0), (method, args)
+    sent = dict(world.conns[0].sent)
+    assert sent["SubscribeToTicksBatch"] == ["EURUSD", 200, 200]
+    if cls is MT4RealtimeClient:
+        assert sent["SubscribeToTicksOHLC"] == [60]
     rt.stop()
