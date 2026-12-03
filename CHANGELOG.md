@@ -2,6 +2,35 @@
 
 All notable changes to `mywebapi-sdk` (import name `cplugin_webapi_sdk`). The package follows [semver](https://semver.org/); while it is at `0.x`, a minor release may contain breaking changes.
 
+## [0.8.0]
+
+Realtime parity: the MT4 hub gets every push subscription the server offers. Versions move together with the JavaScript, .NET and PowerShell SDKs. Released 2026-12-02.
+
+### Added
+
+- MT4 hub push subscriptions, each with a matching `unsubscribe_from_*` and each replayed after a reconnect like the existing ones:
+  - `subscribe_to_all_ticks()` with `on_ticks` (ticks of every symbol, batched by the server);
+  - `subscribe_to_ticks_ohlc(period_seconds=60)` with `on_ticks_ohlc` (candles; a period outside 1-60 raises `ValueError`, as the server rejects it);
+  - `subscribe_to_margin_updates()` with `on_margin_update` (margin levels of accounts, once per second);
+  - `subscribe_to_online_updates()` with `on_online_update` (accounts going online or offline);
+  - `subscribe_to_symbols()` with `on_symbol_update` (symbol configuration changes).
+- `stream_all_ticks()` on the MT4 client (every symbol as a stream).
+- `on_margin_update` and `on_symbol_update` deliver `kind`, `tradeMode`, `controllingType` and `levelType` as the enums of 0.7.1, like the MT4 streams.
+- `on_online_update` delivers `type` as the `str` enum `MT4TransactionType` (`Add`, `Delete`, `Update`, `ChangeGrp`; number or name accepted, unknown values passed through).
+- `TypedDict` payload types for the new MT4 events in `cplugin_webapi_sdk.realtime_payloads` (`MT4TicksPayload`, `MT4TicksOhlcPayload`, `MT4MarginUpdatesPayload`, `MT4OnlineUpdatePayload`, `MT4SymbolUpdatePayload` and their parts); the MT4 enums are now listed in `__all__`.
+- Examples `02_realtime_ticks.py` (live MT4 ticks) and `03_mt5_deals_and_positions.py` (MT5 deals and positions as they happen), and `examples/README.md`.
+- README: tables of what each hub can stream.
+
+### Fixed
+
+- `MT5RealtimeClient.stream_ticks()` without a symbol (all symbols of the platform) failed on the server: SignalR does not apply the default of a hub method's parameter, so every argument must be sent. It now sends an explicit `None`.
+- `MT4RealtimeClient.stream_ticks()` required a symbol although the hub accepts none (every symbol of the platform, as in the other SDKs and in `MT5RealtimeClient`); the symbol is now optional and sent as `None` when omitted. Every other hub call already sent all its parameters (the batch options and the candle period with their defaults); a test now asserts it for every subscription and stream, also after a reconnect.
+
+### Changed
+
+- `subscribe_to_all_ticks()` / `unsubscribe_from_all_ticks()` are now on both hubs (MT5 had them since 0.7.0). On MT4 the events arrive as `OnTicks`, on MT5 as `OnTick`.
+- The examples, the README snippets and the E2E suite read the credentials from `CPLUGIN_WEBAPI_CLIENT_ID` and `CPLUGIN_WEBAPI_CLIENT_SECRET`, as the website and the guide do; the E2E suite still falls back to the old `WEBAPI_CLIENT_ID` / `WEBAPI_CLIENT_SECRET`.
+
 ## [0.7.1]
 
 Hub enums by name. The v2 hubs will send every enum by name, as v2 REST does; today they send numbers. This release accepts both, so it works before and after the server change. Versions move together with the JavaScript, .NET and PowerShell SDKs.

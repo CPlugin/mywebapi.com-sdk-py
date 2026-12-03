@@ -61,6 +61,11 @@ from .realtime_payloads import (
     MT5SyncPayload,
     MT5UpdateKind,
     MT4_STREAM_ENUM_FIELDS,
+    MT4MarginUpdatesPayload,
+    MT4OnlineUpdatePayload,
+    MT4SymbolUpdatePayload,
+    MT4TicksOhlcPayload,
+    MT4TicksPayload,
     convert_enum_fields,
     MT5UserUpdatePayload,
 )
@@ -693,6 +698,18 @@ class _BaseRealtimeClient:
         """
         self._unsubscribe(("ticks_batch", symbol), "UnsubscribeFromTicksBatch", [symbol])
 
+    def subscribe_to_all_ticks(self) -> None:
+        """Start receiving tick events for every symbol of the platform.
+
+        The MT5 hub pushes ``OnTick`` events, the MT4 hub pushes batched
+        ``OnTicks`` events. Restored automatically after a reconnect.
+        """
+        self._subscribe(("all_ticks",), "SubscribeToAllTicks", [])
+
+    def unsubscribe_from_all_ticks(self) -> None:
+        """Stop receiving tick events for every symbol."""
+        self._unsubscribe(("all_ticks",), "UnsubscribeFromAllTicks", [])
+
     def stream_margin_call_updates(self) -> RealtimeStream:
         """Stream margin-call status events.
 
@@ -702,14 +719,30 @@ class _BaseRealtimeClient:
         return self._stream("StreamMarginCallUpdates")
 
 
-def _with_named_kind(args: Any) -> Any:
-    """Return the event arguments with the first payload's ``kind`` as an :class:`MT5UpdateKind`.
+def _convert_first(args: Any, fields: dict[str, Any]) -> Any:
+    """Return the event arguments with the first payload's ``fields`` converted to enums.
 
     The hub sends the number of the enum member; a server that sends the name
     works too. The received payload is copied, not changed.
     """
     if isinstance(args, list) and args:
-        return [convert_enum_fields(args[0], {"kind": MT5UpdateKind}), *args[1:]]
+        return [convert_enum_fields(args[0], fields), *args[1:]]
+    return args
+
+
+def _with_named_kind(args: Any) -> Any:
+    """:func:`_convert_first` for the ``kind`` of an MT5 record update."""
+    return _convert_first(args, {"kind": MT5UpdateKind})
+
+
+def _with_named_margin_levels(args: Any) -> Any:
+    """Convert the enums of every margin snapshot in an ``OnMarginUpdate`` payload."""
+    if isinstance(args, list) and args and isinstance(args[0], dict):
+        margins = args[0].get("margins")
+        if isinstance(margins, list):
+            fields = MT4_STREAM_ENUM_FIELDS["StreamMarginCallUpdates"]
+            converted = [convert_enum_fields(m, fields) for m in margins]
+            return [{**args[0], "margins": converted}, *args[1:]]
     return args
 
 
@@ -733,11 +766,21 @@ class MT4RealtimeClient(_BaseRealtimeClient):
 
     Hub method names::
 
-        Callbacks:  OnTick, OnTicksBatch, OnMT4ConnectionStatus
+        Callbacks:  OnTick, OnTicksBatch, OnTicks, OnTicksOHLC,
+                    OnMarginUpdate, OnOnlineUpdate, OnSymbolUpdate,
+                    OnMT4ConnectionStatus
         Invokes:    SubscribeToTicks, UnsubscribeFromTicks,
-                    SubscribeToTicksBatch, UnsubscribeFromTicksBatch
-        Streams:    StreamTicks, StreamTrades, StreamUserUpdates,
-                    StreamSymbolUpdates, StreamMarginCallUpdates
+                    SubscribeToTicksBatch, UnsubscribeFromTicksBatch,
+                    SubscribeToAllTicks, SubscribeToTicksOHLC,
+                    SubscribeToMarginUpdates, SubscribeToOnlineUpdates,
+                    SubscribeToSymbols (and the matching UnsubscribeFrom*)
+        Streams:    StreamTicks, StreamAllTicks, StreamTrades,
+                    StreamUserUpdates, StreamSymbolUpdates,
+                    StreamMarginCallUpdates
+
+    Every event callback receives the argument list of the event; the payload
+    (a ``dict`` described by the matching ``TypedDict`` of
+    ``cplugin_webapi_sdk.realtime_payloads``) is ``args[0]``.
     """
 
     _PLATFORM = "mt4"
@@ -753,17 +796,124 @@ class MT4RealtimeClient(_BaseRealtimeClient):
         """
         self._register_connection_status(handler)
 
-    # * --- server-streaming methods -----------------------------------------
+    # * --- push events ------------------------------------------------------
 
-    def stream_ticks(self, symbol: str) -> RealtimeStream:
-        """Stream server-side tick data for a single symbol.
+    def on_ticks(self, handler: Callable[[list[MT4TicksPayload]], None]) -> None:
+        """``OnTicks``: ticks of every symbol, batched by the server.
+
+        Needs :meth:`subscribe_to_all_ticks`. The payload is
+        ``{"ticks": [tick, ...]}``, oldest first and never empty.
+        """
+        self._on("OnTicks", handler)
+
+    def on_ticks_ohlc(self, handler: Callable[[list[MT4TicksOhlcPayload]], None]) -> None:
+        """``OnTicksOHLC``: one candle per symbol that ticked during the period.
+
+        Needs :meth:`subscribe_to_ticks_ohlc`.
+        """
+        self._on("OnTicksOHLC", handler)
+
+    def on_margin_update(self, handler: Callable[[list[MT4MarginUpdatesPayload]], None]) -> None:
+        """``OnMarginUpdate``: margin-level snapshots of accounts, once per second.
+
+        Needs :meth:`subscribe_to_margin_updates`. ``controllingType`` and
+        ``levelType`` of every snapshot arrive as enums.
+        """
+        self._on("OnMarginUpdate", lambda args: handler(_with_named_margin_levels(args)))
+
+    def on_online_update(self, handler: Callable[[list[MT4OnlineUpdatePayload]], None]) -> None:
+        """``OnOnlineUpdate``: an account went online or offline.
+
+        Needs :meth:`subscribe_to_online_updates`. ``type`` arrives as an
+        :class:`~cplugin_webapi_sdk.realtime_payloads.MT4TransactionType`.
+        """
+        self._on(
+            "OnOnlineUpdate",
+            lambda args: handler(_convert_first(args, MT4_STREAM_ENUM_FIELDS["OnOnlineUpdate"])),
+        )
+
+    def on_symbol_update(self, handler: Callable[[list[MT4SymbolUpdatePayload]], None]) -> None:
+        """``OnSymbolUpdate``: a symbol configuration was added, changed or deleted.
+
+        Needs :meth:`subscribe_to_symbols`. ``kind`` and ``tradeMode`` arrive as enums.
+        """
+        self._on(
+            "OnSymbolUpdate",
+            lambda args: handler(
+                _convert_first(args, MT4_STREAM_ENUM_FIELDS["StreamSymbolUpdates"])
+            ),
+        )
+
+    # * --- push subscriptions -----------------------------------------------
+    # * Each call is remembered and replayed after a reconnect.
+
+    def subscribe_to_ticks_ohlc(self, period_seconds: int = 60) -> None:
+        """Start receiving ``OnTicksOHLC`` candles aggregated over ``period_seconds``.
+
+        Calling it again replaces the previous period. Restored automatically
+        after a reconnect.
 
         Args:
-            symbol: Instrument name (e.g. ``"EURUSD"``).
+            period_seconds: Candle length in seconds, 1-60 (default 60).
+
+        Raises:
+            ValueError: If ``period_seconds`` is outside 1-60 (the server rejects it too).
+        """
+        if isinstance(period_seconds, bool) or not isinstance(period_seconds, int) \
+                or not 1 <= period_seconds <= 60:
+            raise ValueError("period_seconds must be an integer from 1 to 60")
+        self._subscribe(("ticks_ohlc",), "SubscribeToTicksOHLC", [period_seconds])
+
+    def unsubscribe_from_ticks_ohlc(self) -> None:
+        """Stop receiving ``OnTicksOHLC`` candles."""
+        self._unsubscribe(("ticks_ohlc",), "UnsubscribeFromTicksOHLC", [])
+
+    def subscribe_to_margin_updates(self) -> None:
+        """Start receiving ``OnMarginUpdate`` snapshots of every account of the platform."""
+        self._subscribe(("margin_updates",), "SubscribeToMarginUpdates", [])
+
+    def unsubscribe_from_margin_updates(self) -> None:
+        """Stop receiving ``OnMarginUpdate`` snapshots."""
+        self._unsubscribe(("margin_updates",), "UnsubscribeFromMarginUpdates", [])
+
+    def subscribe_to_online_updates(self) -> None:
+        """Start receiving ``OnOnlineUpdate`` events (accounts going online or offline)."""
+        self._subscribe(("online_updates",), "SubscribeToOnlineUpdates", [])
+
+    def unsubscribe_from_online_updates(self) -> None:
+        """Stop receiving ``OnOnlineUpdate`` events."""
+        self._unsubscribe(("online_updates",), "UnsubscribeFromOnlineUpdates", [])
+
+    def subscribe_to_symbols(self) -> None:
+        """Start receiving ``OnSymbolUpdate`` events."""
+        self._subscribe(("symbols",), "SubscribeToSymbols", [])
+
+    def unsubscribe_from_symbols(self) -> None:
+        """Stop receiving ``OnSymbolUpdate`` events."""
+        self._unsubscribe(("symbols",), "UnsubscribeFromSymbols", [])
+
+    # * --- server-streaming methods -----------------------------------------
+
+    def stream_all_ticks(self) -> RealtimeStream:
+        """Stream server-side tick data for every symbol of the platform.
 
         Returns:
             A :class:`RealtimeStream` - call ``.subscribe()`` on it.
         """
+        return self._stream("StreamAllTicks")
+
+    def stream_ticks(self, symbol: str | None = None) -> RealtimeStream:
+        """Stream server-side tick data.
+
+        Args:
+            symbol: Instrument name (e.g. ``"EURUSD"``); omit to stream every
+                    symbol of the platform.
+
+        Returns:
+            A :class:`RealtimeStream` - call ``.subscribe()`` on it.
+        """
+        # ! SignalR does not apply the C# default of ``symbol = null``: the hub
+        # !   method must be invoked with its argument, ``None`` for "every symbol".
         return self._stream("StreamTicks", [symbol])
 
     def stream_trades(self) -> RealtimeStream:
@@ -959,17 +1109,6 @@ class MT5RealtimeClient(_BaseRealtimeClient):
         """Stop receiving symbol events."""
         self._unsubscribe(("symbols",), "UnsubscribeFromSymbols", [])
 
-    def subscribe_to_all_ticks(self) -> None:
-        """Start receiving ``OnTick`` events for every symbol of the platform.
-
-        Restored automatically after a reconnect.
-        """
-        self._subscribe(("all_ticks",), "SubscribeToAllTicks", [])
-
-    def unsubscribe_from_all_ticks(self) -> None:
-        """Stop receiving ``OnTick`` events for every symbol."""
-        self._unsubscribe(("all_ticks",), "UnsubscribeFromAllTicks", [])
-
     # * --- server-streaming methods -----------------------------------------
 
     def stream_ticks(self, symbol: str | None = None) -> RealtimeStream:
@@ -982,7 +1121,9 @@ class MT5RealtimeClient(_BaseRealtimeClient):
         Returns:
             A :class:`RealtimeStream` - call ``.subscribe()`` on it.
         """
-        return self._stream("StreamTicks", [symbol] if symbol else None)
+        # ! SignalR does not apply the C# default of ``symbol = null``: the hub
+        # !   method must be invoked with its argument, ``None`` for "every symbol".
+        return self._stream("StreamTicks", [symbol])
 
 
 # ---------------------------------------------------------------------------

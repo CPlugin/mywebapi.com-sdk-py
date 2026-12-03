@@ -3,8 +3,8 @@
 This script targets the STAGING environment so no production data is touched.
 Set your credentials before running:
 
-    export WEBAPI_CLIENT_ID=your-client-id
-    export WEBAPI_CLIENT_SECRET=your-client-secret
+    export CPLUGIN_WEBAPI_CLIENT_ID=your-client-id
+    export CPLUGIN_WEBAPI_CLIENT_SECRET=your-client-secret
     python examples/01_hello.py
 
 You can obtain credentials from the CPlugin Toolbox:
@@ -23,8 +23,8 @@ def main() -> None:
     # * touching production data.
     with CPluginWebApiClient(
         env="staging",
-        client_id=os.environ["WEBAPI_CLIENT_ID"],
-        client_secret=os.environ["WEBAPI_CLIENT_SECRET"],
+        client_id=os.environ["CPLUGIN_WEBAPI_CLIENT_ID"],
+        client_secret=os.environ["CPLUGIN_WEBAPI_CLIENT_SECRET"],
     ) as client:
         # -- discover platforms -----------------------------------------------
         platforms = client.list_trade_platforms()
