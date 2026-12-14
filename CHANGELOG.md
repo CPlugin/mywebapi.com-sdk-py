@@ -25,6 +25,7 @@ Regenerated from the WebAPI v2 specification of 14.12.2026. The vendored documen
 
 ### Fixed
 
+- `TickInfoLast` (`GET /api/v2/MT4/{platform}/TickInfoLast` and `…/TickInfoLast/{symbol}`) is documented as served from the platform's stored newest quote per symbol: a live symbol answers the same last bid/ask on every call instead of alternating with `OutcomeUnknown`, the all-symbols answer has one entry per symbol sorted by name and never a duplicate, a symbol with no observed quote answers `NotFound` (single call) and is absent from the list, an empty list means no quote has been received yet rather than an error, and an unusable platform still answers `NoConnect`. The generated docstrings carry this wording; the schema and the parameters did not change.
 - An HTTP answer outside 2xx is now always an `ApiError` named by its status: `Validation` for 400/422 (the server's ProblemDetails `title` and field `errors` become the description), `Forbidden` for 401/403, `NotFound` for 404, otherwise `Internal`. Previously a 400 `ValidationProblemDetails` body was parsed as an empty envelope and `unwrap` returned `None` without an error. A 2xx answer whose body is not a v2 envelope remains `InvalidResponse`; the outcome headers, 200 envelopes with `data: null` and their errors are unchanged.
 
 
