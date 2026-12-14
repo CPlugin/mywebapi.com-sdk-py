@@ -91,7 +91,7 @@ def sync_detailed(
 
      Admin balance fix — recompute balances for the given logins.
 
-    POST mutator. Asks MT4 server to take the diffs reported by
+    Asks MT4 server to take the diffs reported by
     `AdmBalanceCheck` and write them onto the accounts. Empty body —
     the logins are submitted as repeated query parameters
     (`?logins=1001&logins=1002`) to keep the URL shape parallel
@@ -146,7 +146,7 @@ def sync(
 
      Admin balance fix — recompute balances for the given logins.
 
-    POST mutator. Asks MT4 server to take the diffs reported by
+    Asks MT4 server to take the diffs reported by
     `AdmBalanceCheck` and write them onto the accounts. Empty body —
     the logins are submitted as repeated query parameters
     (`?logins=1001&logins=1002`) to keep the URL shape parallel
@@ -196,7 +196,7 @@ async def asyncio_detailed(
 
      Admin balance fix — recompute balances for the given logins.
 
-    POST mutator. Asks MT4 server to take the diffs reported by
+    Asks MT4 server to take the diffs reported by
     `AdmBalanceCheck` and write them onto the accounts. Empty body —
     the logins are submitted as repeated query parameters
     (`?logins=1001&logins=1002`) to keep the URL shape parallel
@@ -251,7 +251,7 @@ async def asyncio(
 
      Admin balance fix — recompute balances for the given logins.
 
-    POST mutator. Asks MT4 server to take the diffs reported by
+    Asks MT4 server to take the diffs reported by
     `AdmBalanceCheck` and write them onto the accounts. Empty body —
     the logins are submitted as repeated query parameters
     (`?logins=1001&logins=1002`) to keep the URL shape parallel

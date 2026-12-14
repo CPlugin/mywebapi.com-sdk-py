@@ -19,9 +19,9 @@ import datetime
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -37,19 +37,13 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_from_: str | Unset = UNSET
-    if not isinstance(from_, Unset):
-        json_from_ = from_.isoformat()
+    json_from_ = from_.isoformat()
     params["from"] = json_from_
 
-    json_to: str | Unset = UNSET
-    if not isinstance(to, Unset):
-        json_to = to.isoformat()
+    json_to = to.isoformat()
     params["to"] = json_to
 
-    json_logins: list[int] | Unset = UNSET
-    if not isinstance(logins, Unset):
-        json_logins = logins
+    json_logins = logins
 
 
     params["logins"] = json_logins
@@ -99,9 +93,9 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -111,7 +105,7 @@ def sync_detailed(
      End-of-day balance/equity/PnL snapshots for a batch of account logins within a date window — the
     broker daily-report data set, flat shape (one row per (login, day) pair).
 
-    Manager-live read (round-trip to MT4 server). Pass logins as repeated
+    (round-trip to MT4 server). Pass logins as repeated
     query parameters: `?logins=1001&logins=1002&logins=1003`.
     Server-side billing counts this as one Manager request regardless of
     batch size — prefer one batched call over a per-login loop.
@@ -133,9 +127,9 @@ def sync_detailed(
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
-        logins (list[int] | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
+        logins (list[int]):
         name (str | Unset):
         x_request_timeout (float | Unset):
 
@@ -168,9 +162,9 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -180,7 +174,7 @@ def sync(
      End-of-day balance/equity/PnL snapshots for a batch of account logins within a date window — the
     broker daily-report data set, flat shape (one row per (login, day) pair).
 
-    Manager-live read (round-trip to MT4 server). Pass logins as repeated
+    (round-trip to MT4 server). Pass logins as repeated
     query parameters: `?logins=1001&logins=1002&logins=1003`.
     Server-side billing counts this as one Manager request regardless of
     batch size — prefer one batched call over a per-login loop.
@@ -202,9 +196,9 @@ def sync(
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
-        logins (list[int] | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
+        logins (list[int]):
         name (str | Unset):
         x_request_timeout (float | Unset):
 
@@ -232,9 +226,9 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -244,7 +238,7 @@ async def asyncio_detailed(
      End-of-day balance/equity/PnL snapshots for a batch of account logins within a date window — the
     broker daily-report data set, flat shape (one row per (login, day) pair).
 
-    Manager-live read (round-trip to MT4 server). Pass logins as repeated
+    (round-trip to MT4 server). Pass logins as repeated
     query parameters: `?logins=1001&logins=1002&logins=1003`.
     Server-side billing counts this as one Manager request regardless of
     batch size — prefer one batched call over a per-login loop.
@@ -266,9 +260,9 @@ async def asyncio_detailed(
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
-        logins (list[int] | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
+        logins (list[int]):
         name (str | Unset):
         x_request_timeout (float | Unset):
 
@@ -301,9 +295,9 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -313,7 +307,7 @@ async def asyncio(
      End-of-day balance/equity/PnL snapshots for a batch of account logins within a date window — the
     broker daily-report data set, flat shape (one row per (login, day) pair).
 
-    Manager-live read (round-trip to MT4 server). Pass logins as repeated
+    (round-trip to MT4 server). Pass logins as repeated
     query parameters: `?logins=1001&logins=1002&logins=1003`.
     Server-side billing counts this as one Manager request regardless of
     batch size — prefer one batched call over a per-login loop.
@@ -335,9 +329,9 @@ async def asyncio(
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
-        logins (list[int] | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
+        logins (list[int]):
         name (str | Unset):
         x_request_timeout (float | Unset):
 

@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4LiveUpdate):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,9 +96,9 @@ def sync_detailed(
 ) -> Response[MT4LiveUpdateApiResponse]:
     """ Update LiveUpdate config
 
-     Update a LiveUpdate service configuration — Type 1 mutator.
+     Update a LiveUpdate service configuration.
 
-    Manager (live) call. LiveUpdate entries are paged on the read side
+    Asks the trade server directly. LiveUpdate entries are paged on the read side
     (see `CfgRequestLiveUpdate`); the v2 contract identifies an
     entry by its `Company` field (same cursor key the read
     endpoint uses). Flow: read live list → match by `Company` →
@@ -113,7 +113,7 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4LiveUpdate | Unset): v2 DTO for a single MT4 LiveUpdate configuration entry.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
             Curated
             subset of the platform's ConLiveUpdate — exposes the metadata
             (Company, Path, Version/Build, connection limits and counters,
@@ -122,7 +122,7 @@ def sync_detailed(
             deferred to a future endpoint to keep this payload tractable; v2
             callers needing per-file detail will get a separate
             `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 DTO for a single MT4 LiveUpdate configuration entry.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
             Curated
             subset of the platform's ConLiveUpdate — exposes the metadata
             (Company, Path, Version/Build, connection limits and counters,
@@ -131,7 +131,7 @@ def sync_detailed(
             deferred to a future endpoint to keep this payload tractable; v2
             callers needing per-file detail will get a separate
             `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 DTO for a single MT4 LiveUpdate configuration entry.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
             Curated
             subset of the platform's ConLiveUpdate — exposes the metadata
             (Company, Path, Version/Build, connection limits and counters,
@@ -173,9 +173,9 @@ def sync(
 ) -> MT4LiveUpdateApiResponse | None:
     """ Update LiveUpdate config
 
-     Update a LiveUpdate service configuration — Type 1 mutator.
+     Update a LiveUpdate service configuration.
 
-    Manager (live) call. LiveUpdate entries are paged on the read side
+    Asks the trade server directly. LiveUpdate entries are paged on the read side
     (see `CfgRequestLiveUpdate`); the v2 contract identifies an
     entry by its `Company` field (same cursor key the read
     endpoint uses). Flow: read live list → match by `Company` →
@@ -190,7 +190,7 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4LiveUpdate | Unset): v2 DTO for a single MT4 LiveUpdate configuration entry.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
             Curated
             subset of the platform's ConLiveUpdate — exposes the metadata
             (Company, Path, Version/Build, connection limits and counters,
@@ -199,7 +199,7 @@ def sync(
             deferred to a future endpoint to keep this payload tractable; v2
             callers needing per-file detail will get a separate
             `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 DTO for a single MT4 LiveUpdate configuration entry.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
             Curated
             subset of the platform's ConLiveUpdate — exposes the metadata
             (Company, Path, Version/Build, connection limits and counters,
@@ -208,7 +208,7 @@ def sync(
             deferred to a future endpoint to keep this payload tractable; v2
             callers needing per-file detail will get a separate
             `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 DTO for a single MT4 LiveUpdate configuration entry.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
             Curated
             subset of the platform's ConLiveUpdate — exposes the metadata
             (Company, Path, Version/Build, connection limits and counters,
@@ -245,9 +245,9 @@ async def asyncio_detailed(
 ) -> Response[MT4LiveUpdateApiResponse]:
     """ Update LiveUpdate config
 
-     Update a LiveUpdate service configuration — Type 1 mutator.
+     Update a LiveUpdate service configuration.
 
-    Manager (live) call. LiveUpdate entries are paged on the read side
+    Asks the trade server directly. LiveUpdate entries are paged on the read side
     (see `CfgRequestLiveUpdate`); the v2 contract identifies an
     entry by its `Company` field (same cursor key the read
     endpoint uses). Flow: read live list → match by `Company` →
@@ -262,7 +262,7 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4LiveUpdate | Unset): v2 DTO for a single MT4 LiveUpdate configuration entry.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
             Curated
             subset of the platform's ConLiveUpdate — exposes the metadata
             (Company, Path, Version/Build, connection limits and counters,
@@ -271,7 +271,7 @@ async def asyncio_detailed(
             deferred to a future endpoint to keep this payload tractable; v2
             callers needing per-file detail will get a separate
             `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 DTO for a single MT4 LiveUpdate configuration entry.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
             Curated
             subset of the platform's ConLiveUpdate — exposes the metadata
             (Company, Path, Version/Build, connection limits and counters,
@@ -280,7 +280,7 @@ async def asyncio_detailed(
             deferred to a future endpoint to keep this payload tractable; v2
             callers needing per-file detail will get a separate
             `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 DTO for a single MT4 LiveUpdate configuration entry.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
             Curated
             subset of the platform's ConLiveUpdate — exposes the metadata
             (Company, Path, Version/Build, connection limits and counters,
@@ -322,9 +322,9 @@ async def asyncio(
 ) -> MT4LiveUpdateApiResponse | None:
     """ Update LiveUpdate config
 
-     Update a LiveUpdate service configuration — Type 1 mutator.
+     Update a LiveUpdate service configuration.
 
-    Manager (live) call. LiveUpdate entries are paged on the read side
+    Asks the trade server directly. LiveUpdate entries are paged on the read side
     (see `CfgRequestLiveUpdate`); the v2 contract identifies an
     entry by its `Company` field (same cursor key the read
     endpoint uses). Flow: read live list → match by `Company` →
@@ -339,7 +339,7 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4LiveUpdate | Unset): v2 DTO for a single MT4 LiveUpdate configuration entry.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
             Curated
             subset of the platform's ConLiveUpdate — exposes the metadata
             (Company, Path, Version/Build, connection limits and counters,
@@ -348,7 +348,7 @@ async def asyncio(
             deferred to a future endpoint to keep this payload tractable; v2
             callers needing per-file detail will get a separate
             `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 DTO for a single MT4 LiveUpdate configuration entry.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
             Curated
             subset of the platform's ConLiveUpdate — exposes the metadata
             (Company, Path, Version/Build, connection limits and counters,
@@ -357,7 +357,7 @@ async def asyncio(
             deferred to a future endpoint to keep this payload tractable; v2
             callers needing per-file detail will get a separate
             `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 DTO for a single MT4 LiveUpdate configuration entry.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
             Curated
             subset of the platform's ConLiveUpdate — exposes the metadata
             (Company, Path, Version/Build, connection limits and counters,

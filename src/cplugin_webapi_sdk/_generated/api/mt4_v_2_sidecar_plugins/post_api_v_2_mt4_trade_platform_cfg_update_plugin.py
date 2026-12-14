@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4PluginParam):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,9 +96,9 @@ def sync_detailed(
 ) -> Response[BooleanApiResponse]:
     """ Update plugin config
 
-     Update plugin configuration (Manager-live).
+     Update the plugin configuration on the trade server.
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `CfgUpdatePlugin(ConPlugin cp, PluginCfg[] cfgs)`. Body is
     `MT4PluginParam` — the plugin metadata plus its parameter
     array. Returns a bare-bool envelope.
@@ -110,13 +110,13 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
 
@@ -152,9 +152,9 @@ def sync(
 ) -> BooleanApiResponse | None:
     """ Update plugin config
 
-     Update plugin configuration (Manager-live).
+     Update the plugin configuration on the trade server.
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `CfgUpdatePlugin(ConPlugin cp, PluginCfg[] cfgs)`. Body is
     `MT4PluginParam` — the plugin metadata plus its parameter
     array. Returns a bare-bool envelope.
@@ -166,13 +166,13 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
 
@@ -203,9 +203,9 @@ async def asyncio_detailed(
 ) -> Response[BooleanApiResponse]:
     """ Update plugin config
 
-     Update plugin configuration (Manager-live).
+     Update the plugin configuration on the trade server.
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `CfgUpdatePlugin(ConPlugin cp, PluginCfg[] cfgs)`. Body is
     `MT4PluginParam` — the plugin metadata plus its parameter
     array. Returns a bare-bool envelope.
@@ -217,13 +217,13 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
 
@@ -259,9 +259,9 @@ async def asyncio(
 ) -> BooleanApiResponse | None:
     """ Update plugin config
 
-     Update plugin configuration (Manager-live).
+     Update the plugin configuration on the trade server.
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `CfgUpdatePlugin(ConPlugin cp, PluginCfg[] cfgs)`. Body is
     `MT4PluginParam` — the plugin metadata plus its parameter
     array. Returns a bare-bool envelope.
@@ -273,13 +273,13 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
 

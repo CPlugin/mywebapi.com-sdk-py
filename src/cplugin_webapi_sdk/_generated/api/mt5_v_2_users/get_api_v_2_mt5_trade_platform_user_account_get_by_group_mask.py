@@ -75,7 +75,7 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5AccountListApiResponse]:
-    """ Read the trading state of a group of accounts from the pump cache
+    """ Read the trading state of a group of accounts from the cached copy
 
      Returns the cached trading states — balance, credit, margin, equity and stop-out — of every
     account that matches the group mask, in one call. The data is as fresh as the last update
@@ -83,7 +83,7 @@ def sync_detailed(
     <br>
     The mask accepts one group, several groups separated by commas, and the `*` (any value)
     and `!` (exception) characters, for example `demo*,!demoforex`. The call only
-    reads and changes nothing. It requires the pumping connection of users, orders and
+    reads and changes nothing. It requires the live connection of users, orders and
     positions.
 
 
@@ -125,7 +125,7 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5AccountListApiResponse | None:
-    """ Read the trading state of a group of accounts from the pump cache
+    """ Read the trading state of a group of accounts from the cached copy
 
      Returns the cached trading states — balance, credit, margin, equity and stop-out — of every
     account that matches the group mask, in one call. The data is as fresh as the last update
@@ -133,7 +133,7 @@ def sync(
     <br>
     The mask accepts one group, several groups separated by commas, and the `*` (any value)
     and `!` (exception) characters, for example `demo*,!demoforex`. The call only
-    reads and changes nothing. It requires the pumping connection of users, orders and
+    reads and changes nothing. It requires the live connection of users, orders and
     positions.
 
 
@@ -170,7 +170,7 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5AccountListApiResponse]:
-    """ Read the trading state of a group of accounts from the pump cache
+    """ Read the trading state of a group of accounts from the cached copy
 
      Returns the cached trading states — balance, credit, margin, equity and stop-out — of every
     account that matches the group mask, in one call. The data is as fresh as the last update
@@ -178,7 +178,7 @@ async def asyncio_detailed(
     <br>
     The mask accepts one group, several groups separated by commas, and the `*` (any value)
     and `!` (exception) characters, for example `demo*,!demoforex`. The call only
-    reads and changes nothing. It requires the pumping connection of users, orders and
+    reads and changes nothing. It requires the live connection of users, orders and
     positions.
 
 
@@ -220,7 +220,7 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5AccountListApiResponse | None:
-    """ Read the trading state of a group of accounts from the pump cache
+    """ Read the trading state of a group of accounts from the cached copy
 
      Returns the cached trading states — balance, credit, margin, equity and stop-out — of every
     account that matches the group mask, in one call. The data is as fresh as the last update
@@ -228,7 +228,7 @@ async def asyncio(
     <br>
     The mask accepts one group, several groups separated by commas, and the `*` (any value)
     and `!` (exception) characters, for example `demo*,!demoforex`. The call only
-    reads and changes nothing. It requires the pumping connection of users, orders and
+    reads and changes nothing. It requires the live connection of users, orders and
     positions.
 
 

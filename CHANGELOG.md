@@ -2,6 +2,32 @@
 
 All notable changes to `mywebapi-sdk` (import name `cplugin_webapi_sdk`). The package follows [semver](https://semver.org/); while it is at `0.x`, a minor release may contain breaking changes.
 
+## [0.9.0] (unreleased)
+
+Regenerated from the WebAPI v2 specification of 14.12.2026. The vendored document is still the union of the main service and the MT4 x86 sidecar. The surface changes below are breaking. Versions move together with the JavaScript, .NET and PowerShell SDKs; this section is prepared and not yet released.
+
+### Added
+
+- `MT4MailBox.body_state` (`Mt4BodyState`) and `reported_body_byte_length` — what the trade server proved about the body, sent as `bodyState` and `reportedBodyByteLength`. `Mt4BodyState.Available` with an empty `body` is a genuinely empty body; `NotReported` means the record attached nothing and `NotIncluded` that a body exists but was not part of the record, so neither confirms an empty body, and `Malformed` does not occur in a successful answer. `reported_body_byte_length` is the raw declared length (`bodylen`), diagnostic only — do not use it to infer the state.
+- `MT4ServerFeed` — one datafeed DLL description of the server (`file`, `module`, `name`, `modes`, `copyright`, `email`, `description`, `server`), listed by `GET SrvFeeders` as `MT4ServerFeedListApiResponse`. A different source than `MT4Feeder`, which is a `ConFeeder` projection without the DLL description block.
+- `client.mt5.geo_resolve(trade_platform, address, flags=0)` — describe an IPv4 or IPv6 address from the geo database of the platform; `flags` is the bit mask of the requested fields.
+
+### Changed
+
+- **Breaking — the 28 MT4 configuration row endpoints are identity-addressed instead of position-addressed:** `CfgDelete*` (11), `CfgShift*` (13) and the four `CfgUpdate*` row operations no longer take `{pos}` in the path. The row is named by its own key — `ipFrom`/`ipTo`/`action` for access rules, `login`, `group`, `name`, `id`, `server`, the symbol, the holiday date, and so on — sent as query parameters; `CfgShift*` takes the relative `shift` next to that key. Generated modules lose the `_pos` suffix (`..._cfg_delete_access_pos` → `..._cfg_delete_access`) and the old ones are gone. The facade (`client.mt4` / `client.mt5`) does not wrap these operations, so only code that imports a generated module or calls the low-level tag package is affected.
+- **Breaking — MT5 `SelectedShift` removed:** `POST /api/v2/MT5/{tradePlatform}/SelectedShift` and `MT5SelectedShiftRequest` are gone. The selected-symbol list is shared server state, so the order a reorder produces depends on what other managers did between calls; the list stays readable with `SelectedNext` and changeable with `SelectedAdd*` / `SelectedDelete*`.
+- **Breaking — the low-level tag `MT4 v2 :: Authentication` is renamed to `MT4 v2 :: Account passwords`:** the generated package is now `cplugin_webapi_sdk._generated.api.mt4_v_2_account_passwords`. Its two operations, `UserPasswordCheck/{login}` and `UserPasswordSet/{login}`, are unchanged. Only direct imports of the tag package are affected.
+- `MT5TickV2` is gone: the schema was a field-for-field duplicate of `MT5MarketTickShort` (the same JSON names and types, no operation referenced it), so it is consolidated into `MT5MarketTickShort`.
+- `data` of the value-type generic envelopes is nullable, matching the wire: a failed call that answers HTTP 200 sends `data: null` next to the error. Affected models: `BooleanApiResponse`, `DateTimeApiResponse`, `DoubleApiResponse`, `Int32ApiResponse`, `MT5ConManagerApiResponse`, `MT5ResultApiResponse` and `UInt64ApiResponse`; a decoded error answer carries `None` there instead of a value-type annotation. `tests/test_generated_smoke.py` covers both the error shape and a successful `DateTimeApiResponse` that keeps its value.
+- **Breaking — `client.mt5.setting_get` requires `section` and `key`.** The server answers a `Validation` error when either is missing, so the SDK now asks for both before sending; a call that omitted them failed on the server anyway.
+- **Breaking — 44 query parameters the server always required are now marked required in the contract.** Generated modules no longer default them, and two facade methods require them: `client.mt4.get_symbol_info(trade_platform, symbol)` and `client.mt5.symbol_exist(trade_platform, symbol, *, group)`. Affected operations include `MT4 DailyReportsRequest`/`DailyReportsRequestEx`/`PerformanceRequest`/`ReportsRequest` (`from`, `to`, `logins`), `SymbolInfoGet`, `TradesGetBySymbol`, `MT5 ClientRequestByGroup`, `GeoResolve`/`GeoResolveBatch`, `LoggerServerRequest`, `SymbolExist` (`group`), `SettingGet`/`SettingDelete`, `TickHistoryRequestRaw`/`TicksHistory`/`TickHistoryReplace`/`ChartReplace` (`from`, `to`), `CfgDelete*`/`CfgShift*`/`CfgUpdate*` keys and the `CfgShift*` row keys.
+- MT5 colour fields are 64-bit integers in the contract (`MT5Symbol.color`/`colorBackground`, `MT5User.color`, `MT5UserAddRequest.color`, `MT5UserUpdate.color`); ARGB values above the signed 32-bit range decode unchanged.
+
+### Fixed
+
+- An HTTP answer outside 2xx is now always an `ApiError` named by its status: `Validation` for 400/422 (the server's ProblemDetails `title` and field `errors` become the description), `Forbidden` for 401/403, `NotFound` for 404, otherwise `Internal`. Previously a 400 `ValidationProblemDetails` body was parsed as an empty envelope and `unwrap` returned `None` without an error. A 2xx answer whose body is not a v2 envelope remains `InvalidResponse`; the outcome headers, 200 envelopes with `data: null` and their errors are unchanged.
+
+
 ## [0.8.0]
 
 Realtime parity: the MT4 hub gets every push subscription the server offers. Versions move together with the JavaScript, .NET and PowerShell SDKs. Released 2026-12-02.

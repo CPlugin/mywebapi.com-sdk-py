@@ -79,12 +79,13 @@ def sync_detailed(
 ) -> Response[MT4TradeListApiResponse]:
     """ List trades by account (cached)
 
-     Open trades for a single account from the pump cache.
+     Open trades for a single account from the cached copy.
 
-    Pump-cached lookup, keyed by login + group. The group parameter is
+    Cached lookup, keyed by login + group. The group parameter is
     required because the platform organises trades by group internally —
     callers can fetch the group via `UserRecordGet/{login}` first.
-    Empty list when the account has no open trades.
+    An unreported cached read is answered as an OutcomeUnknown error with
+    a diagnostic, never as an empty success.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -129,12 +130,13 @@ def sync(
 ) -> MT4TradeListApiResponse | None:
     """ List trades by account (cached)
 
-     Open trades for a single account from the pump cache.
+     Open trades for a single account from the cached copy.
 
-    Pump-cached lookup, keyed by login + group. The group parameter is
+    Cached lookup, keyed by login + group. The group parameter is
     required because the platform organises trades by group internally —
     callers can fetch the group via `UserRecordGet/{login}` first.
-    Empty list when the account has no open trades.
+    An unreported cached read is answered as an OutcomeUnknown error with
+    a diagnostic, never as an empty success.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -174,12 +176,13 @@ async def asyncio_detailed(
 ) -> Response[MT4TradeListApiResponse]:
     """ List trades by account (cached)
 
-     Open trades for a single account from the pump cache.
+     Open trades for a single account from the cached copy.
 
-    Pump-cached lookup, keyed by login + group. The group parameter is
+    Cached lookup, keyed by login + group. The group parameter is
     required because the platform organises trades by group internally —
     callers can fetch the group via `UserRecordGet/{login}` first.
-    Empty list when the account has no open trades.
+    An unreported cached read is answered as an OutcomeUnknown error with
+    a diagnostic, never as an empty success.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -224,12 +227,13 @@ async def asyncio(
 ) -> MT4TradeListApiResponse | None:
     """ List trades by account (cached)
 
-     Open trades for a single account from the pump cache.
+     Open trades for a single account from the cached copy.
 
-    Pump-cached lookup, keyed by login + group. The group parameter is
+    Cached lookup, keyed by login + group. The group parameter is
     required because the platform organises trades by group internally —
     callers can fetch the group via `UserRecordGet/{login}` first.
-    Empty list when the account has no open trades.
+    An unreported cached read is answered as an OutcomeUnknown error with
+    a diagnostic, never as an empty success.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

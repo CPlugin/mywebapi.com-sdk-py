@@ -22,19 +22,19 @@ T = TypeVar("T", bound="MT5OnlineDisconnectResult")
 
 @_attrs_define
 class MT5OnlineDisconnectResult:
-    """ Outcome of the forced disconnection of one login, v2 write DTO.
+    """ Outcome of the forced disconnection of one login, v2 write record.
 
         Attributes:
-            login (int | Unset): Login whose connections were dropped.
-            ok (bool | Unset): True when every open session of the login was dropped.
             code (int | Unset): Numeric result of the first session that could not be dropped; zero when the login was
                 dropped in full.
+            login (int | Unset): Login whose connections were dropped.
+            ok (bool | Unset): True when every open session of the login was dropped.
             status (None | str | Unset): Name of the result code in `Code`.
      """
 
+    code: int | Unset = UNSET
     login: int | Unset = UNSET
     ok: bool | Unset = UNSET
-    code: int | Unset = UNSET
     status: None | str | Unset = UNSET
 
 
@@ -42,11 +42,11 @@ class MT5OnlineDisconnectResult:
 
 
     def to_dict(self) -> dict[str, Any]:
+        code = self.code
+
         login = self.login
 
         ok = self.ok
-
-        code = self.code
 
         status: None | str | Unset
         if isinstance(self.status, Unset):
@@ -59,12 +59,12 @@ class MT5OnlineDisconnectResult:
 
         field_dict.update({
         })
+        if code is not UNSET:
+            field_dict["code"] = code
         if login is not UNSET:
             field_dict["login"] = login
         if ok is not UNSET:
             field_dict["ok"] = ok
-        if code is not UNSET:
-            field_dict["code"] = code
         if status is not UNSET:
             field_dict["status"] = status
 
@@ -75,11 +75,11 @@ class MT5OnlineDisconnectResult:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        code = d.pop("code", UNSET)
+
         login = d.pop("login", UNSET)
 
         ok = d.pop("ok", UNSET)
-
-        code = d.pop("code", UNSET)
 
         def _parse_status(data: object) -> None | str | Unset:
             if data is None:
@@ -92,9 +92,9 @@ class MT5OnlineDisconnectResult:
 
 
         mt5_online_disconnect_result = cls(
+            code=code,
             login=login,
             ok=ok,
-            code=code,
             status=status,
         )
 

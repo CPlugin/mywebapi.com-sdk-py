@@ -28,10 +28,11 @@ T = TypeVar("T", bound="MT4GatewayRuleApiResponse")
 class MT4GatewayRuleApiResponse:
     """ Unified v2 response envelope: data is the payload (null on error); error is the
     error object (null on success, always serialised); meta contains response metadata
-    (activityId and optional paging). HTTP status is always 200.
+    (activityId and optional paging). A call that reaches an operation answers HTTP 200 —
+    only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4GatewayRule | None | Unset): v2 DTO for a single MT4 gateway-rule entry (STP execution routing
+            data (MT4GatewayRule | None | Unset): v2 record for a single MT4 gateway-rule entry (STP execution routing
                 policy). Curated subset of the platform's ConGatewayRule — drops the
                 internal RequestRreserved/ExeReserved padding blocks.
                 <br>
@@ -39,10 +40,11 @@ class MT4GatewayRuleApiResponse:
                 be an exact name, a wildcard mask, or a group identifier), then
                 routes them to ExeAccount (named externally), with execution limits
                 expressed in pips and lots.
-            error (ApiError | None | Unset): v2 error body. Code is the stable transport error code; ManagerCode is the raw
-                MT4
-                ResultCode (serialized as a string for a known enum member, or as a number for an
-                unrecognised value returned by MT4); Message is a human-readable description.
+            error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
+                Code is the
+                stable error category. ManagerCode is the raw result code of the trade server on MT4
+                (null otherwise: on MT5 the result name is in Message). Message is a human-readable
+                description.
             meta (ApiMeta | None | Unset): Response metadata. ActivityId identifies the request — quote it when you contact
                 support.
                 Paging is present only on paginated list responses; otherwise it is omitted.

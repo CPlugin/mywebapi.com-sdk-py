@@ -26,30 +26,48 @@ T = TypeVar("T", bound="MT5ConCommTier")
 class MT5ConCommTier:
     """ 
         Attributes:
-            mode (EnCommissionMode | None | Unset): EnCommissionMode
-            type_ (EnCommissionVolumeType | None | Unset): EnCommissionVolumeType
-            value (float | None | Unset): commission value
-            minimal (float | None | Unset): minimal commission value
-            range_from (float | None | Unset): tier range from
-            range_to (float | None | Unset): tier range to
             currency (None | str | Unset): commission currency (for Mode==COMM_MONEY_SPECIFIED)
             maximal (float | None | Unset): maximal commission value
+            minimal (float | None | Unset): minimal commission value
+            mode (EnCommissionMode | None | Unset): EnCommissionMode
+            range_from (float | None | Unset): tier range from
+            range_to (float | None | Unset): tier range to
+            type_ (EnCommissionVolumeType | None | Unset): EnCommissionVolumeType
+            value (float | None | Unset): commission value
      """
 
-    mode: EnCommissionMode | None | Unset = UNSET
-    type_: EnCommissionVolumeType | None | Unset = UNSET
-    value: float | None | Unset = UNSET
-    minimal: float | None | Unset = UNSET
-    range_from: float | None | Unset = UNSET
-    range_to: float | None | Unset = UNSET
     currency: None | str | Unset = UNSET
     maximal: float | None | Unset = UNSET
+    minimal: float | None | Unset = UNSET
+    mode: EnCommissionMode | None | Unset = UNSET
+    range_from: float | None | Unset = UNSET
+    range_to: float | None | Unset = UNSET
+    type_: EnCommissionVolumeType | None | Unset = UNSET
+    value: float | None | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        currency: None | str | Unset
+        if isinstance(self.currency, Unset):
+            currency = UNSET
+        else:
+            currency = self.currency
+
+        maximal: float | None | Unset
+        if isinstance(self.maximal, Unset):
+            maximal = UNSET
+        else:
+            maximal = self.maximal
+
+        minimal: float | None | Unset
+        if isinstance(self.minimal, Unset):
+            minimal = UNSET
+        else:
+            minimal = self.minimal
+
         mode: None | str | Unset
         if isinstance(self.mode, Unset):
             mode = UNSET
@@ -57,6 +75,18 @@ class MT5ConCommTier:
             mode = self.mode.value
         else:
             mode = self.mode
+
+        range_from: float | None | Unset
+        if isinstance(self.range_from, Unset):
+            range_from = UNSET
+        else:
+            range_from = self.range_from
+
+        range_to: float | None | Unset
+        if isinstance(self.range_to, Unset):
+            range_to = UNSET
+        else:
+            range_to = self.range_to
 
         type_: None | str | Unset
         if isinstance(self.type_, Unset):
@@ -72,57 +102,27 @@ class MT5ConCommTier:
         else:
             value = self.value
 
-        minimal: float | None | Unset
-        if isinstance(self.minimal, Unset):
-            minimal = UNSET
-        else:
-            minimal = self.minimal
-
-        range_from: float | None | Unset
-        if isinstance(self.range_from, Unset):
-            range_from = UNSET
-        else:
-            range_from = self.range_from
-
-        range_to: float | None | Unset
-        if isinstance(self.range_to, Unset):
-            range_to = UNSET
-        else:
-            range_to = self.range_to
-
-        currency: None | str | Unset
-        if isinstance(self.currency, Unset):
-            currency = UNSET
-        else:
-            currency = self.currency
-
-        maximal: float | None | Unset
-        if isinstance(self.maximal, Unset):
-            maximal = UNSET
-        else:
-            maximal = self.maximal
-
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if mode is not UNSET:
-            field_dict["mode"] = mode
-        if type_ is not UNSET:
-            field_dict["type"] = type_
-        if value is not UNSET:
-            field_dict["value"] = value
-        if minimal is not UNSET:
-            field_dict["minimal"] = minimal
-        if range_from is not UNSET:
-            field_dict["rangeFrom"] = range_from
-        if range_to is not UNSET:
-            field_dict["rangeTo"] = range_to
         if currency is not UNSET:
             field_dict["currency"] = currency
         if maximal is not UNSET:
             field_dict["maximal"] = maximal
+        if minimal is not UNSET:
+            field_dict["minimal"] = minimal
+        if mode is not UNSET:
+            field_dict["mode"] = mode
+        if range_from is not UNSET:
+            field_dict["rangeFrom"] = range_from
+        if range_to is not UNSET:
+            field_dict["rangeTo"] = range_to
+        if type_ is not UNSET:
+            field_dict["type"] = type_
+        if value is not UNSET:
+            field_dict["value"] = value
 
         return field_dict
 
@@ -131,6 +131,36 @@ class MT5ConCommTier:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        def _parse_currency(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        currency = _parse_currency(d.pop("currency", UNSET))
+
+
+        def _parse_maximal(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        maximal = _parse_maximal(d.pop("maximal", UNSET))
+
+
+        def _parse_minimal(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        minimal = _parse_minimal(d.pop("minimal", UNSET))
+
+
         def _parse_mode(data: object) -> EnCommissionMode | None | Unset:
             if data is None:
                 return data
@@ -149,6 +179,26 @@ class MT5ConCommTier:
             return cast(EnCommissionMode | None | Unset, data)
 
         mode = _parse_mode(d.pop("mode", UNSET))
+
+
+        def _parse_range_from(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        range_from = _parse_range_from(d.pop("rangeFrom", UNSET))
+
+
+        def _parse_range_to(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        range_to = _parse_range_to(d.pop("rangeTo", UNSET))
 
 
         def _parse_type_(data: object) -> EnCommissionVolumeType | None | Unset:
@@ -181,65 +231,15 @@ class MT5ConCommTier:
         value = _parse_value(d.pop("value", UNSET))
 
 
-        def _parse_minimal(data: object) -> float | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(float | None | Unset, data)
-
-        minimal = _parse_minimal(d.pop("minimal", UNSET))
-
-
-        def _parse_range_from(data: object) -> float | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(float | None | Unset, data)
-
-        range_from = _parse_range_from(d.pop("rangeFrom", UNSET))
-
-
-        def _parse_range_to(data: object) -> float | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(float | None | Unset, data)
-
-        range_to = _parse_range_to(d.pop("rangeTo", UNSET))
-
-
-        def _parse_currency(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        currency = _parse_currency(d.pop("currency", UNSET))
-
-
-        def _parse_maximal(data: object) -> float | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(float | None | Unset, data)
-
-        maximal = _parse_maximal(d.pop("maximal", UNSET))
-
-
         mt5_con_comm_tier = cls(
-            mode=mode,
-            type_=type_,
-            value=value,
-            minimal=minimal,
-            range_from=range_from,
-            range_to=range_to,
             currency=currency,
             maximal=maximal,
+            minimal=minimal,
+            mode=mode,
+            range_from=range_from,
+            range_to=range_to,
+            type_=type_,
+            value=value,
         )
 
         return mt5_con_comm_tier

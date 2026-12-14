@@ -75,9 +75,9 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4SymbolConfigApiResponse]:
-    """ Get symbol (pumping)
+    """ Get symbol (cached)
 
-     Single symbol configuration by name, read through the pumping
+     Single symbol configuration by name, read through the live
     connection. Same shape as one element of `SymbolsGetAll`.
 
     Returns NotFound envelope when no symbol with the given name is
@@ -121,9 +121,9 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4SymbolConfigApiResponse | None:
-    """ Get symbol (pumping)
+    """ Get symbol (cached)
 
-     Single symbol configuration by name, read through the pumping
+     Single symbol configuration by name, read through the live
     connection. Same shape as one element of `SymbolsGetAll`.
 
     Returns NotFound envelope when no symbol with the given name is
@@ -162,9 +162,9 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4SymbolConfigApiResponse]:
-    """ Get symbol (pumping)
+    """ Get symbol (cached)
 
-     Single symbol configuration by name, read through the pumping
+     Single symbol configuration by name, read through the live
     connection. Same shape as one element of `SymbolsGetAll`.
 
     Returns NotFound envelope when no symbol with the given name is
@@ -208,9 +208,9 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4SymbolConfigApiResponse | None:
-    """ Get symbol (pumping)
+    """ Get symbol (cached)
 
-     Single symbol configuration by name, read through the pumping
+     Single symbol configuration by name, read through the live
     connection. Same shape as one element of `SymbolsGetAll`.
 
     Returns NotFound envelope when no symbol with the given name is

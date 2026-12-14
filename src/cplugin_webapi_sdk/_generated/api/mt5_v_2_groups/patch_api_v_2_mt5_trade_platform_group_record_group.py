@@ -83,8 +83,15 @@ def sync_detailed(
 ) -> Response[MT5ConGroupApiResponse]:
     """ Partially update a group
 
-     Send only the fields you want to change (JSON Merge Patch, RFC 7386);
-    omitted fields keep their current values. Returns the updated record.
+     Send only the fields you want to change; omitted fields keep their current values and are
+    not written back. An object with no fields, a field that is not part of the update record,
+    an explicit `null` and a value of the wrong type are refused as validation errors —
+    a mistyped key never becomes a silent no-op. Returns the updated record.
+    <br>
+    If the change was written but the record cannot be read back, the answer is
+    `OutcomeUnknown` rather than an error: the update is in place and only the
+    echo is missing, so read the group before repeating the change.
+
     The SMTP credentials of the mail reports server (`ReportsSMTPLogin`,
     `ReportsSMTPPass`) are never returned: both fields are always empty.
 
@@ -133,8 +140,15 @@ def sync(
 ) -> MT5ConGroupApiResponse | None:
     """ Partially update a group
 
-     Send only the fields you want to change (JSON Merge Patch, RFC 7386);
-    omitted fields keep their current values. Returns the updated record.
+     Send only the fields you want to change; omitted fields keep their current values and are
+    not written back. An object with no fields, a field that is not part of the update record,
+    an explicit `null` and a value of the wrong type are refused as validation errors —
+    a mistyped key never becomes a silent no-op. Returns the updated record.
+    <br>
+    If the change was written but the record cannot be read back, the answer is
+    `OutcomeUnknown` rather than an error: the update is in place and only the
+    echo is missing, so read the group before repeating the change.
+
     The SMTP credentials of the mail reports server (`ReportsSMTPLogin`,
     `ReportsSMTPPass`) are never returned: both fields are always empty.
 
@@ -178,8 +192,15 @@ async def asyncio_detailed(
 ) -> Response[MT5ConGroupApiResponse]:
     """ Partially update a group
 
-     Send only the fields you want to change (JSON Merge Patch, RFC 7386);
-    omitted fields keep their current values. Returns the updated record.
+     Send only the fields you want to change; omitted fields keep their current values and are
+    not written back. An object with no fields, a field that is not part of the update record,
+    an explicit `null` and a value of the wrong type are refused as validation errors —
+    a mistyped key never becomes a silent no-op. Returns the updated record.
+    <br>
+    If the change was written but the record cannot be read back, the answer is
+    `OutcomeUnknown` rather than an error: the update is in place and only the
+    echo is missing, so read the group before repeating the change.
+
     The SMTP credentials of the mail reports server (`ReportsSMTPLogin`,
     `ReportsSMTPPass`) are never returned: both fields are always empty.
 
@@ -228,8 +249,15 @@ async def asyncio(
 ) -> MT5ConGroupApiResponse | None:
     """ Partially update a group
 
-     Send only the fields you want to change (JSON Merge Patch, RFC 7386);
-    omitted fields keep their current values. Returns the updated record.
+     Send only the fields you want to change; omitted fields keep their current values and are
+    not written back. An object with no fields, a field that is not part of the update record,
+    an explicit `null` and a value of the wrong type are refused as validation errors —
+    a mistyped key never becomes a silent no-op. Returns the updated record.
+    <br>
+    If the change was written but the record cannot be read back, the answer is
+    `OutcomeUnknown` rather than an error: the update is in place and only the
+    echo is missing, so read the group before repeating the change.
+
     The SMTP credentials of the mail reports server (`ReportsSMTPLogin`,
     `ReportsSMTPPass`) are never returned: both fields are always empty.
 

@@ -23,8 +23,12 @@ T = TypeVar("T", bound="MT5ConGroupCommissionsType0")
 
 @_attrs_define
 class MT5ConGroupCommissionsType0:
-    """ /// <strong>Setter not yet implemented. If you want to send this value to MT5, ask vendor to implement this feature.
-    Exception will be thrown if you send anything but null here.</strong><br /><br />
+    """ <strong>Returned for reading only: the group update calls do not accept it.</strong>
+    <br />
+    <br />
+                Keyed by commission name, in the order the platform stores the records. The platform does
+                not require names to be unique: a second record with the same name is keyed
+                `"name (2)"`, a record without a name under the empty key.
 
      """
 

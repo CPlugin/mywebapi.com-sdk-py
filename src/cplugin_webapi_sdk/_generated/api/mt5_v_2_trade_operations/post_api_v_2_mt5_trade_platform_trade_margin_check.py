@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, TradeMarginCheckRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -115,11 +115,11 @@ def sync_detailed(
         trade_platform (UUID):
         x_request_timeout (float | Unset):
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request DTO.
+            request record.
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request DTO.
+            request record.
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request DTO.
+            request record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -172,11 +172,11 @@ def sync(
         trade_platform (UUID):
         x_request_timeout (float | Unset):
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request DTO.
+            request record.
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request DTO.
+            request record.
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request DTO.
+            request record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -224,11 +224,11 @@ async def asyncio_detailed(
         trade_platform (UUID):
         x_request_timeout (float | Unset):
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request DTO.
+            request record.
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request DTO.
+            request record.
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request DTO.
+            request record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -281,11 +281,11 @@ async def asyncio(
         trade_platform (UUID):
         x_request_timeout (float | Unset):
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request DTO.
+            request record.
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request DTO.
+            request record.
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request DTO.
+            request record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

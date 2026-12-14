@@ -18,7 +18,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -78,7 +78,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4UserListApiResponse]:
@@ -86,17 +86,17 @@ def sync_detailed(
 
      Read user records buffered by a prior `UsersSyncStart` call.
 
-    Manager (live) call to the platform's `UsersSyncRead()`.
-    Must be preceded by `POST UsersSyncStart` on the main x64
-    API to seed the server-side snapshot. Same UnpackObject hazard
-    as `UsersSnapshot` — sidecar-only.
+    Must be preceded by `POST UsersSyncStart` on the main API to seed the server-side
+    snapshot. The read drains the session: every buffered record is returned, and a second
+    read returns only what a later sync collected. Without `limit` the whole session is
+    returned. Served only by the 32-bit companion host.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        limit (int | Unset):  Default: 100000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -125,7 +125,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4UserListApiResponse | None:
@@ -133,17 +133,17 @@ def sync(
 
      Read user records buffered by a prior `UsersSyncStart` call.
 
-    Manager (live) call to the platform's `UsersSyncRead()`.
-    Must be preceded by `POST UsersSyncStart` on the main x64
-    API to seed the server-side snapshot. Same UnpackObject hazard
-    as `UsersSnapshot` — sidecar-only.
+    Must be preceded by `POST UsersSyncStart` on the main API to seed the server-side
+    snapshot. The read drains the session: every buffered record is returned, and a second
+    read returns only what a later sync collected. Without `limit` the whole session is
+    returned. Served only by the 32-bit companion host.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        limit (int | Unset):  Default: 100000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -167,7 +167,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4UserListApiResponse]:
@@ -175,17 +175,17 @@ async def asyncio_detailed(
 
      Read user records buffered by a prior `UsersSyncStart` call.
 
-    Manager (live) call to the platform's `UsersSyncRead()`.
-    Must be preceded by `POST UsersSyncStart` on the main x64
-    API to seed the server-side snapshot. Same UnpackObject hazard
-    as `UsersSnapshot` — sidecar-only.
+    Must be preceded by `POST UsersSyncStart` on the main API to seed the server-side
+    snapshot. The read drains the session: every buffered record is returned, and a second
+    read returns only what a later sync collected. Without `limit` the whole session is
+    returned. Served only by the 32-bit companion host.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        limit (int | Unset):  Default: 100000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -214,7 +214,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4UserListApiResponse | None:
@@ -222,17 +222,17 @@ async def asyncio(
 
      Read user records buffered by a prior `UsersSyncStart` call.
 
-    Manager (live) call to the platform's `UsersSyncRead()`.
-    Must be preceded by `POST UsersSyncStart` on the main x64
-    API to seed the server-side snapshot. Same UnpackObject hazard
-    as `UsersSnapshot` — sidecar-only.
+    Must be preceded by `POST UsersSyncStart` on the main API to seed the server-side
+    snapshot. The read drains the session: every buffered record is returned, and a second
+    read returns only what a later sync collected. Without `limit` the whole session is
+    returned. Served only by the 32-bit companion host.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        limit (int | Unset):  Default: 100000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:

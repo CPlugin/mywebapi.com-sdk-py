@@ -77,7 +77,7 @@ def sync_detailed(
 
      Full server-side configuration for every symbol on the platform.
 
-    Manager (live) call. Heavy response — typical platforms have dozens
+    Asks the trade server directly. Heavy response — typical platforms have dozens
     to hundreds of symbols, each with a 50+ field `ConSymbol`
     structure. Pair with `Idempotency-Key` on retry.
 
@@ -120,7 +120,7 @@ def sync(
 
      Full server-side configuration for every symbol on the platform.
 
-    Manager (live) call. Heavy response — typical platforms have dozens
+    Asks the trade server directly. Heavy response — typical platforms have dozens
     to hundreds of symbols, each with a 50+ field `ConSymbol`
     structure. Pair with `Idempotency-Key` on retry.
 
@@ -158,7 +158,7 @@ async def asyncio_detailed(
 
      Full server-side configuration for every symbol on the platform.
 
-    Manager (live) call. Heavy response — typical platforms have dozens
+    Asks the trade server directly. Heavy response — typical platforms have dozens
     to hundreds of symbols, each with a 50+ field `ConSymbol`
     structure. Pair with `Idempotency-Key` on retry.
 
@@ -201,7 +201,7 @@ async def asyncio(
 
      Full server-side configuration for every symbol on the platform.
 
-    Manager (live) call. Heavy response — typical platforms have dozens
+    Asks the trade server directly. Heavy response — typical platforms have dozens
     to hundreds of symbols, each with a 50+ field `ConSymbol`
     structure. Pair with `Idempotency-Key` on retry.
 

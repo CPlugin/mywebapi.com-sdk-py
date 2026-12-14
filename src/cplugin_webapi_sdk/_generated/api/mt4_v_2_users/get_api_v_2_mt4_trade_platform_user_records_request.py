@@ -91,7 +91,7 @@ def sync_detailed(
 
      Account records for a list of logins — live round-trip to MT4 server.
 
-    Manager batch variant. Pass logins as repeated query parameters:
+    Asks the trade server directly. Pass logins as repeated query parameters:
     `?logins=1001&logins=1002&logins=1003`. Server-side billing
     counts this as one Manager request regardless of the array length —
     prefer batch over a loop of single-login calls.
@@ -142,7 +142,7 @@ def sync(
 
      Account records for a list of logins — live round-trip to MT4 server.
 
-    Manager batch variant. Pass logins as repeated query parameters:
+    Asks the trade server directly. Pass logins as repeated query parameters:
     `?logins=1001&logins=1002&logins=1003`. Server-side billing
     counts this as one Manager request regardless of the array length —
     prefer batch over a loop of single-login calls.
@@ -188,7 +188,7 @@ async def asyncio_detailed(
 
      Account records for a list of logins — live round-trip to MT4 server.
 
-    Manager batch variant. Pass logins as repeated query parameters:
+    Asks the trade server directly. Pass logins as repeated query parameters:
     `?logins=1001&logins=1002&logins=1003`. Server-side billing
     counts this as one Manager request regardless of the array length —
     prefer batch over a loop of single-login calls.
@@ -239,7 +239,7 @@ async def asyncio(
 
      Account records for a list of logins — live round-trip to MT4 server.
 
-    Manager batch variant. Pass logins as repeated query parameters:
+    Asks the trade server directly. Pass logins as repeated query parameters:
     `?logins=1001&logins=1002&logins=1003`. Server-side billing
     counts this as one Manager request regardless of the array length —
     prefer batch over a loop of single-login calls.

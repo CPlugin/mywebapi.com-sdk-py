@@ -24,22 +24,22 @@ T = TypeVar("T", bound="MT4SymbolDaySessions")
 
 @_attrs_define
 class MT4SymbolDaySessions:
-    """ v2 DTO bundling the Quote and Trade sessions for one weekday on a symbol.
+    """ v2 record bundling the Quote and Trade sessions for one weekday on a symbol.
     `DayOfWeek` follows the .NET convention: 0=Sunday, 1=Monday, ..., 6=Saturday.
 
         Attributes:
             day_of_week (int | Unset): Day of week: 0=Sunday ... 6=Saturday (.NET DayOfWeek numeric)
-            quote_overnight (int | Unset): Whether quote sessions roll over midnight
-            trade_overnight (int | Unset): Whether trade sessions roll over midnight
             quote (list[MT4SymbolSession] | None | Unset): Up to three quote (price) session windows for the day
+            quote_overnight (int | Unset): Whether quote sessions roll over midnight
             trade (list[MT4SymbolSession] | None | Unset): Up to three trade (order acceptance) session windows for the day
+            trade_overnight (int | Unset): Whether trade sessions roll over midnight
      """
 
     day_of_week: int | Unset = UNSET
-    quote_overnight: int | Unset = UNSET
-    trade_overnight: int | Unset = UNSET
     quote: list[MT4SymbolSession] | None | Unset = UNSET
+    quote_overnight: int | Unset = UNSET
     trade: list[MT4SymbolSession] | None | Unset = UNSET
+    trade_overnight: int | Unset = UNSET
 
 
 
@@ -48,10 +48,6 @@ class MT4SymbolDaySessions:
     def to_dict(self) -> dict[str, Any]:
         from ..models.mt4_symbol_session import MT4SymbolSession
         day_of_week = self.day_of_week
-
-        quote_overnight = self.quote_overnight
-
-        trade_overnight = self.trade_overnight
 
         quote: list[dict[str, Any]] | None | Unset
         if isinstance(self.quote, Unset):
@@ -66,6 +62,8 @@ class MT4SymbolDaySessions:
         else:
             quote = self.quote
 
+        quote_overnight = self.quote_overnight
+
         trade: list[dict[str, Any]] | None | Unset
         if isinstance(self.trade, Unset):
             trade = UNSET
@@ -79,6 +77,8 @@ class MT4SymbolDaySessions:
         else:
             trade = self.trade
 
+        trade_overnight = self.trade_overnight
+
 
         field_dict: dict[str, Any] = {}
 
@@ -86,14 +86,14 @@ class MT4SymbolDaySessions:
         })
         if day_of_week is not UNSET:
             field_dict["dayOfWeek"] = day_of_week
-        if quote_overnight is not UNSET:
-            field_dict["quoteOvernight"] = quote_overnight
-        if trade_overnight is not UNSET:
-            field_dict["tradeOvernight"] = trade_overnight
         if quote is not UNSET:
             field_dict["quote"] = quote
+        if quote_overnight is not UNSET:
+            field_dict["quoteOvernight"] = quote_overnight
         if trade is not UNSET:
             field_dict["trade"] = trade
+        if trade_overnight is not UNSET:
+            field_dict["tradeOvernight"] = trade_overnight
 
         return field_dict
 
@@ -104,10 +104,6 @@ class MT4SymbolDaySessions:
         from ..models.mt4_symbol_session import MT4SymbolSession
         d = dict(src_dict)
         day_of_week = d.pop("dayOfWeek", UNSET)
-
-        quote_overnight = d.pop("quoteOvernight", UNSET)
-
-        trade_overnight = d.pop("tradeOvernight", UNSET)
 
         def _parse_quote(data: object) -> list[MT4SymbolSession] | None | Unset:
             if data is None:
@@ -134,6 +130,8 @@ class MT4SymbolDaySessions:
         quote = _parse_quote(d.pop("quote", UNSET))
 
 
+        quote_overnight = d.pop("quoteOvernight", UNSET)
+
         def _parse_trade(data: object) -> list[MT4SymbolSession] | None | Unset:
             if data is None:
                 return data
@@ -159,12 +157,14 @@ class MT4SymbolDaySessions:
         trade = _parse_trade(d.pop("trade", UNSET))
 
 
+        trade_overnight = d.pop("tradeOvernight", UNSET)
+
         mt4_symbol_day_sessions = cls(
             day_of_week=day_of_week,
-            quote_overnight=quote_overnight,
-            trade_overnight=trade_overnight,
             quote=quote,
+            quote_overnight=quote_overnight,
             trade=trade,
+            trade_overnight=trade_overnight,
         )
 
         return mt4_symbol_day_sessions

@@ -83,8 +83,10 @@ def sync_detailed(
 ) -> Response[MT4GroupApiResponse]:
     """ Patch trading group
 
-     Type 2 mutator — partial update of a trading group. Same semantics as `UserRecordPatch`; see that
-    endpoint for the read-merge- write flow and forwards-compat behavior.
+     Partial update of a trading group: only the fields you send change. Same read-merge-write flow as
+    the account patch: a patch must carry at least one known field, unknown keys and values of the wrong
+    type are `Validation` errors, an explicit `null` clears a string field (and is refused elsewhere),
+    and string values are checked against the platform's fixed buffers.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -131,8 +133,10 @@ def sync(
 ) -> MT4GroupApiResponse | None:
     """ Patch trading group
 
-     Type 2 mutator — partial update of a trading group. Same semantics as `UserRecordPatch`; see that
-    endpoint for the read-merge- write flow and forwards-compat behavior.
+     Partial update of a trading group: only the fields you send change. Same read-merge-write flow as
+    the account patch: a patch must carry at least one known field, unknown keys and values of the wrong
+    type are `Validation` errors, an explicit `null` clears a string field (and is refused elsewhere),
+    and string values are checked against the platform's fixed buffers.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -174,8 +178,10 @@ async def asyncio_detailed(
 ) -> Response[MT4GroupApiResponse]:
     """ Patch trading group
 
-     Type 2 mutator — partial update of a trading group. Same semantics as `UserRecordPatch`; see that
-    endpoint for the read-merge- write flow and forwards-compat behavior.
+     Partial update of a trading group: only the fields you send change. Same read-merge-write flow as
+    the account patch: a patch must carry at least one known field, unknown keys and values of the wrong
+    type are `Validation` errors, an explicit `null` clears a string field (and is refused elsewhere),
+    and string values are checked against the platform's fixed buffers.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -222,8 +228,10 @@ async def asyncio(
 ) -> MT4GroupApiResponse | None:
     """ Patch trading group
 
-     Type 2 mutator — partial update of a trading group. Same semantics as `UserRecordPatch`; see that
-    endpoint for the read-merge- write flow and forwards-compat behavior.
+     Partial update of a trading group: only the fields you send change. Same read-merge-write flow as
+    the account patch: a patch must carry at least one known field, unknown keys and values of the wrong
+    type are `Validation` errors, an explicit `null` clears a string field (and is refused elsewhere),
+    and string values are checked against the platform's fixed buffers.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server

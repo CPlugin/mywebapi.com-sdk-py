@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4PluginParam):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,9 +96,9 @@ def sync_detailed(
 ) -> Response[BooleanApiResponse]:
     """ Update plugin parameter
 
-     Apply a plugin parameter update via the pump-side platform. Requires admin rights.
+     Apply a plugin parameter update via the live connection. Requires admin rights.
 
-    Manager-live call to the platform's `PluginUpdate(ConPluginParam cpp)`.
+    Asks the trade server directly: `PluginUpdate(ConPluginParam cpp)`.
     Body is `MT4PluginParam` (the same shape `PluginParamGet` returns).
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -108,13 +108,13 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
 
@@ -150,9 +150,9 @@ def sync(
 ) -> BooleanApiResponse | None:
     """ Update plugin parameter
 
-     Apply a plugin parameter update via the pump-side platform. Requires admin rights.
+     Apply a plugin parameter update via the live connection. Requires admin rights.
 
-    Manager-live call to the platform's `PluginUpdate(ConPluginParam cpp)`.
+    Asks the trade server directly: `PluginUpdate(ConPluginParam cpp)`.
     Body is `MT4PluginParam` (the same shape `PluginParamGet` returns).
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -162,13 +162,13 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
 
@@ -199,9 +199,9 @@ async def asyncio_detailed(
 ) -> Response[BooleanApiResponse]:
     """ Update plugin parameter
 
-     Apply a plugin parameter update via the pump-side platform. Requires admin rights.
+     Apply a plugin parameter update via the live connection. Requires admin rights.
 
-    Manager-live call to the platform's `PluginUpdate(ConPluginParam cpp)`.
+    Asks the trade server directly: `PluginUpdate(ConPluginParam cpp)`.
     Body is `MT4PluginParam` (the same shape `PluginParamGet` returns).
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -211,13 +211,13 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
 
@@ -253,9 +253,9 @@ async def asyncio(
 ) -> BooleanApiResponse | None:
     """ Update plugin parameter
 
-     Apply a plugin parameter update via the pump-side platform. Requires admin rights.
+     Apply a plugin parameter update via the live connection. Requires admin rights.
 
-    Manager-live call to the platform's `PluginUpdate(ConPluginParam cpp)`.
+    Asks the trade server directly: `PluginUpdate(ConPluginParam cpp)`.
     Body is `MT4PluginParam` (the same shape `PluginParamGet` returns).
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -265,13 +265,13 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 DTO for an MT4 plugin together with its parameter set
+        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
 

@@ -22,23 +22,25 @@ T = TypeVar("T", bound="MT5SelectedPage")
 
 @_attrs_define
 class MT5SelectedPage:
-    """ One positional window of the selected-symbol list, v2 read DTO.
+    """ One positional window of the selected-symbol list, v2 read record.
 
         Attributes:
+            from_ (int | Unset): Position the window starts at, echoed from the request.
             symbols (list[str] | None | Unset): Symbol names of this window, in list order.
             total (int | Unset): Total number of symbols in the list at the moment of the request.
-            from_ (int | Unset): Position the window starts at, echoed from the request.
      """
 
+    from_: int | Unset = UNSET
     symbols: list[str] | None | Unset = UNSET
     total: int | Unset = UNSET
-    from_: int | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        from_ = self.from_
+
         symbols: list[str] | None | Unset
         if isinstance(self.symbols, Unset):
             symbols = UNSET
@@ -51,19 +53,17 @@ class MT5SelectedPage:
 
         total = self.total
 
-        from_ = self.from_
-
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
+        if from_ is not UNSET:
+            field_dict["from"] = from_
         if symbols is not UNSET:
             field_dict["symbols"] = symbols
         if total is not UNSET:
             field_dict["total"] = total
-        if from_ is not UNSET:
-            field_dict["from"] = from_
 
         return field_dict
 
@@ -72,6 +72,8 @@ class MT5SelectedPage:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        from_ = d.pop("from", UNSET)
+
         def _parse_symbols(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
@@ -92,12 +94,10 @@ class MT5SelectedPage:
 
         total = d.pop("total", UNSET)
 
-        from_ = d.pop("from", UNSET)
-
         mt5_selected_page = cls(
+            from_=from_,
             symbols=symbols,
             total=total,
-            from_=from_,
         )
 
         return mt5_selected_page

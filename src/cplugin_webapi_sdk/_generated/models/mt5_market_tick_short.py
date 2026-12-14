@@ -26,49 +26,39 @@ class MT5MarketTickShort:
     """ A summary quote record of a symbol.
 
         Attributes:
+            ask (float | Unset): Ask price.
+            bid (float | Unset): Bid price.
+            date_time (datetime.datetime | Unset): The same quote time as a date-time without offset, for direct reading.
+            flags (None | str | Unset): Kind of the tick as the names of the set flags, for example `"Bid, Volume"`.
+            last (float | Unset): Price of the last committed deal.
             time (int | Unset): Quote time — seconds since 01.01.1970 in the trading time of the trade server.
             time_msc (int | Unset): Quote time — milliseconds since 01.01.1970 in the trading time of the trade server.
-            date_time (datetime.datetime | Unset): The same quote time as a date-time without offset, for direct reading.
-            bid (float | Unset): Bid price.
-            ask (float | Unset): Ask price.
-            last (float | Unset): Price of the last committed deal.
             volume (int | Unset): Volume of the last deal, as the data provider passed it.
             volume_ext (int | Unset): Volume of the last deal with extended accuracy.
-            flags (None | str | Unset): Kind of the tick as the names of the set flags, for example `"Bid, Volume"`.
      """
 
+    ask: float | Unset = UNSET
+    bid: float | Unset = UNSET
+    date_time: datetime.datetime | Unset = UNSET
+    flags: None | str | Unset = UNSET
+    last: float | Unset = UNSET
     time: int | Unset = UNSET
     time_msc: int | Unset = UNSET
-    date_time: datetime.datetime | Unset = UNSET
-    bid: float | Unset = UNSET
-    ask: float | Unset = UNSET
-    last: float | Unset = UNSET
     volume: int | Unset = UNSET
     volume_ext: int | Unset = UNSET
-    flags: None | str | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        time = self.time
+        ask = self.ask
 
-        time_msc = self.time_msc
+        bid = self.bid
 
         date_time: str | Unset = UNSET
         if not isinstance(self.date_time, Unset):
             date_time = self.date_time.isoformat()
-
-        bid = self.bid
-
-        ask = self.ask
-
-        last = self.last
-
-        volume = self.volume
-
-        volume_ext = self.volume_ext
 
         flags: None | str | Unset
         if isinstance(self.flags, Unset):
@@ -76,29 +66,39 @@ class MT5MarketTickShort:
         else:
             flags = self.flags
 
+        last = self.last
+
+        time = self.time
+
+        time_msc = self.time_msc
+
+        volume = self.volume
+
+        volume_ext = self.volume_ext
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
+        if ask is not UNSET:
+            field_dict["ask"] = ask
+        if bid is not UNSET:
+            field_dict["bid"] = bid
+        if date_time is not UNSET:
+            field_dict["dateTime"] = date_time
+        if flags is not UNSET:
+            field_dict["flags"] = flags
+        if last is not UNSET:
+            field_dict["last"] = last
         if time is not UNSET:
             field_dict["time"] = time
         if time_msc is not UNSET:
             field_dict["timeMsc"] = time_msc
-        if date_time is not UNSET:
-            field_dict["dateTime"] = date_time
-        if bid is not UNSET:
-            field_dict["bid"] = bid
-        if ask is not UNSET:
-            field_dict["ask"] = ask
-        if last is not UNSET:
-            field_dict["last"] = last
         if volume is not UNSET:
             field_dict["volume"] = volume
         if volume_ext is not UNSET:
             field_dict["volumeExt"] = volume_ext
-        if flags is not UNSET:
-            field_dict["flags"] = flags
 
         return field_dict
 
@@ -107,9 +107,9 @@ class MT5MarketTickShort:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        time = d.pop("time", UNSET)
+        ask = d.pop("ask", UNSET)
 
-        time_msc = d.pop("timeMsc", UNSET)
+        bid = d.pop("bid", UNSET)
 
         _date_time = d.pop("dateTime", UNSET)
         date_time: datetime.datetime | Unset
@@ -121,16 +121,6 @@ class MT5MarketTickShort:
 
 
 
-        bid = d.pop("bid", UNSET)
-
-        ask = d.pop("ask", UNSET)
-
-        last = d.pop("last", UNSET)
-
-        volume = d.pop("volume", UNSET)
-
-        volume_ext = d.pop("volumeExt", UNSET)
-
         def _parse_flags(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -141,16 +131,26 @@ class MT5MarketTickShort:
         flags = _parse_flags(d.pop("flags", UNSET))
 
 
+        last = d.pop("last", UNSET)
+
+        time = d.pop("time", UNSET)
+
+        time_msc = d.pop("timeMsc", UNSET)
+
+        volume = d.pop("volume", UNSET)
+
+        volume_ext = d.pop("volumeExt", UNSET)
+
         mt5_market_tick_short = cls(
+            ask=ask,
+            bid=bid,
+            date_time=date_time,
+            flags=flags,
+            last=last,
             time=time,
             time_msc=time_msc,
-            date_time=date_time,
-            bid=bid,
-            ask=ask,
-            last=last,
             volume=volume,
             volume_ext=volume_ext,
-            flags=flags,
         )
 
         return mt5_market_tick_short

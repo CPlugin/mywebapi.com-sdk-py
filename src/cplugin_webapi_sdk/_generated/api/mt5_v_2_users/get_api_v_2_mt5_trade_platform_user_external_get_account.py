@@ -84,19 +84,19 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5UserApiResponse]:
-    """ Read an account by its number in an external trading system, from the pump cache
+    """ Read an account by its number in an external trading system, from the cached copy
 
      <br>
                 Finds the account whose record carries the given number of an external trading system
     and
-                returns it as held by the local pump cache. When several accounts carry the same number,
-    the
+                returns it as held by the local cached copy. When several accounts carry the same
+    number, the
                 nearest record is returned.
 
     <br>
                 The gateway identifier is optional: without it the number is matched against every
     gateway.
-                The call only reads and changes nothing. It requires the pumping connection of users.
+                The call only reads and changes nothing. It requires the live connection of users.
 
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -140,19 +140,19 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5UserApiResponse | None:
-    """ Read an account by its number in an external trading system, from the pump cache
+    """ Read an account by its number in an external trading system, from the cached copy
 
      <br>
                 Finds the account whose record carries the given number of an external trading system
     and
-                returns it as held by the local pump cache. When several accounts carry the same number,
-    the
+                returns it as held by the local cached copy. When several accounts carry the same
+    number, the
                 nearest record is returned.
 
     <br>
                 The gateway identifier is optional: without it the number is matched against every
     gateway.
-                The call only reads and changes nothing. It requires the pumping connection of users.
+                The call only reads and changes nothing. It requires the live connection of users.
 
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -191,19 +191,19 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5UserApiResponse]:
-    """ Read an account by its number in an external trading system, from the pump cache
+    """ Read an account by its number in an external trading system, from the cached copy
 
      <br>
                 Finds the account whose record carries the given number of an external trading system
     and
-                returns it as held by the local pump cache. When several accounts carry the same number,
-    the
+                returns it as held by the local cached copy. When several accounts carry the same
+    number, the
                 nearest record is returned.
 
     <br>
                 The gateway identifier is optional: without it the number is matched against every
     gateway.
-                The call only reads and changes nothing. It requires the pumping connection of users.
+                The call only reads and changes nothing. It requires the live connection of users.
 
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -247,19 +247,19 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5UserApiResponse | None:
-    """ Read an account by its number in an external trading system, from the pump cache
+    """ Read an account by its number in an external trading system, from the cached copy
 
      <br>
                 Finds the account whose record carries the given number of an external trading system
     and
-                returns it as held by the local pump cache. When several accounts carry the same number,
-    the
+                returns it as held by the local cached copy. When several accounts carry the same
+    number, the
                 nearest record is returned.
 
     <br>
                 The gateway identifier is optional: without it the number is matched against every
     gateway.
-                The call only reads and changes nothing. It requires the pumping connection of users.
+                The call only reads and changes nothing. It requires the live connection of users.
 
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4TradeTransaction):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -94,7 +94,7 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4TradeTransactionApiResponse]:
-    """ Submit trade transaction
+    r""" Submit trade transaction
 
      Submit a trade transaction — open / modify / close / balance op.
 
@@ -120,6 +120,20 @@ def sync_detailed(
     transaction without the header can open a second position, double-
     close, or apply a balance op twice. With the header the second call
     returns the cached envelope from the first.
+    <br>
+    The trade server can answer \"accepted\", \"in process\" or \"timeout\"
+    (`TradeAccepted`, `TradeProcess`, `TradeTimeout`), or a
+    temporary condition — requote, price changed, broker busy, too many
+    requests. Those are not plain failures: the request reached the server
+    and the order may exist or appear later. They are reported as
+    `OutcomeUnknown` with the raw code in `error.managerCode`, and
+    the answer is not reused for a retry with the same idempotency key.
+    Check the account's orders before repeating the trade.
+    <br>
+    A definite refusal (for example an invalid volume, no money or a closed
+    market) is answered as `MT4Error` with the raw code in
+    `error.managerCode`; nothing was executed, so the request may be
+    repeated with the same idempotency key.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -129,8 +143,8 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -140,8 +154,8 @@ def sync_detailed(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -151,8 +165,8 @@ def sync_detailed(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -193,7 +207,7 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4TradeTransactionApiResponse | None:
-    """ Submit trade transaction
+    r""" Submit trade transaction
 
      Submit a trade transaction — open / modify / close / balance op.
 
@@ -219,6 +233,20 @@ def sync(
     transaction without the header can open a second position, double-
     close, or apply a balance op twice. With the header the second call
     returns the cached envelope from the first.
+    <br>
+    The trade server can answer \"accepted\", \"in process\" or \"timeout\"
+    (`TradeAccepted`, `TradeProcess`, `TradeTimeout`), or a
+    temporary condition — requote, price changed, broker busy, too many
+    requests. Those are not plain failures: the request reached the server
+    and the order may exist or appear later. They are reported as
+    `OutcomeUnknown` with the raw code in `error.managerCode`, and
+    the answer is not reused for a retry with the same idempotency key.
+    Check the account's orders before repeating the trade.
+    <br>
+    A definite refusal (for example an invalid volume, no money or a closed
+    market) is answered as `MT4Error` with the raw code in
+    `error.managerCode`; nothing was executed, so the request may be
+    repeated with the same idempotency key.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -228,8 +256,8 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -239,8 +267,8 @@ def sync(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -250,8 +278,8 @@ def sync(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -287,7 +315,7 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4TradeTransactionApiResponse]:
-    """ Submit trade transaction
+    r""" Submit trade transaction
 
      Submit a trade transaction — open / modify / close / balance op.
 
@@ -313,6 +341,20 @@ async def asyncio_detailed(
     transaction without the header can open a second position, double-
     close, or apply a balance op twice. With the header the second call
     returns the cached envelope from the first.
+    <br>
+    The trade server can answer \"accepted\", \"in process\" or \"timeout\"
+    (`TradeAccepted`, `TradeProcess`, `TradeTimeout`), or a
+    temporary condition — requote, price changed, broker busy, too many
+    requests. Those are not plain failures: the request reached the server
+    and the order may exist or appear later. They are reported as
+    `OutcomeUnknown` with the raw code in `error.managerCode`, and
+    the answer is not reused for a retry with the same idempotency key.
+    Check the account's orders before repeating the trade.
+    <br>
+    A definite refusal (for example an invalid volume, no money or a closed
+    market) is answered as `MT4Error` with the raw code in
+    `error.managerCode`; nothing was executed, so the request may be
+    repeated with the same idempotency key.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -322,8 +364,8 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -333,8 +375,8 @@ async def asyncio_detailed(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -344,8 +386,8 @@ async def asyncio_detailed(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -386,7 +428,7 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4TradeTransactionApiResponse | None:
-    """ Submit trade transaction
+    r""" Submit trade transaction
 
      Submit a trade transaction — open / modify / close / balance op.
 
@@ -412,6 +454,20 @@ async def asyncio(
     transaction without the header can open a second position, double-
     close, or apply a balance op twice. With the header the second call
     returns the cached envelope from the first.
+    <br>
+    The trade server can answer \"accepted\", \"in process\" or \"timeout\"
+    (`TradeAccepted`, `TradeProcess`, `TradeTimeout`), or a
+    temporary condition — requote, price changed, broker busy, too many
+    requests. Those are not plain failures: the request reached the server
+    and the order may exist or appear later. They are reported as
+    `OutcomeUnknown` with the raw code in `error.managerCode`, and
+    the answer is not reused for a retry with the same idempotency key.
+    Check the account's orders before repeating the trade.
+    <br>
+    A definite refusal (for example an invalid volume, no money or a closed
+    market) is answered as `MT4Error` with the raw code in
+    `error.managerCode`; nothing was executed, so the request may be
+    repeated with the same idempotency key.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -421,8 +477,8 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -432,8 +488,8 @@ async def asyncio(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -443,8 +499,8 @@ async def asyncio(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or

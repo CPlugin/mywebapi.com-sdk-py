@@ -88,9 +88,10 @@ def sync_detailed(
 ) -> Response[MT4FeederListApiResponse]:
     """ List feeder configs
 
-     All quote/news feeder configurations on the MT4 server, paginated by Name.
+     All quote/news feeder configurations on the MT4 server, paginated by name and its file/server/login
+    identity.
 
-    Manager-live read (round-trip). Each entry: Name, File (loader
+    Each entry: Name, File (loader
     path), Server (upstream), Login, Keywords (news filter),
     Enable flag, DataFeedMode (quotes/news/both), connection timeouts
     (Timeout, TimeoutReconnect, TimeoutSleep, AttempsSleep),
@@ -140,9 +141,10 @@ def sync(
 ) -> MT4FeederListApiResponse | None:
     """ List feeder configs
 
-     All quote/news feeder configurations on the MT4 server, paginated by Name.
+     All quote/news feeder configurations on the MT4 server, paginated by name and its file/server/login
+    identity.
 
-    Manager-live read (round-trip). Each entry: Name, File (loader
+    Each entry: Name, File (loader
     path), Server (upstream), Login, Keywords (news filter),
     Enable flag, DataFeedMode (quotes/news/both), connection timeouts
     (Timeout, TimeoutReconnect, TimeoutSleep, AttempsSleep),
@@ -187,9 +189,10 @@ async def asyncio_detailed(
 ) -> Response[MT4FeederListApiResponse]:
     """ List feeder configs
 
-     All quote/news feeder configurations on the MT4 server, paginated by Name.
+     All quote/news feeder configurations on the MT4 server, paginated by name and its file/server/login
+    identity.
 
-    Manager-live read (round-trip). Each entry: Name, File (loader
+    Each entry: Name, File (loader
     path), Server (upstream), Login, Keywords (news filter),
     Enable flag, DataFeedMode (quotes/news/both), connection timeouts
     (Timeout, TimeoutReconnect, TimeoutSleep, AttempsSleep),
@@ -239,9 +242,10 @@ async def asyncio(
 ) -> MT4FeederListApiResponse | None:
     """ List feeder configs
 
-     All quote/news feeder configurations on the MT4 server, paginated by Name.
+     All quote/news feeder configurations on the MT4 server, paginated by name and its file/server/login
+    identity.
 
-    Manager-live read (round-trip). Each entry: Name, File (loader
+    Each entry: Name, File (loader
     path), Server (upstream), Login, Keywords (news filter),
     Enable flag, DataFeedMode (quotes/news/both), connection timeouts
     (Timeout, TimeoutReconnect, TimeoutSleep, AttempsSleep),

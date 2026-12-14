@@ -58,7 +58,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4ChartWriteRequest):
         
         if not isinstance(body, Unset):
@@ -70,7 +70,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -114,7 +114,7 @@ def sync_detailed(
 
      Delete OHLC bars from a symbol's chart history — POST destructive.
 
-    Manager (live) call. Removes bars whose `Time` matches the
+    Asks the trade server directly. Removes bars whose `Time` matches the
     entries in `Rates` for the given `period`. Only the bar
     timestamp is consulted server-side; OHLC values can be zero.
 
@@ -185,7 +185,7 @@ def sync(
 
      Delete OHLC bars from a symbol's chart history — POST destructive.
 
-    Manager (live) call. Removes bars whose `Time` matches the
+    Asks the trade server directly. Removes bars whose `Time` matches the
     entries in `Rates` for the given `period`. Only the bar
     timestamp is consulted server-side; OHLC values can be zero.
 
@@ -251,7 +251,7 @@ async def asyncio_detailed(
 
      Delete OHLC bars from a symbol's chart history — POST destructive.
 
-    Manager (live) call. Removes bars whose `Time` matches the
+    Asks the trade server directly. Removes bars whose `Time` matches the
     entries in `Rates` for the given `period`. Only the bar
     timestamp is consulted server-side; OHLC values can be zero.
 
@@ -322,7 +322,7 @@ async def asyncio(
 
      Delete OHLC bars from a symbol's chart history — POST destructive.
 
-    Manager (live) call. Removes bars whose `Time` matches the
+    Asks the trade server directly. Removes bars whose `Time` matches the
     entries in `Rates` for the given `period`. Only the bar
     timestamp is consulted server-side; OHLC values can be zero.
 

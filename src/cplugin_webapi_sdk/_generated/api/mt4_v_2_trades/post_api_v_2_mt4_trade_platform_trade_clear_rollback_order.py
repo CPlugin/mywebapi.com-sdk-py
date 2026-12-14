@@ -79,7 +79,7 @@ def sync_detailed(
 
      Roll back an in-flight trade transaction by ticket.
 
-    Pump-cached call. Cancels a pending trade transaction that the
+    Cancels a pending trade transaction that the
     MT4 server is still holding in the rollback buffer (e.g. an
     instant-execution requote that has not yet been confirmed). Has
     no effect once the transaction has been committed; returns the
@@ -130,7 +130,7 @@ def sync(
 
      Roll back an in-flight trade transaction by ticket.
 
-    Pump-cached call. Cancels a pending trade transaction that the
+    Cancels a pending trade transaction that the
     MT4 server is still holding in the rollback buffer (e.g. an
     instant-execution requote that has not yet been confirmed). Has
     no effect once the transaction has been committed; returns the
@@ -176,7 +176,7 @@ async def asyncio_detailed(
 
      Roll back an in-flight trade transaction by ticket.
 
-    Pump-cached call. Cancels a pending trade transaction that the
+    Cancels a pending trade transaction that the
     MT4 server is still holding in the rollback buffer (e.g. an
     instant-execution requote that has not yet been confirmed). Has
     no effect once the transaction has been committed; returns the
@@ -227,7 +227,7 @@ async def asyncio(
 
      Roll back an in-flight trade transaction by ticket.
 
-    Pump-cached call. Cancels a pending trade transaction that the
+    Cancels a pending trade transaction that the
     MT4 server is still holding in the rollback buffer (e.g. an
     instant-execution requote that has not yet been confirmed). Has
     no effect once the transaction has been committed; returns the

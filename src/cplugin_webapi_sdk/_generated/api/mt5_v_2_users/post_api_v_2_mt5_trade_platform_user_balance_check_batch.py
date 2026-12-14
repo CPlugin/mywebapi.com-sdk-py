@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5BalanceCheckBatchRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -103,10 +103,11 @@ def sync_detailed(
                 were submitted.
 
     <br>
-                The per-account outcome is available only when every account was checked: a partly
-                completed batch does not return the individual results to the caller, and the whole call
-                is answered with the platform error so that a partial correction is never mistaken for a
-                complete one. Without the correction flag no account is written to.
+                Every account is reported on its own, with its login and the measured figures. A partly
+                completed batch answers the same list: an account the server did not process carries the
+                code that explains it, and the accounts that were checked carry their figures, so a
+                partial correction is never mistaken for a complete one. Without the correction flag no
+                account is written to.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -162,10 +163,11 @@ def sync(
                 were submitted.
 
     <br>
-                The per-account outcome is available only when every account was checked: a partly
-                completed batch does not return the individual results to the caller, and the whole call
-                is answered with the platform error so that a partial correction is never mistaken for a
-                complete one. Without the correction flag no account is written to.
+                Every account is reported on its own, with its login and the measured figures. A partly
+                completed batch answers the same list: an account the server did not process carries the
+                code that explains it, and the accounts that were checked carry their figures, so a
+                partial correction is never mistaken for a complete one. Without the correction flag no
+                account is written to.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -216,10 +218,11 @@ async def asyncio_detailed(
                 were submitted.
 
     <br>
-                The per-account outcome is available only when every account was checked: a partly
-                completed batch does not return the individual results to the caller, and the whole call
-                is answered with the platform error so that a partial correction is never mistaken for a
-                complete one. Without the correction flag no account is written to.
+                Every account is reported on its own, with its login and the measured figures. A partly
+                completed batch answers the same list: an account the server did not process carries the
+                code that explains it, and the accounts that were checked carry their figures, so a
+                partial correction is never mistaken for a complete one. Without the correction flag no
+                account is written to.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -275,10 +278,11 @@ async def asyncio(
                 were submitted.
 
     <br>
-                The per-account outcome is available only when every account was checked: a partly
-                completed batch does not return the individual results to the caller, and the whole call
-                is answered with the platform error so that a partial correction is never mistaken for a
-                complete one. Without the correction flag no account is written to.
+                Every account is reported on its own, with its login and the measured figures. A partly
+                completed batch answers the same list: an account the server did not process carries the
+                code that explains it, and the accounts that were checked carry their figures, so a
+                partial correction is never mistaken for a complete one. Without the correction flag no
+                account is written to.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the

@@ -88,10 +88,10 @@ def sync_detailed(
 ) -> Response[MT4SymbolInfoListApiResponse]:
     """ List updated symbols (cached)
 
-     Snapshot of all symbols that have been updated since the last pump flush, keyed by symbol name
-    (values-only on the wire).
+     Snapshot of the symbols the pump dequeued since the previous call, keyed by symbol name (values-only
+    on the wire).
 
-    Pump-cached read — instant local lookup, no MT4 round-trip. Useful for
+    Cached read — instant local lookup, no MT4 round-trip. Useful for
     bulk refresh of a quote panel or watchlist. Sort key is the symbol
     name; cursors are opaque base64 strings.
 
@@ -138,10 +138,10 @@ def sync(
 ) -> MT4SymbolInfoListApiResponse | None:
     """ List updated symbols (cached)
 
-     Snapshot of all symbols that have been updated since the last pump flush, keyed by symbol name
-    (values-only on the wire).
+     Snapshot of the symbols the pump dequeued since the previous call, keyed by symbol name (values-only
+    on the wire).
 
-    Pump-cached read — instant local lookup, no MT4 round-trip. Useful for
+    Cached read — instant local lookup, no MT4 round-trip. Useful for
     bulk refresh of a quote panel or watchlist. Sort key is the symbol
     name; cursors are opaque base64 strings.
 
@@ -183,10 +183,10 @@ async def asyncio_detailed(
 ) -> Response[MT4SymbolInfoListApiResponse]:
     """ List updated symbols (cached)
 
-     Snapshot of all symbols that have been updated since the last pump flush, keyed by symbol name
-    (values-only on the wire).
+     Snapshot of the symbols the pump dequeued since the previous call, keyed by symbol name (values-only
+    on the wire).
 
-    Pump-cached read — instant local lookup, no MT4 round-trip. Useful for
+    Cached read — instant local lookup, no MT4 round-trip. Useful for
     bulk refresh of a quote panel or watchlist. Sort key is the symbol
     name; cursors are opaque base64 strings.
 
@@ -233,10 +233,10 @@ async def asyncio(
 ) -> MT4SymbolInfoListApiResponse | None:
     """ List updated symbols (cached)
 
-     Snapshot of all symbols that have been updated since the last pump flush, keyed by symbol name
-    (values-only on the wire).
+     Snapshot of the symbols the pump dequeued since the previous call, keyed by symbol name (values-only
+    on the wire).
 
-    Pump-cached read — instant local lookup, no MT4 round-trip. Useful for
+    Cached read — instant local lookup, no MT4 round-trip. Useful for
     bulk refresh of a quote panel or watchlist. Sort key is the symbol
     name; cursors are opaque base64 strings.
 

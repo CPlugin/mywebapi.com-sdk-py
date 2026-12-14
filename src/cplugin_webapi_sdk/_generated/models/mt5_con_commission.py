@@ -32,33 +32,33 @@ T = TypeVar("T", bound="MT5ConCommission")
 class MT5ConCommission:
     """ 
         Attributes:
-            name (None | str | Unset): commission name
-            description (None | str | Unset): description
-            path (None | str | Unset): symbols path
-            mode (EnCommMode | None | Unset): EnCommMode
-            range_mode (EnCommRangeMode | None | Unset): EnCommRangeMode
+            action_mode (EnCommActionMode | None | Unset): EnCommActionMode
             charge_mode (EnCommChargeMode | None | Unset): EnCommChargeMode
+            description (None | str | Unset): description
+            entry_mode (EnCommEntryMode | None | Unset): EnCommEntryMode
+            mode (EnCommMode | None | Unset): EnCommMode
+            name (None | str | Unset): commission name
+            path (None | str | Unset): symbols path
+            profit_mode (EnCommProfitMode | None | Unset): EnCommProfitMode
+            range_mode (EnCommRangeMode | None | Unset): EnCommRangeMode
+            reason_flags (None | str | Unset): EnCommReasonFlags
             tiers (list[MT5ConCommTier] | None | Unset): commission tiers. Index in array from 0 means Position of the
                 range.
             turnover_currency (None | str | Unset): - turnover calculation currency
-            entry_mode (EnCommEntryMode | None | Unset): EnCommEntryMode
-            action_mode (EnCommActionMode | None | Unset): EnCommActionMode
-            profit_mode (EnCommProfitMode | None | Unset): EnCommProfitMode
-            reason_flags (None | str | Unset): EnCommReasonFlags
      """
 
-    name: None | str | Unset = UNSET
-    description: None | str | Unset = UNSET
-    path: None | str | Unset = UNSET
-    mode: EnCommMode | None | Unset = UNSET
-    range_mode: EnCommRangeMode | None | Unset = UNSET
+    action_mode: EnCommActionMode | None | Unset = UNSET
     charge_mode: EnCommChargeMode | None | Unset = UNSET
+    description: None | str | Unset = UNSET
+    entry_mode: EnCommEntryMode | None | Unset = UNSET
+    mode: EnCommMode | None | Unset = UNSET
+    name: None | str | Unset = UNSET
+    path: None | str | Unset = UNSET
+    profit_mode: EnCommProfitMode | None | Unset = UNSET
+    range_mode: EnCommRangeMode | None | Unset = UNSET
+    reason_flags: None | str | Unset = UNSET
     tiers: list[MT5ConCommTier] | None | Unset = UNSET
     turnover_currency: None | str | Unset = UNSET
-    entry_mode: EnCommEntryMode | None | Unset = UNSET
-    action_mode: EnCommActionMode | None | Unset = UNSET
-    profit_mode: EnCommProfitMode | None | Unset = UNSET
-    reason_flags: None | str | Unset = UNSET
 
 
 
@@ -66,11 +66,21 @@ class MT5ConCommission:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.mt5_con_comm_tier import MT5ConCommTier
-        name: None | str | Unset
-        if isinstance(self.name, Unset):
-            name = UNSET
+        action_mode: None | str | Unset
+        if isinstance(self.action_mode, Unset):
+            action_mode = UNSET
+        elif isinstance(self.action_mode, EnCommActionMode):
+            action_mode = self.action_mode.value
         else:
-            name = self.name
+            action_mode = self.action_mode
+
+        charge_mode: None | str | Unset
+        if isinstance(self.charge_mode, Unset):
+            charge_mode = UNSET
+        elif isinstance(self.charge_mode, EnCommChargeMode):
+            charge_mode = self.charge_mode.value
+        else:
+            charge_mode = self.charge_mode
 
         description: None | str | Unset
         if isinstance(self.description, Unset):
@@ -78,11 +88,13 @@ class MT5ConCommission:
         else:
             description = self.description
 
-        path: None | str | Unset
-        if isinstance(self.path, Unset):
-            path = UNSET
+        entry_mode: None | str | Unset
+        if isinstance(self.entry_mode, Unset):
+            entry_mode = UNSET
+        elif isinstance(self.entry_mode, EnCommEntryMode):
+            entry_mode = self.entry_mode.value
         else:
-            path = self.path
+            entry_mode = self.entry_mode
 
         mode: None | str | Unset
         if isinstance(self.mode, Unset):
@@ -92,6 +104,26 @@ class MT5ConCommission:
         else:
             mode = self.mode
 
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
+
+        path: None | str | Unset
+        if isinstance(self.path, Unset):
+            path = UNSET
+        else:
+            path = self.path
+
+        profit_mode: None | str | Unset
+        if isinstance(self.profit_mode, Unset):
+            profit_mode = UNSET
+        elif isinstance(self.profit_mode, EnCommProfitMode):
+            profit_mode = self.profit_mode.value
+        else:
+            profit_mode = self.profit_mode
+
         range_mode: None | str | Unset
         if isinstance(self.range_mode, Unset):
             range_mode = UNSET
@@ -100,13 +132,11 @@ class MT5ConCommission:
         else:
             range_mode = self.range_mode
 
-        charge_mode: None | str | Unset
-        if isinstance(self.charge_mode, Unset):
-            charge_mode = UNSET
-        elif isinstance(self.charge_mode, EnCommChargeMode):
-            charge_mode = self.charge_mode.value
+        reason_flags: None | str | Unset
+        if isinstance(self.reason_flags, Unset):
+            reason_flags = UNSET
         else:
-            charge_mode = self.charge_mode
+            reason_flags = self.reason_flags
 
         tiers: list[dict[str, Any]] | None | Unset
         if isinstance(self.tiers, Unset):
@@ -127,65 +157,35 @@ class MT5ConCommission:
         else:
             turnover_currency = self.turnover_currency
 
-        entry_mode: None | str | Unset
-        if isinstance(self.entry_mode, Unset):
-            entry_mode = UNSET
-        elif isinstance(self.entry_mode, EnCommEntryMode):
-            entry_mode = self.entry_mode.value
-        else:
-            entry_mode = self.entry_mode
-
-        action_mode: None | str | Unset
-        if isinstance(self.action_mode, Unset):
-            action_mode = UNSET
-        elif isinstance(self.action_mode, EnCommActionMode):
-            action_mode = self.action_mode.value
-        else:
-            action_mode = self.action_mode
-
-        profit_mode: None | str | Unset
-        if isinstance(self.profit_mode, Unset):
-            profit_mode = UNSET
-        elif isinstance(self.profit_mode, EnCommProfitMode):
-            profit_mode = self.profit_mode.value
-        else:
-            profit_mode = self.profit_mode
-
-        reason_flags: None | str | Unset
-        if isinstance(self.reason_flags, Unset):
-            reason_flags = UNSET
-        else:
-            reason_flags = self.reason_flags
-
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if name is not UNSET:
-            field_dict["name"] = name
-        if description is not UNSET:
-            field_dict["description"] = description
-        if path is not UNSET:
-            field_dict["path"] = path
-        if mode is not UNSET:
-            field_dict["mode"] = mode
-        if range_mode is not UNSET:
-            field_dict["rangeMode"] = range_mode
+        if action_mode is not UNSET:
+            field_dict["actionMode"] = action_mode
         if charge_mode is not UNSET:
             field_dict["chargeMode"] = charge_mode
+        if description is not UNSET:
+            field_dict["description"] = description
+        if entry_mode is not UNSET:
+            field_dict["entryMode"] = entry_mode
+        if mode is not UNSET:
+            field_dict["mode"] = mode
+        if name is not UNSET:
+            field_dict["name"] = name
+        if path is not UNSET:
+            field_dict["path"] = path
+        if profit_mode is not UNSET:
+            field_dict["profitMode"] = profit_mode
+        if range_mode is not UNSET:
+            field_dict["rangeMode"] = range_mode
+        if reason_flags is not UNSET:
+            field_dict["reasonFlags"] = reason_flags
         if tiers is not UNSET:
             field_dict["tiers"] = tiers
         if turnover_currency is not UNSET:
             field_dict["turnoverCurrency"] = turnover_currency
-        if entry_mode is not UNSET:
-            field_dict["entryMode"] = entry_mode
-        if action_mode is not UNSET:
-            field_dict["actionMode"] = action_mode
-        if profit_mode is not UNSET:
-            field_dict["profitMode"] = profit_mode
-        if reason_flags is not UNSET:
-            field_dict["reasonFlags"] = reason_flags
 
         return field_dict
 
@@ -195,14 +195,44 @@ class MT5ConCommission:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.mt5_con_comm_tier import MT5ConCommTier
         d = dict(src_dict)
-        def _parse_name(data: object) -> None | str | Unset:
+        def _parse_action_mode(data: object) -> EnCommActionMode | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(None | str | Unset, data)
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                action_mode_type_1 = EnCommActionMode(data)
 
-        name = _parse_name(d.pop("name", UNSET))
+
+
+                return action_mode_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EnCommActionMode | None | Unset, data)
+
+        action_mode = _parse_action_mode(d.pop("actionMode", UNSET))
+
+
+        def _parse_charge_mode(data: object) -> EnCommChargeMode | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                charge_mode_type_1 = EnCommChargeMode(data)
+
+
+
+                return charge_mode_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EnCommChargeMode | None | Unset, data)
+
+        charge_mode = _parse_charge_mode(d.pop("chargeMode", UNSET))
 
 
         def _parse_description(data: object) -> None | str | Unset:
@@ -215,14 +245,24 @@ class MT5ConCommission:
         description = _parse_description(d.pop("description", UNSET))
 
 
-        def _parse_path(data: object) -> None | str | Unset:
+        def _parse_entry_mode(data: object) -> EnCommEntryMode | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(None | str | Unset, data)
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                entry_mode_type_1 = EnCommEntryMode(data)
 
-        path = _parse_path(d.pop("path", UNSET))
+
+
+                return entry_mode_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EnCommEntryMode | None | Unset, data)
+
+        entry_mode = _parse_entry_mode(d.pop("entryMode", UNSET))
 
 
         def _parse_mode(data: object) -> EnCommMode | None | Unset:
@@ -245,6 +285,46 @@ class MT5ConCommission:
         mode = _parse_mode(d.pop("mode", UNSET))
 
 
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
+
+
+        def _parse_path(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        path = _parse_path(d.pop("path", UNSET))
+
+
+        def _parse_profit_mode(data: object) -> EnCommProfitMode | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                profit_mode_type_1 = EnCommProfitMode(data)
+
+
+
+                return profit_mode_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EnCommProfitMode | None | Unset, data)
+
+        profit_mode = _parse_profit_mode(d.pop("profitMode", UNSET))
+
+
         def _parse_range_mode(data: object) -> EnCommRangeMode | None | Unset:
             if data is None:
                 return data
@@ -265,24 +345,14 @@ class MT5ConCommission:
         range_mode = _parse_range_mode(d.pop("rangeMode", UNSET))
 
 
-        def _parse_charge_mode(data: object) -> EnCommChargeMode | None | Unset:
+        def _parse_reason_flags(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                charge_mode_type_1 = EnCommChargeMode(data)
+            return cast(None | str | Unset, data)
 
-
-
-                return charge_mode_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(EnCommChargeMode | None | Unset, data)
-
-        charge_mode = _parse_charge_mode(d.pop("chargeMode", UNSET))
+        reason_flags = _parse_reason_flags(d.pop("reasonFlags", UNSET))
 
 
         def _parse_tiers(data: object) -> list[MT5ConCommTier] | None | Unset:
@@ -320,89 +390,19 @@ class MT5ConCommission:
         turnover_currency = _parse_turnover_currency(d.pop("turnoverCurrency", UNSET))
 
 
-        def _parse_entry_mode(data: object) -> EnCommEntryMode | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                entry_mode_type_1 = EnCommEntryMode(data)
-
-
-
-                return entry_mode_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(EnCommEntryMode | None | Unset, data)
-
-        entry_mode = _parse_entry_mode(d.pop("entryMode", UNSET))
-
-
-        def _parse_action_mode(data: object) -> EnCommActionMode | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                action_mode_type_1 = EnCommActionMode(data)
-
-
-
-                return action_mode_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(EnCommActionMode | None | Unset, data)
-
-        action_mode = _parse_action_mode(d.pop("actionMode", UNSET))
-
-
-        def _parse_profit_mode(data: object) -> EnCommProfitMode | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                profit_mode_type_1 = EnCommProfitMode(data)
-
-
-
-                return profit_mode_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(EnCommProfitMode | None | Unset, data)
-
-        profit_mode = _parse_profit_mode(d.pop("profitMode", UNSET))
-
-
-        def _parse_reason_flags(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        reason_flags = _parse_reason_flags(d.pop("reasonFlags", UNSET))
-
-
         mt5_con_commission = cls(
-            name=name,
-            description=description,
-            path=path,
-            mode=mode,
-            range_mode=range_mode,
+            action_mode=action_mode,
             charge_mode=charge_mode,
+            description=description,
+            entry_mode=entry_mode,
+            mode=mode,
+            name=name,
+            path=path,
+            profit_mode=profit_mode,
+            range_mode=range_mode,
+            reason_flags=reason_flags,
             tiers=tiers,
             turnover_currency=turnover_currency,
-            entry_mode=entry_mode,
-            action_mode=action_mode,
-            profit_mode=profit_mode,
-            reason_flags=reason_flags,
         )
 
         return mt5_con_commission

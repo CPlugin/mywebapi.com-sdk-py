@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5UserDeleteBatchRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -102,11 +102,10 @@ def sync_detailed(
                 is not reversible: the records are gone.
 
     <br>
-                The per-account outcome is available only when every account was removed; a partly
-                completed batch is answered with the platform error naming the partial failure, because
-    the
-                platform does not hand the individual results back to the caller in that case. Accounts
-                that do not exist make the call fail as a whole.
+                Every account is reported on its own, at the same index as in the request, also when
+    only
+                some of them were removed. Accounts that do not exist are reported with their own code;
+                they do not stop the removal of the others.
 
     <br>
                 The operation is not idempotent — a repeated delete reports the record as absent instead
@@ -166,11 +165,10 @@ def sync(
                 is not reversible: the records are gone.
 
     <br>
-                The per-account outcome is available only when every account was removed; a partly
-                completed batch is answered with the platform error naming the partial failure, because
-    the
-                platform does not hand the individual results back to the caller in that case. Accounts
-                that do not exist make the call fail as a whole.
+                Every account is reported on its own, at the same index as in the request, also when
+    only
+                some of them were removed. Accounts that do not exist are reported with their own code;
+                they do not stop the removal of the others.
 
     <br>
                 The operation is not idempotent — a repeated delete reports the record as absent instead
@@ -225,11 +223,10 @@ async def asyncio_detailed(
                 is not reversible: the records are gone.
 
     <br>
-                The per-account outcome is available only when every account was removed; a partly
-                completed batch is answered with the platform error naming the partial failure, because
-    the
-                platform does not hand the individual results back to the caller in that case. Accounts
-                that do not exist make the call fail as a whole.
+                Every account is reported on its own, at the same index as in the request, also when
+    only
+                some of them were removed. Accounts that do not exist are reported with their own code;
+                they do not stop the removal of the others.
 
     <br>
                 The operation is not idempotent — a repeated delete reports the record as absent instead
@@ -289,11 +286,10 @@ async def asyncio(
                 is not reversible: the records are gone.
 
     <br>
-                The per-account outcome is available only when every account was removed; a partly
-                completed batch is answered with the platform error naming the partial failure, because
-    the
-                platform does not hand the individual results back to the caller in that case. Accounts
-                that do not exist make the call fail as a whole.
+                Every account is reported on its own, at the same index as in the request, also when
+    only
+                some of them were removed. Accounts that do not exist are reported with their own code;
+                they do not stop the removal of the others.
 
     <br>
                 The operation is not idempotent — a repeated delete reports the record as absent instead

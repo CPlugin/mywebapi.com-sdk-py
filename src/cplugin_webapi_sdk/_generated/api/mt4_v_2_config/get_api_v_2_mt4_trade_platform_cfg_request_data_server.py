@@ -89,9 +89,9 @@ def sync_detailed(
     """ List data servers
 
      All MT4 access-server (data-server) entries advertised to clients for connection, paginated by
-    Server name.
+    server name and IP (a name is not unique in the advertised table).
 
-    Manager-live read (round-trip). Returns the broker-side advertised
+    Returns the broker-side advertised
     list of connection endpoints — each entry: Server (host:port),
     Ip, Description, IsProxy flag, Priority (0-7 base, 255 = idle),
     Loading (UINT_MAX = no reporting), IpInternal, IsWitness flag.
@@ -141,9 +141,9 @@ def sync(
     """ List data servers
 
      All MT4 access-server (data-server) entries advertised to clients for connection, paginated by
-    Server name.
+    server name and IP (a name is not unique in the advertised table).
 
-    Manager-live read (round-trip). Returns the broker-side advertised
+    Returns the broker-side advertised
     list of connection endpoints — each entry: Server (host:port),
     Ip, Description, IsProxy flag, Priority (0-7 base, 255 = idle),
     Loading (UINT_MAX = no reporting), IpInternal, IsWitness flag.
@@ -188,9 +188,9 @@ async def asyncio_detailed(
     """ List data servers
 
      All MT4 access-server (data-server) entries advertised to clients for connection, paginated by
-    Server name.
+    server name and IP (a name is not unique in the advertised table).
 
-    Manager-live read (round-trip). Returns the broker-side advertised
+    Returns the broker-side advertised
     list of connection endpoints — each entry: Server (host:port),
     Ip, Description, IsProxy flag, Priority (0-7 base, 255 = idle),
     Loading (UINT_MAX = no reporting), IpInternal, IsWitness flag.
@@ -240,9 +240,9 @@ async def asyncio(
     """ List data servers
 
      All MT4 access-server (data-server) entries advertised to clients for connection, paginated by
-    Server name.
+    server name and IP (a name is not unique in the advertised table).
 
-    Manager-live read (round-trip). Returns the broker-side advertised
+    Returns the broker-side advertised
     list of connection endpoints — each entry: Server (host:port),
     Ip, Description, IsProxy flag, Priority (0-7 base, 255 = idle),
     Loading (UINT_MAX = no reporting), IpInternal, IsWitness flag.

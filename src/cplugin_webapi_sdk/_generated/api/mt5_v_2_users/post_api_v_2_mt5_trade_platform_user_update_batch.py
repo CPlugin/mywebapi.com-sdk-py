@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5UserUpdateBatchRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -104,10 +104,9 @@ def sync_detailed(
 
     <br>
                 An account that cannot be read or changed fails the whole call before anything is
-    written;
-                a partly completed batch is answered with the platform error naming the partial failure,
-                because the platform does not hand the individual results back to the caller in that
-    case.
+    written.
+                Once the batch is handed to the server, every account is reported on its own at the same
+                index as in the request, also when only some of them were changed.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -164,10 +163,9 @@ def sync(
 
     <br>
                 An account that cannot be read or changed fails the whole call before anything is
-    written;
-                a partly completed batch is answered with the platform error naming the partial failure,
-                because the platform does not hand the individual results back to the caller in that
-    case.
+    written.
+                Once the batch is handed to the server, every account is reported on its own at the same
+                index as in the request, also when only some of them were changed.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -219,10 +217,9 @@ async def asyncio_detailed(
 
     <br>
                 An account that cannot be read or changed fails the whole call before anything is
-    written;
-                a partly completed batch is answered with the platform error naming the partial failure,
-                because the platform does not hand the individual results back to the caller in that
-    case.
+    written.
+                Once the batch is handed to the server, every account is reported on its own at the same
+                index as in the request, also when only some of them were changed.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -279,10 +276,9 @@ async def asyncio(
 
     <br>
                 An account that cannot be read or changed fails the whole call before anything is
-    written;
-                a partly completed batch is answered with the platform error naming the partial failure,
-                because the platform does not hand the individual results back to the caller in that
-    case.
+    written.
+                Once the batch is handed to the server, every account is reported on its own at the same
+                index as in the request, also when only some of them were changed.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the

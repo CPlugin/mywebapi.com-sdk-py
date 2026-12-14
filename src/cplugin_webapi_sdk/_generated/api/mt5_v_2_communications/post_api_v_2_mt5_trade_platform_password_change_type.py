@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, str):
         if not isinstance(body, Unset):
             _kwargs["json"] = body
@@ -54,7 +54,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -97,17 +97,35 @@ def sync_detailed(
 
      Replaces the stored password of the account the API uses to connect to the trade server. The
     change is made by the account itself and applies to the password type given in the route:
-    `Main`, `Investor`, `API` or `Trader`. Any other value is refused.
+    `Main`, `Investor` or `API`. Any other value is refused.
 
     <br>
-    The connection settings kept by this API are not updated by this call: the next connection
-    attempt still presents the old password and the platform refuses it until the settings are
-    brought in line. Change the password here only together with the stored settings.
+    The stored connection settings are updated by the same call only when the changed type is
+    `Main`, the password the connection is known to present: the new password is written
+    to the trade platform's connection record before the call answers, so the next reconnect
+    presents it. If that write fails, the call tries to change the password on the trade server
+    back and answers an error. When the change back is refused, or the previous stored value is
+    unknown so there is nothing to change back to, the answer says so: the trade server then
+    holds the new password while the stored settings hold the old one, and the stored settings
+    must be corrected before the next reconnect.
+    <br>
+    For `API`, and for `Investor`, only the password stored on the trade server is
+    changed: the stored connection settings are left alone. Whether the manager connection can
+    authenticate with an API-type password is not confirmed, so no claim is made about it and
+    the connection settings are not pointed at it.
 
 
-    The new password must contain at least two of the three character kinds — lower case, upper
-    case, digits — and meet the minimum length of the group of the account; a password the
-    policy refuses is answered with the platform error that explains it.
+    The call changes a credential of the platform and writes an audit line.
+
+    The new password must have at least 8 characters and all four character kinds — a lower case
+    letter, an upper case letter, a digit and a special character such as `#`, `@`
+    or `!` — for each of the three types, and meet the minimum length of the group of the
+    account. A value without them is answered as `Validation` with the missing part named.
+    Measured on build 5661 of the platform: the Manager API refuses such a value itself
+    (`MT_RET_ERR_PARAMS`) before the trade server is asked, although its documentation of
+    this call speaks of two of three kinds. A value equal to the current password, or to a recent
+    one, is also refused with `MT5Error``MT_RET_ERR_PARAMS`: the API cannot tell this
+    case from the others.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -115,7 +133,10 @@ def sync_detailed(
 
     Args:
         trade_platform (UUID):
-        type_ (UsersPasswords):
+        type_ (UsersPasswords): Password slot of an account. The trade server has these three
+            slots only: the master
+            (`Main`), the investor and the API password. `Trader` is not a slot of the
+            platform and is not accepted by the API.
         x_request_timeout (float | Unset):
         body (str | Unset):
         body (str | Unset):
@@ -157,17 +178,35 @@ def sync(
 
      Replaces the stored password of the account the API uses to connect to the trade server. The
     change is made by the account itself and applies to the password type given in the route:
-    `Main`, `Investor`, `API` or `Trader`. Any other value is refused.
+    `Main`, `Investor` or `API`. Any other value is refused.
 
     <br>
-    The connection settings kept by this API are not updated by this call: the next connection
-    attempt still presents the old password and the platform refuses it until the settings are
-    brought in line. Change the password here only together with the stored settings.
+    The stored connection settings are updated by the same call only when the changed type is
+    `Main`, the password the connection is known to present: the new password is written
+    to the trade platform's connection record before the call answers, so the next reconnect
+    presents it. If that write fails, the call tries to change the password on the trade server
+    back and answers an error. When the change back is refused, or the previous stored value is
+    unknown so there is nothing to change back to, the answer says so: the trade server then
+    holds the new password while the stored settings hold the old one, and the stored settings
+    must be corrected before the next reconnect.
+    <br>
+    For `API`, and for `Investor`, only the password stored on the trade server is
+    changed: the stored connection settings are left alone. Whether the manager connection can
+    authenticate with an API-type password is not confirmed, so no claim is made about it and
+    the connection settings are not pointed at it.
 
 
-    The new password must contain at least two of the three character kinds — lower case, upper
-    case, digits — and meet the minimum length of the group of the account; a password the
-    policy refuses is answered with the platform error that explains it.
+    The call changes a credential of the platform and writes an audit line.
+
+    The new password must have at least 8 characters and all four character kinds — a lower case
+    letter, an upper case letter, a digit and a special character such as `#`, `@`
+    or `!` — for each of the three types, and meet the minimum length of the group of the
+    account. A value without them is answered as `Validation` with the missing part named.
+    Measured on build 5661 of the platform: the Manager API refuses such a value itself
+    (`MT_RET_ERR_PARAMS`) before the trade server is asked, although its documentation of
+    this call speaks of two of three kinds. A value equal to the current password, or to a recent
+    one, is also refused with `MT5Error``MT_RET_ERR_PARAMS`: the API cannot tell this
+    case from the others.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -175,7 +214,10 @@ def sync(
 
     Args:
         trade_platform (UUID):
-        type_ (UsersPasswords):
+        type_ (UsersPasswords): Password slot of an account. The trade server has these three
+            slots only: the master
+            (`Main`), the investor and the API password. `Trader` is not a slot of the
+            platform and is not accepted by the API.
         x_request_timeout (float | Unset):
         body (str | Unset):
         body (str | Unset):
@@ -212,17 +254,35 @@ async def asyncio_detailed(
 
      Replaces the stored password of the account the API uses to connect to the trade server. The
     change is made by the account itself and applies to the password type given in the route:
-    `Main`, `Investor`, `API` or `Trader`. Any other value is refused.
+    `Main`, `Investor` or `API`. Any other value is refused.
 
     <br>
-    The connection settings kept by this API are not updated by this call: the next connection
-    attempt still presents the old password and the platform refuses it until the settings are
-    brought in line. Change the password here only together with the stored settings.
+    The stored connection settings are updated by the same call only when the changed type is
+    `Main`, the password the connection is known to present: the new password is written
+    to the trade platform's connection record before the call answers, so the next reconnect
+    presents it. If that write fails, the call tries to change the password on the trade server
+    back and answers an error. When the change back is refused, or the previous stored value is
+    unknown so there is nothing to change back to, the answer says so: the trade server then
+    holds the new password while the stored settings hold the old one, and the stored settings
+    must be corrected before the next reconnect.
+    <br>
+    For `API`, and for `Investor`, only the password stored on the trade server is
+    changed: the stored connection settings are left alone. Whether the manager connection can
+    authenticate with an API-type password is not confirmed, so no claim is made about it and
+    the connection settings are not pointed at it.
 
 
-    The new password must contain at least two of the three character kinds — lower case, upper
-    case, digits — and meet the minimum length of the group of the account; a password the
-    policy refuses is answered with the platform error that explains it.
+    The call changes a credential of the platform and writes an audit line.
+
+    The new password must have at least 8 characters and all four character kinds — a lower case
+    letter, an upper case letter, a digit and a special character such as `#`, `@`
+    or `!` — for each of the three types, and meet the minimum length of the group of the
+    account. A value without them is answered as `Validation` with the missing part named.
+    Measured on build 5661 of the platform: the Manager API refuses such a value itself
+    (`MT_RET_ERR_PARAMS`) before the trade server is asked, although its documentation of
+    this call speaks of two of three kinds. A value equal to the current password, or to a recent
+    one, is also refused with `MT5Error``MT_RET_ERR_PARAMS`: the API cannot tell this
+    case from the others.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -230,7 +290,10 @@ async def asyncio_detailed(
 
     Args:
         trade_platform (UUID):
-        type_ (UsersPasswords):
+        type_ (UsersPasswords): Password slot of an account. The trade server has these three
+            slots only: the master
+            (`Main`), the investor and the API password. `Trader` is not a slot of the
+            platform and is not accepted by the API.
         x_request_timeout (float | Unset):
         body (str | Unset):
         body (str | Unset):
@@ -272,17 +335,35 @@ async def asyncio(
 
      Replaces the stored password of the account the API uses to connect to the trade server. The
     change is made by the account itself and applies to the password type given in the route:
-    `Main`, `Investor`, `API` or `Trader`. Any other value is refused.
+    `Main`, `Investor` or `API`. Any other value is refused.
 
     <br>
-    The connection settings kept by this API are not updated by this call: the next connection
-    attempt still presents the old password and the platform refuses it until the settings are
-    brought in line. Change the password here only together with the stored settings.
+    The stored connection settings are updated by the same call only when the changed type is
+    `Main`, the password the connection is known to present: the new password is written
+    to the trade platform's connection record before the call answers, so the next reconnect
+    presents it. If that write fails, the call tries to change the password on the trade server
+    back and answers an error. When the change back is refused, or the previous stored value is
+    unknown so there is nothing to change back to, the answer says so: the trade server then
+    holds the new password while the stored settings hold the old one, and the stored settings
+    must be corrected before the next reconnect.
+    <br>
+    For `API`, and for `Investor`, only the password stored on the trade server is
+    changed: the stored connection settings are left alone. Whether the manager connection can
+    authenticate with an API-type password is not confirmed, so no claim is made about it and
+    the connection settings are not pointed at it.
 
 
-    The new password must contain at least two of the three character kinds — lower case, upper
-    case, digits — and meet the minimum length of the group of the account; a password the
-    policy refuses is answered with the platform error that explains it.
+    The call changes a credential of the platform and writes an audit line.
+
+    The new password must have at least 8 characters and all four character kinds — a lower case
+    letter, an upper case letter, a digit and a special character such as `#`, `@`
+    or `!` — for each of the three types, and meet the minimum length of the group of the
+    account. A value without them is answered as `Validation` with the missing part named.
+    Measured on build 5661 of the platform: the Manager API refuses such a value itself
+    (`MT_RET_ERR_PARAMS`) before the trade server is asked, although its documentation of
+    this call speaks of two of three kinds. A value equal to the current password, or to a recent
+    one, is also refused with `MT5Error``MT_RET_ERR_PARAMS`: the API cannot tell this
+    case from the others.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -290,7 +371,10 @@ async def asyncio(
 
     Args:
         trade_platform (UUID):
-        type_ (UsersPasswords):
+        type_ (UsersPasswords): Password slot of an account. The trade server has these three
+            slots only: the master
+            (`Main`), the investor and the API password. `Trader` is not a slot of the
+            platform and is not accepted by the API.
         x_request_timeout (float | Unset):
         body (str | Unset):
         body (str | Unset):

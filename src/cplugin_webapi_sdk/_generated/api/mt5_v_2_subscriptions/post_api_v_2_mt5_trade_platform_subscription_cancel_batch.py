@@ -49,7 +49,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, list[MT5SubscriptionTarget]):
         
         if not isinstance(body, Unset):
@@ -71,7 +71,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -117,9 +117,9 @@ def sync_detailed(
 
     <br>
                 The response carries one result code per pair, in request order, together with the
-                cancelled subscription records and their action records. `Ok` in the top-level
-                envelope means every pair was cancelled, `ErrPartial` means only some were.
-                The operation is not idempotent.
+                cancelled subscription records and their action records. A batch the server processed
+                carries no `error` in the top-level envelope even when only part of it was
+                applied, so read the code of every pair. The operation is not idempotent.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -171,9 +171,9 @@ def sync(
 
     <br>
                 The response carries one result code per pair, in request order, together with the
-                cancelled subscription records and their action records. `Ok` in the top-level
-                envelope means every pair was cancelled, `ErrPartial` means only some were.
-                The operation is not idempotent.
+                cancelled subscription records and their action records. A batch the server processed
+                carries no `error` in the top-level envelope even when only part of it was
+                applied, so read the code of every pair. The operation is not idempotent.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -220,9 +220,9 @@ async def asyncio_detailed(
 
     <br>
                 The response carries one result code per pair, in request order, together with the
-                cancelled subscription records and their action records. `Ok` in the top-level
-                envelope means every pair was cancelled, `ErrPartial` means only some were.
-                The operation is not idempotent.
+                cancelled subscription records and their action records. A batch the server processed
+                carries no `error` in the top-level envelope even when only part of it was
+                applied, so read the code of every pair. The operation is not idempotent.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -274,9 +274,9 @@ async def asyncio(
 
     <br>
                 The response carries one result code per pair, in request order, together with the
-                cancelled subscription records and their action records. `Ok` in the top-level
-                envelope means every pair was cancelled, `ErrPartial` means only some were.
-                The operation is not idempotent.
+                cancelled subscription records and their action records. A batch the server processed
+                carries no `error` in the top-level envelope even when only part of it was
+                applied, so read the code of every pair. The operation is not idempotent.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the

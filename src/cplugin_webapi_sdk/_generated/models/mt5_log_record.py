@@ -26,33 +26,43 @@ class MT5LogRecord:
     """ Entry of the journal of a trade server.
 
         Attributes:
-            flags (int | Unset): Entry flags as a bit mask.
             code (int | Unset): Platform code of the event.
-            type_ (int | Unset): Platform type of the event.
+            flags (int | Unset): Entry flags as a bit mask.
+            message (None | str | Unset): Text of the entry.
+            source (None | str | Unset): Source of the entry: the component of the trade server that recorded it.
             time (datetime.datetime | None | Unset): Time of the entry, in UTC.
             time_msc (datetime.datetime | None | Unset): Time of the entry with millisecond precision, in UTC.
-            source (None | str | Unset): Source of the entry: the component of the trade server that recorded it.
-            message (None | str | Unset): Text of the entry.
+            type_ (int | Unset): Platform type of the event.
      """
 
-    flags: int | Unset = UNSET
     code: int | Unset = UNSET
-    type_: int | Unset = UNSET
+    flags: int | Unset = UNSET
+    message: None | str | Unset = UNSET
+    source: None | str | Unset = UNSET
     time: datetime.datetime | None | Unset = UNSET
     time_msc: datetime.datetime | None | Unset = UNSET
-    source: None | str | Unset = UNSET
-    message: None | str | Unset = UNSET
+    type_: int | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        flags = self.flags
-
         code = self.code
 
-        type_ = self.type_
+        flags = self.flags
+
+        message: None | str | Unset
+        if isinstance(self.message, Unset):
+            message = UNSET
+        else:
+            message = self.message
+
+        source: None | str | Unset
+        if isinstance(self.source, Unset):
+            source = UNSET
+        else:
+            source = self.source
 
         time: None | str | Unset
         if isinstance(self.time, Unset):
@@ -70,37 +80,27 @@ class MT5LogRecord:
         else:
             time_msc = self.time_msc
 
-        source: None | str | Unset
-        if isinstance(self.source, Unset):
-            source = UNSET
-        else:
-            source = self.source
-
-        message: None | str | Unset
-        if isinstance(self.message, Unset):
-            message = UNSET
-        else:
-            message = self.message
+        type_ = self.type_
 
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if flags is not UNSET:
-            field_dict["flags"] = flags
         if code is not UNSET:
             field_dict["code"] = code
-        if type_ is not UNSET:
-            field_dict["type"] = type_
+        if flags is not UNSET:
+            field_dict["flags"] = flags
+        if message is not UNSET:
+            field_dict["message"] = message
+        if source is not UNSET:
+            field_dict["source"] = source
         if time is not UNSET:
             field_dict["time"] = time
         if time_msc is not UNSET:
             field_dict["timeMsc"] = time_msc
-        if source is not UNSET:
-            field_dict["source"] = source
-        if message is not UNSET:
-            field_dict["message"] = message
+        if type_ is not UNSET:
+            field_dict["type"] = type_
 
         return field_dict
 
@@ -109,11 +109,29 @@ class MT5LogRecord:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        flags = d.pop("flags", UNSET)
-
         code = d.pop("code", UNSET)
 
-        type_ = d.pop("type", UNSET)
+        flags = d.pop("flags", UNSET)
+
+        def _parse_message(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        message = _parse_message(d.pop("message", UNSET))
+
+
+        def _parse_source(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        source = _parse_source(d.pop("source", UNSET))
+
 
         def _parse_time(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -155,34 +173,16 @@ class MT5LogRecord:
         time_msc = _parse_time_msc(d.pop("timeMsc", UNSET))
 
 
-        def _parse_source(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        source = _parse_source(d.pop("source", UNSET))
-
-
-        def _parse_message(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        message = _parse_message(d.pop("message", UNSET))
-
+        type_ = d.pop("type", UNSET)
 
         mt5_log_record = cls(
-            flags=flags,
             code=code,
-            type_=type_,
+            flags=flags,
+            message=message,
+            source=source,
             time=time,
             time_msc=time_msc,
-            source=source,
-            message=message,
+            type_=type_,
         )
 
         return mt5_log_record

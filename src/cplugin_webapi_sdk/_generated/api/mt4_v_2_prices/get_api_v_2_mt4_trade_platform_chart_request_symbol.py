@@ -117,7 +117,7 @@ def sync_detailed(
 
      OHLC chart bars for a symbol over a date range.
 
-    Manager (live) call. Resolves the symbol's `ConSymbol` first
+    Asks the trade server directly. Resolves the symbol's `ConSymbol` first
     (needed by the platform to set scale/digits), then asks for bars of
     the given `period` in the date window. `mode` defaults to
     `RangeInExcludeOutOfRage` — bars whose time falls strictly
@@ -177,7 +177,7 @@ def sync(
 
      OHLC chart bars for a symbol over a date range.
 
-    Manager (live) call. Resolves the symbol's `ConSymbol` first
+    Asks the trade server directly. Resolves the symbol's `ConSymbol` first
     (needed by the platform to set scale/digits), then asks for bars of
     the given `period` in the date window. `mode` defaults to
     `RangeInExcludeOutOfRage` — bars whose time falls strictly
@@ -232,7 +232,7 @@ async def asyncio_detailed(
 
      OHLC chart bars for a symbol over a date range.
 
-    Manager (live) call. Resolves the symbol's `ConSymbol` first
+    Asks the trade server directly. Resolves the symbol's `ConSymbol` first
     (needed by the platform to set scale/digits), then asks for bars of
     the given `period` in the date window. `mode` defaults to
     `RangeInExcludeOutOfRage` — bars whose time falls strictly
@@ -292,7 +292,7 @@ async def asyncio(
 
      OHLC chart bars for a symbol over a date range.
 
-    Manager (live) call. Resolves the symbol's `ConSymbol` first
+    Asks the trade server directly. Resolves the symbol's `ConSymbol` first
     (needed by the platform to set scale/digits), then asks for bars of
     the given `period` in the date window. `mode` defaults to
     `RangeInExcludeOutOfRage` — bars whose time falls strictly

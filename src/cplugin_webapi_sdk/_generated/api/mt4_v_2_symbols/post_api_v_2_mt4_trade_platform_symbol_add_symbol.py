@@ -79,7 +79,7 @@ def sync_detailed(
 
      Add a symbol to the platform's active set.
 
-    Promotes a configured symbol into the platform's currently-pumping
+    Promotes a configured symbol into the platform's live
     set so it starts receiving ticks and accepting orders. Reversible via
     `SymbolHide`. The call changes server state, so it is a POST and
     is safe to retry only with an `Idempotency-Key`.
@@ -127,7 +127,7 @@ def sync(
 
      Add a symbol to the platform's active set.
 
-    Promotes a configured symbol into the platform's currently-pumping
+    Promotes a configured symbol into the platform's live
     set so it starts receiving ticks and accepting orders. Reversible via
     `SymbolHide`. The call changes server state, so it is a POST and
     is safe to retry only with an `Idempotency-Key`.
@@ -170,7 +170,7 @@ async def asyncio_detailed(
 
      Add a symbol to the platform's active set.
 
-    Promotes a configured symbol into the platform's currently-pumping
+    Promotes a configured symbol into the platform's live
     set so it starts receiving ticks and accepting orders. Reversible via
     `SymbolHide`. The call changes server state, so it is a POST and
     is safe to retry only with an `Idempotency-Key`.
@@ -218,7 +218,7 @@ async def asyncio(
 
      Add a symbol to the platform's active set.
 
-    Promotes a configured symbol into the platform's currently-pumping
+    Promotes a configured symbol into the platform's live
     set so it starts receiving ticks and accepting orders. Reversible via
     `SymbolHide`. The call changes server state, so it is a POST and
     is safe to retry only with an `Idempotency-Key`.

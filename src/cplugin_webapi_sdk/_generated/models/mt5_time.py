@@ -22,26 +22,28 @@ T = TypeVar("T", bound="MT5Time")
 
 @_attrs_define
 class MT5Time:
-    """ Server time configuration (MT5 CIMTConTime), v2 read DTO.
+    """ Server time configuration (the platform's server-time settings), v2 read record.
 
         Attributes:
-            time_zone (int | Unset): Server time zone, minutes from GMT (0 = GMT, 60 = GMT+1).
-            time_server (None | str | Unset): Time synchronization server address (TIME/NTP).
             daylight (bool | Unset): Daylight saving time mode enabled.
             daylight_state (int | Unset): Daylight saving state (0 = no DST in zone, non-zero otherwise).
+            time_server (None | str | Unset): Time synchronization server address (TIME/NTP).
+            time_zone (int | Unset): Server time zone, minutes from GMT (0 = GMT, 60 = GMT+1).
      """
 
-    time_zone: int | Unset = UNSET
-    time_server: None | str | Unset = UNSET
     daylight: bool | Unset = UNSET
     daylight_state: int | Unset = UNSET
+    time_server: None | str | Unset = UNSET
+    time_zone: int | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        time_zone = self.time_zone
+        daylight = self.daylight
+
+        daylight_state = self.daylight_state
 
         time_server: None | str | Unset
         if isinstance(self.time_server, Unset):
@@ -49,23 +51,21 @@ class MT5Time:
         else:
             time_server = self.time_server
 
-        daylight = self.daylight
-
-        daylight_state = self.daylight_state
+        time_zone = self.time_zone
 
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if time_zone is not UNSET:
-            field_dict["timeZone"] = time_zone
-        if time_server is not UNSET:
-            field_dict["timeServer"] = time_server
         if daylight is not UNSET:
             field_dict["daylight"] = daylight
         if daylight_state is not UNSET:
             field_dict["daylightState"] = daylight_state
+        if time_server is not UNSET:
+            field_dict["timeServer"] = time_server
+        if time_zone is not UNSET:
+            field_dict["timeZone"] = time_zone
 
         return field_dict
 
@@ -74,7 +74,9 @@ class MT5Time:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        time_zone = d.pop("timeZone", UNSET)
+        daylight = d.pop("daylight", UNSET)
+
+        daylight_state = d.pop("daylightState", UNSET)
 
         def _parse_time_server(data: object) -> None | str | Unset:
             if data is None:
@@ -86,15 +88,13 @@ class MT5Time:
         time_server = _parse_time_server(d.pop("timeServer", UNSET))
 
 
-        daylight = d.pop("daylight", UNSET)
-
-        daylight_state = d.pop("daylightState", UNSET)
+        time_zone = d.pop("timeZone", UNSET)
 
         mt5_time = cls(
-            time_zone=time_zone,
-            time_server=time_server,
             daylight=daylight,
             daylight_state=daylight_state,
+            time_server=time_server,
+            time_zone=time_zone,
         )
 
         return mt5_time

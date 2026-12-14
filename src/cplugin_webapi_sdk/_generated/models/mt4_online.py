@@ -22,7 +22,7 @@ T = TypeVar("T", bound="MT4Online")
 
 @_attrs_define
 class MT4Online:
-    """ v2 DTO describing an online user session entry. Curated subset of the
+    """ v2 record describing an online user session entry. Curated subset of the
     the platform's OnlineRecord — exposes the login id and group name, which is
     what callers actually need to know who is connected. IP, Counter and
     internal Reserved fields are intentionally omitted: IP is potentially
@@ -30,35 +30,35 @@ class MT4Online:
     platform bookkeeping.
 
         Attributes:
-            login (int | Unset): Trading account number (login)
             group (None | str | Unset): Group name the account belongs to
+            login (int | Unset): Trading account number (login)
      """
 
-    login: int | Unset = UNSET
     group: None | str | Unset = UNSET
+    login: int | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        login = self.login
-
         group: None | str | Unset
         if isinstance(self.group, Unset):
             group = UNSET
         else:
             group = self.group
 
+        login = self.login
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if login is not UNSET:
-            field_dict["login"] = login
         if group is not UNSET:
             field_dict["group"] = group
+        if login is not UNSET:
+            field_dict["login"] = login
 
         return field_dict
 
@@ -67,8 +67,6 @@ class MT4Online:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        login = d.pop("login", UNSET)
-
         def _parse_group(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -79,9 +77,11 @@ class MT4Online:
         group = _parse_group(d.pop("group", UNSET))
 
 
+        login = d.pop("login", UNSET)
+
         mt4_online = cls(
-            login=login,
             group=group,
+            login=login,
         )
 
         return mt4_online

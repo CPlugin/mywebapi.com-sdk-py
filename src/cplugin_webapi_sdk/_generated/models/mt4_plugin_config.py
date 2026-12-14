@@ -22,7 +22,7 @@ T = TypeVar("T", bound="MT4PluginConfig")
 
 @_attrs_define
 class MT4PluginConfig:
-    """ v2 DTO for a single plugin parameter pair (sidecar-only).
+    """ v2 record for a single plugin parameter pair (sidecar-only).
     Mirrors the platform's `PluginCfg`.
 
         Attributes:

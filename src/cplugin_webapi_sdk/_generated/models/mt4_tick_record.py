@@ -23,37 +23,33 @@ T = TypeVar("T", bound="MT4TickRecord")
 
 @_attrs_define
 class MT4TickRecord:
-    """ v2 DTO for one historical tick from `TicksRequest`. Same fields as the
+    """ v2 record for one historical tick from `TicksRequest`. Same fields as the
     the platform's `TickRecord`; `Ctm` is renamed to `Time` at the API
     boundary (consistent with MT4TickInfo). The tick flags are
     returned as their names.
 
         Attributes:
-            time (datetime.datetime | Unset): Server-side tick timestamp (UTC)
-            bid (float | Unset): Bid price
             ask (float | Unset): Ask price
+            bid (float | Unset): Bid price
             data_feed (int | Unset): Index of the data feed source
             flags (None | str | Unset): Tick flags as string — combination of `Raw`, `Normal`, `All`.
+            time (datetime.datetime | Unset): Server-side tick timestamp (UTC)
      """
 
-    time: datetime.datetime | Unset = UNSET
-    bid: float | Unset = UNSET
     ask: float | Unset = UNSET
+    bid: float | Unset = UNSET
     data_feed: int | Unset = UNSET
     flags: None | str | Unset = UNSET
+    time: datetime.datetime | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        time: str | Unset = UNSET
-        if not isinstance(self.time, Unset):
-            time = self.time.isoformat()
+        ask = self.ask
 
         bid = self.bid
-
-        ask = self.ask
 
         data_feed = self.data_feed
 
@@ -63,21 +59,25 @@ class MT4TickRecord:
         else:
             flags = self.flags
 
+        time: str | Unset = UNSET
+        if not isinstance(self.time, Unset):
+            time = self.time.isoformat()
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if time is not UNSET:
-            field_dict["time"] = time
-        if bid is not UNSET:
-            field_dict["bid"] = bid
         if ask is not UNSET:
             field_dict["ask"] = ask
+        if bid is not UNSET:
+            field_dict["bid"] = bid
         if data_feed is not UNSET:
             field_dict["dataFeed"] = data_feed
         if flags is not UNSET:
             field_dict["flags"] = flags
+        if time is not UNSET:
+            field_dict["time"] = time
 
         return field_dict
 
@@ -86,19 +86,9 @@ class MT4TickRecord:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        _time = d.pop("time", UNSET)
-        time: datetime.datetime | Unset
-        if isinstance(_time,  Unset):
-            time = UNSET
-        else:
-            time = datetime.datetime.fromisoformat(_time)
-
-
-
+        ask = d.pop("ask", UNSET)
 
         bid = d.pop("bid", UNSET)
-
-        ask = d.pop("ask", UNSET)
 
         data_feed = d.pop("dataFeed", UNSET)
 
@@ -112,12 +102,22 @@ class MT4TickRecord:
         flags = _parse_flags(d.pop("flags", UNSET))
 
 
+        _time = d.pop("time", UNSET)
+        time: datetime.datetime | Unset
+        if isinstance(_time,  Unset):
+            time = UNSET
+        else:
+            time = datetime.datetime.fromisoformat(_time)
+
+
+
+
         mt4_tick_record = cls(
-            time=time,
-            bid=bid,
             ask=ask,
+            bid=bid,
             data_feed=data_feed,
             flags=flags,
+            time=time,
         )
 
         return mt4_tick_record

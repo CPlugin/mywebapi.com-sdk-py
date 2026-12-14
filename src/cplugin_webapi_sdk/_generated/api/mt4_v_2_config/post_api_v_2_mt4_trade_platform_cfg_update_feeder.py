@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4Feeder):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,9 +96,9 @@ def sync_detailed(
 ) -> Response[MT4FeederApiResponse]:
     """ Update feeder config
 
-     Update a quote/news feeder configuration — Type 1 mutator.
+     Update a quote/news feeder configuration.
 
-    Manager (live) call. Feeder configurations are paged on the read
+    Asks the trade server directly. Feeder configurations are paged on the read
     side (see `CfgRequestFeeder`); the v2 contract identifies a
     feeder by its `Name`. Same read-modify-write flow as
     `CfgUpdateSync`; the datafeed credential (`Password`)
@@ -111,13 +111,16 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Feeder | Unset): v2 DTO for a single MT4 quote/news feeder configuration. Curated
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
+            Curated
             subset of the platform's ConFeeder — drops the platform's Unused
             reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 DTO for a single MT4 quote/news feeder configuration. Curated
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
+            Curated
             subset of the platform's ConFeeder — drops the platform's Unused
             reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 DTO for a single MT4 quote/news feeder configuration. Curated
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
+            Curated
             subset of the platform's ConFeeder — drops the platform's Unused
             reserved blob AND the `Password` field (datafeed credentials).
 
@@ -153,9 +156,9 @@ def sync(
 ) -> MT4FeederApiResponse | None:
     """ Update feeder config
 
-     Update a quote/news feeder configuration — Type 1 mutator.
+     Update a quote/news feeder configuration.
 
-    Manager (live) call. Feeder configurations are paged on the read
+    Asks the trade server directly. Feeder configurations are paged on the read
     side (see `CfgRequestFeeder`); the v2 contract identifies a
     feeder by its `Name`. Same read-modify-write flow as
     `CfgUpdateSync`; the datafeed credential (`Password`)
@@ -168,13 +171,16 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Feeder | Unset): v2 DTO for a single MT4 quote/news feeder configuration. Curated
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
+            Curated
             subset of the platform's ConFeeder — drops the platform's Unused
             reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 DTO for a single MT4 quote/news feeder configuration. Curated
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
+            Curated
             subset of the platform's ConFeeder — drops the platform's Unused
             reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 DTO for a single MT4 quote/news feeder configuration. Curated
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
+            Curated
             subset of the platform's ConFeeder — drops the platform's Unused
             reserved blob AND the `Password` field (datafeed credentials).
 
@@ -205,9 +211,9 @@ async def asyncio_detailed(
 ) -> Response[MT4FeederApiResponse]:
     """ Update feeder config
 
-     Update a quote/news feeder configuration — Type 1 mutator.
+     Update a quote/news feeder configuration.
 
-    Manager (live) call. Feeder configurations are paged on the read
+    Asks the trade server directly. Feeder configurations are paged on the read
     side (see `CfgRequestFeeder`); the v2 contract identifies a
     feeder by its `Name`. Same read-modify-write flow as
     `CfgUpdateSync`; the datafeed credential (`Password`)
@@ -220,13 +226,16 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Feeder | Unset): v2 DTO for a single MT4 quote/news feeder configuration. Curated
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
+            Curated
             subset of the platform's ConFeeder — drops the platform's Unused
             reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 DTO for a single MT4 quote/news feeder configuration. Curated
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
+            Curated
             subset of the platform's ConFeeder — drops the platform's Unused
             reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 DTO for a single MT4 quote/news feeder configuration. Curated
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
+            Curated
             subset of the platform's ConFeeder — drops the platform's Unused
             reserved blob AND the `Password` field (datafeed credentials).
 
@@ -262,9 +271,9 @@ async def asyncio(
 ) -> MT4FeederApiResponse | None:
     """ Update feeder config
 
-     Update a quote/news feeder configuration — Type 1 mutator.
+     Update a quote/news feeder configuration.
 
-    Manager (live) call. Feeder configurations are paged on the read
+    Asks the trade server directly. Feeder configurations are paged on the read
     side (see `CfgRequestFeeder`); the v2 contract identifies a
     feeder by its `Name`. Same read-modify-write flow as
     `CfgUpdateSync`; the datafeed credential (`Password`)
@@ -277,13 +286,16 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Feeder | Unset): v2 DTO for a single MT4 quote/news feeder configuration. Curated
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
+            Curated
             subset of the platform's ConFeeder — drops the platform's Unused
             reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 DTO for a single MT4 quote/news feeder configuration. Curated
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
+            Curated
             subset of the platform's ConFeeder — drops the platform's Unused
             reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 DTO for a single MT4 quote/news feeder configuration. Curated
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
+            Curated
             subset of the platform's ConFeeder — drops the platform's Unused
             reserved blob AND the `Password` field (datafeed credentials).
 

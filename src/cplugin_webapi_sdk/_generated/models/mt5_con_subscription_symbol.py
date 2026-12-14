@@ -27,18 +27,18 @@ class MT5ConSubscriptionSymbol:
     """ A trading instrument covered by a subscription configuration.
 
         Attributes:
-            symbol (None | str | Unset): Name of the trading instrument, including its group path.
             level (MT5SubscriptionSymbolLevel | None | Unset): Depth of the price history available by the
                 subscription.<br/>One of: Delayed, RealtimeLevel1, RealtimeLevel2. Case-insensitive; the numeric value is
                 accepted too. Any other value is refused with error code Validation.
+            symbol (None | str | Unset): Name of the trading instrument, including its group path.
             tick_history (MT5SubscriptionTickHistory | None | Unset): Depth of the tick history available by the
                 subscription.<br/>One of: None, LastDay, LastWeek, LastMonth, Last3Months, Last6Months, LastYear, Last2Years,
                 Last3Years, Last5Years, All. Case-insensitive; the numeric value is accepted too. Any other value is refused
                 with error code Validation.
      """
 
-    symbol: None | str | Unset = UNSET
     level: MT5SubscriptionSymbolLevel | None | Unset = UNSET
+    symbol: None | str | Unset = UNSET
     tick_history: MT5SubscriptionTickHistory | None | Unset = UNSET
 
 
@@ -46,12 +46,6 @@ class MT5ConSubscriptionSymbol:
 
 
     def to_dict(self) -> dict[str, Any]:
-        symbol: None | str | Unset
-        if isinstance(self.symbol, Unset):
-            symbol = UNSET
-        else:
-            symbol = self.symbol
-
         level: None | str | Unset
         if isinstance(self.level, Unset):
             level = UNSET
@@ -59,6 +53,12 @@ class MT5ConSubscriptionSymbol:
             level = self.level.value
         else:
             level = self.level
+
+        symbol: None | str | Unset
+        if isinstance(self.symbol, Unset):
+            symbol = UNSET
+        else:
+            symbol = self.symbol
 
         tick_history: None | str | Unset
         if isinstance(self.tick_history, Unset):
@@ -73,10 +73,10 @@ class MT5ConSubscriptionSymbol:
 
         field_dict.update({
         })
-        if symbol is not UNSET:
-            field_dict["symbol"] = symbol
         if level is not UNSET:
             field_dict["level"] = level
+        if symbol is not UNSET:
+            field_dict["symbol"] = symbol
         if tick_history is not UNSET:
             field_dict["tickHistory"] = tick_history
 
@@ -87,16 +87,6 @@ class MT5ConSubscriptionSymbol:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_symbol(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        symbol = _parse_symbol(d.pop("symbol", UNSET))
-
-
         def _parse_level(data: object) -> MT5SubscriptionSymbolLevel | None | Unset:
             if data is None:
                 return data
@@ -115,6 +105,16 @@ class MT5ConSubscriptionSymbol:
             return cast(MT5SubscriptionSymbolLevel | None | Unset, data)
 
         level = _parse_level(d.pop("level", UNSET))
+
+
+        def _parse_symbol(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        symbol = _parse_symbol(d.pop("symbol", UNSET))
 
 
         def _parse_tick_history(data: object) -> MT5SubscriptionTickHistory | None | Unset:
@@ -138,8 +138,8 @@ class MT5ConSubscriptionSymbol:
 
 
         mt5_con_subscription_symbol = cls(
-            symbol=symbol,
             level=level,
+            symbol=symbol,
             tick_history=tick_history,
         )
 

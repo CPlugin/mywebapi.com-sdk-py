@@ -77,12 +77,11 @@ def sync_detailed(
 ) -> Response[MT4TradeApiResponse]:
     """ Get trade record (cached)
 
-     Single trade record by order ticket from the pump cache.
+     Single trade record by order ticket from the pumping connection's local copy.
 
-    Pump-cached lookup of one order. Platform-level failures (unknown
-    ticket, cache miss) surface in the envelope's ManagerAPICode /
-    ErrorCode pair — clients must branch on isError before dereferencing
-    payload.
+    Cached lookup of one order. A platform failure (unknown ticket, cache miss) comes
+    back with `error.code` and `error.managerCode` set, and `data` null —
+    check `error` before using `data`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -124,12 +123,11 @@ def sync(
 ) -> MT4TradeApiResponse | None:
     """ Get trade record (cached)
 
-     Single trade record by order ticket from the pump cache.
+     Single trade record by order ticket from the pumping connection's local copy.
 
-    Pump-cached lookup of one order. Platform-level failures (unknown
-    ticket, cache miss) surface in the envelope's ManagerAPICode /
-    ErrorCode pair — clients must branch on isError before dereferencing
-    payload.
+    Cached lookup of one order. A platform failure (unknown ticket, cache miss) comes
+    back with `error.code` and `error.managerCode` set, and `data` null —
+    check `error` before using `data`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -166,12 +164,11 @@ async def asyncio_detailed(
 ) -> Response[MT4TradeApiResponse]:
     """ Get trade record (cached)
 
-     Single trade record by order ticket from the pump cache.
+     Single trade record by order ticket from the pumping connection's local copy.
 
-    Pump-cached lookup of one order. Platform-level failures (unknown
-    ticket, cache miss) surface in the envelope's ManagerAPICode /
-    ErrorCode pair — clients must branch on isError before dereferencing
-    payload.
+    Cached lookup of one order. A platform failure (unknown ticket, cache miss) comes
+    back with `error.code` and `error.managerCode` set, and `data` null —
+    check `error` before using `data`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -213,12 +210,11 @@ async def asyncio(
 ) -> MT4TradeApiResponse | None:
     """ Get trade record (cached)
 
-     Single trade record by order ticket from the pump cache.
+     Single trade record by order ticket from the pumping connection's local copy.
 
-    Pump-cached lookup of one order. Platform-level failures (unknown
-    ticket, cache miss) surface in the envelope's ManagerAPICode /
-    ErrorCode pair — clients must branch on isError before dereferencing
-    payload.
+    Cached lookup of one order. A platform failure (unknown ticket, cache miss) comes
+    back with `error.code` and `error.managerCode` set, and `data` null —
+    check `error` before using `data`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

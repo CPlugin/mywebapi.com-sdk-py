@@ -21,7 +21,7 @@ T = TypeVar("T", bound="TradeRateResult")
 
 @_attrs_define
 class TradeRateResult:
-    """ Result of a conversion rate calculation, v2 response DTO.
+    """ Result of a conversion rate calculation, v2 response record.
 
         Attributes:
             rate (float | Unset): Rate of buying or selling the base currency for the calculation currency.

@@ -77,8 +77,8 @@ def sync_detailed(
 ) -> Response[StringApiResponse]:
     """ Read the group of an account
 
-     Returns the name of the group the account belongs to, as held by the local pump cache of
-    users. The call only reads and changes nothing, and requires the pumping connection of
+     Returns the name of the group the account belongs to, as held by the local cached copy of
+    users. The call only reads and changes nothing, and requires the live connection of
     users. An unknown login answers with the platform error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -121,8 +121,8 @@ def sync(
 ) -> StringApiResponse | None:
     """ Read the group of an account
 
-     Returns the name of the group the account belongs to, as held by the local pump cache of
-    users. The call only reads and changes nothing, and requires the pumping connection of
+     Returns the name of the group the account belongs to, as held by the local cached copy of
+    users. The call only reads and changes nothing, and requires the live connection of
     users. An unknown login answers with the platform error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -160,8 +160,8 @@ async def asyncio_detailed(
 ) -> Response[StringApiResponse]:
     """ Read the group of an account
 
-     Returns the name of the group the account belongs to, as held by the local pump cache of
-    users. The call only reads and changes nothing, and requires the pumping connection of
+     Returns the name of the group the account belongs to, as held by the local cached copy of
+    users. The call only reads and changes nothing, and requires the live connection of
     users. An unknown login answers with the platform error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -204,8 +204,8 @@ async def asyncio(
 ) -> StringApiResponse | None:
     """ Read the group of an account
 
-     Returns the name of the group the account belongs to, as held by the local pump cache of
-    users. The call only reads and changes nothing, and requires the pumping connection of
+     Returns the name of the group the account belongs to, as held by the local cached copy of
+    users. The call only reads and changes nothing, and requires the live connection of
     users. An unknown login answers with the platform error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

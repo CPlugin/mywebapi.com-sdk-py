@@ -22,23 +22,23 @@ T = TypeVar("T", bound="MT4ServerLog")
 
 @_attrs_define
 class MT4ServerLog:
-    """ v2 DTO for one MT4 server journal entry. Returned by `JournalRequest`
+    """ v2 record for one MT4 server journal entry. Returned by `JournalRequest`
     when querying server-side logs for a date window. Same field set as the
     the platform's `ServerLog` — the platform struct is already minimal, no
     secrets to drop. `Code` is returned as its name.
 
         Attributes:
             code (None | str | Unset): Log level / message category (Ok / Trade / Login / Warn / Err / Att).
-            time (None | str | Unset): Server-side timestamp as the platform formats it (string, not DateTime — preserved
-                verbatim)
             ip (None | str | Unset): Client IP recorded for the event (empty for server-internal events)
             message (None | str | Unset): Free-text log message
+            time (None | str | Unset): Server-side timestamp as the platform formats it (string, not DateTime — preserved
+                verbatim)
      """
 
     code: None | str | Unset = UNSET
-    time: None | str | Unset = UNSET
     ip: None | str | Unset = UNSET
     message: None | str | Unset = UNSET
+    time: None | str | Unset = UNSET
 
 
 
@@ -50,12 +50,6 @@ class MT4ServerLog:
             code = UNSET
         else:
             code = self.code
-
-        time: None | str | Unset
-        if isinstance(self.time, Unset):
-            time = UNSET
-        else:
-            time = self.time
 
         ip: None | str | Unset
         if isinstance(self.ip, Unset):
@@ -69,6 +63,12 @@ class MT4ServerLog:
         else:
             message = self.message
 
+        time: None | str | Unset
+        if isinstance(self.time, Unset):
+            time = UNSET
+        else:
+            time = self.time
+
 
         field_dict: dict[str, Any] = {}
 
@@ -76,12 +76,12 @@ class MT4ServerLog:
         })
         if code is not UNSET:
             field_dict["code"] = code
-        if time is not UNSET:
-            field_dict["time"] = time
         if ip is not UNSET:
             field_dict["ip"] = ip
         if message is not UNSET:
             field_dict["message"] = message
+        if time is not UNSET:
+            field_dict["time"] = time
 
         return field_dict
 
@@ -98,16 +98,6 @@ class MT4ServerLog:
             return cast(None | str | Unset, data)
 
         code = _parse_code(d.pop("code", UNSET))
-
-
-        def _parse_time(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        time = _parse_time(d.pop("time", UNSET))
 
 
         def _parse_ip(data: object) -> None | str | Unset:
@@ -130,11 +120,21 @@ class MT4ServerLog:
         message = _parse_message(d.pop("message", UNSET))
 
 
+        def _parse_time(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        time = _parse_time(d.pop("time", UNSET))
+
+
         mt4_server_log = cls(
             code=code,
-            time=time,
             ip=ip,
             message=message,
+            time=time,
         )
 
         return mt4_server_log

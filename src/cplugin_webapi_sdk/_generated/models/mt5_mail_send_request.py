@@ -27,18 +27,18 @@ class MT5MailSendRequest:
     """ Message to send through the internal mail system of the trade server.
 
         Attributes:
+            attachments (list[MT5MailAttachment] | None | Unset): Files to attach to the message.
+            body (None | str | Unset): Body of the message. Transferred whole, without interpretation.
+            subject (None | str | Unset): Subject of the message.
             to (int | Unset): Login of the recipient.
             to_name (None | str | Unset): Name of the recipient.
-            subject (None | str | Unset): Subject of the message.
-            body (None | str | Unset): Body of the message. Transferred whole, without interpretation.
-            attachments (list[MT5MailAttachment] | None | Unset): Files to attach to the message.
      """
 
+    attachments: list[MT5MailAttachment] | None | Unset = UNSET
+    body: None | str | Unset = UNSET
+    subject: None | str | Unset = UNSET
     to: int | Unset = UNSET
     to_name: None | str | Unset = UNSET
-    subject: None | str | Unset = UNSET
-    body: None | str | Unset = UNSET
-    attachments: list[MT5MailAttachment] | None | Unset = UNSET
 
 
 
@@ -46,26 +46,6 @@ class MT5MailSendRequest:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.mt5_mail_attachment import MT5MailAttachment
-        to = self.to
-
-        to_name: None | str | Unset
-        if isinstance(self.to_name, Unset):
-            to_name = UNSET
-        else:
-            to_name = self.to_name
-
-        subject: None | str | Unset
-        if isinstance(self.subject, Unset):
-            subject = UNSET
-        else:
-            subject = self.subject
-
-        body: None | str | Unset
-        if isinstance(self.body, Unset):
-            body = UNSET
-        else:
-            body = self.body
-
         attachments: list[dict[str, Any]] | None | Unset
         if isinstance(self.attachments, Unset):
             attachments = UNSET
@@ -79,21 +59,41 @@ class MT5MailSendRequest:
         else:
             attachments = self.attachments
 
+        body: None | str | Unset
+        if isinstance(self.body, Unset):
+            body = UNSET
+        else:
+            body = self.body
+
+        subject: None | str | Unset
+        if isinstance(self.subject, Unset):
+            subject = UNSET
+        else:
+            subject = self.subject
+
+        to = self.to
+
+        to_name: None | str | Unset
+        if isinstance(self.to_name, Unset):
+            to_name = UNSET
+        else:
+            to_name = self.to_name
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
+        if attachments is not UNSET:
+            field_dict["attachments"] = attachments
+        if body is not UNSET:
+            field_dict["body"] = body
+        if subject is not UNSET:
+            field_dict["subject"] = subject
         if to is not UNSET:
             field_dict["to"] = to
         if to_name is not UNSET:
             field_dict["toName"] = to_name
-        if subject is not UNSET:
-            field_dict["subject"] = subject
-        if body is not UNSET:
-            field_dict["body"] = body
-        if attachments is not UNSET:
-            field_dict["attachments"] = attachments
 
         return field_dict
 
@@ -103,38 +103,6 @@ class MT5MailSendRequest:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.mt5_mail_attachment import MT5MailAttachment
         d = dict(src_dict)
-        to = d.pop("to", UNSET)
-
-        def _parse_to_name(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        to_name = _parse_to_name(d.pop("toName", UNSET))
-
-
-        def _parse_subject(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        subject = _parse_subject(d.pop("subject", UNSET))
-
-
-        def _parse_body(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        body = _parse_body(d.pop("body", UNSET))
-
-
         def _parse_attachments(data: object) -> list[MT5MailAttachment] | None | Unset:
             if data is None:
                 return data
@@ -160,12 +128,44 @@ class MT5MailSendRequest:
         attachments = _parse_attachments(d.pop("attachments", UNSET))
 
 
+        def _parse_body(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        body = _parse_body(d.pop("body", UNSET))
+
+
+        def _parse_subject(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        subject = _parse_subject(d.pop("subject", UNSET))
+
+
+        to = d.pop("to", UNSET)
+
+        def _parse_to_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        to_name = _parse_to_name(d.pop("toName", UNSET))
+
+
         mt5_mail_send_request = cls(
+            attachments=attachments,
+            body=body,
+            subject=subject,
             to=to,
             to_name=to_name,
-            subject=subject,
-            body=body,
-            attachments=attachments,
         )
 
         return mt5_mail_send_request

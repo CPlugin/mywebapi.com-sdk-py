@@ -6,6 +6,8 @@ endpoint builds a well-formed request kwargs dict — no network required.
 from __future__ import annotations
 
 import uuid
+from datetime import datetime, timezone
+
 import pytest
 
 # * These imports will fail fast if codegen produced broken output or the
@@ -18,9 +20,17 @@ from cplugin_webapi_sdk._generated.api.mt5_v_2_common import (
     get_api_v_2_mt5_trade_platform_time_server as mt5_server_time,
 )
 from cplugin_webapi_sdk._generated.models import (
+    BooleanApiResponse,
+    DateTimeApiResponse,
+    DoubleApiResponse,
+    Int32ApiResponse,
+    Mt4BodyState,
+    MT4MailBox,
+    MT5ConManagerApiResponse,
     MT5ConSubscription,
     MT5MarketTickStat,
     MT5News,
+    MT5ResultApiResponse,
     MT5SubscriptionAction,
     MT5SubscriptionControlMode,
     MT5SubscriptionFreePeriod,
@@ -28,6 +38,8 @@ from cplugin_webapi_sdk._generated.models import (
     MT5SubscriptionPeriod,
     MT5SubscriptionStatus,
     MT5SubscriptionType,
+    MT5Symbol,
+    UInt64ApiResponse,
 )
 
 
@@ -88,6 +100,24 @@ class TestMt5ServerTimeKwargs:
         platform_id = uuid.uuid4()
         kwargs = mt5_server_time._get_kwargs(trade_platform=platform_id)
         assert "TimeServer" in kwargs["url"]
+
+
+@pytest.mark.parametrize(
+    ("wire_state", "state", "length"),
+    [
+        ("Available", Mt4BodyState.AVAILABLE, 0),
+        ("NotReported", Mt4BodyState.NOTREPORTED, 0),
+        ("NotIncluded", Mt4BodyState.NOTINCLUDED, 42),
+    ],
+)
+def test_mail_body_state_and_length_survive_decoding(wire_state, state, length) -> None:
+    message = MT4MailBox.from_dict(
+        {"body": "", "bodyState": wire_state, "reportedBodyByteLength": length}
+    )
+    assert message.body == ""
+    assert message.body_state == state
+    assert message.reported_body_byte_length == length
+    assert message.to_dict()["bodyState"] == wire_state
 
 
 class TestSubscriptionEnums:
@@ -155,6 +185,15 @@ class TestOptionGreekFields:
         assert wire["priceGreeksDelta"] == 0.51
         assert wire["priceSensitivity"] == 1.5
 
+    def test_symbol_colors_are_64_bit(self) -> None:
+        # * ARGB values above the signed 32-bit range must survive decoding.
+        symbol = MT5Symbol.from_dict({"symbol": "EURUSD", "color": 4294901760, "colorBackground": 4278190335})
+        assert symbol.color == 4294901760
+        assert symbol.color_background == 4278190335
+        wire = symbol.to_dict()
+        assert wire["color"] == 4294901760
+        assert wire["colorBackground"] == 4278190335
+
     def test_news_time_is_wall_clock_of_the_trade_server(self) -> None:
         news = MT5News.from_dict({"id": 7, "subject": "Rates", "time": "2026-11-23T10:00:00"})
         assert news.time.tzinfo is None
@@ -179,3 +218,51 @@ class TestSubscriptionPriceAndHistoryTime:
         assert entry.time == 1795000000
         assert entry.amount == 21.5
         assert entry.to_dict()["time"] == 1795000000
+
+
+_VALUE_ENVELOPES = [
+    BooleanApiResponse,
+    DateTimeApiResponse,
+    DoubleApiResponse,
+    Int32ApiResponse,
+    MT5ConManagerApiResponse,
+    MT5ResultApiResponse,
+    UInt64ApiResponse,
+]
+
+
+class TestValueEnvelopeNullData:
+    """A v2 error answer carries ``data: null`` even for a value-type payload.
+
+    The server answers HTTP 200 with ``{data: null, error: {...}}`` when an
+    operation fails; a non-nullable ``data`` of a generic value envelope typed
+    that answer as the value instead of ``None``.
+    """
+
+    @pytest.mark.parametrize("envelope_type", _VALUE_ENVELOPES)
+    def test_error_answer_with_null_data_decodes(self, envelope_type: type) -> None:
+        envelope = envelope_type.from_dict(
+            {
+                "data": None,
+                "error": {"code": "Validation", "message": "bad value"},
+                "meta": {"activityId": "trace-null"},
+            }
+        )
+        assert envelope.data is None
+        assert envelope.error is not None
+        assert envelope.error.code == "Validation"
+        assert envelope.error.message == "bad value"
+        assert envelope.meta.activity_id == "trace-null"
+
+    def test_success_answer_keeps_the_payload(self) -> None:
+        envelope = DateTimeApiResponse.from_dict(
+            {
+                "data": "2026-12-10T09:00:00+00:00",
+                "error": None,
+                "meta": {"activityId": "trace-ok", "paging": None},
+            }
+        )
+        assert envelope.data == datetime(2026, 12, 10, 9, tzinfo=timezone.utc)
+        assert envelope.error is None
+        assert envelope.meta.activity_id == "trace-ok"
+        assert envelope.to_dict()["data"] == "2026-12-10T09:00:00+00:00"

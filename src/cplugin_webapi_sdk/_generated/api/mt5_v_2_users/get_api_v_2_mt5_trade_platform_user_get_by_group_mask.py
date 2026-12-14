@@ -75,14 +75,14 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5UserListApiResponse]:
-    """ Read users of a group mask from the pump cache
+    """ Read users of a group mask from the cached copy
 
      Returns the cached records of all accounts that match the group mask. The mask accepts
     one group, several groups separated by commas, and the `*` (any value) and `!`
     (exception) characters, for example `demo*,!demoforex`. The call only reads and
-    changes nothing. It requires the pumping connection of users.
+    changes nothing. It requires the live connection of users.
 
-    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+    **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
@@ -120,14 +120,14 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5UserListApiResponse | None:
-    """ Read users of a group mask from the pump cache
+    """ Read users of a group mask from the cached copy
 
      Returns the cached records of all accounts that match the group mask. The mask accepts
     one group, several groups separated by commas, and the `*` (any value) and `!`
     (exception) characters, for example `demo*,!demoforex`. The call only reads and
-    changes nothing. It requires the pumping connection of users.
+    changes nothing. It requires the live connection of users.
 
-    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+    **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
@@ -160,14 +160,14 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5UserListApiResponse]:
-    """ Read users of a group mask from the pump cache
+    """ Read users of a group mask from the cached copy
 
      Returns the cached records of all accounts that match the group mask. The mask accepts
     one group, several groups separated by commas, and the `*` (any value) and `!`
     (exception) characters, for example `demo*,!demoforex`. The call only reads and
-    changes nothing. It requires the pumping connection of users.
+    changes nothing. It requires the live connection of users.
 
-    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+    **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
@@ -205,14 +205,14 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5UserListApiResponse | None:
-    """ Read users of a group mask from the pump cache
+    """ Read users of a group mask from the cached copy
 
      Returns the cached records of all accounts that match the group mask. The mask accepts
     one group, several groups separated by commas, and the `*` (any value) and `!`
     (exception) characters, for example `demo*,!demoforex`. The call only reads and
-    changes nothing. It requires the pumping connection of users.
+    changes nothing. It requires the live connection of users.
 
-    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+    **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:

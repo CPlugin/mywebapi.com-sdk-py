@@ -2,6 +2,7 @@ from enum import Enum
 
 class WebApiErrorCode(str, Enum):
     BUSY = "Busy"
+    CONFLICT = "Conflict"
     FORBIDDEN = "Forbidden"
     INTERNAL = "Internal"
     MT4ERROR = "MT4Error"

@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5Order):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -101,7 +101,8 @@ def sync_detailed(
     when it is omitted the server assigns the next free one. The order is stored as passed:
     the server checks the fields, it does not trade them.
     The operation is not idempotent — a repeat after an unclear outcome may add a second order
-    with another ticket.
+    with another ticket. An uncertain result code is answered as `OutcomeUnknown`;
+    `MT_RET_REQUEST_DONE` and `MT_RET_REQUEST_DONE_PARTIAL` say the order was stored.
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -151,7 +152,8 @@ def sync(
     when it is omitted the server assigns the next free one. The order is stored as passed:
     the server checks the fields, it does not trade them.
     The operation is not idempotent — a repeat after an unclear outcome may add a second order
-    with another ticket.
+    with another ticket. An uncertain result code is answered as `OutcomeUnknown`;
+    `MT_RET_REQUEST_DONE` and `MT_RET_REQUEST_DONE_PARTIAL` say the order was stored.
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -196,7 +198,8 @@ async def asyncio_detailed(
     when it is omitted the server assigns the next free one. The order is stored as passed:
     the server checks the fields, it does not trade them.
     The operation is not idempotent — a repeat after an unclear outcome may add a second order
-    with another ticket.
+    with another ticket. An uncertain result code is answered as `OutcomeUnknown`;
+    `MT_RET_REQUEST_DONE` and `MT_RET_REQUEST_DONE_PARTIAL` say the order was stored.
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -246,7 +249,8 @@ async def asyncio(
     when it is omitted the server assigns the next free one. The order is stored as passed:
     the server checks the fields, it does not trade them.
     The operation is not idempotent — a repeat after an unclear outcome may add a second order
-    with another ticket.
+    with another ticket. An uncertain result code is answered as `OutcomeUnknown`;
+    `MT_RET_REQUEST_DONE` and `MT_RET_REQUEST_DONE_PARTIAL` say the order was stored.
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server

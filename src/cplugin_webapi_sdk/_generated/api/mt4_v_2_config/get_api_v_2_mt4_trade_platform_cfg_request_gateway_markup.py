@@ -86,17 +86,17 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4GatewayMarkupListApiResponse]:
-    r""" List gateway markups
+    """ List gateway markups
 
      All MT4 gateway-markup rules (per-symbol bid/ask spread adjustments applied to STP-routed quotes),
     paginated.
 
-    Manager-live read (round-trip). Each entry maps an external Source
+    Each entry maps an external Source
     (symbol/mask/group) onto a local Symbol with per-side pip markups
-    (BidMarkup/AskMarkup). Ordering: by (Source, Symbol) ascending.
-    Cursor is an opaque base64 string holding the composite key
-    \"{Source}|{Symbol}\" — MT4 symbol wildcards use `*` and `?`
-    (not `|`), so the delimiter is safe.
+    (BidMarkup/AskMarkup). Ordering: by (Source, Symbol) ascending. The
+    cursor is an opaque token over that pair; sorting and paging use the
+    same comparison, so a source name that is a prefix of another does not
+    make a page boundary skip rows.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -139,17 +139,17 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4GatewayMarkupListApiResponse | None:
-    r""" List gateway markups
+    """ List gateway markups
 
      All MT4 gateway-markup rules (per-symbol bid/ask spread adjustments applied to STP-routed quotes),
     paginated.
 
-    Manager-live read (round-trip). Each entry maps an external Source
+    Each entry maps an external Source
     (symbol/mask/group) onto a local Symbol with per-side pip markups
-    (BidMarkup/AskMarkup). Ordering: by (Source, Symbol) ascending.
-    Cursor is an opaque base64 string holding the composite key
-    \"{Source}|{Symbol}\" — MT4 symbol wildcards use `*` and `?`
-    (not `|`), so the delimiter is safe.
+    (BidMarkup/AskMarkup). Ordering: by (Source, Symbol) ascending. The
+    cursor is an opaque token over that pair; sorting and paging use the
+    same comparison, so a source name that is a prefix of another does not
+    make a page boundary skip rows.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -187,17 +187,17 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4GatewayMarkupListApiResponse]:
-    r""" List gateway markups
+    """ List gateway markups
 
      All MT4 gateway-markup rules (per-symbol bid/ask spread adjustments applied to STP-routed quotes),
     paginated.
 
-    Manager-live read (round-trip). Each entry maps an external Source
+    Each entry maps an external Source
     (symbol/mask/group) onto a local Symbol with per-side pip markups
-    (BidMarkup/AskMarkup). Ordering: by (Source, Symbol) ascending.
-    Cursor is an opaque base64 string holding the composite key
-    \"{Source}|{Symbol}\" — MT4 symbol wildcards use `*` and `?`
-    (not `|`), so the delimiter is safe.
+    (BidMarkup/AskMarkup). Ordering: by (Source, Symbol) ascending. The
+    cursor is an opaque token over that pair; sorting and paging use the
+    same comparison, so a source name that is a prefix of another does not
+    make a page boundary skip rows.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -240,17 +240,17 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4GatewayMarkupListApiResponse | None:
-    r""" List gateway markups
+    """ List gateway markups
 
      All MT4 gateway-markup rules (per-symbol bid/ask spread adjustments applied to STP-routed quotes),
     paginated.
 
-    Manager-live read (round-trip). Each entry maps an external Source
+    Each entry maps an external Source
     (symbol/mask/group) onto a local Symbol with per-side pip markups
-    (BidMarkup/AskMarkup). Ordering: by (Source, Symbol) ascending.
-    Cursor is an opaque base64 string holding the composite key
-    \"{Source}|{Symbol}\" — MT4 symbol wildcards use `*` and `?`
-    (not `|`), so the delimiter is safe.
+    (BidMarkup/AskMarkup). Ordering: by (Source, Symbol) ascending. The
+    cursor is an opaque token over that pair; sorting and paging use the
+    same comparison, so a source name that is a prefix of another does not
+    make a page boundary skip rows.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

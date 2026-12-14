@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4SymbolChangeRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,19 +96,24 @@ def sync_detailed(
 ) -> Response[BooleanApiResponse]:
     """ Change symbol attributes
 
-     Adjusts the per-symbol trading attributes that dealers manage from the MT4 Manager UI — spread,
+      Adjusts the per-symbol trading attributes that dealers manage from the MT4 Manager UI — spread,
     stops-level, smoothing, quote color, execution mode.
 
-    Manager-live POST. Maps 1:1 to the platform's `SymbolChange`
-    call which marshals an entire `SymbolProperties` struct down
-    to the native server. Only the seven editable fields are exposed
-    on the v2 contract; the reserved fields are sent as zeros.
+     Maps 1:1 to the platform's `SymbolChange`
+     call which marshals an entire `SymbolProperties` struct down
+     to the platform server. Only the seven editable fields are exposed
+     on the v2 contract; the reserved fields are sent as zeros.
 
-    This is intentionally separate from the heavier `CfgUpdateSymbol`
-    Type 1 mutator: `SymbolChange` is the dealer-tier adjustment
-    path; `CfgUpdateSymbol` changes structural symbol configuration
-    (currency, calc mode, margin, swap) that requires admin privileges
-    and broker-side coordination.
+     Every attribute except `symbol` is optional: the current symbol
+     configuration is read from the trade server first and an attribute the
+     body leaves out keeps its current value. A body with only `symbol`
+     changes nothing and is refused with a validation error.
+
+     This is intentionally separate from the heavier `CfgUpdateSymbol`
+    : `SymbolChange` is the dealer-tier adjustment
+     path; `CfgUpdateSymbol` changes structural symbol configuration
+     (currency, calc mode, margin, swap) that requires admin privileges
+     and broker-side coordination.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -117,36 +122,51 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4SymbolChangeRequest | Unset): POST body for the Manager-live `SymbolChange`
-            endpoint. Maps 1:1 to the
+        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
+            asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
             underscore-prefixed backing fields). The struct's 8-int `Reserved`
             padding is dropped from the v2 contract.
 
+            <br>
+            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
+            value the trade server currently holds for the symbol. Only the attributes that are
+            present
+            are applied.
             <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
             stops level, smoothing, or quote-color metadata without touching the broader
             symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol` Type 1 mutator.
-        body (MT4SymbolChangeRequest | Unset): POST body for the Manager-live `SymbolChange`
-            endpoint. Maps 1:1 to the
+            margin, swap) live on the separate `CfgUpdateSymbol`
+        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
+            asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
             underscore-prefixed backing fields). The struct's 8-int `Reserved`
             padding is dropped from the v2 contract.
 
+            <br>
+            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
+            value the trade server currently holds for the symbol. Only the attributes that are
+            present
+            are applied.
             <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
             stops level, smoothing, or quote-color metadata without touching the broader
             symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol` Type 1 mutator.
-        body (MT4SymbolChangeRequest | Unset): POST body for the Manager-live `SymbolChange`
-            endpoint. Maps 1:1 to the
+            margin, swap) live on the separate `CfgUpdateSymbol`
+        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
+            asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
             underscore-prefixed backing fields). The struct's 8-int `Reserved`
             padding is dropped from the v2 contract.
 
+            <br>
+            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
+            value the trade server currently holds for the symbol. Only the attributes that are
+            present
+            are applied.
             <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
             stops level, smoothing, or quote-color metadata without touching the broader
             symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol` Type 1 mutator.
+            margin, swap) live on the separate `CfgUpdateSymbol`
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -180,19 +200,24 @@ def sync(
 ) -> BooleanApiResponse | None:
     """ Change symbol attributes
 
-     Adjusts the per-symbol trading attributes that dealers manage from the MT4 Manager UI — spread,
+      Adjusts the per-symbol trading attributes that dealers manage from the MT4 Manager UI — spread,
     stops-level, smoothing, quote color, execution mode.
 
-    Manager-live POST. Maps 1:1 to the platform's `SymbolChange`
-    call which marshals an entire `SymbolProperties` struct down
-    to the native server. Only the seven editable fields are exposed
-    on the v2 contract; the reserved fields are sent as zeros.
+     Maps 1:1 to the platform's `SymbolChange`
+     call which marshals an entire `SymbolProperties` struct down
+     to the platform server. Only the seven editable fields are exposed
+     on the v2 contract; the reserved fields are sent as zeros.
 
-    This is intentionally separate from the heavier `CfgUpdateSymbol`
-    Type 1 mutator: `SymbolChange` is the dealer-tier adjustment
-    path; `CfgUpdateSymbol` changes structural symbol configuration
-    (currency, calc mode, margin, swap) that requires admin privileges
-    and broker-side coordination.
+     Every attribute except `symbol` is optional: the current symbol
+     configuration is read from the trade server first and an attribute the
+     body leaves out keeps its current value. A body with only `symbol`
+     changes nothing and is refused with a validation error.
+
+     This is intentionally separate from the heavier `CfgUpdateSymbol`
+    : `SymbolChange` is the dealer-tier adjustment
+     path; `CfgUpdateSymbol` changes structural symbol configuration
+     (currency, calc mode, margin, swap) that requires admin privileges
+     and broker-side coordination.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -201,36 +226,51 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4SymbolChangeRequest | Unset): POST body for the Manager-live `SymbolChange`
-            endpoint. Maps 1:1 to the
+        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
+            asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
             underscore-prefixed backing fields). The struct's 8-int `Reserved`
             padding is dropped from the v2 contract.
 
+            <br>
+            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
+            value the trade server currently holds for the symbol. Only the attributes that are
+            present
+            are applied.
             <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
             stops level, smoothing, or quote-color metadata without touching the broader
             symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol` Type 1 mutator.
-        body (MT4SymbolChangeRequest | Unset): POST body for the Manager-live `SymbolChange`
-            endpoint. Maps 1:1 to the
+            margin, swap) live on the separate `CfgUpdateSymbol`
+        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
+            asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
             underscore-prefixed backing fields). The struct's 8-int `Reserved`
             padding is dropped from the v2 contract.
 
+            <br>
+            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
+            value the trade server currently holds for the symbol. Only the attributes that are
+            present
+            are applied.
             <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
             stops level, smoothing, or quote-color metadata without touching the broader
             symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol` Type 1 mutator.
-        body (MT4SymbolChangeRequest | Unset): POST body for the Manager-live `SymbolChange`
-            endpoint. Maps 1:1 to the
+            margin, swap) live on the separate `CfgUpdateSymbol`
+        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
+            asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
             underscore-prefixed backing fields). The struct's 8-int `Reserved`
             padding is dropped from the v2 contract.
 
+            <br>
+            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
+            value the trade server currently holds for the symbol. Only the attributes that are
+            present
+            are applied.
             <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
             stops level, smoothing, or quote-color metadata without touching the broader
             symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol` Type 1 mutator.
+            margin, swap) live on the separate `CfgUpdateSymbol`
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -259,19 +299,24 @@ async def asyncio_detailed(
 ) -> Response[BooleanApiResponse]:
     """ Change symbol attributes
 
-     Adjusts the per-symbol trading attributes that dealers manage from the MT4 Manager UI — spread,
+      Adjusts the per-symbol trading attributes that dealers manage from the MT4 Manager UI — spread,
     stops-level, smoothing, quote color, execution mode.
 
-    Manager-live POST. Maps 1:1 to the platform's `SymbolChange`
-    call which marshals an entire `SymbolProperties` struct down
-    to the native server. Only the seven editable fields are exposed
-    on the v2 contract; the reserved fields are sent as zeros.
+     Maps 1:1 to the platform's `SymbolChange`
+     call which marshals an entire `SymbolProperties` struct down
+     to the platform server. Only the seven editable fields are exposed
+     on the v2 contract; the reserved fields are sent as zeros.
 
-    This is intentionally separate from the heavier `CfgUpdateSymbol`
-    Type 1 mutator: `SymbolChange` is the dealer-tier adjustment
-    path; `CfgUpdateSymbol` changes structural symbol configuration
-    (currency, calc mode, margin, swap) that requires admin privileges
-    and broker-side coordination.
+     Every attribute except `symbol` is optional: the current symbol
+     configuration is read from the trade server first and an attribute the
+     body leaves out keeps its current value. A body with only `symbol`
+     changes nothing and is refused with a validation error.
+
+     This is intentionally separate from the heavier `CfgUpdateSymbol`
+    : `SymbolChange` is the dealer-tier adjustment
+     path; `CfgUpdateSymbol` changes structural symbol configuration
+     (currency, calc mode, margin, swap) that requires admin privileges
+     and broker-side coordination.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -280,36 +325,51 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4SymbolChangeRequest | Unset): POST body for the Manager-live `SymbolChange`
-            endpoint. Maps 1:1 to the
+        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
+            asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
             underscore-prefixed backing fields). The struct's 8-int `Reserved`
             padding is dropped from the v2 contract.
 
+            <br>
+            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
+            value the trade server currently holds for the symbol. Only the attributes that are
+            present
+            are applied.
             <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
             stops level, smoothing, or quote-color metadata without touching the broader
             symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol` Type 1 mutator.
-        body (MT4SymbolChangeRequest | Unset): POST body for the Manager-live `SymbolChange`
-            endpoint. Maps 1:1 to the
+            margin, swap) live on the separate `CfgUpdateSymbol`
+        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
+            asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
             underscore-prefixed backing fields). The struct's 8-int `Reserved`
             padding is dropped from the v2 contract.
 
+            <br>
+            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
+            value the trade server currently holds for the symbol. Only the attributes that are
+            present
+            are applied.
             <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
             stops level, smoothing, or quote-color metadata without touching the broader
             symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol` Type 1 mutator.
-        body (MT4SymbolChangeRequest | Unset): POST body for the Manager-live `SymbolChange`
-            endpoint. Maps 1:1 to the
+            margin, swap) live on the separate `CfgUpdateSymbol`
+        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
+            asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
             underscore-prefixed backing fields). The struct's 8-int `Reserved`
             padding is dropped from the v2 contract.
 
+            <br>
+            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
+            value the trade server currently holds for the symbol. Only the attributes that are
+            present
+            are applied.
             <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
             stops level, smoothing, or quote-color metadata without touching the broader
             symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol` Type 1 mutator.
+            margin, swap) live on the separate `CfgUpdateSymbol`
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -343,19 +403,24 @@ async def asyncio(
 ) -> BooleanApiResponse | None:
     """ Change symbol attributes
 
-     Adjusts the per-symbol trading attributes that dealers manage from the MT4 Manager UI — spread,
+      Adjusts the per-symbol trading attributes that dealers manage from the MT4 Manager UI — spread,
     stops-level, smoothing, quote color, execution mode.
 
-    Manager-live POST. Maps 1:1 to the platform's `SymbolChange`
-    call which marshals an entire `SymbolProperties` struct down
-    to the native server. Only the seven editable fields are exposed
-    on the v2 contract; the reserved fields are sent as zeros.
+     Maps 1:1 to the platform's `SymbolChange`
+     call which marshals an entire `SymbolProperties` struct down
+     to the platform server. Only the seven editable fields are exposed
+     on the v2 contract; the reserved fields are sent as zeros.
 
-    This is intentionally separate from the heavier `CfgUpdateSymbol`
-    Type 1 mutator: `SymbolChange` is the dealer-tier adjustment
-    path; `CfgUpdateSymbol` changes structural symbol configuration
-    (currency, calc mode, margin, swap) that requires admin privileges
-    and broker-side coordination.
+     Every attribute except `symbol` is optional: the current symbol
+     configuration is read from the trade server first and an attribute the
+     body leaves out keeps its current value. A body with only `symbol`
+     changes nothing and is refused with a validation error.
+
+     This is intentionally separate from the heavier `CfgUpdateSymbol`
+    : `SymbolChange` is the dealer-tier adjustment
+     path; `CfgUpdateSymbol` changes structural symbol configuration
+     (currency, calc mode, margin, swap) that requires admin privileges
+     and broker-side coordination.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -364,36 +429,51 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4SymbolChangeRequest | Unset): POST body for the Manager-live `SymbolChange`
-            endpoint. Maps 1:1 to the
+        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
+            asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
             underscore-prefixed backing fields). The struct's 8-int `Reserved`
             padding is dropped from the v2 contract.
 
+            <br>
+            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
+            value the trade server currently holds for the symbol. Only the attributes that are
+            present
+            are applied.
             <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
             stops level, smoothing, or quote-color metadata without touching the broader
             symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol` Type 1 mutator.
-        body (MT4SymbolChangeRequest | Unset): POST body for the Manager-live `SymbolChange`
-            endpoint. Maps 1:1 to the
+            margin, swap) live on the separate `CfgUpdateSymbol`
+        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
+            asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
             underscore-prefixed backing fields). The struct's 8-int `Reserved`
             padding is dropped from the v2 contract.
 
+            <br>
+            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
+            value the trade server currently holds for the symbol. Only the attributes that are
+            present
+            are applied.
             <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
             stops level, smoothing, or quote-color metadata without touching the broader
             symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol` Type 1 mutator.
-        body (MT4SymbolChangeRequest | Unset): POST body for the Manager-live `SymbolChange`
-            endpoint. Maps 1:1 to the
+            margin, swap) live on the separate `CfgUpdateSymbol`
+        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
+            asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
             underscore-prefixed backing fields). The struct's 8-int `Reserved`
             padding is dropped from the v2 contract.
 
+            <br>
+            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
+            value the trade server currently holds for the symbol. Only the attributes that are
+            present
+            are applied.
             <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
             stops level, smoothing, or quote-color metadata without touching the broader
             symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol` Type 1 mutator.
+            margin, swap) live on the separate `CfgUpdateSymbol`
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

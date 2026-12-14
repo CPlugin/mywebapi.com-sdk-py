@@ -52,7 +52,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4TradeTransaction):
         
         if not isinstance(body, Unset):
@@ -64,7 +64,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -107,7 +107,7 @@ def sync_detailed(
 
      Validate an order's SL/TP/pending-open levels against the symbol's administrator-set `stops_level`.
 
-    Pump-cached call. The MT4 server verifies that the supplied SL/TP
+    The MT4 server verifies that the supplied SL/TP
     (and, for pending orders, the open price) sit at least
     `stops_level` away from the current market and that pending
     expiration is at least ten minutes in the future. Returns a bare
@@ -126,8 +126,8 @@ def sync_detailed(
         trade_platform (UUID):
         price (float | Unset):
         x_request_timeout (float | Unset):
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -137,8 +137,8 @@ def sync_detailed(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -148,8 +148,8 @@ def sync_detailed(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -196,7 +196,7 @@ def sync(
 
      Validate an order's SL/TP/pending-open levels against the symbol's administrator-set `stops_level`.
 
-    Pump-cached call. The MT4 server verifies that the supplied SL/TP
+    The MT4 server verifies that the supplied SL/TP
     (and, for pending orders, the open price) sit at least
     `stops_level` away from the current market and that pending
     expiration is at least ten minutes in the future. Returns a bare
@@ -215,8 +215,8 @@ def sync(
         trade_platform (UUID):
         price (float | Unset):
         x_request_timeout (float | Unset):
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -226,8 +226,8 @@ def sync(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -237,8 +237,8 @@ def sync(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -280,7 +280,7 @@ async def asyncio_detailed(
 
      Validate an order's SL/TP/pending-open levels against the symbol's administrator-set `stops_level`.
 
-    Pump-cached call. The MT4 server verifies that the supplied SL/TP
+    The MT4 server verifies that the supplied SL/TP
     (and, for pending orders, the open price) sit at least
     `stops_level` away from the current market and that pending
     expiration is at least ten minutes in the future. Returns a bare
@@ -299,8 +299,8 @@ async def asyncio_detailed(
         trade_platform (UUID):
         price (float | Unset):
         x_request_timeout (float | Unset):
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -310,8 +310,8 @@ async def asyncio_detailed(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -321,8 +321,8 @@ async def asyncio_detailed(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -369,7 +369,7 @@ async def asyncio(
 
      Validate an order's SL/TP/pending-open levels against the symbol's administrator-set `stops_level`.
 
-    Pump-cached call. The MT4 server verifies that the supplied SL/TP
+    The MT4 server verifies that the supplied SL/TP
     (and, for pending orders, the open price) sit at least
     `stops_level` away from the current market and that pending
     expiration is at least ten minutes in the future. Returns a bare
@@ -388,8 +388,8 @@ async def asyncio(
         trade_platform (UUID):
         price (float | Unset):
         x_request_timeout (float | Unset):
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -399,8 +399,8 @@ async def asyncio(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or
@@ -410,8 +410,8 @@ async def asyncio(
             `TradeRequestFlags`) are plain strings. Clients submit the name
             (e.g. `"Buy"`, `"PendingOpen"`); the response echoes the names
             back. Each field lists its valid names.
-        body (MT4TradeTransaction | Unset): v2 DTO for a trade transaction — input AND output of
-            `TradeTransaction`.
+        body (MT4TradeTransaction | Unset): v2 record for a trade transaction — input AND output
+            of `TradeTransaction`.
             The platform's `TradeTransInfo` is in/out: the caller fills the request
             fields (operation type, command, symbol, volume, price), submits via POST,
             and the server populates the resulting `Order` id (for Open) or

@@ -20,8 +20,8 @@ def _get_kwargs(
     *,
     mode: int | Unset = UNSET,
     type_: int | Unset = UNSET,
-    from_: int | Unset = UNSET,
-    to: int | Unset = UNSET,
+    from_: int,
+    to: int,
     filter_: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -92,8 +92,8 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     mode: int | Unset = UNSET,
     type_: int | Unset = UNSET,
-    from_: int | Unset = UNSET,
-    to: int | Unset = UNSET,
+    from_: int,
+    to: int,
     filter_: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -119,8 +119,8 @@ def sync_detailed(
         trade_platform (UUID):
         mode (int | Unset):
         type_ (int | Unset):
-        from_ (int | Unset):
-        to (int | Unset):
+        from_ (int):
+        to (int):
         filter_ (str | Unset):
         x_request_timeout (float | Unset):
 
@@ -156,8 +156,8 @@ def sync(
     client: AuthenticatedClient | Client,
     mode: int | Unset = UNSET,
     type_: int | Unset = UNSET,
-    from_: int | Unset = UNSET,
-    to: int | Unset = UNSET,
+    from_: int,
+    to: int,
     filter_: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -183,8 +183,8 @@ def sync(
         trade_platform (UUID):
         mode (int | Unset):
         type_ (int | Unset):
-        from_ (int | Unset):
-        to (int | Unset):
+        from_ (int):
+        to (int):
         filter_ (str | Unset):
         x_request_timeout (float | Unset):
 
@@ -215,8 +215,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     mode: int | Unset = UNSET,
     type_: int | Unset = UNSET,
-    from_: int | Unset = UNSET,
-    to: int | Unset = UNSET,
+    from_: int,
+    to: int,
     filter_: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -242,8 +242,8 @@ async def asyncio_detailed(
         trade_platform (UUID):
         mode (int | Unset):
         type_ (int | Unset):
-        from_ (int | Unset):
-        to (int | Unset):
+        from_ (int):
+        to (int):
         filter_ (str | Unset):
         x_request_timeout (float | Unset):
 
@@ -279,8 +279,8 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     mode: int | Unset = UNSET,
     type_: int | Unset = UNSET,
-    from_: int | Unset = UNSET,
-    to: int | Unset = UNSET,
+    from_: int,
+    to: int,
     filter_: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -306,8 +306,8 @@ async def asyncio(
         trade_platform (UUID):
         mode (int | Unset):
         type_ (int | Unset):
-        from_ (int | Unset):
-        to (int | Unset):
+        from_ (int):
+        to (int):
         filter_ (str | Unset):
         x_request_timeout (float | Unset):
 

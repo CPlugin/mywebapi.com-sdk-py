@@ -79,7 +79,7 @@ def sync_detailed(
 
      Recompute and patch internal consistency of a symbol's chart history.
 
-    Manager (live) call. The MT4 server walks the symbol's full bar
+    Asks the trade server directly. The MT4 server walks the symbol's full bar
     history for every period and fixes inconsistencies (gaps, broken
     OHLC relationships, mismatched aggregates). Returns the count of
     bars that the server corrected — zero is a valid result (history
@@ -133,7 +133,7 @@ def sync(
 
      Recompute and patch internal consistency of a symbol's chart history.
 
-    Manager (live) call. The MT4 server walks the symbol's full bar
+    Asks the trade server directly. The MT4 server walks the symbol's full bar
     history for every period and fixes inconsistencies (gaps, broken
     OHLC relationships, mismatched aggregates). Returns the count of
     bars that the server corrected — zero is a valid result (history
@@ -182,7 +182,7 @@ async def asyncio_detailed(
 
      Recompute and patch internal consistency of a symbol's chart history.
 
-    Manager (live) call. The MT4 server walks the symbol's full bar
+    Asks the trade server directly. The MT4 server walks the symbol's full bar
     history for every period and fixes inconsistencies (gaps, broken
     OHLC relationships, mismatched aggregates). Returns the count of
     bars that the server corrected — zero is a valid result (history
@@ -236,7 +236,7 @@ async def asyncio(
 
      Recompute and patch internal consistency of a symbol's chart history.
 
-    Manager (live) call. The MT4 server walks the symbol's full bar
+    Asks the trade server directly. The MT4 server walks the symbol's full bar
     history for every period and fixes inconsistencies (gaps, broken
     OHLC relationships, mismatched aggregates). Returns the count of
     bars that the server corrected — zero is a valid result (history

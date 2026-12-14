@@ -78,7 +78,7 @@ def sync_detailed(
      Server access-hour matrix (per-hour 7×24 allow/deny grid) from the MT4 server's `ConTime`
     configuration.
 
-    Manager-live read (round-trip). Returns `MT4ServerTime` with
+    Returns `MT4ServerTime` with
     a flat 168-element `AccessHours` array; each element is 0
     (denied) or 1 (allowed) for one hour of the week. Layout:
     `index = day*24 + hour`, day 0 = Sunday (MT4 convention).
@@ -125,7 +125,7 @@ def sync(
      Server access-hour matrix (per-hour 7×24 allow/deny grid) from the MT4 server's `ConTime`
     configuration.
 
-    Manager-live read (round-trip). Returns `MT4ServerTime` with
+    Returns `MT4ServerTime` with
     a flat 168-element `AccessHours` array; each element is 0
     (denied) or 1 (allowed) for one hour of the week. Layout:
     `index = day*24 + hour`, day 0 = Sunday (MT4 convention).
@@ -167,7 +167,7 @@ async def asyncio_detailed(
      Server access-hour matrix (per-hour 7×24 allow/deny grid) from the MT4 server's `ConTime`
     configuration.
 
-    Manager-live read (round-trip). Returns `MT4ServerTime` with
+    Returns `MT4ServerTime` with
     a flat 168-element `AccessHours` array; each element is 0
     (denied) or 1 (allowed) for one hour of the week. Layout:
     `index = day*24 + hour`, day 0 = Sunday (MT4 convention).
@@ -214,7 +214,7 @@ async def asyncio(
      Server access-hour matrix (per-hour 7×24 allow/deny grid) from the MT4 server's `ConTime`
     configuration.
 
-    Manager-live read (round-trip). Returns `MT4ServerTime` with
+    Returns `MT4ServerTime` with
     a flat 168-element `AccessHours` array; each element is 0
     (denied) or 1 (allowed) for one hour of the week. Layout:
     `index = day*24 + hour`, day 0 = Sunday (MT4 convention).

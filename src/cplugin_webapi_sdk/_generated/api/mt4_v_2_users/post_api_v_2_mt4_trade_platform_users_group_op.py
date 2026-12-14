@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4UsersGroupOp):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,10 +96,11 @@ def sync_detailed(
 ) -> Response[BooleanApiResponse]:
     """ Bulk account operation
 
-     Bulk operation on a list of account logins — change group, leverage, enable/disable, or delete in a
-    single Manager round-trip.
+     Bulk operation on a list of account logins — change group, leverage, enable/disable, or delete in
+    one call.
 
-    Manager (live) call. Wraps `UsersGroupOp(GroupCommandInfo, ICollection<int>)`.
+    Asks the trade server directly. Changes the group, leverage or state of the listed accounts in one
+    call, or deletes them.
     The body specifies the command and its parameter (NewGroup for
     SetGroup, Leverage for Leverage; both ignored for Delete/Enable/
     Disable) plus the list of target logins. The platform auto-fills
@@ -160,10 +161,11 @@ def sync(
 ) -> BooleanApiResponse | None:
     """ Bulk account operation
 
-     Bulk operation on a list of account logins — change group, leverage, enable/disable, or delete in a
-    single Manager round-trip.
+     Bulk operation on a list of account logins — change group, leverage, enable/disable, or delete in
+    one call.
 
-    Manager (live) call. Wraps `UsersGroupOp(GroupCommandInfo, ICollection<int>)`.
+    Asks the trade server directly. Changes the group, leverage or state of the listed accounts in one
+    call, or deletes them.
     The body specifies the command and its parameter (NewGroup for
     SetGroup, Leverage for Leverage; both ignored for Delete/Enable/
     Disable) plus the list of target logins. The platform auto-fills
@@ -219,10 +221,11 @@ async def asyncio_detailed(
 ) -> Response[BooleanApiResponse]:
     """ Bulk account operation
 
-     Bulk operation on a list of account logins — change group, leverage, enable/disable, or delete in a
-    single Manager round-trip.
+     Bulk operation on a list of account logins — change group, leverage, enable/disable, or delete in
+    one call.
 
-    Manager (live) call. Wraps `UsersGroupOp(GroupCommandInfo, ICollection<int>)`.
+    Asks the trade server directly. Changes the group, leverage or state of the listed accounts in one
+    call, or deletes them.
     The body specifies the command and its parameter (NewGroup for
     SetGroup, Leverage for Leverage; both ignored for Delete/Enable/
     Disable) plus the list of target logins. The platform auto-fills
@@ -283,10 +286,11 @@ async def asyncio(
 ) -> BooleanApiResponse | None:
     """ Bulk account operation
 
-     Bulk operation on a list of account logins — change group, leverage, enable/disable, or delete in a
-    single Manager round-trip.
+     Bulk operation on a list of account logins — change group, leverage, enable/disable, or delete in
+    one call.
 
-    Manager (live) call. Wraps `UsersGroupOp(GroupCommandInfo, ICollection<int>)`.
+    Asks the trade server directly. Changes the group, leverage or state of the listed accounts in one
+    call, or deletes them.
     The body specifies the command and its parameter (NewGroup for
     SetGroup, Leverage for Leverage; both ignored for Delete/Enable/
     Disable) plus the list of target logins. The platform auto-fills

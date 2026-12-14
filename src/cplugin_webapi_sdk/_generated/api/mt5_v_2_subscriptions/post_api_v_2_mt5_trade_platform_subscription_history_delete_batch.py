@@ -45,7 +45,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, list[int]):
         
         if not isinstance(body, Unset):
@@ -61,7 +61,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -103,8 +103,9 @@ def sync_detailed(
 
      Removes every action record with the given identifiers, with the same semantics as the
     single-record delete: the journal entries disappear, money and subscriptions stay as
-    they are. The response carries one result code per identifier, in request order, with
-    the same `Ok` / `ErrPartial` reading as the subscription batch delete.
+    they are. The response carries one result code per identifier, in request order. A
+    batch the server processed carries no `error` in the top-level envelope even when
+    only part of it was applied, so read the code of every record.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -151,8 +152,9 @@ def sync(
 
      Removes every action record with the given identifiers, with the same semantics as the
     single-record delete: the journal entries disappear, money and subscriptions stay as
-    they are. The response carries one result code per identifier, in request order, with
-    the same `Ok` / `ErrPartial` reading as the subscription batch delete.
+    they are. The response carries one result code per identifier, in request order. A
+    batch the server processed carries no `error` in the top-level envelope even when
+    only part of it was applied, so read the code of every record.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -194,8 +196,9 @@ async def asyncio_detailed(
 
      Removes every action record with the given identifiers, with the same semantics as the
     single-record delete: the journal entries disappear, money and subscriptions stay as
-    they are. The response carries one result code per identifier, in request order, with
-    the same `Ok` / `ErrPartial` reading as the subscription batch delete.
+    they are. The response carries one result code per identifier, in request order. A
+    batch the server processed carries no `error` in the top-level envelope even when
+    only part of it was applied, so read the code of every record.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -242,8 +245,9 @@ async def asyncio(
 
      Removes every action record with the given identifiers, with the same semantics as the
     single-record delete: the journal entries disappear, money and subscriptions stay as
-    they are. The response carries one result code per identifier, in request order, with
-    the same `Ok` / `ErrPartial` reading as the subscription batch delete.
+    they are. The response carries one result code per identifier, in request order. A
+    batch the server processed carries no `error` in the top-level envelope even when
+    only part of it was applied, so read the code of every record.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server

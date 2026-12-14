@@ -27,41 +27,41 @@ class MT4ExposureValue:
     that produced them, converted to the record's currency.
 
         Attributes:
-            currency (None | str | Unset): Currency code the exposure is reported in (e.g. USD)
             clients (float | Unset): Net client volume held by the broker in this currency
             coverage (float | Unset): Net coverage volume the broker carries in this currency
+            currency (None | str | Unset): Currency code the exposure is reported in (e.g. USD)
      """
 
-    currency: None | str | Unset = UNSET
     clients: float | Unset = UNSET
     coverage: float | Unset = UNSET
+    currency: None | str | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        clients = self.clients
+
+        coverage = self.coverage
+
         currency: None | str | Unset
         if isinstance(self.currency, Unset):
             currency = UNSET
         else:
             currency = self.currency
 
-        clients = self.clients
-
-        coverage = self.coverage
-
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if currency is not UNSET:
-            field_dict["currency"] = currency
         if clients is not UNSET:
             field_dict["clients"] = clients
         if coverage is not UNSET:
             field_dict["coverage"] = coverage
+        if currency is not UNSET:
+            field_dict["currency"] = currency
 
         return field_dict
 
@@ -70,6 +70,10 @@ class MT4ExposureValue:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        clients = d.pop("clients", UNSET)
+
+        coverage = d.pop("coverage", UNSET)
+
         def _parse_currency(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -80,14 +84,10 @@ class MT4ExposureValue:
         currency = _parse_currency(d.pop("currency", UNSET))
 
 
-        clients = d.pop("clients", UNSET)
-
-        coverage = d.pop("coverage", UNSET)
-
         mt4_exposure_value = cls(
-            currency=currency,
             clients=clients,
             coverage=coverage,
+            currency=currency,
         )
 
         return mt4_exposure_value

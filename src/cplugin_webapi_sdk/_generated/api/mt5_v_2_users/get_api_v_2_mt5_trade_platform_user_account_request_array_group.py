@@ -81,7 +81,7 @@ def sync_detailed(
     instead of the local cache, so the values are current. The group name is given in full,
     including the path; several groups are separated by commas.
     <br>
-    The call only reads and changes nothing. It requires the pumping connection of users,
+    The call only reads and changes nothing. It requires the live connection of users,
     orders and positions.
 
 
@@ -129,7 +129,7 @@ def sync(
     instead of the local cache, so the values are current. The group name is given in full,
     including the path; several groups are separated by commas.
     <br>
-    The call only reads and changes nothing. It requires the pumping connection of users,
+    The call only reads and changes nothing. It requires the live connection of users,
     orders and positions.
 
 
@@ -172,7 +172,7 @@ async def asyncio_detailed(
     instead of the local cache, so the values are current. The group name is given in full,
     including the path; several groups are separated by commas.
     <br>
-    The call only reads and changes nothing. It requires the pumping connection of users,
+    The call only reads and changes nothing. It requires the live connection of users,
     orders and positions.
 
 
@@ -220,7 +220,7 @@ async def asyncio(
     instead of the local cache, so the values are current. The group name is given in full,
     including the path; several groups are separated by commas.
     <br>
-    The call only reads and changes nothing. It requires the pumping connection of users,
+    The call only reads and changes nothing. It requires the live connection of users,
     orders and positions.
 
 

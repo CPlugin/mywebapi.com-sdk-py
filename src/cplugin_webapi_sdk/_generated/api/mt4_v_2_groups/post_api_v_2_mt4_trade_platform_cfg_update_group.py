@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4GroupUpdate):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -104,7 +104,8 @@ def sync_detailed(
     is left out keeps its server value; for the string fields, omitting the key keeps the
     value while sending `\"\"` clears it. Fields the body cannot carry (SMTP credentials,
     templates, the securities hash, reserved and nested arrays) keep their server values. A
-    body with the group name but no field to change is rejected.
+    body with the group name but no field to change is rejected, and a string that does not
+    fit the platform's fixed buffer is refused with the field name instead of being cut.
 
     Idempotency-Key strongly recommended: the change applies to every
     account in the group at once.
@@ -163,7 +164,8 @@ def sync(
     is left out keeps its server value; for the string fields, omitting the key keeps the
     value while sending `\"\"` clears it. Fields the body cannot carry (SMTP credentials,
     templates, the securities hash, reserved and nested arrays) keep their server values. A
-    body with the group name but no field to change is rejected.
+    body with the group name but no field to change is rejected, and a string that does not
+    fit the platform's fixed buffer is refused with the field name instead of being cut.
 
     Idempotency-Key strongly recommended: the change applies to every
     account in the group at once.
@@ -217,7 +219,8 @@ async def asyncio_detailed(
     is left out keeps its server value; for the string fields, omitting the key keeps the
     value while sending `\"\"` clears it. Fields the body cannot carry (SMTP credentials,
     templates, the securities hash, reserved and nested arrays) keep their server values. A
-    body with the group name but no field to change is rejected.
+    body with the group name but no field to change is rejected, and a string that does not
+    fit the platform's fixed buffer is refused with the field name instead of being cut.
 
     Idempotency-Key strongly recommended: the change applies to every
     account in the group at once.
@@ -276,7 +279,8 @@ async def asyncio(
     is left out keeps its server value; for the string fields, omitting the key keeps the
     value while sending `\"\"` clears it. Fields the body cannot carry (SMTP credentials,
     templates, the securities hash, reserved and nested arrays) keep their server values. A
-    body with the group name but no field to change is rejected.
+    body with the group name but no field to change is rejected, and a string that does not
+    fit the platform's fixed buffer is refused with the field name instead of being cut.
 
     Idempotency-Key strongly recommended: the change applies to every
     account in the group at once.

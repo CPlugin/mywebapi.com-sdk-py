@@ -49,7 +49,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, list[MT5Subscription]):
         
         if not isinstance(body, Unset):
@@ -71,7 +71,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -118,8 +118,9 @@ def sync_detailed(
                 take the same JSON array and return the same result codes.
 
     <br>
-                The response carries one result code per record, in request order, with the same
-                `Ok` / `ErrPartial` reading as the batch form.
+                The response carries one result code per record, in request order. As in the batch
+                form, a processed batch carries no `error` in the top-level envelope even when
+                only part of it was applied, so read the code of every record.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -172,8 +173,9 @@ def sync(
                 take the same JSON array and return the same result codes.
 
     <br>
-                The response carries one result code per record, in request order, with the same
-                `Ok` / `ErrPartial` reading as the batch form.
+                The response carries one result code per record, in request order. As in the batch
+                form, a processed batch carries no `error` in the top-level envelope even when
+                only part of it was applied, so read the code of every record.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -221,8 +223,9 @@ async def asyncio_detailed(
                 take the same JSON array and return the same result codes.
 
     <br>
-                The response carries one result code per record, in request order, with the same
-                `Ok` / `ErrPartial` reading as the batch form.
+                The response carries one result code per record, in request order. As in the batch
+                form, a processed batch carries no `error` in the top-level envelope even when
+                only part of it was applied, so read the code of every record.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -275,8 +278,9 @@ async def asyncio(
                 take the same JSON array and return the same result codes.
 
     <br>
-                The response carries one result code per record, in request order, with the same
-                `Ok` / `ErrPartial` reading as the batch form.
+                The response carries one result code per record, in request order. As in the batch
+                form, a processed batch carries no `error` in the top-level envelope even when
+                only part of it was applied, so read the code of every record.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the

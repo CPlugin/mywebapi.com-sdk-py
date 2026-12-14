@@ -36,105 +36,109 @@ T = TypeVar("T", bound="MT5ConGroup")
 class MT5ConGroup:
     """ 
         Attributes:
-            group (None | str | Unset): group name
-            server (int | None | Unset): group trade server ID
-            permissions_flags (None | str | Unset): EnPermissionsFlags
             auth_mode (EnAuthMode | None | Unset): EnAuthMode
+            auth_otp_mode (EnAuthOTPMode | None | Unset): OTP authentication mode - EnAuthOTPMode
             auth_password_min (int | None | Unset): minimal password length
+            commissions (MT5ConGroupCommissionsType0 | None | Unset): <strong>Returned for reading only: the group update
+                calls do not accept it.</strong>
+                <br />
+                <br />
+                            Keyed by commission name, in the order the platform stores the records. The platform does
+                            not require names to be unique: a second record with the same name is keyed
+                            `"name (2)"`, a record without a name under the empty key.
             company (None | str | Unset): company name
-            company_page (None | str | Unset): company web page URL
-            company_email (None | str | Unset): company email
-            company_support_page (None | str | Unset): company support site URL
-            company_support_email (None | str | Unset): company support email
             company_catalog (None | str | Unset): company catalog name (for reports and email templates)
+            company_deposit_page (None | str | Unset): company deposit URL
+            company_email (None | str | Unset): company email
+            company_page (None | str | Unset): company web page URL
+            company_support_email (None | str | Unset): company support email
+            company_support_page (None | str | Unset): company support site URL
+            company_withdrawal_page (None | str | Unset): company deposit URL
             currency (None | str | Unset): deposit currency
             currency_digits (int | None | Unset):
-            reports_mode (EnReportsMode | None | Unset): EnReportsMode
-            reports_flags (None | str | Unset): EnReportsFlags
-            reports_smtp (None | str | Unset): reports SMTP server address:ports
-            reports_smtp_login (None | str | Unset): reports SMTP server login
-            reports_smtp_pass (None | str | Unset): reports SMTP server password
-            news_mode (EnNewsMode | None | Unset): EnNewsMode
+            demo_deposit (float | None | Unset): default demo accounts deposit
+            demo_inactivity_period (int | None | Unset): demo groups in days, orders and positions will be deleted after
+                this period
+            demo_leverage (int | None | Unset): default demo accounts leverage
+            group (None | str | Unset): group name
+            limit_history (EnHistoryLimit | None | Unset): EnHistoryLimit
+            limit_orders (int | None | Unset): max. order limit
+            limit_positions (int | None | Unset): max. positions limit
+            limit_symbols (int | None | Unset): max. selected symbols limit
+            mail_mode (EnMailMode | None | Unset): EnMailMode
+            margin_call (float | None | Unset): Margin Call level value
+            margin_flags (None | str | Unset): margin calculation flags EnMarginFlags
+            margin_free_mode (EnFreeMarginMode | None | Unset): EnFreeMarginMode
+            margin_free_profit_mode (int | None | Unset): margin free profit accounting mode
+            margin_mode (EnMarginMode | None | Unset): group risk management mode - EnMarginMode
+            margin_so_mode (EnStopOutMode | None | Unset): EnStopOutMode
+            margin_stop_out (float | None | Unset): Sto-Out level value
             news_category (None | str | Unset): news category filter string
-            news_lang (list[int] | None | Unset): <strong>Setter not yet implemented. If you want to send this value to MT5,
-                ask vendor to implement this feature. Exception will be thrown if you send anything but null here.</strong>
+            news_lang (list[int] | None | Unset): <strong>Returned for reading only: the group update calls do not accept
+                it.</strong>
                 <br />
                 <br />
                             allowed news languages (Windows API LANGID used)
-            mail_mode (EnMailMode | None | Unset): EnMailMode
+            news_mode (EnNewsMode | None | Unset): EnNewsMode
+            permissions_flags (None | str | Unset): EnPermissionsFlags
+            reports_email (None | str | Unset): reports SMTP email account
+            reports_flags (None | str | Unset): EnReportsFlags
+            reports_mode (EnReportsMode | None | Unset): EnReportsMode
+            reports_smtp (None | str | Unset): reports SMTP server address:ports
+            reports_smtp_login (None | str | Unset): reports SMTP server login
+            reports_smtp_pass (None | str | Unset): reports SMTP server password
+            server (int | None | Unset): group trade server ID
             trade_flags (None | str | Unset): EnTradeFlags
             trade_interest_rate (float | None | Unset): interest rate for free deposit money
-            trade_virtual_credit (float | None | Unset): virtual credit
-            margin_free_mode (EnFreeMarginMode | None | Unset): EnFreeMarginMode
-            margin_so_mode (EnStopOutMode | None | Unset): EnStopOutMode
-            margin_call (float | None | Unset): Margin Call level value
-            margin_stop_out (float | None | Unset): Sto-Out level value
-            demo_leverage (int | None | Unset): default demo accounts leverage
-            demo_deposit (float | None | Unset): default demo accounts deposit
-            limit_history (EnHistoryLimit | None | Unset): EnHistoryLimit
-            limit_orders (int | None | Unset): max. order limit
-            limit_symbols (int | None | Unset): max. selected symbols limit
-            commissions (MT5ConGroupCommissionsType0 | None | Unset): /// <strong>Setter not yet implemented. If you want to
-                send this value to MT5, ask vendor to implement this feature. Exception will be thrown if you send anything but
-                null here.</strong><br /><br />
-            margin_free_profit_mode (int | None | Unset): margin free profit accounting mode
-            margin_mode (EnMarginMode | None | Unset): group risk management mode - EnMarginMode
-            auth_otp_mode (EnAuthOTPMode | None | Unset): OTP authentication mode - EnAuthOTPMode
             trade_transfer_mode (EnTransferMode | None | Unset): deposit transfer mode - EnTransferMode
-            margin_flags (None | str | Unset): margin calculation flags EnMarginFlags
-            limit_positions (int | None | Unset): max. positions limit
-            reports_email (None | str | Unset): reports SMTP email account
-            company_deposit_page (None | str | Unset): company deposit URL
-            company_withdrawal_page (None | str | Unset): company deposit URL
-            demo_inactivity_period (int | None | Unset): demo groups in days, orders and positions will be deleted after
-                this period
+            trade_virtual_credit (float | None | Unset): virtual credit
      """
 
-    group: None | str | Unset = UNSET
-    server: int | None | Unset = UNSET
-    permissions_flags: None | str | Unset = UNSET
     auth_mode: EnAuthMode | None | Unset = UNSET
+    auth_otp_mode: EnAuthOTPMode | None | Unset = UNSET
     auth_password_min: int | None | Unset = UNSET
+    commissions: MT5ConGroupCommissionsType0 | None | Unset = UNSET
     company: None | str | Unset = UNSET
-    company_page: None | str | Unset = UNSET
-    company_email: None | str | Unset = UNSET
-    company_support_page: None | str | Unset = UNSET
-    company_support_email: None | str | Unset = UNSET
     company_catalog: None | str | Unset = UNSET
+    company_deposit_page: None | str | Unset = UNSET
+    company_email: None | str | Unset = UNSET
+    company_page: None | str | Unset = UNSET
+    company_support_email: None | str | Unset = UNSET
+    company_support_page: None | str | Unset = UNSET
+    company_withdrawal_page: None | str | Unset = UNSET
     currency: None | str | Unset = UNSET
     currency_digits: int | None | Unset = UNSET
-    reports_mode: EnReportsMode | None | Unset = UNSET
+    demo_deposit: float | None | Unset = UNSET
+    demo_inactivity_period: int | None | Unset = UNSET
+    demo_leverage: int | None | Unset = UNSET
+    group: None | str | Unset = UNSET
+    limit_history: EnHistoryLimit | None | Unset = UNSET
+    limit_orders: int | None | Unset = UNSET
+    limit_positions: int | None | Unset = UNSET
+    limit_symbols: int | None | Unset = UNSET
+    mail_mode: EnMailMode | None | Unset = UNSET
+    margin_call: float | None | Unset = UNSET
+    margin_flags: None | str | Unset = UNSET
+    margin_free_mode: EnFreeMarginMode | None | Unset = UNSET
+    margin_free_profit_mode: int | None | Unset = UNSET
+    margin_mode: EnMarginMode | None | Unset = UNSET
+    margin_so_mode: EnStopOutMode | None | Unset = UNSET
+    margin_stop_out: float | None | Unset = UNSET
+    news_category: None | str | Unset = UNSET
+    news_lang: list[int] | None | Unset = UNSET
+    news_mode: EnNewsMode | None | Unset = UNSET
+    permissions_flags: None | str | Unset = UNSET
+    reports_email: None | str | Unset = UNSET
     reports_flags: None | str | Unset = UNSET
+    reports_mode: EnReportsMode | None | Unset = UNSET
     reports_smtp: None | str | Unset = UNSET
     reports_smtp_login: None | str | Unset = UNSET
     reports_smtp_pass: None | str | Unset = UNSET
-    news_mode: EnNewsMode | None | Unset = UNSET
-    news_category: None | str | Unset = UNSET
-    news_lang: list[int] | None | Unset = UNSET
-    mail_mode: EnMailMode | None | Unset = UNSET
+    server: int | None | Unset = UNSET
     trade_flags: None | str | Unset = UNSET
     trade_interest_rate: float | None | Unset = UNSET
-    trade_virtual_credit: float | None | Unset = UNSET
-    margin_free_mode: EnFreeMarginMode | None | Unset = UNSET
-    margin_so_mode: EnStopOutMode | None | Unset = UNSET
-    margin_call: float | None | Unset = UNSET
-    margin_stop_out: float | None | Unset = UNSET
-    demo_leverage: int | None | Unset = UNSET
-    demo_deposit: float | None | Unset = UNSET
-    limit_history: EnHistoryLimit | None | Unset = UNSET
-    limit_orders: int | None | Unset = UNSET
-    limit_symbols: int | None | Unset = UNSET
-    commissions: MT5ConGroupCommissionsType0 | None | Unset = UNSET
-    margin_free_profit_mode: int | None | Unset = UNSET
-    margin_mode: EnMarginMode | None | Unset = UNSET
-    auth_otp_mode: EnAuthOTPMode | None | Unset = UNSET
     trade_transfer_mode: EnTransferMode | None | Unset = UNSET
-    margin_flags: None | str | Unset = UNSET
-    limit_positions: int | None | Unset = UNSET
-    reports_email: None | str | Unset = UNSET
-    company_deposit_page: None | str | Unset = UNSET
-    company_withdrawal_page: None | str | Unset = UNSET
-    demo_inactivity_period: int | None | Unset = UNSET
+    trade_virtual_credit: float | None | Unset = UNSET
 
 
 
@@ -142,24 +146,6 @@ class MT5ConGroup:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.mt5_con_group_commissions_type_0 import MT5ConGroupCommissionsType0
-        group: None | str | Unset
-        if isinstance(self.group, Unset):
-            group = UNSET
-        else:
-            group = self.group
-
-        server: int | None | Unset
-        if isinstance(self.server, Unset):
-            server = UNSET
-        else:
-            server = self.server
-
-        permissions_flags: None | str | Unset
-        if isinstance(self.permissions_flags, Unset):
-            permissions_flags = UNSET
-        else:
-            permissions_flags = self.permissions_flags
-
         auth_mode: None | str | Unset
         if isinstance(self.auth_mode, Unset):
             auth_mode = UNSET
@@ -168,11 +154,27 @@ class MT5ConGroup:
         else:
             auth_mode = self.auth_mode
 
+        auth_otp_mode: None | str | Unset
+        if isinstance(self.auth_otp_mode, Unset):
+            auth_otp_mode = UNSET
+        elif isinstance(self.auth_otp_mode, EnAuthOTPMode):
+            auth_otp_mode = self.auth_otp_mode.value
+        else:
+            auth_otp_mode = self.auth_otp_mode
+
         auth_password_min: int | None | Unset
         if isinstance(self.auth_password_min, Unset):
             auth_password_min = UNSET
         else:
             auth_password_min = self.auth_password_min
+
+        commissions: dict[str, Any] | None | Unset
+        if isinstance(self.commissions, Unset):
+            commissions = UNSET
+        elif isinstance(self.commissions, MT5ConGroupCommissionsType0):
+            commissions = self.commissions.to_dict()
+        else:
+            commissions = self.commissions
 
         company: None | str | Unset
         if isinstance(self.company, Unset):
@@ -180,11 +182,17 @@ class MT5ConGroup:
         else:
             company = self.company
 
-        company_page: None | str | Unset
-        if isinstance(self.company_page, Unset):
-            company_page = UNSET
+        company_catalog: None | str | Unset
+        if isinstance(self.company_catalog, Unset):
+            company_catalog = UNSET
         else:
-            company_page = self.company_page
+            company_catalog = self.company_catalog
+
+        company_deposit_page: None | str | Unset
+        if isinstance(self.company_deposit_page, Unset):
+            company_deposit_page = UNSET
+        else:
+            company_deposit_page = self.company_deposit_page
 
         company_email: None | str | Unset
         if isinstance(self.company_email, Unset):
@@ -192,11 +200,11 @@ class MT5ConGroup:
         else:
             company_email = self.company_email
 
-        company_support_page: None | str | Unset
-        if isinstance(self.company_support_page, Unset):
-            company_support_page = UNSET
+        company_page: None | str | Unset
+        if isinstance(self.company_page, Unset):
+            company_page = UNSET
         else:
-            company_support_page = self.company_support_page
+            company_page = self.company_page
 
         company_support_email: None | str | Unset
         if isinstance(self.company_support_email, Unset):
@@ -204,11 +212,17 @@ class MT5ConGroup:
         else:
             company_support_email = self.company_support_email
 
-        company_catalog: None | str | Unset
-        if isinstance(self.company_catalog, Unset):
-            company_catalog = UNSET
+        company_support_page: None | str | Unset
+        if isinstance(self.company_support_page, Unset):
+            company_support_page = UNSET
         else:
-            company_catalog = self.company_catalog
+            company_support_page = self.company_support_page
+
+        company_withdrawal_page: None | str | Unset
+        if isinstance(self.company_withdrawal_page, Unset):
+            company_withdrawal_page = UNSET
+        else:
+            company_withdrawal_page = self.company_withdrawal_page
 
         currency: None | str | Unset
         if isinstance(self.currency, Unset):
@@ -222,6 +236,154 @@ class MT5ConGroup:
         else:
             currency_digits = self.currency_digits
 
+        demo_deposit: float | None | Unset
+        if isinstance(self.demo_deposit, Unset):
+            demo_deposit = UNSET
+        else:
+            demo_deposit = self.demo_deposit
+
+        demo_inactivity_period: int | None | Unset
+        if isinstance(self.demo_inactivity_period, Unset):
+            demo_inactivity_period = UNSET
+        else:
+            demo_inactivity_period = self.demo_inactivity_period
+
+        demo_leverage: int | None | Unset
+        if isinstance(self.demo_leverage, Unset):
+            demo_leverage = UNSET
+        else:
+            demo_leverage = self.demo_leverage
+
+        group: None | str | Unset
+        if isinstance(self.group, Unset):
+            group = UNSET
+        else:
+            group = self.group
+
+        limit_history: None | str | Unset
+        if isinstance(self.limit_history, Unset):
+            limit_history = UNSET
+        elif isinstance(self.limit_history, EnHistoryLimit):
+            limit_history = self.limit_history.value
+        else:
+            limit_history = self.limit_history
+
+        limit_orders: int | None | Unset
+        if isinstance(self.limit_orders, Unset):
+            limit_orders = UNSET
+        else:
+            limit_orders = self.limit_orders
+
+        limit_positions: int | None | Unset
+        if isinstance(self.limit_positions, Unset):
+            limit_positions = UNSET
+        else:
+            limit_positions = self.limit_positions
+
+        limit_symbols: int | None | Unset
+        if isinstance(self.limit_symbols, Unset):
+            limit_symbols = UNSET
+        else:
+            limit_symbols = self.limit_symbols
+
+        mail_mode: None | str | Unset
+        if isinstance(self.mail_mode, Unset):
+            mail_mode = UNSET
+        elif isinstance(self.mail_mode, EnMailMode):
+            mail_mode = self.mail_mode.value
+        else:
+            mail_mode = self.mail_mode
+
+        margin_call: float | None | Unset
+        if isinstance(self.margin_call, Unset):
+            margin_call = UNSET
+        else:
+            margin_call = self.margin_call
+
+        margin_flags: None | str | Unset
+        if isinstance(self.margin_flags, Unset):
+            margin_flags = UNSET
+        else:
+            margin_flags = self.margin_flags
+
+        margin_free_mode: None | str | Unset
+        if isinstance(self.margin_free_mode, Unset):
+            margin_free_mode = UNSET
+        elif isinstance(self.margin_free_mode, EnFreeMarginMode):
+            margin_free_mode = self.margin_free_mode.value
+        else:
+            margin_free_mode = self.margin_free_mode
+
+        margin_free_profit_mode: int | None | Unset
+        if isinstance(self.margin_free_profit_mode, Unset):
+            margin_free_profit_mode = UNSET
+        else:
+            margin_free_profit_mode = self.margin_free_profit_mode
+
+        margin_mode: None | str | Unset
+        if isinstance(self.margin_mode, Unset):
+            margin_mode = UNSET
+        elif isinstance(self.margin_mode, EnMarginMode):
+            margin_mode = self.margin_mode.value
+        else:
+            margin_mode = self.margin_mode
+
+        margin_so_mode: None | str | Unset
+        if isinstance(self.margin_so_mode, Unset):
+            margin_so_mode = UNSET
+        elif isinstance(self.margin_so_mode, EnStopOutMode):
+            margin_so_mode = self.margin_so_mode.value
+        else:
+            margin_so_mode = self.margin_so_mode
+
+        margin_stop_out: float | None | Unset
+        if isinstance(self.margin_stop_out, Unset):
+            margin_stop_out = UNSET
+        else:
+            margin_stop_out = self.margin_stop_out
+
+        news_category: None | str | Unset
+        if isinstance(self.news_category, Unset):
+            news_category = UNSET
+        else:
+            news_category = self.news_category
+
+        news_lang: list[int] | None | Unset
+        if isinstance(self.news_lang, Unset):
+            news_lang = UNSET
+        elif isinstance(self.news_lang, list):
+            news_lang = self.news_lang
+
+
+        else:
+            news_lang = self.news_lang
+
+        news_mode: None | str | Unset
+        if isinstance(self.news_mode, Unset):
+            news_mode = UNSET
+        elif isinstance(self.news_mode, EnNewsMode):
+            news_mode = self.news_mode.value
+        else:
+            news_mode = self.news_mode
+
+        permissions_flags: None | str | Unset
+        if isinstance(self.permissions_flags, Unset):
+            permissions_flags = UNSET
+        else:
+            permissions_flags = self.permissions_flags
+
+        reports_email: None | str | Unset
+        if isinstance(self.reports_email, Unset):
+            reports_email = UNSET
+        else:
+            reports_email = self.reports_email
+
+        reports_flags: None | str | Unset
+        if isinstance(self.reports_flags, Unset):
+            reports_flags = UNSET
+        else:
+            reports_flags = self.reports_flags
+
         reports_mode: None | str | Unset
         if isinstance(self.reports_mode, Unset):
             reports_mode = UNSET
@@ -229,12 +391,6 @@ class MT5ConGroup:
             reports_mode = self.reports_mode.value
         else:
             reports_mode = self.reports_mode
-
-        reports_flags: None | str | Unset
-        if isinstance(self.reports_flags, Unset):
-            reports_flags = UNSET
-        else:
-            reports_flags = self.reports_flags
 
         reports_smtp: None | str | Unset
         if isinstance(self.reports_smtp, Unset):
@@ -254,37 +410,11 @@ class MT5ConGroup:
         else:
             reports_smtp_pass = self.reports_smtp_pass
 
-        news_mode: None | str | Unset
-        if isinstance(self.news_mode, Unset):
-            news_mode = UNSET
-        elif isinstance(self.news_mode, EnNewsMode):
-            news_mode = self.news_mode.value
+        server: int | None | Unset
+        if isinstance(self.server, Unset):
+            server = UNSET
         else:
-            news_mode = self.news_mode
-
-        news_category: None | str | Unset
-        if isinstance(self.news_category, Unset):
-            news_category = UNSET
-        else:
-            news_category = self.news_category
-
-        news_lang: list[int] | None | Unset
-        if isinstance(self.news_lang, Unset):
-            news_lang = UNSET
-        elif isinstance(self.news_lang, list):
-            news_lang = self.news_lang
-
-
-        else:
-            news_lang = self.news_lang
-
-        mail_mode: None | str | Unset
-        if isinstance(self.mail_mode, Unset):
-            mail_mode = UNSET
-        elif isinstance(self.mail_mode, EnMailMode):
-            mail_mode = self.mail_mode.value
-        else:
-            mail_mode = self.mail_mode
+            server = self.server
 
         trade_flags: None | str | Unset
         if isinstance(self.trade_flags, Unset):
@@ -298,102 +428,6 @@ class MT5ConGroup:
         else:
             trade_interest_rate = self.trade_interest_rate
 
-        trade_virtual_credit: float | None | Unset
-        if isinstance(self.trade_virtual_credit, Unset):
-            trade_virtual_credit = UNSET
-        else:
-            trade_virtual_credit = self.trade_virtual_credit
-
-        margin_free_mode: None | str | Unset
-        if isinstance(self.margin_free_mode, Unset):
-            margin_free_mode = UNSET
-        elif isinstance(self.margin_free_mode, EnFreeMarginMode):
-            margin_free_mode = self.margin_free_mode.value
-        else:
-            margin_free_mode = self.margin_free_mode
-
-        margin_so_mode: None | str | Unset
-        if isinstance(self.margin_so_mode, Unset):
-            margin_so_mode = UNSET
-        elif isinstance(self.margin_so_mode, EnStopOutMode):
-            margin_so_mode = self.margin_so_mode.value
-        else:
-            margin_so_mode = self.margin_so_mode
-
-        margin_call: float | None | Unset
-        if isinstance(self.margin_call, Unset):
-            margin_call = UNSET
-        else:
-            margin_call = self.margin_call
-
-        margin_stop_out: float | None | Unset
-        if isinstance(self.margin_stop_out, Unset):
-            margin_stop_out = UNSET
-        else:
-            margin_stop_out = self.margin_stop_out
-
-        demo_leverage: int | None | Unset
-        if isinstance(self.demo_leverage, Unset):
-            demo_leverage = UNSET
-        else:
-            demo_leverage = self.demo_leverage
-
-        demo_deposit: float | None | Unset
-        if isinstance(self.demo_deposit, Unset):
-            demo_deposit = UNSET
-        else:
-            demo_deposit = self.demo_deposit
-
-        limit_history: None | str | Unset
-        if isinstance(self.limit_history, Unset):
-            limit_history = UNSET
-        elif isinstance(self.limit_history, EnHistoryLimit):
-            limit_history = self.limit_history.value
-        else:
-            limit_history = self.limit_history
-
-        limit_orders: int | None | Unset
-        if isinstance(self.limit_orders, Unset):
-            limit_orders = UNSET
-        else:
-            limit_orders = self.limit_orders
-
-        limit_symbols: int | None | Unset
-        if isinstance(self.limit_symbols, Unset):
-            limit_symbols = UNSET
-        else:
-            limit_symbols = self.limit_symbols
-
-        commissions: dict[str, Any] | None | Unset
-        if isinstance(self.commissions, Unset):
-            commissions = UNSET
-        elif isinstance(self.commissions, MT5ConGroupCommissionsType0):
-            commissions = self.commissions.to_dict()
-        else:
-            commissions = self.commissions
-
-        margin_free_profit_mode: int | None | Unset
-        if isinstance(self.margin_free_profit_mode, Unset):
-            margin_free_profit_mode = UNSET
-        else:
-            margin_free_profit_mode = self.margin_free_profit_mode
-
-        margin_mode: None | str | Unset
-        if isinstance(self.margin_mode, Unset):
-            margin_mode = UNSET
-        elif isinstance(self.margin_mode, EnMarginMode):
-            margin_mode = self.margin_mode.value
-        else:
-            margin_mode = self.margin_mode
-
-        auth_otp_mode: None | str | Unset
-        if isinstance(self.auth_otp_mode, Unset):
-            auth_otp_mode = UNSET
-        elif isinstance(self.auth_otp_mode, EnAuthOTPMode):
-            auth_otp_mode = self.auth_otp_mode.value
-        else:
-            auth_otp_mode = self.auth_otp_mode
-
         trade_transfer_mode: None | str | Unset
         if isinstance(self.trade_transfer_mode, Unset):
             trade_transfer_mode = UNSET
@@ -402,137 +436,107 @@ class MT5ConGroup:
         else:
             trade_transfer_mode = self.trade_transfer_mode
 
-        margin_flags: None | str | Unset
-        if isinstance(self.margin_flags, Unset):
-            margin_flags = UNSET
+        trade_virtual_credit: float | None | Unset
+        if isinstance(self.trade_virtual_credit, Unset):
+            trade_virtual_credit = UNSET
         else:
-            margin_flags = self.margin_flags
-
-        limit_positions: int | None | Unset
-        if isinstance(self.limit_positions, Unset):
-            limit_positions = UNSET
-        else:
-            limit_positions = self.limit_positions
-
-        reports_email: None | str | Unset
-        if isinstance(self.reports_email, Unset):
-            reports_email = UNSET
-        else:
-            reports_email = self.reports_email
-
-        company_deposit_page: None | str | Unset
-        if isinstance(self.company_deposit_page, Unset):
-            company_deposit_page = UNSET
-        else:
-            company_deposit_page = self.company_deposit_page
-
-        company_withdrawal_page: None | str | Unset
-        if isinstance(self.company_withdrawal_page, Unset):
-            company_withdrawal_page = UNSET
-        else:
-            company_withdrawal_page = self.company_withdrawal_page
-
-        demo_inactivity_period: int | None | Unset
-        if isinstance(self.demo_inactivity_period, Unset):
-            demo_inactivity_period = UNSET
-        else:
-            demo_inactivity_period = self.demo_inactivity_period
+            trade_virtual_credit = self.trade_virtual_credit
 
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if group is not UNSET:
-            field_dict["group"] = group
-        if server is not UNSET:
-            field_dict["server"] = server
-        if permissions_flags is not UNSET:
-            field_dict["permissionsFlags"] = permissions_flags
         if auth_mode is not UNSET:
             field_dict["authMode"] = auth_mode
+        if auth_otp_mode is not UNSET:
+            field_dict["authOTPMode"] = auth_otp_mode
         if auth_password_min is not UNSET:
             field_dict["authPasswordMin"] = auth_password_min
+        if commissions is not UNSET:
+            field_dict["commissions"] = commissions
         if company is not UNSET:
             field_dict["company"] = company
-        if company_page is not UNSET:
-            field_dict["companyPage"] = company_page
-        if company_email is not UNSET:
-            field_dict["companyEmail"] = company_email
-        if company_support_page is not UNSET:
-            field_dict["companySupportPage"] = company_support_page
-        if company_support_email is not UNSET:
-            field_dict["companySupportEmail"] = company_support_email
         if company_catalog is not UNSET:
             field_dict["companyCatalog"] = company_catalog
+        if company_deposit_page is not UNSET:
+            field_dict["companyDepositPage"] = company_deposit_page
+        if company_email is not UNSET:
+            field_dict["companyEmail"] = company_email
+        if company_page is not UNSET:
+            field_dict["companyPage"] = company_page
+        if company_support_email is not UNSET:
+            field_dict["companySupportEmail"] = company_support_email
+        if company_support_page is not UNSET:
+            field_dict["companySupportPage"] = company_support_page
+        if company_withdrawal_page is not UNSET:
+            field_dict["companyWithdrawalPage"] = company_withdrawal_page
         if currency is not UNSET:
             field_dict["currency"] = currency
         if currency_digits is not UNSET:
             field_dict["currencyDigits"] = currency_digits
-        if reports_mode is not UNSET:
-            field_dict["reportsMode"] = reports_mode
+        if demo_deposit is not UNSET:
+            field_dict["demoDeposit"] = demo_deposit
+        if demo_inactivity_period is not UNSET:
+            field_dict["demoInactivityPeriod"] = demo_inactivity_period
+        if demo_leverage is not UNSET:
+            field_dict["demoLeverage"] = demo_leverage
+        if group is not UNSET:
+            field_dict["group"] = group
+        if limit_history is not UNSET:
+            field_dict["limitHistory"] = limit_history
+        if limit_orders is not UNSET:
+            field_dict["limitOrders"] = limit_orders
+        if limit_positions is not UNSET:
+            field_dict["limitPositions"] = limit_positions
+        if limit_symbols is not UNSET:
+            field_dict["limitSymbols"] = limit_symbols
+        if mail_mode is not UNSET:
+            field_dict["mailMode"] = mail_mode
+        if margin_call is not UNSET:
+            field_dict["marginCall"] = margin_call
+        if margin_flags is not UNSET:
+            field_dict["marginFlags"] = margin_flags
+        if margin_free_mode is not UNSET:
+            field_dict["marginFreeMode"] = margin_free_mode
+        if margin_free_profit_mode is not UNSET:
+            field_dict["marginFreeProfitMode"] = margin_free_profit_mode
+        if margin_mode is not UNSET:
+            field_dict["marginMode"] = margin_mode
+        if margin_so_mode is not UNSET:
+            field_dict["marginSOMode"] = margin_so_mode
+        if margin_stop_out is not UNSET:
+            field_dict["marginStopOut"] = margin_stop_out
+        if news_category is not UNSET:
+            field_dict["newsCategory"] = news_category
+        if news_lang is not UNSET:
+            field_dict["newsLang"] = news_lang
+        if news_mode is not UNSET:
+            field_dict["newsMode"] = news_mode
+        if permissions_flags is not UNSET:
+            field_dict["permissionsFlags"] = permissions_flags
+        if reports_email is not UNSET:
+            field_dict["reportsEmail"] = reports_email
         if reports_flags is not UNSET:
             field_dict["reportsFlags"] = reports_flags
+        if reports_mode is not UNSET:
+            field_dict["reportsMode"] = reports_mode
         if reports_smtp is not UNSET:
             field_dict["reportsSMTP"] = reports_smtp
         if reports_smtp_login is not UNSET:
             field_dict["reportsSMTPLogin"] = reports_smtp_login
         if reports_smtp_pass is not UNSET:
             field_dict["reportsSMTPPass"] = reports_smtp_pass
-        if news_mode is not UNSET:
-            field_dict["newsMode"] = news_mode
-        if news_category is not UNSET:
-            field_dict["newsCategory"] = news_category
-        if news_lang is not UNSET:
-            field_dict["newsLang"] = news_lang
-        if mail_mode is not UNSET:
-            field_dict["mailMode"] = mail_mode
+        if server is not UNSET:
+            field_dict["server"] = server
         if trade_flags is not UNSET:
             field_dict["tradeFlags"] = trade_flags
         if trade_interest_rate is not UNSET:
             field_dict["tradeInterestRate"] = trade_interest_rate
-        if trade_virtual_credit is not UNSET:
-            field_dict["tradeVirtualCredit"] = trade_virtual_credit
-        if margin_free_mode is not UNSET:
-            field_dict["marginFreeMode"] = margin_free_mode
-        if margin_so_mode is not UNSET:
-            field_dict["marginSOMode"] = margin_so_mode
-        if margin_call is not UNSET:
-            field_dict["marginCall"] = margin_call
-        if margin_stop_out is not UNSET:
-            field_dict["marginStopOut"] = margin_stop_out
-        if demo_leverage is not UNSET:
-            field_dict["demoLeverage"] = demo_leverage
-        if demo_deposit is not UNSET:
-            field_dict["demoDeposit"] = demo_deposit
-        if limit_history is not UNSET:
-            field_dict["limitHistory"] = limit_history
-        if limit_orders is not UNSET:
-            field_dict["limitOrders"] = limit_orders
-        if limit_symbols is not UNSET:
-            field_dict["limitSymbols"] = limit_symbols
-        if commissions is not UNSET:
-            field_dict["commissions"] = commissions
-        if margin_free_profit_mode is not UNSET:
-            field_dict["marginFreeProfitMode"] = margin_free_profit_mode
-        if margin_mode is not UNSET:
-            field_dict["marginMode"] = margin_mode
-        if auth_otp_mode is not UNSET:
-            field_dict["authOTPMode"] = auth_otp_mode
         if trade_transfer_mode is not UNSET:
             field_dict["tradeTransferMode"] = trade_transfer_mode
-        if margin_flags is not UNSET:
-            field_dict["marginFlags"] = margin_flags
-        if limit_positions is not UNSET:
-            field_dict["limitPositions"] = limit_positions
-        if reports_email is not UNSET:
-            field_dict["reportsEmail"] = reports_email
-        if company_deposit_page is not UNSET:
-            field_dict["companyDepositPage"] = company_deposit_page
-        if company_withdrawal_page is not UNSET:
-            field_dict["companyWithdrawalPage"] = company_withdrawal_page
-        if demo_inactivity_period is not UNSET:
-            field_dict["demoInactivityPeriod"] = demo_inactivity_period
+        if trade_virtual_credit is not UNSET:
+            field_dict["tradeVirtualCredit"] = trade_virtual_credit
 
         return field_dict
 
@@ -542,36 +546,6 @@ class MT5ConGroup:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.mt5_con_group_commissions_type_0 import MT5ConGroupCommissionsType0
         d = dict(src_dict)
-        def _parse_group(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        group = _parse_group(d.pop("group", UNSET))
-
-
-        def _parse_server(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        server = _parse_server(d.pop("server", UNSET))
-
-
-        def _parse_permissions_flags(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        permissions_flags = _parse_permissions_flags(d.pop("permissionsFlags", UNSET))
-
-
         def _parse_auth_mode(data: object) -> EnAuthMode | None | Unset:
             if data is None:
                 return data
@@ -592,6 +566,26 @@ class MT5ConGroup:
         auth_mode = _parse_auth_mode(d.pop("authMode", UNSET))
 
 
+        def _parse_auth_otp_mode(data: object) -> EnAuthOTPMode | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                auth_otp_mode_type_1 = EnAuthOTPMode(data)
+
+
+
+                return auth_otp_mode_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EnAuthOTPMode | None | Unset, data)
+
+        auth_otp_mode = _parse_auth_otp_mode(d.pop("authOTPMode", UNSET))
+
+
         def _parse_auth_password_min(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -600,6 +594,26 @@ class MT5ConGroup:
             return cast(int | None | Unset, data)
 
         auth_password_min = _parse_auth_password_min(d.pop("authPasswordMin", UNSET))
+
+
+        def _parse_commissions(data: object) -> MT5ConGroupCommissionsType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                commissions_type_0 = MT5ConGroupCommissionsType0.from_dict(data)
+
+
+
+                return commissions_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MT5ConGroupCommissionsType0 | None | Unset, data)
+
+        commissions = _parse_commissions(d.pop("commissions", UNSET))
 
 
         def _parse_company(data: object) -> None | str | Unset:
@@ -612,14 +626,24 @@ class MT5ConGroup:
         company = _parse_company(d.pop("company", UNSET))
 
 
-        def _parse_company_page(data: object) -> None | str | Unset:
+        def _parse_company_catalog(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        company_page = _parse_company_page(d.pop("companyPage", UNSET))
+        company_catalog = _parse_company_catalog(d.pop("companyCatalog", UNSET))
+
+
+        def _parse_company_deposit_page(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        company_deposit_page = _parse_company_deposit_page(d.pop("companyDepositPage", UNSET))
 
 
         def _parse_company_email(data: object) -> None | str | Unset:
@@ -632,14 +656,14 @@ class MT5ConGroup:
         company_email = _parse_company_email(d.pop("companyEmail", UNSET))
 
 
-        def _parse_company_support_page(data: object) -> None | str | Unset:
+        def _parse_company_page(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        company_support_page = _parse_company_support_page(d.pop("companySupportPage", UNSET))
+        company_page = _parse_company_page(d.pop("companyPage", UNSET))
 
 
         def _parse_company_support_email(data: object) -> None | str | Unset:
@@ -652,14 +676,24 @@ class MT5ConGroup:
         company_support_email = _parse_company_support_email(d.pop("companySupportEmail", UNSET))
 
 
-        def _parse_company_catalog(data: object) -> None | str | Unset:
+        def _parse_company_support_page(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        company_catalog = _parse_company_catalog(d.pop("companyCatalog", UNSET))
+        company_support_page = _parse_company_support_page(d.pop("companySupportPage", UNSET))
+
+
+        def _parse_company_withdrawal_page(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        company_withdrawal_page = _parse_company_withdrawal_page(d.pop("companyWithdrawalPage", UNSET))
 
 
         def _parse_currency(data: object) -> None | str | Unset:
@@ -682,222 +716,24 @@ class MT5ConGroup:
         currency_digits = _parse_currency_digits(d.pop("currencyDigits", UNSET))
 
 
-        def _parse_reports_mode(data: object) -> EnReportsMode | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                reports_mode_type_1 = EnReportsMode(data)
-
-
-
-                return reports_mode_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(EnReportsMode | None | Unset, data)
-
-        reports_mode = _parse_reports_mode(d.pop("reportsMode", UNSET))
-
-
-        def _parse_reports_flags(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        reports_flags = _parse_reports_flags(d.pop("reportsFlags", UNSET))
-
-
-        def _parse_reports_smtp(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        reports_smtp = _parse_reports_smtp(d.pop("reportsSMTP", UNSET))
-
-
-        def _parse_reports_smtp_login(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        reports_smtp_login = _parse_reports_smtp_login(d.pop("reportsSMTPLogin", UNSET))
-
-
-        def _parse_reports_smtp_pass(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        reports_smtp_pass = _parse_reports_smtp_pass(d.pop("reportsSMTPPass", UNSET))
-
-
-        def _parse_news_mode(data: object) -> EnNewsMode | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                news_mode_type_1 = EnNewsMode(data)
-
-
-
-                return news_mode_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(EnNewsMode | None | Unset, data)
-
-        news_mode = _parse_news_mode(d.pop("newsMode", UNSET))
-
-
-        def _parse_news_category(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        news_category = _parse_news_category(d.pop("newsCategory", UNSET))
-
-
-        def _parse_news_lang(data: object) -> list[int] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                news_lang_type_0 = cast(list[int], data)
-
-                return news_lang_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[int] | None | Unset, data)
-
-        news_lang = _parse_news_lang(d.pop("newsLang", UNSET))
-
-
-        def _parse_mail_mode(data: object) -> EnMailMode | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                mail_mode_type_1 = EnMailMode(data)
-
-
-
-                return mail_mode_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(EnMailMode | None | Unset, data)
-
-        mail_mode = _parse_mail_mode(d.pop("mailMode", UNSET))
-
-
-        def _parse_trade_flags(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        trade_flags = _parse_trade_flags(d.pop("tradeFlags", UNSET))
-
-
-        def _parse_trade_interest_rate(data: object) -> float | None | Unset:
+        def _parse_demo_deposit(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(float | None | Unset, data)
 
-        trade_interest_rate = _parse_trade_interest_rate(d.pop("tradeInterestRate", UNSET))
+        demo_deposit = _parse_demo_deposit(d.pop("demoDeposit", UNSET))
 
 
-        def _parse_trade_virtual_credit(data: object) -> float | None | Unset:
+        def _parse_demo_inactivity_period(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | Unset, data)
+            return cast(int | None | Unset, data)
 
-        trade_virtual_credit = _parse_trade_virtual_credit(d.pop("tradeVirtualCredit", UNSET))
-
-
-        def _parse_margin_free_mode(data: object) -> EnFreeMarginMode | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                margin_free_mode_type_1 = EnFreeMarginMode(data)
-
-
-
-                return margin_free_mode_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(EnFreeMarginMode | None | Unset, data)
-
-        margin_free_mode = _parse_margin_free_mode(d.pop("marginFreeMode", UNSET))
-
-
-        def _parse_margin_so_mode(data: object) -> EnStopOutMode | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                margin_so_mode_type_1 = EnStopOutMode(data)
-
-
-
-                return margin_so_mode_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(EnStopOutMode | None | Unset, data)
-
-        margin_so_mode = _parse_margin_so_mode(d.pop("marginSOMode", UNSET))
-
-
-        def _parse_margin_call(data: object) -> float | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(float | None | Unset, data)
-
-        margin_call = _parse_margin_call(d.pop("marginCall", UNSET))
-
-
-        def _parse_margin_stop_out(data: object) -> float | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(float | None | Unset, data)
-
-        margin_stop_out = _parse_margin_stop_out(d.pop("marginStopOut", UNSET))
+        demo_inactivity_period = _parse_demo_inactivity_period(d.pop("demoInactivityPeriod", UNSET))
 
 
         def _parse_demo_leverage(data: object) -> int | None | Unset:
@@ -910,14 +746,14 @@ class MT5ConGroup:
         demo_leverage = _parse_demo_leverage(d.pop("demoLeverage", UNSET))
 
 
-        def _parse_demo_deposit(data: object) -> float | None | Unset:
+        def _parse_group(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | Unset, data)
+            return cast(None | str | Unset, data)
 
-        demo_deposit = _parse_demo_deposit(d.pop("demoDeposit", UNSET))
+        group = _parse_group(d.pop("group", UNSET))
 
 
         def _parse_limit_history(data: object) -> EnHistoryLimit | None | Unset:
@@ -950,6 +786,16 @@ class MT5ConGroup:
         limit_orders = _parse_limit_orders(d.pop("limitOrders", UNSET))
 
 
+        def _parse_limit_positions(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        limit_positions = _parse_limit_positions(d.pop("limitPositions", UNSET))
+
+
         def _parse_limit_symbols(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -960,24 +806,64 @@ class MT5ConGroup:
         limit_symbols = _parse_limit_symbols(d.pop("limitSymbols", UNSET))
 
 
-        def _parse_commissions(data: object) -> MT5ConGroupCommissionsType0 | None | Unset:
+        def _parse_mail_mode(data: object) -> EnMailMode | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             try:
-                if not isinstance(data, dict):
+                if not isinstance(data, str):
                     raise TypeError()
-                commissions_type_0 = MT5ConGroupCommissionsType0.from_dict(data)
+                mail_mode_type_1 = EnMailMode(data)
 
 
 
-                return commissions_type_0
+                return mail_mode_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(MT5ConGroupCommissionsType0 | None | Unset, data)
+            return cast(EnMailMode | None | Unset, data)
 
-        commissions = _parse_commissions(d.pop("commissions", UNSET))
+        mail_mode = _parse_mail_mode(d.pop("mailMode", UNSET))
+
+
+        def _parse_margin_call(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        margin_call = _parse_margin_call(d.pop("marginCall", UNSET))
+
+
+        def _parse_margin_flags(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        margin_flags = _parse_margin_flags(d.pop("marginFlags", UNSET))
+
+
+        def _parse_margin_free_mode(data: object) -> EnFreeMarginMode | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                margin_free_mode_type_1 = EnFreeMarginMode(data)
+
+
+
+                return margin_free_mode_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EnFreeMarginMode | None | Unset, data)
+
+        margin_free_mode = _parse_margin_free_mode(d.pop("marginFreeMode", UNSET))
 
 
         def _parse_margin_free_profit_mode(data: object) -> int | None | Unset:
@@ -1010,7 +896,7 @@ class MT5ConGroup:
         margin_mode = _parse_margin_mode(d.pop("marginMode", UNSET))
 
 
-        def _parse_auth_otp_mode(data: object) -> EnAuthOTPMode | None | Unset:
+        def _parse_margin_so_mode(data: object) -> EnStopOutMode | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -1018,16 +904,184 @@ class MT5ConGroup:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                auth_otp_mode_type_1 = EnAuthOTPMode(data)
+                margin_so_mode_type_1 = EnStopOutMode(data)
 
 
 
-                return auth_otp_mode_type_1
+                return margin_so_mode_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(EnAuthOTPMode | None | Unset, data)
+            return cast(EnStopOutMode | None | Unset, data)
 
-        auth_otp_mode = _parse_auth_otp_mode(d.pop("authOTPMode", UNSET))
+        margin_so_mode = _parse_margin_so_mode(d.pop("marginSOMode", UNSET))
+
+
+        def _parse_margin_stop_out(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        margin_stop_out = _parse_margin_stop_out(d.pop("marginStopOut", UNSET))
+
+
+        def _parse_news_category(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        news_category = _parse_news_category(d.pop("newsCategory", UNSET))
+
+
+        def _parse_news_lang(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                news_lang_type_0 = cast(list[int], data)
+
+                return news_lang_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        news_lang = _parse_news_lang(d.pop("newsLang", UNSET))
+
+
+        def _parse_news_mode(data: object) -> EnNewsMode | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                news_mode_type_1 = EnNewsMode(data)
+
+
+
+                return news_mode_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EnNewsMode | None | Unset, data)
+
+        news_mode = _parse_news_mode(d.pop("newsMode", UNSET))
+
+
+        def _parse_permissions_flags(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        permissions_flags = _parse_permissions_flags(d.pop("permissionsFlags", UNSET))
+
+
+        def _parse_reports_email(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        reports_email = _parse_reports_email(d.pop("reportsEmail", UNSET))
+
+
+        def _parse_reports_flags(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        reports_flags = _parse_reports_flags(d.pop("reportsFlags", UNSET))
+
+
+        def _parse_reports_mode(data: object) -> EnReportsMode | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reports_mode_type_1 = EnReportsMode(data)
+
+
+
+                return reports_mode_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EnReportsMode | None | Unset, data)
+
+        reports_mode = _parse_reports_mode(d.pop("reportsMode", UNSET))
+
+
+        def _parse_reports_smtp(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        reports_smtp = _parse_reports_smtp(d.pop("reportsSMTP", UNSET))
+
+
+        def _parse_reports_smtp_login(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        reports_smtp_login = _parse_reports_smtp_login(d.pop("reportsSMTPLogin", UNSET))
+
+
+        def _parse_reports_smtp_pass(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        reports_smtp_pass = _parse_reports_smtp_pass(d.pop("reportsSMTPPass", UNSET))
+
+
+        def _parse_server(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        server = _parse_server(d.pop("server", UNSET))
+
+
+        def _parse_trade_flags(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        trade_flags = _parse_trade_flags(d.pop("tradeFlags", UNSET))
+
+
+        def _parse_trade_interest_rate(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        trade_interest_rate = _parse_trade_interest_rate(d.pop("tradeInterestRate", UNSET))
 
 
         def _parse_trade_transfer_mode(data: object) -> EnTransferMode | None | Unset:
@@ -1050,112 +1104,62 @@ class MT5ConGroup:
         trade_transfer_mode = _parse_trade_transfer_mode(d.pop("tradeTransferMode", UNSET))
 
 
-        def _parse_margin_flags(data: object) -> None | str | Unset:
+        def _parse_trade_virtual_credit(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(None | str | Unset, data)
+            return cast(float | None | Unset, data)
 
-        margin_flags = _parse_margin_flags(d.pop("marginFlags", UNSET))
-
-
-        def _parse_limit_positions(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        limit_positions = _parse_limit_positions(d.pop("limitPositions", UNSET))
-
-
-        def _parse_reports_email(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        reports_email = _parse_reports_email(d.pop("reportsEmail", UNSET))
-
-
-        def _parse_company_deposit_page(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        company_deposit_page = _parse_company_deposit_page(d.pop("companyDepositPage", UNSET))
-
-
-        def _parse_company_withdrawal_page(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        company_withdrawal_page = _parse_company_withdrawal_page(d.pop("companyWithdrawalPage", UNSET))
-
-
-        def _parse_demo_inactivity_period(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        demo_inactivity_period = _parse_demo_inactivity_period(d.pop("demoInactivityPeriod", UNSET))
+        trade_virtual_credit = _parse_trade_virtual_credit(d.pop("tradeVirtualCredit", UNSET))
 
 
         mt5_con_group = cls(
-            group=group,
-            server=server,
-            permissions_flags=permissions_flags,
             auth_mode=auth_mode,
+            auth_otp_mode=auth_otp_mode,
             auth_password_min=auth_password_min,
+            commissions=commissions,
             company=company,
-            company_page=company_page,
-            company_email=company_email,
-            company_support_page=company_support_page,
-            company_support_email=company_support_email,
             company_catalog=company_catalog,
+            company_deposit_page=company_deposit_page,
+            company_email=company_email,
+            company_page=company_page,
+            company_support_email=company_support_email,
+            company_support_page=company_support_page,
+            company_withdrawal_page=company_withdrawal_page,
             currency=currency,
             currency_digits=currency_digits,
-            reports_mode=reports_mode,
+            demo_deposit=demo_deposit,
+            demo_inactivity_period=demo_inactivity_period,
+            demo_leverage=demo_leverage,
+            group=group,
+            limit_history=limit_history,
+            limit_orders=limit_orders,
+            limit_positions=limit_positions,
+            limit_symbols=limit_symbols,
+            mail_mode=mail_mode,
+            margin_call=margin_call,
+            margin_flags=margin_flags,
+            margin_free_mode=margin_free_mode,
+            margin_free_profit_mode=margin_free_profit_mode,
+            margin_mode=margin_mode,
+            margin_so_mode=margin_so_mode,
+            margin_stop_out=margin_stop_out,
+            news_category=news_category,
+            news_lang=news_lang,
+            news_mode=news_mode,
+            permissions_flags=permissions_flags,
+            reports_email=reports_email,
             reports_flags=reports_flags,
+            reports_mode=reports_mode,
             reports_smtp=reports_smtp,
             reports_smtp_login=reports_smtp_login,
             reports_smtp_pass=reports_smtp_pass,
-            news_mode=news_mode,
-            news_category=news_category,
-            news_lang=news_lang,
-            mail_mode=mail_mode,
+            server=server,
             trade_flags=trade_flags,
             trade_interest_rate=trade_interest_rate,
-            trade_virtual_credit=trade_virtual_credit,
-            margin_free_mode=margin_free_mode,
-            margin_so_mode=margin_so_mode,
-            margin_call=margin_call,
-            margin_stop_out=margin_stop_out,
-            demo_leverage=demo_leverage,
-            demo_deposit=demo_deposit,
-            limit_history=limit_history,
-            limit_orders=limit_orders,
-            limit_symbols=limit_symbols,
-            commissions=commissions,
-            margin_free_profit_mode=margin_free_profit_mode,
-            margin_mode=margin_mode,
-            auth_otp_mode=auth_otp_mode,
             trade_transfer_mode=trade_transfer_mode,
-            margin_flags=margin_flags,
-            limit_positions=limit_positions,
-            reports_email=reports_email,
-            company_deposit_page=company_deposit_page,
-            company_withdrawal_page=company_withdrawal_page,
-            demo_inactivity_period=demo_inactivity_period,
+            trade_virtual_credit=trade_virtual_credit,
         )
 
         return mt5_con_group

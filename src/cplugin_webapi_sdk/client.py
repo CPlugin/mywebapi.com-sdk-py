@@ -146,6 +146,7 @@ from ._generated.api.mt5_v_2_communications import (
     get_api_v_2_mt5_trade_platform_mail_request as _mt5_mail_request,
     get_api_v_2_mt5_trade_platform_news_request as _mt5_news_request,
     get_api_v_2_mt5_trade_platform_setting_get as _mt5_setting_get,
+    get_api_v_2_mt5_trade_platform_geo_resolve as _mt5_geo_resolve,
     post_api_v_2_mt5_trade_platform_mail_send as _mt5_mail_send,
 )
 from ._generated.api.mt5_v_2_clients import (
@@ -469,23 +470,21 @@ class _MT4Namespace:
     def get_symbol_info(
         self,
         trade_platform: str | UUID,
+        symbol: str,
         *,
-        symbol: str | None = None,
         request_timeout: float | None = None,
     ) -> Any:
         """Return live symbol info snapshot (spread, digits, sessions).
 
-        Pass ``symbol`` to filter to a single instrument. Without it, all
-        loaded symbols are returned.
+        ``symbol`` is required by the server, which answers a ``Validation``
+        error when it is missing, so it is required here as well.
         """
-        from ._generated.types import UNSET
-
         return unwrap(
             _call_sync(
                 self._o, _mt4_symbol_info,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
-                symbol=symbol if symbol is not None else UNSET,
+                symbol=symbol,
             )
         )
 
@@ -1332,19 +1331,21 @@ class _MT5Namespace:
         trade_platform: str | UUID,
         symbol: str,
         *,
-        group: str | None = None,
+        group: str,
         request_timeout: float | None = None,
     ) -> Any:
-        """Return whether a symbol exists, optionally inside one group."""
-        from ._generated.types import UNSET
+        """Return whether a symbol exists in a group of the trade server.
 
+        ``group`` is required by the server, which answers a ``Validation``
+        error when it is missing, so it is required here as well.
+        """
         return unwrap(
             _call_sync(
                 self._o, _mt5_symbol_exist,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
                 symbol=symbol,
-                group=group if group is not None else UNSET,
+                group=group,
             )
         )
 
@@ -1413,20 +1414,49 @@ class _MT5Namespace:
         self,
         trade_platform: str | UUID,
         *,
-        section: str | None = None,
-        key: str | None = None,
+        section: str,
+        key: str,
         request_timeout: float | None = None,
     ) -> Any:
-        """Return server settings, optionally narrowed to one section and key."""
-        from ._generated.types import UNSET
+        """Return a settings file of the manager account.
 
+        ``section`` (the subfolder of the manager directory) and ``key`` (the file
+        name) are both required by the server, which answers a ``Validation`` error
+        when either is missing, so both are required here as well.
+        """
         return unwrap(
             _call_sync(
                 self._o, _mt5_setting_get,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
-                section=section if section is not None else UNSET,
-                key=key if key is not None else UNSET,
+                section=section,
+                key=key,
+            )
+        )
+
+    def geo_resolve(
+        self,
+        trade_platform: str | UUID,
+        address: str,
+        *,
+        flags: int = 0,
+        request_timeout: float | None = None,
+    ) -> Any:
+        """Describe an IPv4 or IPv6 address from the geo database of the platform.
+
+        ``address`` is required by the server, which answers a ``Validation`` error
+        when it is missing. ``flags`` is the bit mask of the requested data
+        (continent, country, city, region, province, autonomous system, ISP,
+        organisation, coordinates, details); 0 sends no flag bits, so pass the mask
+        of the fields you need.
+        """
+        return unwrap(
+            _call_sync(
+                self._o, _mt5_geo_resolve,
+                trade_platform=_to_uuid(trade_platform),
+                request_timeout=request_timeout,
+                address=address,
+                flags=flags,
             )
         )
 
@@ -1660,23 +1690,21 @@ class _MT4AsyncNamespace:
     async def get_symbol_info(
         self,
         trade_platform: str | UUID,
+        symbol: str,
         *,
-        symbol: str | None = None,
         request_timeout: float | None = None,
     ) -> Any:
         """Return live symbol info snapshot (spread, digits, sessions).
 
-        Pass ``symbol`` to filter to a single instrument. Without it, all
-        loaded symbols are returned.
+        ``symbol`` is required by the server, which answers a ``Validation``
+        error when it is missing, so it is required here as well.
         """
-        from ._generated.types import UNSET
-
         return unwrap(
             await _call_async(
                 self._o, _mt4_symbol_info,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
-                symbol=symbol if symbol is not None else UNSET,
+                symbol=symbol,
             )
         )
 
@@ -2494,19 +2522,21 @@ class _MT5AsyncNamespace:
         trade_platform: str | UUID,
         symbol: str,
         *,
-        group: str | None = None,
+        group: str,
         request_timeout: float | None = None,
     ) -> Any:
-        """Return whether a symbol exists, optionally inside one group."""
-        from ._generated.types import UNSET
+        """Return whether a symbol exists in a group of the trade server.
 
+        ``group`` is required by the server, which answers a ``Validation``
+        error when it is missing, so it is required here as well.
+        """
         return unwrap(
             await _call_async(
                 self._o, _mt5_symbol_exist,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
                 symbol=symbol,
-                group=group if group is not None else UNSET,
+                group=group,
             )
         )
 
@@ -2575,20 +2605,49 @@ class _MT5AsyncNamespace:
         self,
         trade_platform: str | UUID,
         *,
-        section: str | None = None,
-        key: str | None = None,
+        section: str,
+        key: str,
         request_timeout: float | None = None,
     ) -> Any:
-        """Return server settings, optionally narrowed to one section and key."""
-        from ._generated.types import UNSET
+        """Return a settings file of the manager account.
 
+        ``section`` (the subfolder of the manager directory) and ``key`` (the file
+        name) are both required by the server, which answers a ``Validation`` error
+        when either is missing, so both are required here as well.
+        """
         return unwrap(
             await _call_async(
                 self._o, _mt5_setting_get,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
-                section=section if section is not None else UNSET,
-                key=key if key is not None else UNSET,
+                section=section,
+                key=key,
+            )
+        )
+
+    async def geo_resolve(
+        self,
+        trade_platform: str | UUID,
+        address: str,
+        *,
+        flags: int = 0,
+        request_timeout: float | None = None,
+    ) -> Any:
+        """Describe an IPv4 or IPv6 address from the geo database of the platform.
+
+        ``address`` is required by the server, which answers a ``Validation`` error
+        when it is missing. ``flags`` is the bit mask of the requested data
+        (continent, country, city, region, province, autonomous system, ISP,
+        organisation, coordinates, details); 0 sends no flag bits, so pass the mask
+        of the fields you need.
+        """
+        return unwrap(
+            await _call_async(
+                self._o, _mt5_geo_resolve,
+                trade_platform=_to_uuid(trade_platform),
+                request_timeout=request_timeout,
+                address=address,
+                flags=flags,
             )
         )
 

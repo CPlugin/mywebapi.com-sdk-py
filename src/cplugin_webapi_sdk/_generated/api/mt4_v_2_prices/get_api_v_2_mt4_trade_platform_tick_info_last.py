@@ -75,12 +75,12 @@ def sync_detailed(
 ) -> Response[MT4TickInfoListApiResponse]:
     """ Get last ticks, all symbols (cached)
 
-     Last known bid/ask tick for ALL symbols in the pump cache.
+     Last known bid/ask tick for ALL symbols in the pumping connection's cached copy.
 
-    Snapshot of every symbol the pump has received quotes for. Empty list
-    when no quotes have been received yet. For sub-second updates use the
-    SignalR tick stream — this endpoint is intended for one-shot snapshots
-    (warm-up, monitoring dashboards, idempotent cache scenarios).
+    Native snapshot of every symbol the pump has received quotes for. For sub-second
+    updates use the SignalR tick stream — this endpoint is intended for one-shot
+    snapshots (warm-up, monitoring dashboards, idempotent cache scenarios). An answer
+    the SDK did not report is `OutcomeUnknown`, never an empty list.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -119,12 +119,12 @@ def sync(
 ) -> MT4TickInfoListApiResponse | None:
     """ Get last ticks, all symbols (cached)
 
-     Last known bid/ask tick for ALL symbols in the pump cache.
+     Last known bid/ask tick for ALL symbols in the pumping connection's cached copy.
 
-    Snapshot of every symbol the pump has received quotes for. Empty list
-    when no quotes have been received yet. For sub-second updates use the
-    SignalR tick stream — this endpoint is intended for one-shot snapshots
-    (warm-up, monitoring dashboards, idempotent cache scenarios).
+    Native snapshot of every symbol the pump has received quotes for. For sub-second
+    updates use the SignalR tick stream — this endpoint is intended for one-shot
+    snapshots (warm-up, monitoring dashboards, idempotent cache scenarios). An answer
+    the SDK did not report is `OutcomeUnknown`, never an empty list.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -158,12 +158,12 @@ async def asyncio_detailed(
 ) -> Response[MT4TickInfoListApiResponse]:
     """ Get last ticks, all symbols (cached)
 
-     Last known bid/ask tick for ALL symbols in the pump cache.
+     Last known bid/ask tick for ALL symbols in the pumping connection's cached copy.
 
-    Snapshot of every symbol the pump has received quotes for. Empty list
-    when no quotes have been received yet. For sub-second updates use the
-    SignalR tick stream — this endpoint is intended for one-shot snapshots
-    (warm-up, monitoring dashboards, idempotent cache scenarios).
+    Native snapshot of every symbol the pump has received quotes for. For sub-second
+    updates use the SignalR tick stream — this endpoint is intended for one-shot
+    snapshots (warm-up, monitoring dashboards, idempotent cache scenarios). An answer
+    the SDK did not report is `OutcomeUnknown`, never an empty list.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -202,12 +202,12 @@ async def asyncio(
 ) -> MT4TickInfoListApiResponse | None:
     """ Get last ticks, all symbols (cached)
 
-     Last known bid/ask tick for ALL symbols in the pump cache.
+     Last known bid/ask tick for ALL symbols in the pumping connection's cached copy.
 
-    Snapshot of every symbol the pump has received quotes for. Empty list
-    when no quotes have been received yet. For sub-second updates use the
-    SignalR tick stream — this endpoint is intended for one-shot snapshots
-    (warm-up, monitoring dashboards, idempotent cache scenarios).
+    Native snapshot of every symbol the pump has received quotes for. For sub-second
+    updates use the SignalR tick stream — this endpoint is intended for one-shot
+    snapshots (warm-up, monitoring dashboards, idempotent cache scenarios). An answer
+    the SDK did not report is `OutcomeUnknown`, never an empty list.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

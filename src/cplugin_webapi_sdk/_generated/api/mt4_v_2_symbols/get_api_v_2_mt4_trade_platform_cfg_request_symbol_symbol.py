@@ -79,8 +79,8 @@ def sync_detailed(
 
      Full server-side configuration for a single symbol by name.
 
-    Manager (live) call. Returns NotFound envelope when the symbol is
-    not configured on the server. Same DTO shape as `CfgRequestSymbol`'s
+    Asks the trade server directly. Returns NotFound envelope when the symbol is
+    not configured on the server. Same shape as `CfgRequestSymbol`'s
     list element.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -125,8 +125,8 @@ def sync(
 
      Full server-side configuration for a single symbol by name.
 
-    Manager (live) call. Returns NotFound envelope when the symbol is
-    not configured on the server. Same DTO shape as `CfgRequestSymbol`'s
+    Asks the trade server directly. Returns NotFound envelope when the symbol is
+    not configured on the server. Same shape as `CfgRequestSymbol`'s
     list element.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -166,8 +166,8 @@ async def asyncio_detailed(
 
      Full server-side configuration for a single symbol by name.
 
-    Manager (live) call. Returns NotFound envelope when the symbol is
-    not configured on the server. Same DTO shape as `CfgRequestSymbol`'s
+    Asks the trade server directly. Returns NotFound envelope when the symbol is
+    not configured on the server. Same shape as `CfgRequestSymbol`'s
     list element.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -212,8 +212,8 @@ async def asyncio(
 
      Full server-side configuration for a single symbol by name.
 
-    Manager (live) call. Returns NotFound envelope when the symbol is
-    not configured on the server. Same DTO shape as `CfgRequestSymbol`'s
+    Asks the trade server directly. Returns NotFound envelope when the symbol is
+    not configured on the server. Same shape as `CfgRequestSymbol`'s
     list element.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

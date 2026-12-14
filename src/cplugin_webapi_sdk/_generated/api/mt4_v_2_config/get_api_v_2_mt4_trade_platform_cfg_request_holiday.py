@@ -90,7 +90,7 @@ def sync_detailed(
 
      All holiday-calendar entries configured on the MT4 server, paginated.
 
-    Manager-live read (round-trip). Holidays describe trading-suspension
+    Holidays describe trading-suspension
     dates per symbol or symbol-group. Each entry carries date components
     (Year/Month/Day), a work-time window (From/To, minutes from midnight,
     both 0 for full closure), the affected Symbol (or \"All\"), a free-form
@@ -147,7 +147,7 @@ def sync(
 
      All holiday-calendar entries configured on the MT4 server, paginated.
 
-    Manager-live read (round-trip). Holidays describe trading-suspension
+    Holidays describe trading-suspension
     dates per symbol or symbol-group. Each entry carries date components
     (Year/Month/Day), a work-time window (From/To, minutes from midnight,
     both 0 for full closure), the affected Symbol (or \"All\"), a free-form
@@ -199,7 +199,7 @@ async def asyncio_detailed(
 
      All holiday-calendar entries configured on the MT4 server, paginated.
 
-    Manager-live read (round-trip). Holidays describe trading-suspension
+    Holidays describe trading-suspension
     dates per symbol or symbol-group. Each entry carries date components
     (Year/Month/Day), a work-time window (From/To, minutes from midnight,
     both 0 for full closure), the affected Symbol (or \"All\"), a free-form
@@ -256,7 +256,7 @@ async def asyncio(
 
      All holiday-calendar entries configured on the MT4 server, paginated.
 
-    Manager-live read (round-trip). Holidays describe trading-suspension
+    Holidays describe trading-suspension
     dates per symbol or symbol-group. Each entry carries date components
     (Year/Month/Day), a work-time window (From/To, minutes from midnight,
     both 0 for full closure), the affected Symbol (or \"All\"), a free-form

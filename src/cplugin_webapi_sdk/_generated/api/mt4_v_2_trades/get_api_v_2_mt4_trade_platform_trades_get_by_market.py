@@ -73,13 +73,14 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4TradeListApiResponse]:
-    """ List market trades (cached)
+    r""" List market trades (cached)
 
-     All market-condition (non-pending) open trades from the pump cache.
+     All market-condition (non-pending) open trades from the pumping connection's local copy.
 
-    Pump-cached snapshot of every open market order across all accounts.
-    Pending orders (limits/stops) are excluded — for those query per-symbol
-    or per-account. Empty array is a legitimate result on idle servers.
+    A native call served from the pump's cached copy — no trade-server round-trip.
+    Pending orders (limits/stops) are excluded — for those query per-symbol or
+    per-account. The manager API reports \"no records\" and a lost answer the same way, so
+    an empty result is answered as `OutcomeUnknown`, never as an empty success.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -116,13 +117,14 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4TradeListApiResponse | None:
-    """ List market trades (cached)
+    r""" List market trades (cached)
 
-     All market-condition (non-pending) open trades from the pump cache.
+     All market-condition (non-pending) open trades from the pumping connection's local copy.
 
-    Pump-cached snapshot of every open market order across all accounts.
-    Pending orders (limits/stops) are excluded — for those query per-symbol
-    or per-account. Empty array is a legitimate result on idle servers.
+    A native call served from the pump's cached copy — no trade-server round-trip.
+    Pending orders (limits/stops) are excluded — for those query per-symbol or
+    per-account. The manager API reports \"no records\" and a lost answer the same way, so
+    an empty result is answered as `OutcomeUnknown`, never as an empty success.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -154,13 +156,14 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4TradeListApiResponse]:
-    """ List market trades (cached)
+    r""" List market trades (cached)
 
-     All market-condition (non-pending) open trades from the pump cache.
+     All market-condition (non-pending) open trades from the pumping connection's local copy.
 
-    Pump-cached snapshot of every open market order across all accounts.
-    Pending orders (limits/stops) are excluded — for those query per-symbol
-    or per-account. Empty array is a legitimate result on idle servers.
+    A native call served from the pump's cached copy — no trade-server round-trip.
+    Pending orders (limits/stops) are excluded — for those query per-symbol or
+    per-account. The manager API reports \"no records\" and a lost answer the same way, so
+    an empty result is answered as `OutcomeUnknown`, never as an empty success.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -197,13 +200,14 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4TradeListApiResponse | None:
-    """ List market trades (cached)
+    r""" List market trades (cached)
 
-     All market-condition (non-pending) open trades from the pump cache.
+     All market-condition (non-pending) open trades from the pumping connection's local copy.
 
-    Pump-cached snapshot of every open market order across all accounts.
-    Pending orders (limits/stops) are excluded — for those query per-symbol
-    or per-account. Empty array is a legitimate result on idle servers.
+    A native call served from the pump's cached copy — no trade-server round-trip.
+    Pending orders (limits/stops) are excluded — for those query per-symbol or
+    per-account. The manager API reports \"no records\" and a lost answer the same way, so
+    an empty result is answered as `OutcomeUnknown`, never as an empty success.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

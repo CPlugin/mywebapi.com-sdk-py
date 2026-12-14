@@ -24,17 +24,17 @@ T = TypeVar("T", bound="MT5OnlinePage")
 
 @_attrs_define
 class MT5OnlinePage:
-    """ One positional window of the live connection list, v2 read DTO.
+    """ One positional window of the live connection list, v2 read record.
 
         Attributes:
+            from_ (int | Unset): Position the window starts at, echoed from the request.
             items (list[MT5Online] | None | Unset): Connections of this window.
             total (int | Unset): Total number of connections on the trade server at the moment of the request.
-            from_ (int | Unset): Position the window starts at, echoed from the request.
      """
 
+    from_: int | Unset = UNSET
     items: list[MT5Online] | None | Unset = UNSET
     total: int | Unset = UNSET
-    from_: int | Unset = UNSET
 
 
 
@@ -42,6 +42,8 @@ class MT5OnlinePage:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.mt5_online import MT5Online
+        from_ = self.from_
+
         items: list[dict[str, Any]] | None | Unset
         if isinstance(self.items, Unset):
             items = UNSET
@@ -57,19 +59,17 @@ class MT5OnlinePage:
 
         total = self.total
 
-        from_ = self.from_
-
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
+        if from_ is not UNSET:
+            field_dict["from"] = from_
         if items is not UNSET:
             field_dict["items"] = items
         if total is not UNSET:
             field_dict["total"] = total
-        if from_ is not UNSET:
-            field_dict["from"] = from_
 
         return field_dict
 
@@ -79,6 +79,8 @@ class MT5OnlinePage:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.mt5_online import MT5Online
         d = dict(src_dict)
+        from_ = d.pop("from", UNSET)
+
         def _parse_items(data: object) -> list[MT5Online] | None | Unset:
             if data is None:
                 return data
@@ -106,12 +108,10 @@ class MT5OnlinePage:
 
         total = d.pop("total", UNSET)
 
-        from_ = d.pop("from", UNSET)
-
         mt5_online_page = cls(
+            from_=from_,
             items=items,
             total=total,
-            from_=from_,
         )
 
         return mt5_online_page

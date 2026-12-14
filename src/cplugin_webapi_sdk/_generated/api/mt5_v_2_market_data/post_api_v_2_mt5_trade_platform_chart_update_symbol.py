@@ -45,7 +45,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5MarketChartWriteRequest):
         
         if not isinstance(body, Unset):
@@ -57,7 +57,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -106,9 +106,14 @@ def sync_detailed(
                 stored range.
 
     <br>
-                A bar whose opening price is zero deletes the stored bar with the same time. That is the
-                only way to remove a bar through this call — use `ChartDelete` to delete bars by time
-                without sending prices.
+                Every bar must carry its opening time and all four prices — open, high, low and close —
+    as
+                finite numbers greater than zero, with low at or below open and close and high at or
+    above
+                them. A bar with a missing or zero price is refused: the trade server would otherwise
+    treat
+                a zero opening price as a request to delete the stored bar, so use `ChartDelete` to
+                remove bars by time.
 
     <br>
                 The call changes the history of the trade server and is not reversible: a replaced bar
@@ -175,9 +180,14 @@ def sync(
                 stored range.
 
     <br>
-                A bar whose opening price is zero deletes the stored bar with the same time. That is the
-                only way to remove a bar through this call — use `ChartDelete` to delete bars by time
-                without sending prices.
+                Every bar must carry its opening time and all four prices — open, high, low and close —
+    as
+                finite numbers greater than zero, with low at or below open and close and high at or
+    above
+                them. A bar with a missing or zero price is refused: the trade server would otherwise
+    treat
+                a zero opening price as a request to delete the stored bar, so use `ChartDelete` to
+                remove bars by time.
 
     <br>
                 The call changes the history of the trade server and is not reversible: a replaced bar
@@ -239,9 +249,14 @@ async def asyncio_detailed(
                 stored range.
 
     <br>
-                A bar whose opening price is zero deletes the stored bar with the same time. That is the
-                only way to remove a bar through this call — use `ChartDelete` to delete bars by time
-                without sending prices.
+                Every bar must carry its opening time and all four prices — open, high, low and close —
+    as
+                finite numbers greater than zero, with low at or below open and close and high at or
+    above
+                them. A bar with a missing or zero price is refused: the trade server would otherwise
+    treat
+                a zero opening price as a request to delete the stored bar, so use `ChartDelete` to
+                remove bars by time.
 
     <br>
                 The call changes the history of the trade server and is not reversible: a replaced bar
@@ -308,9 +323,14 @@ async def asyncio(
                 stored range.
 
     <br>
-                A bar whose opening price is zero deletes the stored bar with the same time. That is the
-                only way to remove a bar through this call — use `ChartDelete` to delete bars by time
-                without sending prices.
+                Every bar must carry its opening time and all four prices — open, high, low and close —
+    as
+                finite numbers greater than zero, with low at or below open and close and high at or
+    above
+                them. A bar with a missing or zero price is refused: the trade server would otherwise
+    treat
+                a zero opening price as a request to delete the stored bar, so use `ChartDelete` to
+                remove bars by time.
 
     <br>
                 The call changes the history of the trade server and is not reversible: a replaced bar

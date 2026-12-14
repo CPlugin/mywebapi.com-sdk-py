@@ -26,43 +26,33 @@ class MT5PositionSplitRequest:
     rounding rules applied to the recalculated prices and volumes.
 
         Attributes:
-            tickets (list[int] | None | Unset): Tickets of the positions to split or consolidate. Every ticket must belong
-                to the trade
-                server the request is addressed to.
             adjustments (list[float] | None | Unset): Balance adjustments, one per ticket and in the same order. Omit the
                 whole array to let the
                 server calculate the adjustments; send an array of zeros when no adjustment is needed.
+            flags (int | Unset): Additional split options.
             new_shares (int | Unset): Number of shares after the conversion (the numerator of the ratio).
             old_shares (int | Unset): Number of shares before the conversion (the denominator of the ratio).
             round_rule_price (int | Unset): Price rounding rule when the recalculated price has more digits than the symbol
                 allows.
             round_rule_volume (int | Unset): Volume rounding rule when the conversion leaves a fractional number of shares.
-            flags (int | Unset): Additional split options.
+            tickets (list[int] | None | Unset): Tickets of the positions to split or consolidate. Every ticket must belong
+                to the trade
+                server the request is addressed to.
      """
 
-    tickets: list[int] | None | Unset = UNSET
     adjustments: list[float] | None | Unset = UNSET
+    flags: int | Unset = UNSET
     new_shares: int | Unset = UNSET
     old_shares: int | Unset = UNSET
     round_rule_price: int | Unset = UNSET
     round_rule_volume: int | Unset = UNSET
-    flags: int | Unset = UNSET
+    tickets: list[int] | None | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        tickets: list[int] | None | Unset
-        if isinstance(self.tickets, Unset):
-            tickets = UNSET
-        elif isinstance(self.tickets, list):
-            tickets = self.tickets
-
-
-        else:
-            tickets = self.tickets
-
         adjustments: list[float] | None | Unset
         if isinstance(self.adjustments, Unset):
             adjustments = UNSET
@@ -73,6 +63,8 @@ class MT5PositionSplitRequest:
         else:
             adjustments = self.adjustments
 
+        flags = self.flags
+
         new_shares = self.new_shares
 
         old_shares = self.old_shares
@@ -81,17 +73,25 @@ class MT5PositionSplitRequest:
 
         round_rule_volume = self.round_rule_volume
 
-        flags = self.flags
+        tickets: list[int] | None | Unset
+        if isinstance(self.tickets, Unset):
+            tickets = UNSET
+        elif isinstance(self.tickets, list):
+            tickets = self.tickets
+
+
+        else:
+            tickets = self.tickets
 
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if tickets is not UNSET:
-            field_dict["tickets"] = tickets
         if adjustments is not UNSET:
             field_dict["adjustments"] = adjustments
+        if flags is not UNSET:
+            field_dict["flags"] = flags
         if new_shares is not UNSET:
             field_dict["newShares"] = new_shares
         if old_shares is not UNSET:
@@ -100,8 +100,8 @@ class MT5PositionSplitRequest:
             field_dict["roundRulePrice"] = round_rule_price
         if round_rule_volume is not UNSET:
             field_dict["roundRuleVolume"] = round_rule_volume
-        if flags is not UNSET:
-            field_dict["flags"] = flags
+        if tickets is not UNSET:
+            field_dict["tickets"] = tickets
 
         return field_dict
 
@@ -110,24 +110,6 @@ class MT5PositionSplitRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_tickets(data: object) -> list[int] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                tickets_type_0 = cast(list[int], data)
-
-                return tickets_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[int] | None | Unset, data)
-
-        tickets = _parse_tickets(d.pop("tickets", UNSET))
-
-
         def _parse_adjustments(data: object) -> list[float] | None | Unset:
             if data is None:
                 return data
@@ -146,6 +128,8 @@ class MT5PositionSplitRequest:
         adjustments = _parse_adjustments(d.pop("adjustments", UNSET))
 
 
+        flags = d.pop("flags", UNSET)
+
         new_shares = d.pop("newShares", UNSET)
 
         old_shares = d.pop("oldShares", UNSET)
@@ -154,16 +138,32 @@ class MT5PositionSplitRequest:
 
         round_rule_volume = d.pop("roundRuleVolume", UNSET)
 
-        flags = d.pop("flags", UNSET)
+        def _parse_tickets(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                tickets_type_0 = cast(list[int], data)
+
+                return tickets_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        tickets = _parse_tickets(d.pop("tickets", UNSET))
+
 
         mt5_position_split_request = cls(
-            tickets=tickets,
             adjustments=adjustments,
+            flags=flags,
             new_shares=new_shares,
             old_shares=old_shares,
             round_rule_price=round_rule_price,
             round_rule_volume=round_rule_volume,
-            flags=flags,
+            tickets=tickets,
         )
 
         return mt5_position_split_request

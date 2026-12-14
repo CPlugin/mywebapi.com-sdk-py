@@ -77,8 +77,8 @@ def sync_detailed(
 
      Server time of the connected MT4 trade server.
 
-    Smoke-test endpoint exercising the v2 envelope. Returns current MT4
-    server time wrapped in ApiResponse<DateTime>.
+    Returns the current time of the MT4 trade server. A cheap call to
+    check that the token, the trade platform id and the connection work.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -119,8 +119,8 @@ def sync(
 
      Server time of the connected MT4 trade server.
 
-    Smoke-test endpoint exercising the v2 envelope. Returns current MT4
-    server time wrapped in ApiResponse<DateTime>.
+    Returns the current time of the MT4 trade server. A cheap call to
+    check that the token, the trade platform id and the connection work.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -156,8 +156,8 @@ async def asyncio_detailed(
 
      Server time of the connected MT4 trade server.
 
-    Smoke-test endpoint exercising the v2 envelope. Returns current MT4
-    server time wrapped in ApiResponse<DateTime>.
+    Returns the current time of the MT4 trade server. A cheap call to
+    check that the token, the trade platform id and the connection work.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -198,8 +198,8 @@ async def asyncio(
 
      Server time of the connected MT4 trade server.
 
-    Smoke-test endpoint exercising the v2 envelope. Returns current MT4
-    server time wrapped in ApiResponse<DateTime>.
+    Returns the current time of the MT4 trade server. A cheap call to
+    check that the token, the trade platform id and the connection work.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

@@ -22,32 +22,32 @@ T = TypeVar("T", bound="MT4NewsSendRequest")
 
 @_attrs_define
 class MT4NewsSendRequest:
-    """ v2 request DTO for `POST NewsSend` — pushes a single news item
+    """ v2 request record for `POST NewsSend` — pushes a single news item
     to the MT4 server, which fans it out to all connected client
     terminals. Platform signature: `ResultCode NewsSend(NewsTopic news)`.
 
         Attributes:
-            topic (None | str | Unset): News headline (required, up to 256 chars)
-            category (None | str | Unset): News category (optional, up to 64 chars)
             body (None | str | Unset): News body text (required)
+            category (None | str | Unset): News category (optional, up to 64 chars)
             high_priority (bool | Unset): High-priority flag (`true` = priority 1, `false` = priority 0)
+            topic (None | str | Unset): News headline (required, up to 256 chars)
      """
 
-    topic: None | str | Unset = UNSET
-    category: None | str | Unset = UNSET
     body: None | str | Unset = UNSET
+    category: None | str | Unset = UNSET
     high_priority: bool | Unset = UNSET
+    topic: None | str | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        topic: None | str | Unset
-        if isinstance(self.topic, Unset):
-            topic = UNSET
+        body: None | str | Unset
+        if isinstance(self.body, Unset):
+            body = UNSET
         else:
-            topic = self.topic
+            body = self.body
 
         category: None | str | Unset
         if isinstance(self.category, Unset):
@@ -55,27 +55,27 @@ class MT4NewsSendRequest:
         else:
             category = self.category
 
-        body: None | str | Unset
-        if isinstance(self.body, Unset):
-            body = UNSET
-        else:
-            body = self.body
-
         high_priority = self.high_priority
+
+        topic: None | str | Unset
+        if isinstance(self.topic, Unset):
+            topic = UNSET
+        else:
+            topic = self.topic
 
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if topic is not UNSET:
-            field_dict["topic"] = topic
-        if category is not UNSET:
-            field_dict["category"] = category
         if body is not UNSET:
             field_dict["body"] = body
+        if category is not UNSET:
+            field_dict["category"] = category
         if high_priority is not UNSET:
             field_dict["highPriority"] = high_priority
+        if topic is not UNSET:
+            field_dict["topic"] = topic
 
         return field_dict
 
@@ -84,14 +84,14 @@ class MT4NewsSendRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_topic(data: object) -> None | str | Unset:
+        def _parse_body(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        topic = _parse_topic(d.pop("topic", UNSET))
+        body = _parse_body(d.pop("body", UNSET))
 
 
         def _parse_category(data: object) -> None | str | Unset:
@@ -104,23 +104,23 @@ class MT4NewsSendRequest:
         category = _parse_category(d.pop("category", UNSET))
 
 
-        def _parse_body(data: object) -> None | str | Unset:
+        high_priority = d.pop("highPriority", UNSET)
+
+        def _parse_topic(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        body = _parse_body(d.pop("body", UNSET))
+        topic = _parse_topic(d.pop("topic", UNSET))
 
-
-        high_priority = d.pop("highPriority", UNSET)
 
         mt4_news_send_request = cls(
-            topic=topic,
-            category=category,
             body=body,
+            category=category,
             high_priority=high_priority,
+            topic=topic,
         )
 
         return mt4_news_send_request

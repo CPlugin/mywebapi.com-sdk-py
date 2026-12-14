@@ -27,15 +27,15 @@ class DealerBalanceRequest:
         Attributes:
             login (int):
             value (float):
+            comment (None | str | Unset):
             type_ (EnDealAction | None | Unset): if none specified - it will be Balance operation. Buy/Sell actions here -
                 pointless.
-            comment (None | str | Unset):
      """
 
     login: int
     value: float
-    type_: EnDealAction | None | Unset = UNSET
     comment: None | str | Unset = UNSET
+    type_: EnDealAction | None | Unset = UNSET
 
 
 
@@ -46,6 +46,12 @@ class DealerBalanceRequest:
 
         value = self.value
 
+        comment: None | str | Unset
+        if isinstance(self.comment, Unset):
+            comment = UNSET
+        else:
+            comment = self.comment
+
         type_: None | str | Unset
         if isinstance(self.type_, Unset):
             type_ = UNSET
@@ -54,12 +60,6 @@ class DealerBalanceRequest:
         else:
             type_ = self.type_
 
-        comment: None | str | Unset
-        if isinstance(self.comment, Unset):
-            comment = UNSET
-        else:
-            comment = self.comment
-
 
         field_dict: dict[str, Any] = {}
 
@@ -67,10 +67,10 @@ class DealerBalanceRequest:
             "login": login,
             "value": value,
         })
-        if type_ is not UNSET:
-            field_dict["type"] = type_
         if comment is not UNSET:
             field_dict["comment"] = comment
+        if type_ is not UNSET:
+            field_dict["type"] = type_
 
         return field_dict
 
@@ -82,6 +82,16 @@ class DealerBalanceRequest:
         login = d.pop("login")
 
         value = d.pop("value")
+
+        def _parse_comment(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        comment = _parse_comment(d.pop("comment", UNSET))
+
 
         def _parse_type_(data: object) -> EnDealAction | None | Unset:
             if data is None:
@@ -103,21 +113,11 @@ class DealerBalanceRequest:
         type_ = _parse_type_(d.pop("type", UNSET))
 
 
-        def _parse_comment(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        comment = _parse_comment(d.pop("comment", UNSET))
-
-
         dealer_balance_request = cls(
             login=login,
             value=value,
-            type_=type_,
             comment=comment,
+            type_=type_,
         )
 
         return dealer_balance_request

@@ -25,25 +25,25 @@ class MT5SettingFile:
     """ Settings file stored in the directory of the manager account on the trade server.
 
         Attributes:
-            section (None | str | Unset): Name of the subfolder of the manager directory.
-            key (None | str | Unset): Name of the file.
             data (None | str | Unset): Content of the file. Transferred whole, without interpretation.
+            key (None | str | Unset): Name of the file.
+            section (None | str | Unset): Name of the subfolder of the manager directory.
      """
 
-    section: None | str | Unset = UNSET
-    key: None | str | Unset = UNSET
     data: None | str | Unset = UNSET
+    key: None | str | Unset = UNSET
+    section: None | str | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        section: None | str | Unset
-        if isinstance(self.section, Unset):
-            section = UNSET
+        data: None | str | Unset
+        if isinstance(self.data, Unset):
+            data = UNSET
         else:
-            section = self.section
+            data = self.data
 
         key: None | str | Unset
         if isinstance(self.key, Unset):
@@ -51,23 +51,23 @@ class MT5SettingFile:
         else:
             key = self.key
 
-        data: None | str | Unset
-        if isinstance(self.data, Unset):
-            data = UNSET
+        section: None | str | Unset
+        if isinstance(self.section, Unset):
+            section = UNSET
         else:
-            data = self.data
+            section = self.section
 
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if section is not UNSET:
-            field_dict["section"] = section
-        if key is not UNSET:
-            field_dict["key"] = key
         if data is not UNSET:
             field_dict["data"] = data
+        if key is not UNSET:
+            field_dict["key"] = key
+        if section is not UNSET:
+            field_dict["section"] = section
 
         return field_dict
 
@@ -76,14 +76,14 @@ class MT5SettingFile:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_section(data: object) -> None | str | Unset:
+        def _parse_data(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        section = _parse_section(d.pop("section", UNSET))
+        data = _parse_data(d.pop("data", UNSET))
 
 
         def _parse_key(data: object) -> None | str | Unset:
@@ -96,20 +96,20 @@ class MT5SettingFile:
         key = _parse_key(d.pop("key", UNSET))
 
 
-        def _parse_data(data: object) -> None | str | Unset:
+        def _parse_section(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        data = _parse_data(d.pop("data", UNSET))
+        section = _parse_section(d.pop("section", UNSET))
 
 
         mt5_setting_file = cls(
-            section=section,
-            key=key,
             data=data,
+            key=key,
+            section=section,
         )
 
         return mt5_setting_file

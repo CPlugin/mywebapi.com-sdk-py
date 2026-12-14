@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5Request):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -107,6 +107,13 @@ def sync_detailed(
                 before the server timeout, the platform error `MT_RET_ERR_TIMEOUT` is returned.
                 The response carries the request as the server processed it, including the assigned
                 request identifier and the resulting order and deal references.
+
+    <br>
+                An uncertain result code — network loss, timeout, accepted or still processed — is
+                answered as `OutcomeUnknown`: the request may have been executed or may still be,
+                so check the platform state instead of repeating it. `MT_RET_REQUEST_DONE` and
+                `MT_RET_REQUEST_DONE_PARTIAL` are reported the same way, with a wording that the
+                operation was executed.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -164,6 +171,13 @@ def sync(
                 The response carries the request as the server processed it, including the assigned
                 request identifier and the resulting order and deal references.
 
+    <br>
+                An uncertain result code — network loss, timeout, accepted or still processed — is
+                answered as `OutcomeUnknown`: the request may have been executed or may still be,
+                so check the platform state instead of repeating it. `MT_RET_REQUEST_DONE` and
+                `MT_RET_REQUEST_DONE_PARTIAL` are reported the same way, with a wording that the
+                operation was executed.
+
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -214,6 +228,13 @@ async def asyncio_detailed(
                 before the server timeout, the platform error `MT_RET_ERR_TIMEOUT` is returned.
                 The response carries the request as the server processed it, including the assigned
                 request identifier and the resulting order and deal references.
+
+    <br>
+                An uncertain result code — network loss, timeout, accepted or still processed — is
+                answered as `OutcomeUnknown`: the request may have been executed or may still be,
+                so check the platform state instead of repeating it. `MT_RET_REQUEST_DONE` and
+                `MT_RET_REQUEST_DONE_PARTIAL` are reported the same way, with a wording that the
+                operation was executed.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -270,6 +291,13 @@ async def asyncio(
                 before the server timeout, the platform error `MT_RET_ERR_TIMEOUT` is returned.
                 The response carries the request as the server processed it, including the assigned
                 request identifier and the resulting order and deal references.
+
+    <br>
+                An uncertain result code — network loss, timeout, accepted or still processed — is
+                answered as `OutcomeUnknown`: the request may have been executed or may still be,
+                so check the platform state instead of repeating it. `MT_RET_REQUEST_DONE` and
+                `MT_RET_REQUEST_DONE_PARTIAL` are reported the same way, with a wording that the
+                operation was executed.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the

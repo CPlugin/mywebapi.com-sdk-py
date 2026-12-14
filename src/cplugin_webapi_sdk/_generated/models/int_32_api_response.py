@@ -27,20 +27,22 @@ T = TypeVar("T", bound="Int32ApiResponse")
 class Int32ApiResponse:
     """ Unified v2 response envelope: data is the payload (null on error); error is the
     error object (null on success, always serialised); meta contains response metadata
-    (activityId and optional paging). HTTP status is always 200.
+    (activityId and optional paging). A call that reaches an operation answers HTTP 200 —
+    only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (int | Unset):
-            error (ApiError | None | Unset): v2 error body. Code is the stable transport error code; ManagerCode is the raw
-                MT4
-                ResultCode (serialized as a string for a known enum member, or as a number for an
-                unrecognised value returned by MT4); Message is a human-readable description.
+            data (int | None | Unset):
+            error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
+                Code is the
+                stable error category. ManagerCode is the raw result code of the trade server on MT4
+                (null otherwise: on MT5 the result name is in Message). Message is a human-readable
+                description.
             meta (ApiMeta | None | Unset): Response metadata. ActivityId identifies the request — quote it when you contact
                 support.
                 Paging is present only on paginated list responses; otherwise it is omitted.
      """
 
-    data: int | Unset = UNSET
+    data: int | None | Unset = UNSET
     error: ApiError | None | Unset = UNSET
     meta: ApiMeta | None | Unset = UNSET
 
@@ -51,7 +53,11 @@ class Int32ApiResponse:
     def to_dict(self) -> dict[str, Any]:
         from ..models.api_error import ApiError
         from ..models.api_meta import ApiMeta
-        data = self.data
+        data: int | None | Unset
+        if isinstance(self.data, Unset):
+            data = UNSET
+        else:
+            data = self.data
 
         error: dict[str, Any] | None | Unset
         if isinstance(self.error, Unset):
@@ -90,7 +96,15 @@ class Int32ApiResponse:
         from ..models.api_error import ApiError
         from ..models.api_meta import ApiMeta
         d = dict(src_dict)
-        data = d.pop("data", UNSET)
+        def _parse_data(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        data = _parse_data(d.pop("data", UNSET))
+
 
         def _parse_error(data: object) -> ApiError | None | Unset:
             if data is None:

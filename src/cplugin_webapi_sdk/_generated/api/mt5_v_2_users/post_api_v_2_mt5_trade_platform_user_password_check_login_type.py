@@ -45,7 +45,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, str):
         if not isinstance(body, Unset):
             _kwargs["json"] = body
@@ -55,7 +55,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -97,10 +97,18 @@ def sync_detailed(
 ) -> Response[BooleanApiResponse]:
     """ Check a user password
 
-     Verifies the submitted value against the stored password of the given type —
-    `Main`, `Investor`, `API` or `Trader`. The call only compares values
-    and changes nothing. It answers `true` when the password matches and `false`
-    when it does not, so a wrong password is not an error.
+     Verifies the submitted value against the stored password of the given slot —
+    `Main`, `Investor` or `API`. `Trader` is not a slot of the platform
+    and is refused. The call only compares values and changes nothing. It answers `true`
+    when the password matches and `false` when it does not, so a wrong password is not an
+    error.
+    <br>
+    Because the answer tells whether a guessed password is right, the call is protected
+    against being used as a password oracle: it requires the right to change user records
+    (not a read-only key), and after five wrong values for the same platform and account
+    within fifteen minutes further checks are refused with the `Busy` error until the
+    window passes.
+
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -108,7 +116,10 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         login (int):
-        type_ (UsersPasswords):
+        type_ (UsersPasswords): Password slot of an account. The trade server has these three
+            slots only: the master
+            (`Main`), the investor and the API password. `Trader` is not a slot of the
+            platform and is not accepted by the API.
         x_request_timeout (float | Unset):
         body (str | Unset):
         body (str | Unset):
@@ -150,10 +161,18 @@ def sync(
 ) -> BooleanApiResponse | None:
     """ Check a user password
 
-     Verifies the submitted value against the stored password of the given type —
-    `Main`, `Investor`, `API` or `Trader`. The call only compares values
-    and changes nothing. It answers `true` when the password matches and `false`
-    when it does not, so a wrong password is not an error.
+     Verifies the submitted value against the stored password of the given slot —
+    `Main`, `Investor` or `API`. `Trader` is not a slot of the platform
+    and is refused. The call only compares values and changes nothing. It answers `true`
+    when the password matches and `false` when it does not, so a wrong password is not an
+    error.
+    <br>
+    Because the answer tells whether a guessed password is right, the call is protected
+    against being used as a password oracle: it requires the right to change user records
+    (not a read-only key), and after five wrong values for the same platform and account
+    within fifteen minutes further checks are refused with the `Busy` error until the
+    window passes.
+
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -161,7 +180,10 @@ def sync(
     Args:
         trade_platform (UUID):
         login (int):
-        type_ (UsersPasswords):
+        type_ (UsersPasswords): Password slot of an account. The trade server has these three
+            slots only: the master
+            (`Main`), the investor and the API password. `Trader` is not a slot of the
+            platform and is not accepted by the API.
         x_request_timeout (float | Unset):
         body (str | Unset):
         body (str | Unset):
@@ -198,10 +220,18 @@ async def asyncio_detailed(
 ) -> Response[BooleanApiResponse]:
     """ Check a user password
 
-     Verifies the submitted value against the stored password of the given type —
-    `Main`, `Investor`, `API` or `Trader`. The call only compares values
-    and changes nothing. It answers `true` when the password matches and `false`
-    when it does not, so a wrong password is not an error.
+     Verifies the submitted value against the stored password of the given slot —
+    `Main`, `Investor` or `API`. `Trader` is not a slot of the platform
+    and is refused. The call only compares values and changes nothing. It answers `true`
+    when the password matches and `false` when it does not, so a wrong password is not an
+    error.
+    <br>
+    Because the answer tells whether a guessed password is right, the call is protected
+    against being used as a password oracle: it requires the right to change user records
+    (not a read-only key), and after five wrong values for the same platform and account
+    within fifteen minutes further checks are refused with the `Busy` error until the
+    window passes.
+
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -209,7 +239,10 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         login (int):
-        type_ (UsersPasswords):
+        type_ (UsersPasswords): Password slot of an account. The trade server has these three
+            slots only: the master
+            (`Main`), the investor and the API password. `Trader` is not a slot of the
+            platform and is not accepted by the API.
         x_request_timeout (float | Unset):
         body (str | Unset):
         body (str | Unset):
@@ -251,10 +284,18 @@ async def asyncio(
 ) -> BooleanApiResponse | None:
     """ Check a user password
 
-     Verifies the submitted value against the stored password of the given type —
-    `Main`, `Investor`, `API` or `Trader`. The call only compares values
-    and changes nothing. It answers `true` when the password matches and `false`
-    when it does not, so a wrong password is not an error.
+     Verifies the submitted value against the stored password of the given slot —
+    `Main`, `Investor` or `API`. `Trader` is not a slot of the platform
+    and is refused. The call only compares values and changes nothing. It answers `true`
+    when the password matches and `false` when it does not, so a wrong password is not an
+    error.
+    <br>
+    Because the answer tells whether a guessed password is right, the call is protected
+    against being used as a password oracle: it requires the right to change user records
+    (not a read-only key), and after five wrong values for the same platform and account
+    within fifteen minutes further checks are refused with the `Busy` error until the
+    window passes.
+
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -262,7 +303,10 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         login (int):
-        type_ (UsersPasswords):
+        type_ (UsersPasswords): Password slot of an account. The trade server has these three
+            slots only: the master
+            (`Main`), the investor and the API password. `Trader` is not a slot of the
+            platform and is not accepted by the API.
         x_request_timeout (float | Unset):
         body (str | Unset):
         body (str | Unset):

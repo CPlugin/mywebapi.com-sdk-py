@@ -33,15 +33,15 @@ class MT4LogsOutRequest:
                 TradeBadPrices, TradeBadStops, TradeBadVolume, TradeMarketClosed, TradeDisable, TradeNoMoney, TradePriceChanged,
                 TradeOffquotes, TradeBrokerBusy, TradeRequote, TradeOrderLocked, TradeLongOnly, TradeTooManyReq, TradeAccepted,
                 TradeProcess, TradeUserCancel, TradeModifyDenied, TradeContextBusy, TradeExpirationDenied, TradeTooManyOrders,
-                TradeHedgeProhibited, TradeProhibitedByFIFO, UnhandledException. Case-insensitive; the numeric value is accepted
-                too. Any other value is refused with error code Validation.
-            source (None | str | Unset): Source of the entry — the subsystem or integration the record is attributed to
+                TradeHedgeProhibited, TradeProhibitedByFIFO, UnsupportedOperation, OperationPending, UnhandledException. Case-
+                insensitive; the numeric value is accepted too. Any other value is refused with error code Validation.
             message (None | str | Unset): Text of the entry
+            source (None | str | Unset): Source of the entry — the subsystem or integration the record is attributed to
      """
 
     code: None | str | Unset = UNSET
-    source: None | str | Unset = UNSET
     message: None | str | Unset = UNSET
+    source: None | str | Unset = UNSET
 
 
 
@@ -54,17 +54,17 @@ class MT4LogsOutRequest:
         else:
             code = self.code
 
-        source: None | str | Unset
-        if isinstance(self.source, Unset):
-            source = UNSET
-        else:
-            source = self.source
-
         message: None | str | Unset
         if isinstance(self.message, Unset):
             message = UNSET
         else:
             message = self.message
+
+        source: None | str | Unset
+        if isinstance(self.source, Unset):
+            source = UNSET
+        else:
+            source = self.source
 
 
         field_dict: dict[str, Any] = {}
@@ -73,10 +73,10 @@ class MT4LogsOutRequest:
         })
         if code is not UNSET:
             field_dict["code"] = code
-        if source is not UNSET:
-            field_dict["source"] = source
         if message is not UNSET:
             field_dict["message"] = message
+        if source is not UNSET:
+            field_dict["source"] = source
 
         return field_dict
 
@@ -95,16 +95,6 @@ class MT4LogsOutRequest:
         code = _parse_code(d.pop("code", UNSET))
 
 
-        def _parse_source(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        source = _parse_source(d.pop("source", UNSET))
-
-
         def _parse_message(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -115,10 +105,20 @@ class MT4LogsOutRequest:
         message = _parse_message(d.pop("message", UNSET))
 
 
+        def _parse_source(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        source = _parse_source(d.pop("source", UNSET))
+
+
         mt4_logs_out_request = cls(
             code=code,
-            source=source,
             message=message,
+            source=source,
         )
 
         return mt4_logs_out_request

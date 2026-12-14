@@ -75,16 +75,15 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4UserListApiResponse]:
-    r""" List group accounts (admin)
+    """ List group accounts (admin)
 
      All user accounts in a given group (admin scope) — the safe variant that honors permission checks
     server-side.
 
-    Manager (live) call. Returns the curated `MT4User` projection
-    for every account in the specified group. The platform's \"Safe\" suffix
-    indicates it runs through `RunSafe` with the `Admin` rights
-    guard — a manager lacking that permission receives a sensible error
-    rather than a connection drop.
+    Asks the trade server directly. Returns the curated `MT4User` projection
+    for every account in the specified group. The platform checks the manager's `Admin`
+    right on this call: a manager without it receives an error instead of a dropped
+    connection.
 
     Comma-separated group lists are accepted by the platform (it strips
     commas and trims whitespace internally); the simplest call pattern
@@ -129,16 +128,15 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4UserListApiResponse | None:
-    r""" List group accounts (admin)
+    """ List group accounts (admin)
 
      All user accounts in a given group (admin scope) — the safe variant that honors permission checks
     server-side.
 
-    Manager (live) call. Returns the curated `MT4User` projection
-    for every account in the specified group. The platform's \"Safe\" suffix
-    indicates it runs through `RunSafe` with the `Admin` rights
-    guard — a manager lacking that permission receives a sensible error
-    rather than a connection drop.
+    Asks the trade server directly. Returns the curated `MT4User` projection
+    for every account in the specified group. The platform checks the manager's `Admin`
+    right on this call: a manager without it receives an error instead of a dropped
+    connection.
 
     Comma-separated group lists are accepted by the platform (it strips
     commas and trims whitespace internally); the simplest call pattern
@@ -178,16 +176,15 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4UserListApiResponse]:
-    r""" List group accounts (admin)
+    """ List group accounts (admin)
 
      All user accounts in a given group (admin scope) — the safe variant that honors permission checks
     server-side.
 
-    Manager (live) call. Returns the curated `MT4User` projection
-    for every account in the specified group. The platform's \"Safe\" suffix
-    indicates it runs through `RunSafe` with the `Admin` rights
-    guard — a manager lacking that permission receives a sensible error
-    rather than a connection drop.
+    Asks the trade server directly. Returns the curated `MT4User` projection
+    for every account in the specified group. The platform checks the manager's `Admin`
+    right on this call: a manager without it receives an error instead of a dropped
+    connection.
 
     Comma-separated group lists are accepted by the platform (it strips
     commas and trims whitespace internally); the simplest call pattern
@@ -232,16 +229,15 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4UserListApiResponse | None:
-    r""" List group accounts (admin)
+    """ List group accounts (admin)
 
      All user accounts in a given group (admin scope) — the safe variant that honors permission checks
     server-side.
 
-    Manager (live) call. Returns the curated `MT4User` projection
-    for every account in the specified group. The platform's \"Safe\" suffix
-    indicates it runs through `RunSafe` with the `Admin` rights
-    guard — a manager lacking that permission receives a sensible error
-    rather than a connection drop.
+    Asks the trade server directly. Returns the curated `MT4User` projection
+    for every account in the specified group. The platform checks the manager's `Admin`
+    right on this call: a manager without it receives an error instead of a dropped
+    connection.
 
     Comma-separated group lists are accepted by the platform (it strips
     commas and trims whitespace internally); the simplest call pattern

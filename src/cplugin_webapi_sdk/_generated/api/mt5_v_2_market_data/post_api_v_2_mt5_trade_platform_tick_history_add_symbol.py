@@ -45,7 +45,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5MarketTickWriteRequest):
         
         if not isinstance(body, Unset):
@@ -57,7 +57,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -106,6 +106,13 @@ def sync_detailed(
     and
                 they are written in the order they are sent — the service neither sorts them nor checks
                 them against the stored window.
+
+    <br>
+                Every record must carry its quote time — `time` or `timeMsc`, after 1970 — and
+                finite bid and ask prices greater than zero, and a finite `last` price (zero means
+                there was no last trade). A record without a time would be stored in 1970 and a record
+                without a price would write zero over the stored one, so an incomplete record is refused
+                together with its position in the batch.
 
     <br>
                 The call changes the history of the trade server and is not reversible: an added tick
@@ -175,6 +182,13 @@ def sync(
                 them against the stored window.
 
     <br>
+                Every record must carry its quote time — `time` or `timeMsc`, after 1970 — and
+                finite bid and ask prices greater than zero, and a finite `last` price (zero means
+                there was no last trade). A record without a time would be stored in 1970 and a record
+                without a price would write zero over the stored one, so an incomplete record is refused
+                together with its position in the batch.
+
+    <br>
                 The call changes the history of the trade server and is not reversible: an added tick
     can
                 be removed only by replacing the whole window with `TickHistoryReplace`, so keep a
@@ -235,6 +249,13 @@ async def asyncio_detailed(
     and
                 they are written in the order they are sent — the service neither sorts them nor checks
                 them against the stored window.
+
+    <br>
+                Every record must carry its quote time — `time` or `timeMsc`, after 1970 — and
+                finite bid and ask prices greater than zero, and a finite `last` price (zero means
+                there was no last trade). A record without a time would be stored in 1970 and a record
+                without a price would write zero over the stored one, so an incomplete record is refused
+                together with its position in the batch.
 
     <br>
                 The call changes the history of the trade server and is not reversible: an added tick
@@ -302,6 +323,13 @@ async def asyncio(
     and
                 they are written in the order they are sent — the service neither sorts them nor checks
                 them against the stored window.
+
+    <br>
+                Every record must carry its quote time — `time` or `timeMsc`, after 1970 — and
+                finite bid and ask prices greater than zero, and a finite `last` price (zero means
+                there was no last trade). A record without a time would be stored in 1970 and a record
+                without a price would write zero over the stored one, so an incomplete record is refused
+                together with its position in the batch.
 
     <br>
                 The call changes the history of the trade server and is not reversible: an added tick

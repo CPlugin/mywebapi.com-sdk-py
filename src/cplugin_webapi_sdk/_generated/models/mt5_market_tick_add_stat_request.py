@@ -28,12 +28,12 @@ class MT5MarketTickAddStatRequest:
     """ A quote together with the statistical information to publish with it.
 
         Attributes:
-            tick (MT5MarketTick | None | Unset): The quote the statistics belong to. Mandatory.
             stat (MT5MarketTickStat | None | Unset): The statistical information to publish. Mandatory.
+            tick (MT5MarketTick | None | Unset): The quote the statistics belong to. Mandatory.
      """
 
-    tick: MT5MarketTick | None | Unset = UNSET
     stat: MT5MarketTickStat | None | Unset = UNSET
+    tick: MT5MarketTick | None | Unset = UNSET
 
 
 
@@ -42,14 +42,6 @@ class MT5MarketTickAddStatRequest:
     def to_dict(self) -> dict[str, Any]:
         from ..models.mt5_market_tick import MT5MarketTick
         from ..models.mt5_market_tick_stat import MT5MarketTickStat
-        tick: dict[str, Any] | None | Unset
-        if isinstance(self.tick, Unset):
-            tick = UNSET
-        elif isinstance(self.tick, MT5MarketTick):
-            tick = self.tick.to_dict()
-        else:
-            tick = self.tick
-
         stat: dict[str, Any] | None | Unset
         if isinstance(self.stat, Unset):
             stat = UNSET
@@ -58,15 +50,23 @@ class MT5MarketTickAddStatRequest:
         else:
             stat = self.stat
 
+        tick: dict[str, Any] | None | Unset
+        if isinstance(self.tick, Unset):
+            tick = UNSET
+        elif isinstance(self.tick, MT5MarketTick):
+            tick = self.tick.to_dict()
+        else:
+            tick = self.tick
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if tick is not UNSET:
-            field_dict["tick"] = tick
         if stat is not UNSET:
             field_dict["stat"] = stat
+        if tick is not UNSET:
+            field_dict["tick"] = tick
 
         return field_dict
 
@@ -77,26 +77,6 @@ class MT5MarketTickAddStatRequest:
         from ..models.mt5_market_tick import MT5MarketTick
         from ..models.mt5_market_tick_stat import MT5MarketTickStat
         d = dict(src_dict)
-        def _parse_tick(data: object) -> MT5MarketTick | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                tick_type_1 = MT5MarketTick.from_dict(data)
-
-
-
-                return tick_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(MT5MarketTick | None | Unset, data)
-
-        tick = _parse_tick(d.pop("tick", UNSET))
-
-
         def _parse_stat(data: object) -> MT5MarketTickStat | None | Unset:
             if data is None:
                 return data
@@ -117,9 +97,29 @@ class MT5MarketTickAddStatRequest:
         stat = _parse_stat(d.pop("stat", UNSET))
 
 
+        def _parse_tick(data: object) -> MT5MarketTick | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                tick_type_1 = MT5MarketTick.from_dict(data)
+
+
+
+                return tick_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MT5MarketTick | None | Unset, data)
+
+        tick = _parse_tick(d.pop("tick", UNSET))
+
+
         mt5_market_tick_add_stat_request = cls(
-            tick=tick,
             stat=stat,
+            tick=tick,
         )
 
         return mt5_market_tick_add_stat_request

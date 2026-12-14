@@ -77,12 +77,12 @@ def sync_detailed(
 ) -> Response[MT4TradeApiResponse]:
     """ Get trade by ticket (cached)
 
-     Open trade by ticket from the pump cache (dictionary lookup variant).
+     Open trade by ticket from the cached copy (dictionary lookup variant).
 
-    Counterpart to `TradeRecordGet/{order}` — both are pump reads,
+    Counterpart to `TradeRecordGet/{order}` — both are cached reads,
     but the platform exposes two distinct call paths: `TradeRecordGet`
     uses a dedicated single-record method, while this endpoint looks the
-    trade up in the open-trades dictionary. Behaviourally equivalent for
+    trade up in the open-trades snapshot. Behaviourally equivalent for
     open trades; `TradeRecordGet` can also resolve recently closed
     trades that linger in cache.
 
@@ -126,12 +126,12 @@ def sync(
 ) -> MT4TradeApiResponse | None:
     """ Get trade by ticket (cached)
 
-     Open trade by ticket from the pump cache (dictionary lookup variant).
+     Open trade by ticket from the cached copy (dictionary lookup variant).
 
-    Counterpart to `TradeRecordGet/{order}` — both are pump reads,
+    Counterpart to `TradeRecordGet/{order}` — both are cached reads,
     but the platform exposes two distinct call paths: `TradeRecordGet`
     uses a dedicated single-record method, while this endpoint looks the
-    trade up in the open-trades dictionary. Behaviourally equivalent for
+    trade up in the open-trades snapshot. Behaviourally equivalent for
     open trades; `TradeRecordGet` can also resolve recently closed
     trades that linger in cache.
 
@@ -170,12 +170,12 @@ async def asyncio_detailed(
 ) -> Response[MT4TradeApiResponse]:
     """ Get trade by ticket (cached)
 
-     Open trade by ticket from the pump cache (dictionary lookup variant).
+     Open trade by ticket from the cached copy (dictionary lookup variant).
 
-    Counterpart to `TradeRecordGet/{order}` — both are pump reads,
+    Counterpart to `TradeRecordGet/{order}` — both are cached reads,
     but the platform exposes two distinct call paths: `TradeRecordGet`
     uses a dedicated single-record method, while this endpoint looks the
-    trade up in the open-trades dictionary. Behaviourally equivalent for
+    trade up in the open-trades snapshot. Behaviourally equivalent for
     open trades; `TradeRecordGet` can also resolve recently closed
     trades that linger in cache.
 
@@ -219,12 +219,12 @@ async def asyncio(
 ) -> MT4TradeApiResponse | None:
     """ Get trade by ticket (cached)
 
-     Open trade by ticket from the pump cache (dictionary lookup variant).
+     Open trade by ticket from the cached copy (dictionary lookup variant).
 
-    Counterpart to `TradeRecordGet/{order}` — both are pump reads,
+    Counterpart to `TradeRecordGet/{order}` — both are cached reads,
     but the platform exposes two distinct call paths: `TradeRecordGet`
     uses a dedicated single-record method, while this endpoint looks the
-    trade up in the open-trades dictionary. Behaviourally equivalent for
+    trade up in the open-trades snapshot. Behaviourally equivalent for
     open trades; `TradeRecordGet` can also resolve recently closed
     trades that linger in cache.
 

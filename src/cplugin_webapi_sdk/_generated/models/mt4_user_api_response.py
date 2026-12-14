@@ -28,28 +28,19 @@ T = TypeVar("T", bound="MT4UserApiResponse")
 class MT4UserApiResponse:
     """ Unified v2 response envelope: data is the payload (null on error); error is the
     error object (null on success, always serialised); meta contains response metadata
-    (activityId and optional paging). HTTP status is always 200.
+    (activityId and optional paging). A call that reaches an operation answers HTTP 200 —
+    only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4User | None | Unset): v2 DTO describing a trading account. Curated subset of the platform's
-                `UserRecord` — exposes identity, contact, financial and flag fields
-                that callers actually need.
-
-                Deliberately omitted from v2 (vs v1's full UserRecord shape):
-                  * Password / PasswordInvestor / PasswordPhone / OtpSecret / ApiData /
-                    SecureReserved — credentials and secrets must never cross the v2
-                    boundary regardless of access level.
-                  * Unused / Reserved2 / EnableReserved / TimeStamp — platform bookkeeping
-                    with no caller-visible semantics.
-
-                Account flags are exposed as a single MT4User.EnableFlags bitfield
-                (the platform's native representation). Bit semantics are documented under
-                that property — splitting it into separate booleans would hide the fact
-                that MetaQuotes occasionally reuses bit positions across builds.
-            error (ApiError | None | Unset): v2 error body. Code is the stable transport error code; ManagerCode is the raw
-                MT4
-                ResultCode (serialized as a string for a known enum member, or as a number for an
-                unrecognised value returned by MT4); Message is a human-readable description.
+            data (MT4User | None | Unset): Trading account: identity, contact, financial and flag fields. Credentials and
+                secrets are
+                never returned. Account flags come as one bitfield in MT4User.EnableFlags, with the bits
+                documented on that property.
+            error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
+                Code is the
+                stable error category. ManagerCode is the raw result code of the trade server on MT4
+                (null otherwise: on MT5 the result name is in Message). Message is a human-readable
+                description.
             meta (ApiMeta | None | Unset): Response metadata. ActivityId identifies the request — quote it when you contact
                 support.
                 Paging is present only on paginated list responses; otherwise it is omitted.

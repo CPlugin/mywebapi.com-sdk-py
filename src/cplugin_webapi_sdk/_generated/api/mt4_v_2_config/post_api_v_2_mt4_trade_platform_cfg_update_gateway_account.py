@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4GatewayAccount):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,14 +96,14 @@ def sync_detailed(
 ) -> Response[MT4GatewayAccountApiResponse]:
     r""" Update gateway account
 
-     Update an STP gateway-account entry — Type 1 mutator.
+     Update an STP gateway-account entry.
 
-    Manager (live) call. Gateway-account entries are paged on the read
+    Asks the trade server directly. Gateway-account entries are paged on the read
     side (see `CfgRequestGatewayAccount`); the v2 contract
     identifies an entry by its stable internal `Id`. Flow:
     <list type=\"number\"><item>Read the current list via `CfgRequestGatewayAccount`.</item><item>Find
     the entry whose `Id` matches the body. Missing
-            entry → NotFound envelope.</item><item>Apply DTO overlay onto the matched entry — the STP
+            entry → NotFound envelope.</item><item>Apply the request over the matched entry — the STP
     MT4
             credential (`Password`) carried by the live struct is
             preserved.</item><item>Write the merged struct back.</item></list>
@@ -116,19 +116,19 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayAccount | Unset): v2 DTO for a single MT4 STP gateway-account
+        body (MT4GatewayAccount | Unset): v2 record for a single MT4 STP gateway-account
             configuration entry.
             Curated subset of the platform's ConGatewayAccount — drops the
             23-int Reserved block AND the `Password` field (STP MT4
             credential to the external server). NotifyLogins is preserved
             as int[8] because the platform exposes a fixed-size 8-slot array.
-        body (MT4GatewayAccount | Unset): v2 DTO for a single MT4 STP gateway-account
+        body (MT4GatewayAccount | Unset): v2 record for a single MT4 STP gateway-account
             configuration entry.
             Curated subset of the platform's ConGatewayAccount — drops the
             23-int Reserved block AND the `Password` field (STP MT4
             credential to the external server). NotifyLogins is preserved
             as int[8] because the platform exposes a fixed-size 8-slot array.
-        body (MT4GatewayAccount | Unset): v2 DTO for a single MT4 STP gateway-account
+        body (MT4GatewayAccount | Unset): v2 record for a single MT4 STP gateway-account
             configuration entry.
             Curated subset of the platform's ConGatewayAccount — drops the
             23-int Reserved block AND the `Password` field (STP MT4
@@ -167,14 +167,14 @@ def sync(
 ) -> MT4GatewayAccountApiResponse | None:
     r""" Update gateway account
 
-     Update an STP gateway-account entry — Type 1 mutator.
+     Update an STP gateway-account entry.
 
-    Manager (live) call. Gateway-account entries are paged on the read
+    Asks the trade server directly. Gateway-account entries are paged on the read
     side (see `CfgRequestGatewayAccount`); the v2 contract
     identifies an entry by its stable internal `Id`. Flow:
     <list type=\"number\"><item>Read the current list via `CfgRequestGatewayAccount`.</item><item>Find
     the entry whose `Id` matches the body. Missing
-            entry → NotFound envelope.</item><item>Apply DTO overlay onto the matched entry — the STP
+            entry → NotFound envelope.</item><item>Apply the request over the matched entry — the STP
     MT4
             credential (`Password`) carried by the live struct is
             preserved.</item><item>Write the merged struct back.</item></list>
@@ -187,19 +187,19 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayAccount | Unset): v2 DTO for a single MT4 STP gateway-account
+        body (MT4GatewayAccount | Unset): v2 record for a single MT4 STP gateway-account
             configuration entry.
             Curated subset of the platform's ConGatewayAccount — drops the
             23-int Reserved block AND the `Password` field (STP MT4
             credential to the external server). NotifyLogins is preserved
             as int[8] because the platform exposes a fixed-size 8-slot array.
-        body (MT4GatewayAccount | Unset): v2 DTO for a single MT4 STP gateway-account
+        body (MT4GatewayAccount | Unset): v2 record for a single MT4 STP gateway-account
             configuration entry.
             Curated subset of the platform's ConGatewayAccount — drops the
             23-int Reserved block AND the `Password` field (STP MT4
             credential to the external server). NotifyLogins is preserved
             as int[8] because the platform exposes a fixed-size 8-slot array.
-        body (MT4GatewayAccount | Unset): v2 DTO for a single MT4 STP gateway-account
+        body (MT4GatewayAccount | Unset): v2 record for a single MT4 STP gateway-account
             configuration entry.
             Curated subset of the platform's ConGatewayAccount — drops the
             23-int Reserved block AND the `Password` field (STP MT4
@@ -233,14 +233,14 @@ async def asyncio_detailed(
 ) -> Response[MT4GatewayAccountApiResponse]:
     r""" Update gateway account
 
-     Update an STP gateway-account entry — Type 1 mutator.
+     Update an STP gateway-account entry.
 
-    Manager (live) call. Gateway-account entries are paged on the read
+    Asks the trade server directly. Gateway-account entries are paged on the read
     side (see `CfgRequestGatewayAccount`); the v2 contract
     identifies an entry by its stable internal `Id`. Flow:
     <list type=\"number\"><item>Read the current list via `CfgRequestGatewayAccount`.</item><item>Find
     the entry whose `Id` matches the body. Missing
-            entry → NotFound envelope.</item><item>Apply DTO overlay onto the matched entry — the STP
+            entry → NotFound envelope.</item><item>Apply the request over the matched entry — the STP
     MT4
             credential (`Password`) carried by the live struct is
             preserved.</item><item>Write the merged struct back.</item></list>
@@ -253,19 +253,19 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayAccount | Unset): v2 DTO for a single MT4 STP gateway-account
+        body (MT4GatewayAccount | Unset): v2 record for a single MT4 STP gateway-account
             configuration entry.
             Curated subset of the platform's ConGatewayAccount — drops the
             23-int Reserved block AND the `Password` field (STP MT4
             credential to the external server). NotifyLogins is preserved
             as int[8] because the platform exposes a fixed-size 8-slot array.
-        body (MT4GatewayAccount | Unset): v2 DTO for a single MT4 STP gateway-account
+        body (MT4GatewayAccount | Unset): v2 record for a single MT4 STP gateway-account
             configuration entry.
             Curated subset of the platform's ConGatewayAccount — drops the
             23-int Reserved block AND the `Password` field (STP MT4
             credential to the external server). NotifyLogins is preserved
             as int[8] because the platform exposes a fixed-size 8-slot array.
-        body (MT4GatewayAccount | Unset): v2 DTO for a single MT4 STP gateway-account
+        body (MT4GatewayAccount | Unset): v2 record for a single MT4 STP gateway-account
             configuration entry.
             Curated subset of the platform's ConGatewayAccount — drops the
             23-int Reserved block AND the `Password` field (STP MT4
@@ -304,14 +304,14 @@ async def asyncio(
 ) -> MT4GatewayAccountApiResponse | None:
     r""" Update gateway account
 
-     Update an STP gateway-account entry — Type 1 mutator.
+     Update an STP gateway-account entry.
 
-    Manager (live) call. Gateway-account entries are paged on the read
+    Asks the trade server directly. Gateway-account entries are paged on the read
     side (see `CfgRequestGatewayAccount`); the v2 contract
     identifies an entry by its stable internal `Id`. Flow:
     <list type=\"number\"><item>Read the current list via `CfgRequestGatewayAccount`.</item><item>Find
     the entry whose `Id` matches the body. Missing
-            entry → NotFound envelope.</item><item>Apply DTO overlay onto the matched entry — the STP
+            entry → NotFound envelope.</item><item>Apply the request over the matched entry — the STP
     MT4
             credential (`Password`) carried by the live struct is
             preserved.</item><item>Write the merged struct back.</item></list>
@@ -324,19 +324,19 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayAccount | Unset): v2 DTO for a single MT4 STP gateway-account
+        body (MT4GatewayAccount | Unset): v2 record for a single MT4 STP gateway-account
             configuration entry.
             Curated subset of the platform's ConGatewayAccount — drops the
             23-int Reserved block AND the `Password` field (STP MT4
             credential to the external server). NotifyLogins is preserved
             as int[8] because the platform exposes a fixed-size 8-slot array.
-        body (MT4GatewayAccount | Unset): v2 DTO for a single MT4 STP gateway-account
+        body (MT4GatewayAccount | Unset): v2 record for a single MT4 STP gateway-account
             configuration entry.
             Curated subset of the platform's ConGatewayAccount — drops the
             23-int Reserved block AND the `Password` field (STP MT4
             credential to the external server). NotifyLogins is preserved
             as int[8] because the platform exposes a fixed-size 8-slot array.
-        body (MT4GatewayAccount | Unset): v2 DTO for a single MT4 STP gateway-account
+        body (MT4GatewayAccount | Unset): v2 record for a single MT4 STP gateway-account
             configuration entry.
             Curated subset of the platform's ConGatewayAccount — drops the
             23-int Reserved block AND the `Password` field (STP MT4

@@ -435,7 +435,9 @@ def test_unparseable_gateway_page_keeps_headers():
     )
     with _client() as c, pytest.raises(ApiError) as ei:
         c.mt4.get_server_time(TP)
-    assert ei.value.code == ErrorCode.INVALID_RESPONSE
+    # * A non-2xx gateway page is a transport error named by its status.
+    assert ei.value.code == ErrorCode.INTERNAL
+    assert ei.value.status == 504
     assert is_outcome_unknown(ei.value)
 
 

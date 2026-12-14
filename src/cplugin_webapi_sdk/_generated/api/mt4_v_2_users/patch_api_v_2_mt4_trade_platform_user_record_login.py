@@ -83,15 +83,18 @@ def sync_detailed(
 ) -> Response[MT4UserApiResponse]:
     """ Patch account
 
-     Type 2 mutator — partial update of a user record. Client sends a JSON object containing only the
-    fields to change; the server reads the current record live from MT4 (Manager, not pump), overlays
-    the patch, and writes back. Echoes the merged record.
+     Partial update of an account: the body carries only the fields to change, the current record is read
+    from the trade server, the patch is applied and the merged record is written back and returned.
 
-    Unknown keys in the patch body are silently ignored (forwards-compat).
-    Field-level validation is delegated to MT4 server — invalid values
-    surface as `MT4Error` envelopes. Secret-preservation and
-    computed-field protection are handled by the existing Type 1 ApplyTo
-    mapper's ignore list.
+    A patch must carry at least one known field. An unknown key is a
+    `Validation` error that names every unknown field, and a value of
+    the wrong type is also a `Validation` error — neither is dropped
+    silently. An explicit `null` clears a string field; on any other
+    field it is refused (omit the key to keep the server value). String
+    values are checked against the platform's fixed buffers: a value that
+    does not fit would be cut, so it is refused with the field name.
+    Passwords, secrets and fields the server derives are never taken from
+    the body — they keep their stored values.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -138,15 +141,18 @@ def sync(
 ) -> MT4UserApiResponse | None:
     """ Patch account
 
-     Type 2 mutator — partial update of a user record. Client sends a JSON object containing only the
-    fields to change; the server reads the current record live from MT4 (Manager, not pump), overlays
-    the patch, and writes back. Echoes the merged record.
+     Partial update of an account: the body carries only the fields to change, the current record is read
+    from the trade server, the patch is applied and the merged record is written back and returned.
 
-    Unknown keys in the patch body are silently ignored (forwards-compat).
-    Field-level validation is delegated to MT4 server — invalid values
-    surface as `MT4Error` envelopes. Secret-preservation and
-    computed-field protection are handled by the existing Type 1 ApplyTo
-    mapper's ignore list.
+    A patch must carry at least one known field. An unknown key is a
+    `Validation` error that names every unknown field, and a value of
+    the wrong type is also a `Validation` error — neither is dropped
+    silently. An explicit `null` clears a string field; on any other
+    field it is refused (omit the key to keep the server value). String
+    values are checked against the platform's fixed buffers: a value that
+    does not fit would be cut, so it is refused with the field name.
+    Passwords, secrets and fields the server derives are never taken from
+    the body — they keep their stored values.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -188,15 +194,18 @@ async def asyncio_detailed(
 ) -> Response[MT4UserApiResponse]:
     """ Patch account
 
-     Type 2 mutator — partial update of a user record. Client sends a JSON object containing only the
-    fields to change; the server reads the current record live from MT4 (Manager, not pump), overlays
-    the patch, and writes back. Echoes the merged record.
+     Partial update of an account: the body carries only the fields to change, the current record is read
+    from the trade server, the patch is applied and the merged record is written back and returned.
 
-    Unknown keys in the patch body are silently ignored (forwards-compat).
-    Field-level validation is delegated to MT4 server — invalid values
-    surface as `MT4Error` envelopes. Secret-preservation and
-    computed-field protection are handled by the existing Type 1 ApplyTo
-    mapper's ignore list.
+    A patch must carry at least one known field. An unknown key is a
+    `Validation` error that names every unknown field, and a value of
+    the wrong type is also a `Validation` error — neither is dropped
+    silently. An explicit `null` clears a string field; on any other
+    field it is refused (omit the key to keep the server value). String
+    values are checked against the platform's fixed buffers: a value that
+    does not fit would be cut, so it is refused with the field name.
+    Passwords, secrets and fields the server derives are never taken from
+    the body — they keep their stored values.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -243,15 +252,18 @@ async def asyncio(
 ) -> MT4UserApiResponse | None:
     """ Patch account
 
-     Type 2 mutator — partial update of a user record. Client sends a JSON object containing only the
-    fields to change; the server reads the current record live from MT4 (Manager, not pump), overlays
-    the patch, and writes back. Echoes the merged record.
+     Partial update of an account: the body carries only the fields to change, the current record is read
+    from the trade server, the patch is applied and the merged record is written back and returned.
 
-    Unknown keys in the patch body are silently ignored (forwards-compat).
-    Field-level validation is delegated to MT4 server — invalid values
-    surface as `MT4Error` envelopes. Secret-preservation and
-    computed-field protection are handled by the existing Type 1 ApplyTo
-    mapper's ignore list.
+    A patch must carry at least one known field. An unknown key is a
+    `Validation` error that names every unknown field, and a value of
+    the wrong type is also a `Validation` error — neither is dropped
+    silently. An explicit `null` clears a string field; on any other
+    field it is refused (omit the key to keep the server value). String
+    values are checked against the platform's fixed buffers: a value that
+    does not fit would be cut, so it is refused with the field name.
+    Passwords, secrets and fields the server derives are never taken from
+    the body — they keep their stored values.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server

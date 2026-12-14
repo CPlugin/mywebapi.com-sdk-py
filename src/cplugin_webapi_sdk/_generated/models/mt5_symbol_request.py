@@ -22,7 +22,7 @@ T = TypeVar("T", bound="MT5SymbolRequest")
 
 @_attrs_define
 class MT5SymbolRequest:
-    """ Request body naming one symbol, v2 write DTO.
+    """ Request body naming one symbol, v2 write record.
 
         Attributes:
             symbol (None | str | Unset): Symbol name exactly as the trade server holds it.

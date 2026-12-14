@@ -25,23 +25,23 @@ T = TypeVar("T", bound="MT5Book")
 
 @_attrs_define
 class MT5Book:
-    """ Full Depth of Market of one symbol, v2 read DTO.
+    """ Full Depth of Market of one symbol, v2 read record.
 
         Attributes:
-            symbol (None | str | Unset): Symbol the Depth of Market belongs to.
             flags (None | str | Unset): Depth of Market flags, comma-separated: `None`, `PreAuction` or `Snapshot`.
+            items (list[MT5BookItem] | None | Unset): Depth of Market entries.
+            symbol (None | str | Unset): Symbol the Depth of Market belongs to.
             time (datetime.datetime | None | Unset): Time of the last Depth of Market change, as the trade server counts it.
                 Absent when the server sent no time.
             time_msc (datetime.datetime | None | Unset): Time of the last Depth of Market change with millisecond precision.
                 Absent when the server sent no time.
-            items (list[MT5BookItem] | None | Unset): Depth of Market entries.
      """
 
-    symbol: None | str | Unset = UNSET
     flags: None | str | Unset = UNSET
+    items: list[MT5BookItem] | None | Unset = UNSET
+    symbol: None | str | Unset = UNSET
     time: datetime.datetime | None | Unset = UNSET
     time_msc: datetime.datetime | None | Unset = UNSET
-    items: list[MT5BookItem] | None | Unset = UNSET
 
 
 
@@ -49,17 +49,30 @@ class MT5Book:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.mt5_book_item import MT5BookItem
-        symbol: None | str | Unset
-        if isinstance(self.symbol, Unset):
-            symbol = UNSET
-        else:
-            symbol = self.symbol
-
         flags: None | str | Unset
         if isinstance(self.flags, Unset):
             flags = UNSET
         else:
             flags = self.flags
+
+        items: list[dict[str, Any]] | None | Unset
+        if isinstance(self.items, Unset):
+            items = UNSET
+        elif isinstance(self.items, list):
+            items = []
+            for items_type_0_item_data in self.items:
+                items_type_0_item = items_type_0_item_data.to_dict()
+                items.append(items_type_0_item)
+
+
+        else:
+            items = self.items
+
+        symbol: None | str | Unset
+        if isinstance(self.symbol, Unset):
+            symbol = UNSET
+        else:
+            symbol = self.symbol
 
         time: None | str | Unset
         if isinstance(self.time, Unset):
@@ -77,34 +90,21 @@ class MT5Book:
         else:
             time_msc = self.time_msc
 
-        items: list[dict[str, Any]] | None | Unset
-        if isinstance(self.items, Unset):
-            items = UNSET
-        elif isinstance(self.items, list):
-            items = []
-            for items_type_0_item_data in self.items:
-                items_type_0_item = items_type_0_item_data.to_dict()
-                items.append(items_type_0_item)
-
-
-        else:
-            items = self.items
-
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if symbol is not UNSET:
-            field_dict["symbol"] = symbol
         if flags is not UNSET:
             field_dict["flags"] = flags
+        if items is not UNSET:
+            field_dict["items"] = items
+        if symbol is not UNSET:
+            field_dict["symbol"] = symbol
         if time is not UNSET:
             field_dict["time"] = time
         if time_msc is not UNSET:
             field_dict["timeMsc"] = time_msc
-        if items is not UNSET:
-            field_dict["items"] = items
 
         return field_dict
 
@@ -114,16 +114,6 @@ class MT5Book:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.mt5_book_item import MT5BookItem
         d = dict(src_dict)
-        def _parse_symbol(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        symbol = _parse_symbol(d.pop("symbol", UNSET))
-
-
         def _parse_flags(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -132,6 +122,41 @@ class MT5Book:
             return cast(None | str | Unset, data)
 
         flags = _parse_flags(d.pop("flags", UNSET))
+
+
+        def _parse_items(data: object) -> list[MT5BookItem] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                items_type_0 = []
+                _items_type_0 = data
+                for items_type_0_item_data in (_items_type_0):
+                    items_type_0_item = MT5BookItem.from_dict(items_type_0_item_data)
+
+
+
+                    items_type_0.append(items_type_0_item)
+
+                return items_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MT5BookItem] | None | Unset, data)
+
+        items = _parse_items(d.pop("items", UNSET))
+
+
+        def _parse_symbol(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        symbol = _parse_symbol(d.pop("symbol", UNSET))
 
 
         def _parse_time(data: object) -> datetime.datetime | None | Unset:
@@ -174,37 +199,12 @@ class MT5Book:
         time_msc = _parse_time_msc(d.pop("timeMsc", UNSET))
 
 
-        def _parse_items(data: object) -> list[MT5BookItem] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                items_type_0 = []
-                _items_type_0 = data
-                for items_type_0_item_data in (_items_type_0):
-                    items_type_0_item = MT5BookItem.from_dict(items_type_0_item_data)
-
-
-
-                    items_type_0.append(items_type_0_item)
-
-                return items_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[MT5BookItem] | None | Unset, data)
-
-        items = _parse_items(d.pop("items", UNSET))
-
-
         mt5_book = cls(
-            symbol=symbol,
             flags=flags,
+            items=items,
+            symbol=symbol,
             time=time,
             time_msc=time_msc,
-            items=items,
         )
 
         return mt5_book

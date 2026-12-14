@@ -73,13 +73,13 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4SymbolConfigListApiResponse]:
-    """ List symbols (pumping)
+    """ List symbols (cached)
 
-     Every symbol configured on the MT4 server, read through the pumping
+     Every symbol configured on the MT4 server, read through the live
     connection and mapped to the same configuration shape as
     `CfgRequestSymbol`.
 
-    Uses the streaming (pumping) manager object rather than the request
+    Uses the live connection object rather than the request
     manager, so it works while the platform is streamed by this instance.
     The data itself is a full server-side read — typical platforms have
     dozens to hundreds of symbols with 50+ fields each.
@@ -119,13 +119,13 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4SymbolConfigListApiResponse | None:
-    """ List symbols (pumping)
+    """ List symbols (cached)
 
-     Every symbol configured on the MT4 server, read through the pumping
+     Every symbol configured on the MT4 server, read through the live
     connection and mapped to the same configuration shape as
     `CfgRequestSymbol`.
 
-    Uses the streaming (pumping) manager object rather than the request
+    Uses the live connection object rather than the request
     manager, so it works while the platform is streamed by this instance.
     The data itself is a full server-side read — typical platforms have
     dozens to hundreds of symbols with 50+ fields each.
@@ -160,13 +160,13 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4SymbolConfigListApiResponse]:
-    """ List symbols (pumping)
+    """ List symbols (cached)
 
-     Every symbol configured on the MT4 server, read through the pumping
+     Every symbol configured on the MT4 server, read through the live
     connection and mapped to the same configuration shape as
     `CfgRequestSymbol`.
 
-    Uses the streaming (pumping) manager object rather than the request
+    Uses the live connection object rather than the request
     manager, so it works while the platform is streamed by this instance.
     The data itself is a full server-side read — typical platforms have
     dozens to hundreds of symbols with 50+ fields each.
@@ -206,13 +206,13 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4SymbolConfigListApiResponse | None:
-    """ List symbols (pumping)
+    """ List symbols (cached)
 
-     Every symbol configured on the MT4 server, read through the pumping
+     Every symbol configured on the MT4 server, read through the live
     connection and mapped to the same configuration shape as
     `CfgRequestSymbol`.
 
-    Uses the streaming (pumping) manager object rather than the request
+    Uses the live connection object rather than the request
     manager, so it works while the platform is streamed by this instance.
     The data itself is a full server-side read — typical platforms have
     dozens to hundreds of symbols with 50+ fields each.

@@ -18,7 +18,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -78,7 +78,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4UserListApiResponse]:
@@ -86,18 +86,15 @@ def sync_detailed(
 
      Atomic snapshot of all registered users on the MT4 server.
 
-    Manager (live) call to the platform's `UsersSnapshot()`.
-    Iterates `UnpackObject<UserRecord>(i)` over the native
-    array — on mtmanapi64.dll the per-struct cost combined with
-    ASLR alignment triggers access violations after some iterations,
-    so this endpoint is sidecar-only.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        limit (int | Unset):  Default: 100000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -126,7 +123,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4UserListApiResponse | None:
@@ -134,18 +131,15 @@ def sync(
 
      Atomic snapshot of all registered users on the MT4 server.
 
-    Manager (live) call to the platform's `UsersSnapshot()`.
-    Iterates `UnpackObject<UserRecord>(i)` over the native
-    array — on mtmanapi64.dll the per-struct cost combined with
-    ASLR alignment triggers access violations after some iterations,
-    so this endpoint is sidecar-only.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        limit (int | Unset):  Default: 100000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -169,7 +163,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4UserListApiResponse]:
@@ -177,18 +171,15 @@ async def asyncio_detailed(
 
      Atomic snapshot of all registered users on the MT4 server.
 
-    Manager (live) call to the platform's `UsersSnapshot()`.
-    Iterates `UnpackObject<UserRecord>(i)` over the native
-    array — on mtmanapi64.dll the per-struct cost combined with
-    ASLR alignment triggers access violations after some iterations,
-    so this endpoint is sidecar-only.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        limit (int | Unset):  Default: 100000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -217,7 +208,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4UserListApiResponse | None:
@@ -225,18 +216,15 @@ async def asyncio(
 
      Atomic snapshot of all registered users on the MT4 server.
 
-    Manager (live) call to the platform's `UsersSnapshot()`.
-    Iterates `UnpackObject<UserRecord>(i)` over the native
-    array — on mtmanapi64.dll the per-struct cost combined with
-    ASLR alignment triggers access violations after some iterations,
-    so this endpoint is sidecar-only.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        limit (int | Unset):  Default: 100000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:

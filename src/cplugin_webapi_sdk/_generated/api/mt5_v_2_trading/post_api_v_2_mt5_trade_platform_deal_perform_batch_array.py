@@ -49,7 +49,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, list[MT5Deal]):
         
         if not isinstance(body, Unset):
@@ -71,7 +71,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -111,9 +111,9 @@ def sync_detailed(
 ) -> Response[MT5ResultListApiResponse]:
     """ Perform several deals (plain array form)
 
-     Same effect and same reply as the batch form: one result code per deal of the body, at the
-    same index. Kept because the two forms are separate operations of the trade server and
-    differ in the shape of the array they accept.
+     Same effect, same validation and same reply as the batch form: one result code per deal of
+    the body, at the same index. Kept because the two forms are separate operations of the
+    trade server and differ in the shape of the array they accept.
     The operation is not idempotent — a repeat after an unclear outcome performs the trades a
     second time.
 
@@ -160,9 +160,9 @@ def sync(
 ) -> MT5ResultListApiResponse | None:
     """ Perform several deals (plain array form)
 
-     Same effect and same reply as the batch form: one result code per deal of the body, at the
-    same index. Kept because the two forms are separate operations of the trade server and
-    differ in the shape of the array they accept.
+     Same effect, same validation and same reply as the batch form: one result code per deal of
+    the body, at the same index. Kept because the two forms are separate operations of the
+    trade server and differ in the shape of the array they accept.
     The operation is not idempotent — a repeat after an unclear outcome performs the trades a
     second time.
 
@@ -204,9 +204,9 @@ async def asyncio_detailed(
 ) -> Response[MT5ResultListApiResponse]:
     """ Perform several deals (plain array form)
 
-     Same effect and same reply as the batch form: one result code per deal of the body, at the
-    same index. Kept because the two forms are separate operations of the trade server and
-    differ in the shape of the array they accept.
+     Same effect, same validation and same reply as the batch form: one result code per deal of
+    the body, at the same index. Kept because the two forms are separate operations of the
+    trade server and differ in the shape of the array they accept.
     The operation is not idempotent — a repeat after an unclear outcome performs the trades a
     second time.
 
@@ -253,9 +253,9 @@ async def asyncio(
 ) -> MT5ResultListApiResponse | None:
     """ Perform several deals (plain array form)
 
-     Same effect and same reply as the batch form: one result code per deal of the body, at the
-    same index. Kept because the two forms are separate operations of the trade server and
-    differ in the shape of the array they accept.
+     Same effect, same validation and same reply as the batch form: one result code per deal of
+    the body, at the same index. Kept because the two forms are separate operations of the
+    trade server and differ in the shape of the array they accept.
     The operation is not idempotent — a repeat after an unclear outcome performs the trades a
     second time.
 

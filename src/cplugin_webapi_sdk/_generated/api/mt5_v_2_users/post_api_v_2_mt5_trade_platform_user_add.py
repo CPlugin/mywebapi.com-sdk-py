@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5UserAddRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -121,6 +121,9 @@ def sync_detailed(
     could
                  create a second account, since the first attempt may have succeeded unseen.
                  The response carries the record as stored by the server, including the allocated login.
+                 The generated passwords are returned once, with `passwordsAvailable` set; passwords
+                 you supplied yourself are not echoed back. A repeated call that is answered from the
+                 idempotent cache never contains a password and reports `passwordsAvailable: false`.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -197,6 +200,9 @@ def sync(
     could
                  create a second account, since the first attempt may have succeeded unseen.
                  The response carries the record as stored by the server, including the allocated login.
+                 The generated passwords are returned once, with `passwordsAvailable` set; passwords
+                 you supplied yourself are not echoed back. A repeated call that is answered from the
+                 idempotent cache never contains a password and reports `passwordsAvailable: false`.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -268,6 +274,9 @@ async def asyncio_detailed(
     could
                  create a second account, since the first attempt may have succeeded unseen.
                  The response carries the record as stored by the server, including the allocated login.
+                 The generated passwords are returned once, with `passwordsAvailable` set; passwords
+                 you supplied yourself are not echoed back. A repeated call that is answered from the
+                 idempotent cache never contains a password and reports `passwordsAvailable: false`.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -344,6 +353,9 @@ async def asyncio(
     could
                  create a second account, since the first attempt may have succeeded unseen.
                  The response carries the record as stored by the server, including the allocated login.
+                 The generated passwords are returned once, with `passwordsAvailable` set; passwords
+                 you supplied yourself are not echoed back. A repeated call that is answered from the
+                 idempotent cache never contains a password and reports `passwordsAvailable: false`.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the

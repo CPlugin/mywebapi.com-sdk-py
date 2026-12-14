@@ -90,7 +90,7 @@ def sync_detailed(
 
      All MT4 manager-account configurations on the connected server, paginated by Login.
 
-    Manager-live read (round-trip). Each entry surfaces the manager's
+    Each entry surfaces the manager's
     Login/Name/Groups/MailBox, the 19 boolean permission rights (Manager,
     Money, Broker, Admin, Reports, Trades, MarketWatch, etc.), IP-filter
     range, and InfoDepth. Internal platform fields (SecGroups, Unused,
@@ -141,7 +141,7 @@ def sync(
 
      All MT4 manager-account configurations on the connected server, paginated by Login.
 
-    Manager-live read (round-trip). Each entry surfaces the manager's
+    Each entry surfaces the manager's
     Login/Name/Groups/MailBox, the 19 boolean permission rights (Manager,
     Money, Broker, Admin, Reports, Trades, MarketWatch, etc.), IP-filter
     range, and InfoDepth. Internal platform fields (SecGroups, Unused,
@@ -187,7 +187,7 @@ async def asyncio_detailed(
 
      All MT4 manager-account configurations on the connected server, paginated by Login.
 
-    Manager-live read (round-trip). Each entry surfaces the manager's
+    Each entry surfaces the manager's
     Login/Name/Groups/MailBox, the 19 boolean permission rights (Manager,
     Money, Broker, Admin, Reports, Trades, MarketWatch, etc.), IP-filter
     range, and InfoDepth. Internal platform fields (SecGroups, Unused,
@@ -238,7 +238,7 @@ async def asyncio(
 
      All MT4 manager-account configurations on the connected server, paginated by Login.
 
-    Manager-live read (round-trip). Each entry surfaces the manager's
+    Each entry surfaces the manager's
     Login/Name/Groups/MailBox, the 19 boolean permission rights (Manager,
     Money, Broker, Admin, Reports, Trades, MarketWatch, etc.), IP-filter
     range, and InfoDepth. Internal platform fields (SecGroups, Unused,

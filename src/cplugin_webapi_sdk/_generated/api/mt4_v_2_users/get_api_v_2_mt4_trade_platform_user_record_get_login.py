@@ -77,13 +77,13 @@ def sync_detailed(
 ) -> Response[MT4UserApiResponse]:
     """ Get account (cached)
 
-     Account record for a single login from the pump cache.
+     Account record for a single login from the connected trade platform's pumping view.
 
-    Pump-cached read of the platform's `UserRecord`, mapped to the v2
-    `MT4User` DTO. Secrets (passwords, OTP secret, API blob) are
-    stripped at the mapper level — they cannot be exposed via this endpoint
+    Read of the platform's `UserRecord` from the pumping connection, mapped to the v2
+    `MT4User` record. Secrets (passwords, OTP secret, API blob) are
+    never returned, whatever the client's permissions — they cannot be exposed via this endpoint
     regardless of caller permissions. Returns NotFound envelope when the
-    pump cache does not contain the requested login.
+    cached copy does not contain the requested login.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -125,13 +125,13 @@ def sync(
 ) -> MT4UserApiResponse | None:
     """ Get account (cached)
 
-     Account record for a single login from the pump cache.
+     Account record for a single login from the connected trade platform's pumping view.
 
-    Pump-cached read of the platform's `UserRecord`, mapped to the v2
-    `MT4User` DTO. Secrets (passwords, OTP secret, API blob) are
-    stripped at the mapper level — they cannot be exposed via this endpoint
+    Read of the platform's `UserRecord` from the pumping connection, mapped to the v2
+    `MT4User` record. Secrets (passwords, OTP secret, API blob) are
+    never returned, whatever the client's permissions — they cannot be exposed via this endpoint
     regardless of caller permissions. Returns NotFound envelope when the
-    pump cache does not contain the requested login.
+    cached copy does not contain the requested login.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -168,13 +168,13 @@ async def asyncio_detailed(
 ) -> Response[MT4UserApiResponse]:
     """ Get account (cached)
 
-     Account record for a single login from the pump cache.
+     Account record for a single login from the connected trade platform's pumping view.
 
-    Pump-cached read of the platform's `UserRecord`, mapped to the v2
-    `MT4User` DTO. Secrets (passwords, OTP secret, API blob) are
-    stripped at the mapper level — they cannot be exposed via this endpoint
+    Read of the platform's `UserRecord` from the pumping connection, mapped to the v2
+    `MT4User` record. Secrets (passwords, OTP secret, API blob) are
+    never returned, whatever the client's permissions — they cannot be exposed via this endpoint
     regardless of caller permissions. Returns NotFound envelope when the
-    pump cache does not contain the requested login.
+    cached copy does not contain the requested login.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -216,13 +216,13 @@ async def asyncio(
 ) -> MT4UserApiResponse | None:
     """ Get account (cached)
 
-     Account record for a single login from the pump cache.
+     Account record for a single login from the connected trade platform's pumping view.
 
-    Pump-cached read of the platform's `UserRecord`, mapped to the v2
-    `MT4User` DTO. Secrets (passwords, OTP secret, API blob) are
-    stripped at the mapper level — they cannot be exposed via this endpoint
+    Read of the platform's `UserRecord` from the pumping connection, mapped to the v2
+    `MT4User` record. Secrets (passwords, OTP secret, API blob) are
+    never returned, whatever the client's permissions — they cannot be exposed via this endpoint
     regardless of caller permissions. Returns NotFound envelope when the
-    pump cache does not contain the requested login.
+    cached copy does not contain the requested login.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

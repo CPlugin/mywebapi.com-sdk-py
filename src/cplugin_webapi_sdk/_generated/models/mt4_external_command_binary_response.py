@@ -22,7 +22,7 @@ T = TypeVar("T", bound="MT4ExternalCommandBinaryResponse")
 
 @_attrs_define
 class MT4ExternalCommandBinaryResponse:
-    """ v2 DTO for the response of `ExternalCommandBinary` (sidecar-only).
+    """ v2 record for the response of `ExternalCommandBinary` (sidecar-only).
 
         Attributes:
             data (None | str | Unset): Binary payload received from the first plugin that returned RET_OK (base64-encoded)

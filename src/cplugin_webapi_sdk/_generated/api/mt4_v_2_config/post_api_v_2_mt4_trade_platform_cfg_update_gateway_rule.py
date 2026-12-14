@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4GatewayRule):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,9 +96,9 @@ def sync_detailed(
 ) -> Response[MT4GatewayRuleApiResponse]:
     """ Update gateway rule
 
-     Update an STP gateway-rule entry — Type 1 mutator.
+     Update an STP gateway-rule entry.
 
-    Manager (live) call. Gateway rules are paged on the read side (see
+    Asks the trade server directly. Gateway rules are paged on the read side (see
     `CfgRequestGatewayRule`); the v2 contract identifies a rule
     by its public `Name`. Same read-modify-write flow; the two
     platform reserved padding blocks (`RequestRreserved` 32-int,
@@ -111,8 +111,8 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayRule | Unset): v2 DTO for a single MT4 gateway-rule entry (STP execution
-            routing
+        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
+            execution routing
             policy). Curated subset of the platform's ConGatewayRule — drops the
             internal RequestRreserved/ExeReserved padding blocks.
             <br>
@@ -120,8 +120,8 @@ def sync_detailed(
             be an exact name, a wildcard mask, or a group identifier), then
             routes them to ExeAccount (named externally), with execution limits
             expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 DTO for a single MT4 gateway-rule entry (STP execution
-            routing
+        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
+            execution routing
             policy). Curated subset of the platform's ConGatewayRule — drops the
             internal RequestRreserved/ExeReserved padding blocks.
             <br>
@@ -129,8 +129,8 @@ def sync_detailed(
             be an exact name, a wildcard mask, or a group identifier), then
             routes them to ExeAccount (named externally), with execution limits
             expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 DTO for a single MT4 gateway-rule entry (STP execution
-            routing
+        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
+            execution routing
             policy). Curated subset of the platform's ConGatewayRule — drops the
             internal RequestRreserved/ExeReserved padding blocks.
             <br>
@@ -171,9 +171,9 @@ def sync(
 ) -> MT4GatewayRuleApiResponse | None:
     """ Update gateway rule
 
-     Update an STP gateway-rule entry — Type 1 mutator.
+     Update an STP gateway-rule entry.
 
-    Manager (live) call. Gateway rules are paged on the read side (see
+    Asks the trade server directly. Gateway rules are paged on the read side (see
     `CfgRequestGatewayRule`); the v2 contract identifies a rule
     by its public `Name`. Same read-modify-write flow; the two
     platform reserved padding blocks (`RequestRreserved` 32-int,
@@ -186,8 +186,8 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayRule | Unset): v2 DTO for a single MT4 gateway-rule entry (STP execution
-            routing
+        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
+            execution routing
             policy). Curated subset of the platform's ConGatewayRule — drops the
             internal RequestRreserved/ExeReserved padding blocks.
             <br>
@@ -195,8 +195,8 @@ def sync(
             be an exact name, a wildcard mask, or a group identifier), then
             routes them to ExeAccount (named externally), with execution limits
             expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 DTO for a single MT4 gateway-rule entry (STP execution
-            routing
+        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
+            execution routing
             policy). Curated subset of the platform's ConGatewayRule — drops the
             internal RequestRreserved/ExeReserved padding blocks.
             <br>
@@ -204,8 +204,8 @@ def sync(
             be an exact name, a wildcard mask, or a group identifier), then
             routes them to ExeAccount (named externally), with execution limits
             expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 DTO for a single MT4 gateway-rule entry (STP execution
-            routing
+        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
+            execution routing
             policy). Curated subset of the platform's ConGatewayRule — drops the
             internal RequestRreserved/ExeReserved padding blocks.
             <br>
@@ -241,9 +241,9 @@ async def asyncio_detailed(
 ) -> Response[MT4GatewayRuleApiResponse]:
     """ Update gateway rule
 
-     Update an STP gateway-rule entry — Type 1 mutator.
+     Update an STP gateway-rule entry.
 
-    Manager (live) call. Gateway rules are paged on the read side (see
+    Asks the trade server directly. Gateway rules are paged on the read side (see
     `CfgRequestGatewayRule`); the v2 contract identifies a rule
     by its public `Name`. Same read-modify-write flow; the two
     platform reserved padding blocks (`RequestRreserved` 32-int,
@@ -256,8 +256,8 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayRule | Unset): v2 DTO for a single MT4 gateway-rule entry (STP execution
-            routing
+        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
+            execution routing
             policy). Curated subset of the platform's ConGatewayRule — drops the
             internal RequestRreserved/ExeReserved padding blocks.
             <br>
@@ -265,8 +265,8 @@ async def asyncio_detailed(
             be an exact name, a wildcard mask, or a group identifier), then
             routes them to ExeAccount (named externally), with execution limits
             expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 DTO for a single MT4 gateway-rule entry (STP execution
-            routing
+        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
+            execution routing
             policy). Curated subset of the platform's ConGatewayRule — drops the
             internal RequestRreserved/ExeReserved padding blocks.
             <br>
@@ -274,8 +274,8 @@ async def asyncio_detailed(
             be an exact name, a wildcard mask, or a group identifier), then
             routes them to ExeAccount (named externally), with execution limits
             expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 DTO for a single MT4 gateway-rule entry (STP execution
-            routing
+        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
+            execution routing
             policy). Curated subset of the platform's ConGatewayRule — drops the
             internal RequestRreserved/ExeReserved padding blocks.
             <br>
@@ -316,9 +316,9 @@ async def asyncio(
 ) -> MT4GatewayRuleApiResponse | None:
     """ Update gateway rule
 
-     Update an STP gateway-rule entry — Type 1 mutator.
+     Update an STP gateway-rule entry.
 
-    Manager (live) call. Gateway rules are paged on the read side (see
+    Asks the trade server directly. Gateway rules are paged on the read side (see
     `CfgRequestGatewayRule`); the v2 contract identifies a rule
     by its public `Name`. Same read-modify-write flow; the two
     platform reserved padding blocks (`RequestRreserved` 32-int,
@@ -331,8 +331,8 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayRule | Unset): v2 DTO for a single MT4 gateway-rule entry (STP execution
-            routing
+        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
+            execution routing
             policy). Curated subset of the platform's ConGatewayRule — drops the
             internal RequestRreserved/ExeReserved padding blocks.
             <br>
@@ -340,8 +340,8 @@ async def asyncio(
             be an exact name, a wildcard mask, or a group identifier), then
             routes them to ExeAccount (named externally), with execution limits
             expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 DTO for a single MT4 gateway-rule entry (STP execution
-            routing
+        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
+            execution routing
             policy). Curated subset of the platform's ConGatewayRule — drops the
             internal RequestRreserved/ExeReserved padding blocks.
             <br>
@@ -349,8 +349,8 @@ async def asyncio(
             be an exact name, a wildcard mask, or a group identifier), then
             routes them to ExeAccount (named externally), with execution limits
             expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 DTO for a single MT4 gateway-rule entry (STP execution
-            routing
+        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
+            execution routing
             policy). Curated subset of the platform's ConGatewayRule — drops the
             internal RequestRreserved/ExeReserved padding blocks.
             <br>

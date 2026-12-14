@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4CommonUpdate):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -102,7 +102,7 @@ def sync_detailed(
     fields, omitting the key keeps the value while sending `\"\"` clears it. A body without
     any field is rejected.
 
-    Preserved fields the DTO does not touch:
+    Fields the request does not carry:
     <list type=\"bullet\"><item>Runtime counters (LastOrder, LastLogin, LostLogin,
             optimization timestamps, overnight rollover state).</item><item>Protocol identity
     (ServerVersion, ServerBuild).</item><item>Bind / web address arrays (variable-length nested
@@ -120,13 +120,13 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4CommonUpdate | Unset): v2 mutator DTO for MT4 server-wide common settings: a
+        body (MT4CommonUpdate | Unset): Request record for MT4 server-wide common settings: a
             partial record over the platform's
             `ConCommon` struct.
-        body (MT4CommonUpdate | Unset): v2 mutator DTO for MT4 server-wide common settings: a
+        body (MT4CommonUpdate | Unset): Request record for MT4 server-wide common settings: a
             partial record over the platform's
             `ConCommon` struct.
-        body (MT4CommonUpdate | Unset): v2 mutator DTO for MT4 server-wide common settings: a
+        body (MT4CommonUpdate | Unset): Request record for MT4 server-wide common settings: a
             partial record over the platform's
             `ConCommon` struct.
 
@@ -168,7 +168,7 @@ def sync(
     fields, omitting the key keeps the value while sending `\"\"` clears it. A body without
     any field is rejected.
 
-    Preserved fields the DTO does not touch:
+    Fields the request does not carry:
     <list type=\"bullet\"><item>Runtime counters (LastOrder, LastLogin, LostLogin,
             optimization timestamps, overnight rollover state).</item><item>Protocol identity
     (ServerVersion, ServerBuild).</item><item>Bind / web address arrays (variable-length nested
@@ -186,13 +186,13 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4CommonUpdate | Unset): v2 mutator DTO for MT4 server-wide common settings: a
+        body (MT4CommonUpdate | Unset): Request record for MT4 server-wide common settings: a
             partial record over the platform's
             `ConCommon` struct.
-        body (MT4CommonUpdate | Unset): v2 mutator DTO for MT4 server-wide common settings: a
+        body (MT4CommonUpdate | Unset): Request record for MT4 server-wide common settings: a
             partial record over the platform's
             `ConCommon` struct.
-        body (MT4CommonUpdate | Unset): v2 mutator DTO for MT4 server-wide common settings: a
+        body (MT4CommonUpdate | Unset): Request record for MT4 server-wide common settings: a
             partial record over the platform's
             `ConCommon` struct.
 
@@ -229,7 +229,7 @@ async def asyncio_detailed(
     fields, omitting the key keeps the value while sending `\"\"` clears it. A body without
     any field is rejected.
 
-    Preserved fields the DTO does not touch:
+    Fields the request does not carry:
     <list type=\"bullet\"><item>Runtime counters (LastOrder, LastLogin, LostLogin,
             optimization timestamps, overnight rollover state).</item><item>Protocol identity
     (ServerVersion, ServerBuild).</item><item>Bind / web address arrays (variable-length nested
@@ -247,13 +247,13 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4CommonUpdate | Unset): v2 mutator DTO for MT4 server-wide common settings: a
+        body (MT4CommonUpdate | Unset): Request record for MT4 server-wide common settings: a
             partial record over the platform's
             `ConCommon` struct.
-        body (MT4CommonUpdate | Unset): v2 mutator DTO for MT4 server-wide common settings: a
+        body (MT4CommonUpdate | Unset): Request record for MT4 server-wide common settings: a
             partial record over the platform's
             `ConCommon` struct.
-        body (MT4CommonUpdate | Unset): v2 mutator DTO for MT4 server-wide common settings: a
+        body (MT4CommonUpdate | Unset): Request record for MT4 server-wide common settings: a
             partial record over the platform's
             `ConCommon` struct.
 
@@ -295,7 +295,7 @@ async def asyncio(
     fields, omitting the key keeps the value while sending `\"\"` clears it. A body without
     any field is rejected.
 
-    Preserved fields the DTO does not touch:
+    Fields the request does not carry:
     <list type=\"bullet\"><item>Runtime counters (LastOrder, LastLogin, LostLogin,
             optimization timestamps, overnight rollover state).</item><item>Protocol identity
     (ServerVersion, ServerBuild).</item><item>Bind / web address arrays (variable-length nested
@@ -313,13 +313,13 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4CommonUpdate | Unset): v2 mutator DTO for MT4 server-wide common settings: a
+        body (MT4CommonUpdate | Unset): Request record for MT4 server-wide common settings: a
             partial record over the platform's
             `ConCommon` struct.
-        body (MT4CommonUpdate | Unset): v2 mutator DTO for MT4 server-wide common settings: a
+        body (MT4CommonUpdate | Unset): Request record for MT4 server-wide common settings: a
             partial record over the platform's
             `ConCommon` struct.
-        body (MT4CommonUpdate | Unset): v2 mutator DTO for MT4 server-wide common settings: a
+        body (MT4CommonUpdate | Unset): Request record for MT4 server-wide common settings: a
             partial record over the platform's
             `ConCommon` struct.
 

@@ -18,7 +18,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    symbol: str | Unset = UNSET,
+    symbol: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -78,24 +78,25 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    symbol: str | Unset = UNSET,
+    symbol: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4TradeListApiResponse]:
-    """ List trades by symbol (cached)
+    r""" List trades by symbol (cached)
 
-     Open and pending orders for a specific symbol from the pump cache.
+     Open and pending orders for a specific symbol from the pumping connection's local copy.
 
-    Pump-cached snapshot — instant local lookup, no MT4 round-trip. Useful
-    for per-instrument risk monitoring. Empty array is a legitimate result
-    (no live trades on that symbol).
+    A native call served from the pump's cached copy — no trade-server round-trip. Useful
+    for per-instrument risk monitoring. The manager API reports \"no records\" and a lost
+    answer the same way, so an empty result is answered as `OutcomeUnknown`, never as
+    an empty success: repeat the request to confirm a quiet symbol.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        symbol (str | Unset):
+        symbol (str):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -124,24 +125,25 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    symbol: str | Unset = UNSET,
+    symbol: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4TradeListApiResponse | None:
-    """ List trades by symbol (cached)
+    r""" List trades by symbol (cached)
 
-     Open and pending orders for a specific symbol from the pump cache.
+     Open and pending orders for a specific symbol from the pumping connection's local copy.
 
-    Pump-cached snapshot — instant local lookup, no MT4 round-trip. Useful
-    for per-instrument risk monitoring. Empty array is a legitimate result
-    (no live trades on that symbol).
+    A native call served from the pump's cached copy — no trade-server round-trip. Useful
+    for per-instrument risk monitoring. The manager API reports \"no records\" and a lost
+    answer the same way, so an empty result is answered as `OutcomeUnknown`, never as
+    an empty success: repeat the request to confirm a quiet symbol.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        symbol (str | Unset):
+        symbol (str):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -165,24 +167,25 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    symbol: str | Unset = UNSET,
+    symbol: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4TradeListApiResponse]:
-    """ List trades by symbol (cached)
+    r""" List trades by symbol (cached)
 
-     Open and pending orders for a specific symbol from the pump cache.
+     Open and pending orders for a specific symbol from the pumping connection's local copy.
 
-    Pump-cached snapshot — instant local lookup, no MT4 round-trip. Useful
-    for per-instrument risk monitoring. Empty array is a legitimate result
-    (no live trades on that symbol).
+    A native call served from the pump's cached copy — no trade-server round-trip. Useful
+    for per-instrument risk monitoring. The manager API reports \"no records\" and a lost
+    answer the same way, so an empty result is answered as `OutcomeUnknown`, never as
+    an empty success: repeat the request to confirm a quiet symbol.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        symbol (str | Unset):
+        symbol (str):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -211,24 +214,25 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    symbol: str | Unset = UNSET,
+    symbol: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4TradeListApiResponse | None:
-    """ List trades by symbol (cached)
+    r""" List trades by symbol (cached)
 
-     Open and pending orders for a specific symbol from the pump cache.
+     Open and pending orders for a specific symbol from the pumping connection's local copy.
 
-    Pump-cached snapshot — instant local lookup, no MT4 round-trip. Useful
-    for per-instrument risk monitoring. Empty array is a legitimate result
-    (no live trades on that symbol).
+    A native call served from the pump's cached copy — no trade-server round-trip. Useful
+    for per-instrument risk monitoring. The manager API reports \"no records\" and a lost
+    answer the same way, so an empty result is answered as `OutcomeUnknown`, never as
+    an empty success: repeat the request to confirm a quiet symbol.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        symbol (str | Unset):
+        symbol (str):
         x_request_timeout (float | Unset):
 
     Raises:

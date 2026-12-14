@@ -79,10 +79,10 @@ def sync_detailed(
 
      Special-securities margin overrides (`SecMargins`) for one group.
 
-    Pump-cached read. Returns the first `SecMarginsTotal` entries of
+    Cached read. Returns the first `SecMarginsTotal` entries of
     the platform's 128-element `SecMargins` array — the trailing
     slots are always uninitialised padding. `SecMarginsTotal` itself
-    is part of the parent `MT4Group` DTO.
+    is part of the parent `MT4Group` record.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -126,10 +126,10 @@ def sync(
 
      Special-securities margin overrides (`SecMargins`) for one group.
 
-    Pump-cached read. Returns the first `SecMarginsTotal` entries of
+    Cached read. Returns the first `SecMarginsTotal` entries of
     the platform's 128-element `SecMargins` array — the trailing
     slots are always uninitialised padding. `SecMarginsTotal` itself
-    is part of the parent `MT4Group` DTO.
+    is part of the parent `MT4Group` record.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -168,10 +168,10 @@ async def asyncio_detailed(
 
      Special-securities margin overrides (`SecMargins`) for one group.
 
-    Pump-cached read. Returns the first `SecMarginsTotal` entries of
+    Cached read. Returns the first `SecMarginsTotal` entries of
     the platform's 128-element `SecMargins` array — the trailing
     slots are always uninitialised padding. `SecMarginsTotal` itself
-    is part of the parent `MT4Group` DTO.
+    is part of the parent `MT4Group` record.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -215,10 +215,10 @@ async def asyncio(
 
      Special-securities margin overrides (`SecMargins`) for one group.
 
-    Pump-cached read. Returns the first `SecMarginsTotal` entries of
+    Cached read. Returns the first `SecMarginsTotal` entries of
     the platform's 128-element `SecMargins` array — the trailing
     slots are always uninitialised padding. `SecMarginsTotal` itself
-    is part of the parent `MT4Group` DTO.
+    is part of the parent `MT4Group` record.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

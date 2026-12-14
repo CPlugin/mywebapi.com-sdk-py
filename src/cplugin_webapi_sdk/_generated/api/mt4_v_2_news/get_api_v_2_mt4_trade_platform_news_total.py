@@ -75,9 +75,9 @@ def sync_detailed(
 ) -> Response[Int32ApiResponse]:
     """ Get news count
 
-     Total number of news items currently held in the pumping cache.
+     Total number of news items currently held in the cached copy.
 
-    Pump-cached read — instant local lookup, no round-trip to MT4 server.
+    Cached read — instant local lookup, no round-trip to MT4 server.
     Useful as a cheap polling probe before fetching news bodies.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -117,9 +117,9 @@ def sync(
 ) -> Int32ApiResponse | None:
     """ Get news count
 
-     Total number of news items currently held in the pumping cache.
+     Total number of news items currently held in the cached copy.
 
-    Pump-cached read — instant local lookup, no round-trip to MT4 server.
+    Cached read — instant local lookup, no round-trip to MT4 server.
     Useful as a cheap polling probe before fetching news bodies.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -154,9 +154,9 @@ async def asyncio_detailed(
 ) -> Response[Int32ApiResponse]:
     """ Get news count
 
-     Total number of news items currently held in the pumping cache.
+     Total number of news items currently held in the cached copy.
 
-    Pump-cached read — instant local lookup, no round-trip to MT4 server.
+    Cached read — instant local lookup, no round-trip to MT4 server.
     Useful as a cheap polling probe before fetching news bodies.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -196,9 +196,9 @@ async def asyncio(
 ) -> Int32ApiResponse | None:
     """ Get news count
 
-     Total number of news items currently held in the pumping cache.
+     Total number of news items currently held in the cached copy.
 
-    Pump-cached read — instant local lookup, no round-trip to MT4 server.
+    Cached read — instant local lookup, no round-trip to MT4 server.
     Useful as a cheap polling probe before fetching news bodies.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

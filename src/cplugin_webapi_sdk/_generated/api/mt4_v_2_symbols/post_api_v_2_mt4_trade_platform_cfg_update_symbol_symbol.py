@@ -45,7 +45,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4SymbolConfigUpdate):
         
         if not isinstance(body, Unset):
@@ -57,7 +57,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -98,16 +98,16 @@ def sync_detailed(
 ) -> Response[MT4SymbolConfigApiResponse]:
     """ Update symbol config
 
-     Update a symbol's full configuration — Type 1 mutator with secret-preservation read.
+     Update a symbol's full configuration — with secret-preservation read.
 
-    Completes the User/Group/Symbol Type 1 mutator triad. Same flow as
+    The symbol counterpart of the account and group patches. Same flow as
     `UserRecordUpdate` and `CfgUpdateGroup`: read the existing
     `ConSymbol` from MT4 server, overlay the
-    `MT4SymbolConfigUpdate` DTO over it, write the merged structure
+    `MT4SymbolConfigUpdate` request over it, write the merged structure
     back. Preserves the `Sessions` nested array, reserved/unused
     padding, and server-derived fields (`Count`, `CountOriginal`,
     `FilterCounter`, `Point`, `Multiply`, tick-value pair)
-    — those are `[MapperIgnoreTarget]`'d on the mapper.
+    Those are not changed by this call.
 
     Idempotency-Key strongly recommended.
 
@@ -119,15 +119,25 @@ def sync_detailed(
         trade_platform (UUID):
         symbol (str):
         x_request_timeout (float | Unset):
-        body (MT4SymbolConfigUpdate | Unset): Type 1 mutator input for `CfgUpdateSymbol`. Same
-            field set as the read
-            DTO MT4SymbolConfig minus:
+        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
+            read
+            record MT4SymbolConfig minus:
               * `Symbol` (path parameter, immutable identity);
               * `Count`, `CountOriginal`, `FilterCounter` — server-side
                 counters, derived;
               * Enum fields are submitted as their names.
 
-            Fields preserved by the server-side read step (NOT on this DTO):
+            <br>
+            Every member is optional: a member left out of the body is not written, so the value
+            read from the trade server survives. Only the members that are present are applied
+            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
+            member
+            must be present, an empty body is refused. An undeclared enum value is refused instead of
+            being written, and a string that does not fit the platform's fixed buffer is refused with
+            its field name instead of being cut.
+
+
+            Fields preserved by the server-side read step (NOT on this record):
               * `Symbol` identity.
               * `Sessions` nested array (own endpoint planned).
               * `Unused`, `ExternalUnused`, `ProfitReserved`,
@@ -136,15 +146,25 @@ def sync_detailed(
                 `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
                 — server-derived from other fields, writing them is a no-op or
                 overwrite-with-stale.
-        body (MT4SymbolConfigUpdate | Unset): Type 1 mutator input for `CfgUpdateSymbol`. Same
-            field set as the read
-            DTO MT4SymbolConfig minus:
+        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
+            read
+            record MT4SymbolConfig minus:
               * `Symbol` (path parameter, immutable identity);
               * `Count`, `CountOriginal`, `FilterCounter` — server-side
                 counters, derived;
               * Enum fields are submitted as their names.
 
-            Fields preserved by the server-side read step (NOT on this DTO):
+            <br>
+            Every member is optional: a member left out of the body is not written, so the value
+            read from the trade server survives. Only the members that are present are applied
+            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
+            member
+            must be present, an empty body is refused. An undeclared enum value is refused instead of
+            being written, and a string that does not fit the platform's fixed buffer is refused with
+            its field name instead of being cut.
+
+
+            Fields preserved by the server-side read step (NOT on this record):
               * `Symbol` identity.
               * `Sessions` nested array (own endpoint planned).
               * `Unused`, `ExternalUnused`, `ProfitReserved`,
@@ -153,15 +173,25 @@ def sync_detailed(
                 `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
                 — server-derived from other fields, writing them is a no-op or
                 overwrite-with-stale.
-        body (MT4SymbolConfigUpdate | Unset): Type 1 mutator input for `CfgUpdateSymbol`. Same
-            field set as the read
-            DTO MT4SymbolConfig minus:
+        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
+            read
+            record MT4SymbolConfig minus:
               * `Symbol` (path parameter, immutable identity);
               * `Count`, `CountOriginal`, `FilterCounter` — server-side
                 counters, derived;
               * Enum fields are submitted as their names.
 
-            Fields preserved by the server-side read step (NOT on this DTO):
+            <br>
+            Every member is optional: a member left out of the body is not written, so the value
+            read from the trade server survives. Only the members that are present are applied
+            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
+            member
+            must be present, an empty body is refused. An undeclared enum value is refused instead of
+            being written, and a string that does not fit the platform's fixed buffer is refused with
+            its field name instead of being cut.
+
+
+            Fields preserved by the server-side read step (NOT on this record):
               * `Symbol` identity.
               * `Sessions` nested array (own endpoint planned).
               * `Unused`, `ExternalUnused`, `ProfitReserved`,
@@ -205,16 +235,16 @@ def sync(
 ) -> MT4SymbolConfigApiResponse | None:
     """ Update symbol config
 
-     Update a symbol's full configuration — Type 1 mutator with secret-preservation read.
+     Update a symbol's full configuration — with secret-preservation read.
 
-    Completes the User/Group/Symbol Type 1 mutator triad. Same flow as
+    The symbol counterpart of the account and group patches. Same flow as
     `UserRecordUpdate` and `CfgUpdateGroup`: read the existing
     `ConSymbol` from MT4 server, overlay the
-    `MT4SymbolConfigUpdate` DTO over it, write the merged structure
+    `MT4SymbolConfigUpdate` request over it, write the merged structure
     back. Preserves the `Sessions` nested array, reserved/unused
     padding, and server-derived fields (`Count`, `CountOriginal`,
     `FilterCounter`, `Point`, `Multiply`, tick-value pair)
-    — those are `[MapperIgnoreTarget]`'d on the mapper.
+    Those are not changed by this call.
 
     Idempotency-Key strongly recommended.
 
@@ -226,15 +256,25 @@ def sync(
         trade_platform (UUID):
         symbol (str):
         x_request_timeout (float | Unset):
-        body (MT4SymbolConfigUpdate | Unset): Type 1 mutator input for `CfgUpdateSymbol`. Same
-            field set as the read
-            DTO MT4SymbolConfig minus:
+        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
+            read
+            record MT4SymbolConfig minus:
               * `Symbol` (path parameter, immutable identity);
               * `Count`, `CountOriginal`, `FilterCounter` — server-side
                 counters, derived;
               * Enum fields are submitted as their names.
 
-            Fields preserved by the server-side read step (NOT on this DTO):
+            <br>
+            Every member is optional: a member left out of the body is not written, so the value
+            read from the trade server survives. Only the members that are present are applied
+            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
+            member
+            must be present, an empty body is refused. An undeclared enum value is refused instead of
+            being written, and a string that does not fit the platform's fixed buffer is refused with
+            its field name instead of being cut.
+
+
+            Fields preserved by the server-side read step (NOT on this record):
               * `Symbol` identity.
               * `Sessions` nested array (own endpoint planned).
               * `Unused`, `ExternalUnused`, `ProfitReserved`,
@@ -243,15 +283,25 @@ def sync(
                 `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
                 — server-derived from other fields, writing them is a no-op or
                 overwrite-with-stale.
-        body (MT4SymbolConfigUpdate | Unset): Type 1 mutator input for `CfgUpdateSymbol`. Same
-            field set as the read
-            DTO MT4SymbolConfig minus:
+        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
+            read
+            record MT4SymbolConfig minus:
               * `Symbol` (path parameter, immutable identity);
               * `Count`, `CountOriginal`, `FilterCounter` — server-side
                 counters, derived;
               * Enum fields are submitted as their names.
 
-            Fields preserved by the server-side read step (NOT on this DTO):
+            <br>
+            Every member is optional: a member left out of the body is not written, so the value
+            read from the trade server survives. Only the members that are present are applied
+            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
+            member
+            must be present, an empty body is refused. An undeclared enum value is refused instead of
+            being written, and a string that does not fit the platform's fixed buffer is refused with
+            its field name instead of being cut.
+
+
+            Fields preserved by the server-side read step (NOT on this record):
               * `Symbol` identity.
               * `Sessions` nested array (own endpoint planned).
               * `Unused`, `ExternalUnused`, `ProfitReserved`,
@@ -260,15 +310,25 @@ def sync(
                 `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
                 — server-derived from other fields, writing them is a no-op or
                 overwrite-with-stale.
-        body (MT4SymbolConfigUpdate | Unset): Type 1 mutator input for `CfgUpdateSymbol`. Same
-            field set as the read
-            DTO MT4SymbolConfig minus:
+        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
+            read
+            record MT4SymbolConfig minus:
               * `Symbol` (path parameter, immutable identity);
               * `Count`, `CountOriginal`, `FilterCounter` — server-side
                 counters, derived;
               * Enum fields are submitted as their names.
 
-            Fields preserved by the server-side read step (NOT on this DTO):
+            <br>
+            Every member is optional: a member left out of the body is not written, so the value
+            read from the trade server survives. Only the members that are present are applied
+            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
+            member
+            must be present, an empty body is refused. An undeclared enum value is refused instead of
+            being written, and a string that does not fit the platform's fixed buffer is refused with
+            its field name instead of being cut.
+
+
+            Fields preserved by the server-side read step (NOT on this record):
               * `Symbol` identity.
               * `Sessions` nested array (own endpoint planned).
               * `Unused`, `ExternalUnused`, `ProfitReserved`,
@@ -307,16 +367,16 @@ async def asyncio_detailed(
 ) -> Response[MT4SymbolConfigApiResponse]:
     """ Update symbol config
 
-     Update a symbol's full configuration — Type 1 mutator with secret-preservation read.
+     Update a symbol's full configuration — with secret-preservation read.
 
-    Completes the User/Group/Symbol Type 1 mutator triad. Same flow as
+    The symbol counterpart of the account and group patches. Same flow as
     `UserRecordUpdate` and `CfgUpdateGroup`: read the existing
     `ConSymbol` from MT4 server, overlay the
-    `MT4SymbolConfigUpdate` DTO over it, write the merged structure
+    `MT4SymbolConfigUpdate` request over it, write the merged structure
     back. Preserves the `Sessions` nested array, reserved/unused
     padding, and server-derived fields (`Count`, `CountOriginal`,
     `FilterCounter`, `Point`, `Multiply`, tick-value pair)
-    — those are `[MapperIgnoreTarget]`'d on the mapper.
+    Those are not changed by this call.
 
     Idempotency-Key strongly recommended.
 
@@ -328,15 +388,25 @@ async def asyncio_detailed(
         trade_platform (UUID):
         symbol (str):
         x_request_timeout (float | Unset):
-        body (MT4SymbolConfigUpdate | Unset): Type 1 mutator input for `CfgUpdateSymbol`. Same
-            field set as the read
-            DTO MT4SymbolConfig minus:
+        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
+            read
+            record MT4SymbolConfig minus:
               * `Symbol` (path parameter, immutable identity);
               * `Count`, `CountOriginal`, `FilterCounter` — server-side
                 counters, derived;
               * Enum fields are submitted as their names.
 
-            Fields preserved by the server-side read step (NOT on this DTO):
+            <br>
+            Every member is optional: a member left out of the body is not written, so the value
+            read from the trade server survives. Only the members that are present are applied
+            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
+            member
+            must be present, an empty body is refused. An undeclared enum value is refused instead of
+            being written, and a string that does not fit the platform's fixed buffer is refused with
+            its field name instead of being cut.
+
+
+            Fields preserved by the server-side read step (NOT on this record):
               * `Symbol` identity.
               * `Sessions` nested array (own endpoint planned).
               * `Unused`, `ExternalUnused`, `ProfitReserved`,
@@ -345,15 +415,25 @@ async def asyncio_detailed(
                 `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
                 — server-derived from other fields, writing them is a no-op or
                 overwrite-with-stale.
-        body (MT4SymbolConfigUpdate | Unset): Type 1 mutator input for `CfgUpdateSymbol`. Same
-            field set as the read
-            DTO MT4SymbolConfig minus:
+        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
+            read
+            record MT4SymbolConfig minus:
               * `Symbol` (path parameter, immutable identity);
               * `Count`, `CountOriginal`, `FilterCounter` — server-side
                 counters, derived;
               * Enum fields are submitted as their names.
 
-            Fields preserved by the server-side read step (NOT on this DTO):
+            <br>
+            Every member is optional: a member left out of the body is not written, so the value
+            read from the trade server survives. Only the members that are present are applied
+            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
+            member
+            must be present, an empty body is refused. An undeclared enum value is refused instead of
+            being written, and a string that does not fit the platform's fixed buffer is refused with
+            its field name instead of being cut.
+
+
+            Fields preserved by the server-side read step (NOT on this record):
               * `Symbol` identity.
               * `Sessions` nested array (own endpoint planned).
               * `Unused`, `ExternalUnused`, `ProfitReserved`,
@@ -362,15 +442,25 @@ async def asyncio_detailed(
                 `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
                 — server-derived from other fields, writing them is a no-op or
                 overwrite-with-stale.
-        body (MT4SymbolConfigUpdate | Unset): Type 1 mutator input for `CfgUpdateSymbol`. Same
-            field set as the read
-            DTO MT4SymbolConfig minus:
+        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
+            read
+            record MT4SymbolConfig minus:
               * `Symbol` (path parameter, immutable identity);
               * `Count`, `CountOriginal`, `FilterCounter` — server-side
                 counters, derived;
               * Enum fields are submitted as their names.
 
-            Fields preserved by the server-side read step (NOT on this DTO):
+            <br>
+            Every member is optional: a member left out of the body is not written, so the value
+            read from the trade server survives. Only the members that are present are applied
+            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
+            member
+            must be present, an empty body is refused. An undeclared enum value is refused instead of
+            being written, and a string that does not fit the platform's fixed buffer is refused with
+            its field name instead of being cut.
+
+
+            Fields preserved by the server-side read step (NOT on this record):
               * `Symbol` identity.
               * `Sessions` nested array (own endpoint planned).
               * `Unused`, `ExternalUnused`, `ProfitReserved`,
@@ -414,16 +504,16 @@ async def asyncio(
 ) -> MT4SymbolConfigApiResponse | None:
     """ Update symbol config
 
-     Update a symbol's full configuration — Type 1 mutator with secret-preservation read.
+     Update a symbol's full configuration — with secret-preservation read.
 
-    Completes the User/Group/Symbol Type 1 mutator triad. Same flow as
+    The symbol counterpart of the account and group patches. Same flow as
     `UserRecordUpdate` and `CfgUpdateGroup`: read the existing
     `ConSymbol` from MT4 server, overlay the
-    `MT4SymbolConfigUpdate` DTO over it, write the merged structure
+    `MT4SymbolConfigUpdate` request over it, write the merged structure
     back. Preserves the `Sessions` nested array, reserved/unused
     padding, and server-derived fields (`Count`, `CountOriginal`,
     `FilterCounter`, `Point`, `Multiply`, tick-value pair)
-    — those are `[MapperIgnoreTarget]`'d on the mapper.
+    Those are not changed by this call.
 
     Idempotency-Key strongly recommended.
 
@@ -435,15 +525,25 @@ async def asyncio(
         trade_platform (UUID):
         symbol (str):
         x_request_timeout (float | Unset):
-        body (MT4SymbolConfigUpdate | Unset): Type 1 mutator input for `CfgUpdateSymbol`. Same
-            field set as the read
-            DTO MT4SymbolConfig minus:
+        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
+            read
+            record MT4SymbolConfig minus:
               * `Symbol` (path parameter, immutable identity);
               * `Count`, `CountOriginal`, `FilterCounter` — server-side
                 counters, derived;
               * Enum fields are submitted as their names.
 
-            Fields preserved by the server-side read step (NOT on this DTO):
+            <br>
+            Every member is optional: a member left out of the body is not written, so the value
+            read from the trade server survives. Only the members that are present are applied
+            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
+            member
+            must be present, an empty body is refused. An undeclared enum value is refused instead of
+            being written, and a string that does not fit the platform's fixed buffer is refused with
+            its field name instead of being cut.
+
+
+            Fields preserved by the server-side read step (NOT on this record):
               * `Symbol` identity.
               * `Sessions` nested array (own endpoint planned).
               * `Unused`, `ExternalUnused`, `ProfitReserved`,
@@ -452,15 +552,25 @@ async def asyncio(
                 `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
                 — server-derived from other fields, writing them is a no-op or
                 overwrite-with-stale.
-        body (MT4SymbolConfigUpdate | Unset): Type 1 mutator input for `CfgUpdateSymbol`. Same
-            field set as the read
-            DTO MT4SymbolConfig minus:
+        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
+            read
+            record MT4SymbolConfig minus:
               * `Symbol` (path parameter, immutable identity);
               * `Count`, `CountOriginal`, `FilterCounter` — server-side
                 counters, derived;
               * Enum fields are submitted as their names.
 
-            Fields preserved by the server-side read step (NOT on this DTO):
+            <br>
+            Every member is optional: a member left out of the body is not written, so the value
+            read from the trade server survives. Only the members that are present are applied
+            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
+            member
+            must be present, an empty body is refused. An undeclared enum value is refused instead of
+            being written, and a string that does not fit the platform's fixed buffer is refused with
+            its field name instead of being cut.
+
+
+            Fields preserved by the server-side read step (NOT on this record):
               * `Symbol` identity.
               * `Sessions` nested array (own endpoint planned).
               * `Unused`, `ExternalUnused`, `ProfitReserved`,
@@ -469,15 +579,25 @@ async def asyncio(
                 `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
                 — server-derived from other fields, writing them is a no-op or
                 overwrite-with-stale.
-        body (MT4SymbolConfigUpdate | Unset): Type 1 mutator input for `CfgUpdateSymbol`. Same
-            field set as the read
-            DTO MT4SymbolConfig minus:
+        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
+            read
+            record MT4SymbolConfig minus:
               * `Symbol` (path parameter, immutable identity);
               * `Count`, `CountOriginal`, `FilterCounter` — server-side
                 counters, derived;
               * Enum fields are submitted as their names.
 
-            Fields preserved by the server-side read step (NOT on this DTO):
+            <br>
+            Every member is optional: a member left out of the body is not written, so the value
+            read from the trade server survives. Only the members that are present are applied
+            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
+            member
+            must be present, an empty body is refused. An undeclared enum value is refused instead of
+            being written, and a string that does not fit the platform's fixed buffer is refused with
+            its field name instead of being cut.
+
+
+            Fields preserved by the server-side read step (NOT on this record):
               * `Symbol` identity.
               * `Sessions` nested array (own endpoint planned).
               * `Unused`, `ExternalUnused`, `ProfitReserved`,

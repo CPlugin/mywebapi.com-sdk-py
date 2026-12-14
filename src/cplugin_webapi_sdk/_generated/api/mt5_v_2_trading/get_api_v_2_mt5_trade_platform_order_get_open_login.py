@@ -75,11 +75,12 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5OrderListApiResponse]:
-    """ Open orders of an account
+    """ Open orders of an account, read from the cached copy
 
-     Returns the pending orders of the account that are still in the trade database, read from
-    the server rather than from the local cache. The result is not paginated: the whole set is
-    returned at once.
+     Returns the pending orders of the account that are still in the trade database, as held by
+    the local cached copy: cheap, and as fresh as the last update the connection applied. Use
+    `OrderRequestOpen` when the answer has to come from the trade server. The result is not
+    paginated: the whole set is returned at once.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -119,11 +120,12 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5OrderListApiResponse | None:
-    """ Open orders of an account
+    """ Open orders of an account, read from the cached copy
 
-     Returns the pending orders of the account that are still in the trade database, read from
-    the server rather than from the local cache. The result is not paginated: the whole set is
-    returned at once.
+     Returns the pending orders of the account that are still in the trade database, as held by
+    the local cached copy: cheap, and as fresh as the last update the connection applied. Use
+    `OrderRequestOpen` when the answer has to come from the trade server. The result is not
+    paginated: the whole set is returned at once.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -158,11 +160,12 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5OrderListApiResponse]:
-    """ Open orders of an account
+    """ Open orders of an account, read from the cached copy
 
-     Returns the pending orders of the account that are still in the trade database, read from
-    the server rather than from the local cache. The result is not paginated: the whole set is
-    returned at once.
+     Returns the pending orders of the account that are still in the trade database, as held by
+    the local cached copy: cheap, and as fresh as the last update the connection applied. Use
+    `OrderRequestOpen` when the answer has to come from the trade server. The result is not
+    paginated: the whole set is returned at once.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -202,11 +205,12 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5OrderListApiResponse | None:
-    """ Open orders of an account
+    """ Open orders of an account, read from the cached copy
 
-     Returns the pending orders of the account that are still in the trade database, read from
-    the server rather than from the local cache. The result is not paginated: the whole set is
-    returned at once.
+     Returns the pending orders of the account that are still in the trade database, as held by
+    the local cached copy: cheap, and as fresh as the last update the connection applied. Use
+    `OrderRequestOpen` when the answer has to come from the trade server. The result is not
+    paginated: the whole set is returned at once.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

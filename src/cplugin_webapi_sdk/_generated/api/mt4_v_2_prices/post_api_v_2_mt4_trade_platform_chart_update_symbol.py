@@ -58,7 +58,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4ChartWriteRequest):
         
         if not isinstance(body, Unset):
@@ -70,7 +70,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -114,7 +114,7 @@ def sync_detailed(
 
      Overwrite existing OHLC bars in a symbol's chart history — POST destructive.
 
-    Manager (live) call. Replaces bars at the timestamps provided in
+    Asks the trade server directly. Replaces bars at the timestamps provided in
     `Rates` for the given `period`. Bars whose timestamps don't
     match an existing bar are silently ignored by the MT4 server.
 
@@ -183,7 +183,7 @@ def sync(
 
      Overwrite existing OHLC bars in a symbol's chart history — POST destructive.
 
-    Manager (live) call. Replaces bars at the timestamps provided in
+    Asks the trade server directly. Replaces bars at the timestamps provided in
     `Rates` for the given `period`. Bars whose timestamps don't
     match an existing bar are silently ignored by the MT4 server.
 
@@ -247,7 +247,7 @@ async def asyncio_detailed(
 
      Overwrite existing OHLC bars in a symbol's chart history — POST destructive.
 
-    Manager (live) call. Replaces bars at the timestamps provided in
+    Asks the trade server directly. Replaces bars at the timestamps provided in
     `Rates` for the given `period`. Bars whose timestamps don't
     match an existing bar are silently ignored by the MT4 server.
 
@@ -316,7 +316,7 @@ async def asyncio(
 
      Overwrite existing OHLC bars in a symbol's chart history — POST destructive.
 
-    Manager (live) call. Replaces bars at the timestamps provided in
+    Asks the trade server directly. Replaces bars at the timestamps provided in
     `Rates` for the given `period`. Bars whose timestamps don't
     match an existing bar are silently ignored by the MT4 server.
 

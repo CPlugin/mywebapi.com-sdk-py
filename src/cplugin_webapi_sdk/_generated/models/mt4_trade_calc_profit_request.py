@@ -31,29 +31,33 @@ class MT4TradeCalcProfitRequest:
     resulting profit is returned.
 
         Attributes:
+            close_price (float | Unset): Close price of the trade
             login (int | Unset): Account login the trade would belong to
+            open_price (float | Unset): Open price of the trade
             symbol (None | str | Unset): Symbol of the trade (e.g. EURUSD)
             trade_command (None | str | Unset): Trade direction: `Buy` or `Sell`.<br/>One of: Buy, Sell, BuyLimit,
                 SellLimit, BuyStop, SellStop, Balance, Credit. Case-insensitive; the numeric value is accepted too. Any other
                 value is refused with error code Validation.
             volume (int | Unset): Volume in MT4 internal units. 1 lot = 100, so e.g. 250 = 2.5 lots.
-            open_price (float | Unset): Open price of the trade
-            close_price (float | Unset): Close price of the trade
      """
 
+    close_price: float | Unset = UNSET
     login: int | Unset = UNSET
+    open_price: float | Unset = UNSET
     symbol: None | str | Unset = UNSET
     trade_command: None | str | Unset = UNSET
     volume: int | Unset = UNSET
-    open_price: float | Unset = UNSET
-    close_price: float | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        close_price = self.close_price
+
         login = self.login
+
+        open_price = self.open_price
 
         symbol: None | str | Unset
         if isinstance(self.symbol, Unset):
@@ -69,27 +73,23 @@ class MT4TradeCalcProfitRequest:
 
         volume = self.volume
 
-        open_price = self.open_price
-
-        close_price = self.close_price
-
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
+        if close_price is not UNSET:
+            field_dict["closePrice"] = close_price
         if login is not UNSET:
             field_dict["login"] = login
+        if open_price is not UNSET:
+            field_dict["openPrice"] = open_price
         if symbol is not UNSET:
             field_dict["symbol"] = symbol
         if trade_command is not UNSET:
             field_dict["tradeCommand"] = trade_command
         if volume is not UNSET:
             field_dict["volume"] = volume
-        if open_price is not UNSET:
-            field_dict["openPrice"] = open_price
-        if close_price is not UNSET:
-            field_dict["closePrice"] = close_price
 
         return field_dict
 
@@ -98,7 +98,11 @@ class MT4TradeCalcProfitRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        close_price = d.pop("closePrice", UNSET)
+
         login = d.pop("login", UNSET)
+
+        open_price = d.pop("openPrice", UNSET)
 
         def _parse_symbol(data: object) -> None | str | Unset:
             if data is None:
@@ -122,17 +126,13 @@ class MT4TradeCalcProfitRequest:
 
         volume = d.pop("volume", UNSET)
 
-        open_price = d.pop("openPrice", UNSET)
-
-        close_price = d.pop("closePrice", UNSET)
-
         mt4_trade_calc_profit_request = cls(
+            close_price=close_price,
             login=login,
+            open_price=open_price,
             symbol=symbol,
             trade_command=trade_command,
             volume=volume,
-            open_price=open_price,
-            close_price=close_price,
         )
 
         return mt4_trade_calc_profit_request

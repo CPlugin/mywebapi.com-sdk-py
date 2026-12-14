@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4ServerTime):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,9 +96,9 @@ def sync_detailed(
 ) -> Response[MT4ServerTimeApiResponse]:
     """ Update access-hour matrix
 
-     Update the 7×24 access-hour matrix — Type 1 mutator.
+     Update the 7×24 access-hour matrix.
 
-    Manager (live) call. Reads the current `ConTime`, replaces the
+    Asks the trade server directly. Reads the current `ConTime`, replaces the
     168-hour access matrix with the supplied `AccessHours`, and
     writes back. The platform's internal `DaysControl` (server
     housekeeping) and `Reserved` (forward-compat padding) fields
@@ -106,9 +106,9 @@ def sync_detailed(
 
     `AccessHours` must be exactly 168 entries long; index =
     `day * 24 + hour` with day 0 = Sunday. Each value is
-    `0` (denied) or `1` (allowed) — any other value is
-    passed through verbatim (the platform does not validate, and
-    MT4 may treat anything non-zero as allowed depending on build).
+    `0` (denied) or `1` (allowed); any other value is refused,
+    because the platform would accept it and MT4 may treat it as allowed
+    depending on build.
 
     Echoes the merged `MT4ServerTime` in the response.
 
@@ -119,7 +119,7 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4ServerTime | Unset): v2 DTO for the MT4 server's per-hour access matrix (the
+        body (MT4ServerTime | Unset): v2 record for the MT4 server's per-hour access matrix (the
             platform's
             `ConTime.Days` field). 168-element flat array; each element
             is `0` (denied) or `1` (allowed) for one hour of the
@@ -129,7 +129,7 @@ def sync_detailed(
             Example: `AccessHours[24..47]` covers Monday's 24 hours.
             Internal `DaysControl` and `Reserved` platform fields
             are not part of the v2 contract.
-        body (MT4ServerTime | Unset): v2 DTO for the MT4 server's per-hour access matrix (the
+        body (MT4ServerTime | Unset): v2 record for the MT4 server's per-hour access matrix (the
             platform's
             `ConTime.Days` field). 168-element flat array; each element
             is `0` (denied) or `1` (allowed) for one hour of the
@@ -139,7 +139,7 @@ def sync_detailed(
             Example: `AccessHours[24..47]` covers Monday's 24 hours.
             Internal `DaysControl` and `Reserved` platform fields
             are not part of the v2 contract.
-        body (MT4ServerTime | Unset): v2 DTO for the MT4 server's per-hour access matrix (the
+        body (MT4ServerTime | Unset): v2 record for the MT4 server's per-hour access matrix (the
             platform's
             `ConTime.Days` field). 168-element flat array; each element
             is `0` (denied) or `1` (allowed) for one hour of the
@@ -182,9 +182,9 @@ def sync(
 ) -> MT4ServerTimeApiResponse | None:
     """ Update access-hour matrix
 
-     Update the 7×24 access-hour matrix — Type 1 mutator.
+     Update the 7×24 access-hour matrix.
 
-    Manager (live) call. Reads the current `ConTime`, replaces the
+    Asks the trade server directly. Reads the current `ConTime`, replaces the
     168-hour access matrix with the supplied `AccessHours`, and
     writes back. The platform's internal `DaysControl` (server
     housekeeping) and `Reserved` (forward-compat padding) fields
@@ -192,9 +192,9 @@ def sync(
 
     `AccessHours` must be exactly 168 entries long; index =
     `day * 24 + hour` with day 0 = Sunday. Each value is
-    `0` (denied) or `1` (allowed) — any other value is
-    passed through verbatim (the platform does not validate, and
-    MT4 may treat anything non-zero as allowed depending on build).
+    `0` (denied) or `1` (allowed); any other value is refused,
+    because the platform would accept it and MT4 may treat it as allowed
+    depending on build.
 
     Echoes the merged `MT4ServerTime` in the response.
 
@@ -205,7 +205,7 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4ServerTime | Unset): v2 DTO for the MT4 server's per-hour access matrix (the
+        body (MT4ServerTime | Unset): v2 record for the MT4 server's per-hour access matrix (the
             platform's
             `ConTime.Days` field). 168-element flat array; each element
             is `0` (denied) or `1` (allowed) for one hour of the
@@ -215,7 +215,7 @@ def sync(
             Example: `AccessHours[24..47]` covers Monday's 24 hours.
             Internal `DaysControl` and `Reserved` platform fields
             are not part of the v2 contract.
-        body (MT4ServerTime | Unset): v2 DTO for the MT4 server's per-hour access matrix (the
+        body (MT4ServerTime | Unset): v2 record for the MT4 server's per-hour access matrix (the
             platform's
             `ConTime.Days` field). 168-element flat array; each element
             is `0` (denied) or `1` (allowed) for one hour of the
@@ -225,7 +225,7 @@ def sync(
             Example: `AccessHours[24..47]` covers Monday's 24 hours.
             Internal `DaysControl` and `Reserved` platform fields
             are not part of the v2 contract.
-        body (MT4ServerTime | Unset): v2 DTO for the MT4 server's per-hour access matrix (the
+        body (MT4ServerTime | Unset): v2 record for the MT4 server's per-hour access matrix (the
             platform's
             `ConTime.Days` field). 168-element flat array; each element
             is `0` (denied) or `1` (allowed) for one hour of the
@@ -263,9 +263,9 @@ async def asyncio_detailed(
 ) -> Response[MT4ServerTimeApiResponse]:
     """ Update access-hour matrix
 
-     Update the 7×24 access-hour matrix — Type 1 mutator.
+     Update the 7×24 access-hour matrix.
 
-    Manager (live) call. Reads the current `ConTime`, replaces the
+    Asks the trade server directly. Reads the current `ConTime`, replaces the
     168-hour access matrix with the supplied `AccessHours`, and
     writes back. The platform's internal `DaysControl` (server
     housekeeping) and `Reserved` (forward-compat padding) fields
@@ -273,9 +273,9 @@ async def asyncio_detailed(
 
     `AccessHours` must be exactly 168 entries long; index =
     `day * 24 + hour` with day 0 = Sunday. Each value is
-    `0` (denied) or `1` (allowed) — any other value is
-    passed through verbatim (the platform does not validate, and
-    MT4 may treat anything non-zero as allowed depending on build).
+    `0` (denied) or `1` (allowed); any other value is refused,
+    because the platform would accept it and MT4 may treat it as allowed
+    depending on build.
 
     Echoes the merged `MT4ServerTime` in the response.
 
@@ -286,7 +286,7 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4ServerTime | Unset): v2 DTO for the MT4 server's per-hour access matrix (the
+        body (MT4ServerTime | Unset): v2 record for the MT4 server's per-hour access matrix (the
             platform's
             `ConTime.Days` field). 168-element flat array; each element
             is `0` (denied) or `1` (allowed) for one hour of the
@@ -296,7 +296,7 @@ async def asyncio_detailed(
             Example: `AccessHours[24..47]` covers Monday's 24 hours.
             Internal `DaysControl` and `Reserved` platform fields
             are not part of the v2 contract.
-        body (MT4ServerTime | Unset): v2 DTO for the MT4 server's per-hour access matrix (the
+        body (MT4ServerTime | Unset): v2 record for the MT4 server's per-hour access matrix (the
             platform's
             `ConTime.Days` field). 168-element flat array; each element
             is `0` (denied) or `1` (allowed) for one hour of the
@@ -306,7 +306,7 @@ async def asyncio_detailed(
             Example: `AccessHours[24..47]` covers Monday's 24 hours.
             Internal `DaysControl` and `Reserved` platform fields
             are not part of the v2 contract.
-        body (MT4ServerTime | Unset): v2 DTO for the MT4 server's per-hour access matrix (the
+        body (MT4ServerTime | Unset): v2 record for the MT4 server's per-hour access matrix (the
             platform's
             `ConTime.Days` field). 168-element flat array; each element
             is `0` (denied) or `1` (allowed) for one hour of the
@@ -349,9 +349,9 @@ async def asyncio(
 ) -> MT4ServerTimeApiResponse | None:
     """ Update access-hour matrix
 
-     Update the 7×24 access-hour matrix — Type 1 mutator.
+     Update the 7×24 access-hour matrix.
 
-    Manager (live) call. Reads the current `ConTime`, replaces the
+    Asks the trade server directly. Reads the current `ConTime`, replaces the
     168-hour access matrix with the supplied `AccessHours`, and
     writes back. The platform's internal `DaysControl` (server
     housekeeping) and `Reserved` (forward-compat padding) fields
@@ -359,9 +359,9 @@ async def asyncio(
 
     `AccessHours` must be exactly 168 entries long; index =
     `day * 24 + hour` with day 0 = Sunday. Each value is
-    `0` (denied) or `1` (allowed) — any other value is
-    passed through verbatim (the platform does not validate, and
-    MT4 may treat anything non-zero as allowed depending on build).
+    `0` (denied) or `1` (allowed); any other value is refused,
+    because the platform would accept it and MT4 may treat it as allowed
+    depending on build.
 
     Echoes the merged `MT4ServerTime` in the response.
 
@@ -372,7 +372,7 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4ServerTime | Unset): v2 DTO for the MT4 server's per-hour access matrix (the
+        body (MT4ServerTime | Unset): v2 record for the MT4 server's per-hour access matrix (the
             platform's
             `ConTime.Days` field). 168-element flat array; each element
             is `0` (denied) or `1` (allowed) for one hour of the
@@ -382,7 +382,7 @@ async def asyncio(
             Example: `AccessHours[24..47]` covers Monday's 24 hours.
             Internal `DaysControl` and `Reserved` platform fields
             are not part of the v2 contract.
-        body (MT4ServerTime | Unset): v2 DTO for the MT4 server's per-hour access matrix (the
+        body (MT4ServerTime | Unset): v2 record for the MT4 server's per-hour access matrix (the
             platform's
             `ConTime.Days` field). 168-element flat array; each element
             is `0` (denied) or `1` (allowed) for one hour of the
@@ -392,7 +392,7 @@ async def asyncio(
             Example: `AccessHours[24..47]` covers Monday's 24 hours.
             Internal `DaysControl` and `Reserved` platform fields
             are not part of the v2 contract.
-        body (MT4ServerTime | Unset): v2 DTO for the MT4 server's per-hour access matrix (the
+        body (MT4ServerTime | Unset): v2 record for the MT4 server's per-hour access matrix (the
             platform's
             `ConTime.Days` field). 168-element flat array; each element
             is `0` (denied) or `1` (allowed) for one hour of the

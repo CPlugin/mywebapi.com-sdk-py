@@ -20,7 +20,7 @@ def _get_kwargs(
     file: str,
     *,
     request: str | Unset = UNSET,
-    limit: int | Unset = 10000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -84,7 +84,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     request: str | Unset = UNSET,
-    limit: int | Unset = 10000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4TradeListApiResponse]:
@@ -92,11 +92,11 @@ def sync_detailed(
 
      Read trade records out of a backup file (does NOT restore — read-only).
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `BackupRequestOrders(string file, string request)`. Order-side
     counterpart of `BackupRequestUsers`. Same caveats:
     read-only, full file loaded server-side regardless of `limit`,
-    destructive restore is a separate (Wave 4b) operation.
+    restoring is `BackupRestoreOrders`, a separate destructive call.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -105,7 +105,7 @@ def sync_detailed(
         trade_platform (UUID):
         file (str):
         request (str | Unset):
-        limit (int | Unset):  Default: 10000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -138,7 +138,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     request: str | Unset = UNSET,
-    limit: int | Unset = 10000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4TradeListApiResponse | None:
@@ -146,11 +146,11 @@ def sync(
 
      Read trade records out of a backup file (does NOT restore — read-only).
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `BackupRequestOrders(string file, string request)`. Order-side
     counterpart of `BackupRequestUsers`. Same caveats:
     read-only, full file loaded server-side regardless of `limit`,
-    destructive restore is a separate (Wave 4b) operation.
+    restoring is `BackupRestoreOrders`, a separate destructive call.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -159,7 +159,7 @@ def sync(
         trade_platform (UUID):
         file (str):
         request (str | Unset):
-        limit (int | Unset):  Default: 10000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -187,7 +187,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     request: str | Unset = UNSET,
-    limit: int | Unset = 10000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4TradeListApiResponse]:
@@ -195,11 +195,11 @@ async def asyncio_detailed(
 
      Read trade records out of a backup file (does NOT restore — read-only).
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `BackupRequestOrders(string file, string request)`. Order-side
     counterpart of `BackupRequestUsers`. Same caveats:
     read-only, full file loaded server-side regardless of `limit`,
-    destructive restore is a separate (Wave 4b) operation.
+    restoring is `BackupRestoreOrders`, a separate destructive call.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -208,7 +208,7 @@ async def asyncio_detailed(
         trade_platform (UUID):
         file (str):
         request (str | Unset):
-        limit (int | Unset):  Default: 10000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -241,7 +241,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     request: str | Unset = UNSET,
-    limit: int | Unset = 10000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4TradeListApiResponse | None:
@@ -249,11 +249,11 @@ async def asyncio(
 
      Read trade records out of a backup file (does NOT restore — read-only).
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `BackupRequestOrders(string file, string request)`. Order-side
     counterpart of `BackupRequestUsers`. Same caveats:
     read-only, full file loaded server-side regardless of `limit`,
-    destructive restore is a separate (Wave 4b) operation.
+    restoring is `BackupRestoreOrders`, a separate destructive call.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -262,7 +262,7 @@ async def asyncio(
         trade_platform (UUID):
         file (str):
         request (str | Unset):
-        limit (int | Unset):  Default: 10000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:

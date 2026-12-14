@@ -77,9 +77,9 @@ def sync_detailed(
 ) -> Response[MT5UserApiResponse]:
     """ Get a user by login
 
-     Returns the user record as held by the local pump cache. The data is as fresh as the
+     Returns the user record as held by the local cached copy. The data is as fresh as the
     last update delivered by the server, so it can lag behind a direct server request.
-    The call only reads and changes nothing. It requires the pumping connection of users;
+    The call only reads and changes nothing. It requires the live connection of users;
     without it the platform answers with an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -122,9 +122,9 @@ def sync(
 ) -> MT5UserApiResponse | None:
     """ Get a user by login
 
-     Returns the user record as held by the local pump cache. The data is as fresh as the
+     Returns the user record as held by the local cached copy. The data is as fresh as the
     last update delivered by the server, so it can lag behind a direct server request.
-    The call only reads and changes nothing. It requires the pumping connection of users;
+    The call only reads and changes nothing. It requires the live connection of users;
     without it the platform answers with an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -162,9 +162,9 @@ async def asyncio_detailed(
 ) -> Response[MT5UserApiResponse]:
     """ Get a user by login
 
-     Returns the user record as held by the local pump cache. The data is as fresh as the
+     Returns the user record as held by the local cached copy. The data is as fresh as the
     last update delivered by the server, so it can lag behind a direct server request.
-    The call only reads and changes nothing. It requires the pumping connection of users;
+    The call only reads and changes nothing. It requires the live connection of users;
     without it the platform answers with an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -207,9 +207,9 @@ async def asyncio(
 ) -> MT5UserApiResponse | None:
     """ Get a user by login
 
-     Returns the user record as held by the local pump cache. The data is as fresh as the
+     Returns the user record as held by the local cached copy. The data is as fresh as the
     last update delivered by the server, so it can lag behind a direct server request.
-    The call only reads and changes nothing. It requires the pumping connection of users;
+    The call only reads and changes nothing. It requires the live connection of users;
     without it the platform answers with an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

@@ -23,24 +23,24 @@ T = TypeVar("T", bound="TradeProfitRequest")
 
 @_attrs_define
 class TradeProfitRequest:
-    """ Conditions of a profit calculation, v2 request DTO.
+    """ Conditions of a profit calculation, v2 request record.
 
         Attributes:
             group (None | str | Unset): Group whose deposit currency and prices are used for the calculation.
+            price_close (float | Unset): Close price of the hypothetical position.
+            price_open (float | Unset): Open price of the hypothetical position.
             symbol (None | str | Unset): Symbol the calculation is performed for.
             type_ (None | OrderType | Unset): Direction of the hypothetical position; only buy and sell are meaningful here.
             volume (int | Unset): Position volume; one unit is 1/10000 lot in the standard variant and 1/100000000 in the
                 extended one.
-            price_open (float | Unset): Open price of the hypothetical position.
-            price_close (float | Unset): Close price of the hypothetical position.
      """
 
     group: None | str | Unset = UNSET
+    price_close: float | Unset = UNSET
+    price_open: float | Unset = UNSET
     symbol: None | str | Unset = UNSET
     type_: None | OrderType | Unset = UNSET
     volume: int | Unset = UNSET
-    price_open: float | Unset = UNSET
-    price_close: float | Unset = UNSET
 
 
 
@@ -52,6 +52,10 @@ class TradeProfitRequest:
             group = UNSET
         else:
             group = self.group
+
+        price_close = self.price_close
+
+        price_open = self.price_open
 
         symbol: None | str | Unset
         if isinstance(self.symbol, Unset):
@@ -69,10 +73,6 @@ class TradeProfitRequest:
 
         volume = self.volume
 
-        price_open = self.price_open
-
-        price_close = self.price_close
-
 
         field_dict: dict[str, Any] = {}
 
@@ -80,16 +80,16 @@ class TradeProfitRequest:
         })
         if group is not UNSET:
             field_dict["group"] = group
+        if price_close is not UNSET:
+            field_dict["priceClose"] = price_close
+        if price_open is not UNSET:
+            field_dict["priceOpen"] = price_open
         if symbol is not UNSET:
             field_dict["symbol"] = symbol
         if type_ is not UNSET:
             field_dict["type"] = type_
         if volume is not UNSET:
             field_dict["volume"] = volume
-        if price_open is not UNSET:
-            field_dict["priceOpen"] = price_open
-        if price_close is not UNSET:
-            field_dict["priceClose"] = price_close
 
         return field_dict
 
@@ -107,6 +107,10 @@ class TradeProfitRequest:
 
         group = _parse_group(d.pop("group", UNSET))
 
+
+        price_close = d.pop("priceClose", UNSET)
+
+        price_open = d.pop("priceOpen", UNSET)
 
         def _parse_symbol(data: object) -> None | str | Unset:
             if data is None:
@@ -140,17 +144,13 @@ class TradeProfitRequest:
 
         volume = d.pop("volume", UNSET)
 
-        price_open = d.pop("priceOpen", UNSET)
-
-        price_close = d.pop("priceClose", UNSET)
-
         trade_profit_request = cls(
             group=group,
+            price_close=price_close,
+            price_open=price_open,
             symbol=symbol,
             type_=type_,
             volume=volume,
-            price_open=price_open,
-            price_close=price_close,
         )
 
         return trade_profit_request

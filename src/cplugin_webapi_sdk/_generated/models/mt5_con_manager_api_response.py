@@ -28,20 +28,22 @@ T = TypeVar("T", bound="MT5ConManagerApiResponse")
 class MT5ConManagerApiResponse:
     """ Unified v2 response envelope: data is the payload (null on error); error is the
     error object (null on success, always serialised); meta contains response metadata
-    (activityId and optional paging). HTTP status is always 200.
+    (activityId and optional paging). A call that reaches an operation answers HTTP 200 —
+    only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT5ConManager | Unset):
-            error (ApiError | None | Unset): v2 error body. Code is the stable transport error code; ManagerCode is the raw
-                MT4
-                ResultCode (serialized as a string for a known enum member, or as a number for an
-                unrecognised value returned by MT4); Message is a human-readable description.
+            data (MT5ConManager | None | Unset):
+            error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
+                Code is the
+                stable error category. ManagerCode is the raw result code of the trade server on MT4
+                (null otherwise: on MT5 the result name is in Message). Message is a human-readable
+                description.
             meta (ApiMeta | None | Unset): Response metadata. ActivityId identifies the request — quote it when you contact
                 support.
                 Paging is present only on paginated list responses; otherwise it is omitted.
      """
 
-    data: MT5ConManager | Unset = UNSET
+    data: MT5ConManager | None | Unset = UNSET
     error: ApiError | None | Unset = UNSET
     meta: ApiMeta | None | Unset = UNSET
 
@@ -53,9 +55,13 @@ class MT5ConManagerApiResponse:
         from ..models.api_error import ApiError
         from ..models.api_meta import ApiMeta
         from ..models.mt5_con_manager import MT5ConManager
-        data: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.data, Unset):
+        data: dict[str, Any] | None | Unset
+        if isinstance(self.data, Unset):
+            data = UNSET
+        elif isinstance(self.data, MT5ConManager):
             data = self.data.to_dict()
+        else:
+            data = self.data
 
         error: dict[str, Any] | None | Unset
         if isinstance(self.error, Unset):
@@ -95,14 +101,24 @@ class MT5ConManagerApiResponse:
         from ..models.api_meta import ApiMeta
         from ..models.mt5_con_manager import MT5ConManager
         d = dict(src_dict)
-        _data = d.pop("data", UNSET)
-        data: MT5ConManager | Unset
-        if isinstance(_data,  Unset):
-            data = UNSET
-        else:
-            data = MT5ConManager.from_dict(_data)
+        def _parse_data(data: object) -> MT5ConManager | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                data_type_1 = MT5ConManager.from_dict(data)
 
 
+
+                return data_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MT5ConManager | None | Unset, data)
+
+        data = _parse_data(d.pop("data", UNSET))
 
 
         def _parse_error(data: object) -> ApiError | None | Unset:

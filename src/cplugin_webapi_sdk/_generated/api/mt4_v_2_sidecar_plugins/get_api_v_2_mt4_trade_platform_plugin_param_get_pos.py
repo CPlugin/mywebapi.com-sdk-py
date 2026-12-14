@@ -79,9 +79,8 @@ def sync_detailed(
 
      Get a single plugin's parameters by position in the `PluginsGet` list.
 
-    Manager-pump call to the platform's `PluginParamGet(pos, out ConPluginParam)`.
-    The `ConPluginParam.Params` auto-dereferences a 32-bit pointer —
-    safe on x86, sign-extension hazard on x64. Sidecar-only.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -125,9 +124,8 @@ def sync(
 
      Get a single plugin's parameters by position in the `PluginsGet` list.
 
-    Manager-pump call to the platform's `PluginParamGet(pos, out ConPluginParam)`.
-    The `ConPluginParam.Params` auto-dereferences a 32-bit pointer —
-    safe on x86, sign-extension hazard on x64. Sidecar-only.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -166,9 +164,8 @@ async def asyncio_detailed(
 
      Get a single plugin's parameters by position in the `PluginsGet` list.
 
-    Manager-pump call to the platform's `PluginParamGet(pos, out ConPluginParam)`.
-    The `ConPluginParam.Params` auto-dereferences a 32-bit pointer —
-    safe on x86, sign-extension hazard on x64. Sidecar-only.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -212,9 +209,8 @@ async def asyncio(
 
      Get a single plugin's parameters by position in the `PluginsGet` list.
 
-    Manager-pump call to the platform's `PluginParamGet(pos, out ConPluginParam)`.
-    The `ConPluginParam.Params` auto-dereferences a 32-bit pointer —
-    safe on x86, sign-extension hazard on x64. Sidecar-only.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

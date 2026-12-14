@@ -20,7 +20,7 @@ def _get_kwargs(
     file: str,
     *,
     request: str | Unset = UNSET,
-    limit: int | Unset = 10000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -84,7 +84,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     request: str | Unset = UNSET,
-    limit: int | Unset = 10000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4UserListApiResponse]:
@@ -92,11 +92,11 @@ def sync_detailed(
 
      Read user records out of a backup file (does NOT restore — read-only).
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `BackupRequestUsers(string file, string request)`. The platform
     extracts records from the named backup file but does NOT write
-    them back to the live DB — that requires a separate (destructive)
-    `BackupRestoreUsers` call which is part of Wave 4b.
+    them back to the live DB — that is `BackupRestoreUsers`, a
+    separate and destructive call (see MT4 v2 :: Backup (destructive)).
     <br>
     Use `BackupInfoUsers` first to discover valid
     file names. The optional `request` query
@@ -115,7 +115,7 @@ def sync_detailed(
         trade_platform (UUID):
         file (str):
         request (str | Unset):
-        limit (int | Unset):  Default: 10000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -148,7 +148,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     request: str | Unset = UNSET,
-    limit: int | Unset = 10000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4UserListApiResponse | None:
@@ -156,11 +156,11 @@ def sync(
 
      Read user records out of a backup file (does NOT restore — read-only).
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `BackupRequestUsers(string file, string request)`. The platform
     extracts records from the named backup file but does NOT write
-    them back to the live DB — that requires a separate (destructive)
-    `BackupRestoreUsers` call which is part of Wave 4b.
+    them back to the live DB — that is `BackupRestoreUsers`, a
+    separate and destructive call (see MT4 v2 :: Backup (destructive)).
     <br>
     Use `BackupInfoUsers` first to discover valid
     file names. The optional `request` query
@@ -179,7 +179,7 @@ def sync(
         trade_platform (UUID):
         file (str):
         request (str | Unset):
-        limit (int | Unset):  Default: 10000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -207,7 +207,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     request: str | Unset = UNSET,
-    limit: int | Unset = 10000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4UserListApiResponse]:
@@ -215,11 +215,11 @@ async def asyncio_detailed(
 
      Read user records out of a backup file (does NOT restore — read-only).
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `BackupRequestUsers(string file, string request)`. The platform
     extracts records from the named backup file but does NOT write
-    them back to the live DB — that requires a separate (destructive)
-    `BackupRestoreUsers` call which is part of Wave 4b.
+    them back to the live DB — that is `BackupRestoreUsers`, a
+    separate and destructive call (see MT4 v2 :: Backup (destructive)).
     <br>
     Use `BackupInfoUsers` first to discover valid
     file names. The optional `request` query
@@ -238,7 +238,7 @@ async def asyncio_detailed(
         trade_platform (UUID):
         file (str):
         request (str | Unset):
-        limit (int | Unset):  Default: 10000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -271,7 +271,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     request: str | Unset = UNSET,
-    limit: int | Unset = 10000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4UserListApiResponse | None:
@@ -279,11 +279,11 @@ async def asyncio(
 
      Read user records out of a backup file (does NOT restore — read-only).
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `BackupRequestUsers(string file, string request)`. The platform
     extracts records from the named backup file but does NOT write
-    them back to the live DB — that requires a separate (destructive)
-    `BackupRestoreUsers` call which is part of Wave 4b.
+    them back to the live DB — that is `BackupRestoreUsers`, a
+    separate and destructive call (see MT4 v2 :: Backup (destructive)).
     <br>
     Use `BackupInfoUsers` first to discover valid
     file names. The optional `request` query
@@ -302,7 +302,7 @@ async def asyncio(
         trade_platform (UUID):
         file (str):
         request (str | Unset):
-        limit (int | Unset):  Default: 10000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:

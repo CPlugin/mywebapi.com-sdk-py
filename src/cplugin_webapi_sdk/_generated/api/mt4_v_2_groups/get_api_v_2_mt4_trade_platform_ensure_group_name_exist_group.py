@@ -75,17 +75,13 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
-    r""" Check group exists
+    """ Check group exists
 
      Checks whether a trading group exists on the connected MT4 server. Useful as a validation pre-flight
     before creating users, moving users between groups, or wiring up automated provisioning.
 
-    Manager-live read. The platform's `EnsureGroupNameExist` helper
-    is internal/private, so this v2 endpoint re-implements the check
-    directly: enumerate the full group catalog via
-    `GroupsRequest` and look up the key. The same Manager request
-    is incurred either way; there is no cheaper \"exists\" call in the
-    MT4 trade-server surface.
+    The check enumerates the group catalog and looks the name up; there is no cheaper call for it
+    on the trade-server surface, so it costs the same as listing the groups.
 
     Returns `true` if the group is configured on the server,
     `false` otherwise. Group lookup is case-sensitive (MT4 group
@@ -129,17 +125,13 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
-    r""" Check group exists
+    """ Check group exists
 
      Checks whether a trading group exists on the connected MT4 server. Useful as a validation pre-flight
     before creating users, moving users between groups, or wiring up automated provisioning.
 
-    Manager-live read. The platform's `EnsureGroupNameExist` helper
-    is internal/private, so this v2 endpoint re-implements the check
-    directly: enumerate the full group catalog via
-    `GroupsRequest` and look up the key. The same Manager request
-    is incurred either way; there is no cheaper \"exists\" call in the
-    MT4 trade-server surface.
+    The check enumerates the group catalog and looks the name up; there is no cheaper call for it
+    on the trade-server surface, so it costs the same as listing the groups.
 
     Returns `true` if the group is configured on the server,
     `false` otherwise. Group lookup is case-sensitive (MT4 group
@@ -178,17 +170,13 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
-    r""" Check group exists
+    """ Check group exists
 
      Checks whether a trading group exists on the connected MT4 server. Useful as a validation pre-flight
     before creating users, moving users between groups, or wiring up automated provisioning.
 
-    Manager-live read. The platform's `EnsureGroupNameExist` helper
-    is internal/private, so this v2 endpoint re-implements the check
-    directly: enumerate the full group catalog via
-    `GroupsRequest` and look up the key. The same Manager request
-    is incurred either way; there is no cheaper \"exists\" call in the
-    MT4 trade-server surface.
+    The check enumerates the group catalog and looks the name up; there is no cheaper call for it
+    on the trade-server surface, so it costs the same as listing the groups.
 
     Returns `true` if the group is configured on the server,
     `false` otherwise. Group lookup is case-sensitive (MT4 group
@@ -232,17 +220,13 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
-    r""" Check group exists
+    """ Check group exists
 
      Checks whether a trading group exists on the connected MT4 server. Useful as a validation pre-flight
     before creating users, moving users between groups, or wiring up automated provisioning.
 
-    Manager-live read. The platform's `EnsureGroupNameExist` helper
-    is internal/private, so this v2 endpoint re-implements the check
-    directly: enumerate the full group catalog via
-    `GroupsRequest` and look up the key. The same Manager request
-    is incurred either way; there is no cheaper \"exists\" call in the
-    MT4 trade-server surface.
+    The check enumerates the group catalog and looks the name up; there is no cheaper call for it
+    on the trade-server surface, so it costs the same as listing the groups.
 
     Returns `true` if the group is configured on the server,
     `false` otherwise. Group lookup is case-sensitive (MT4 group

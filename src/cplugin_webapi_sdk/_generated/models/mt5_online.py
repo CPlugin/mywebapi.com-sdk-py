@@ -23,50 +23,48 @@ T = TypeVar("T", bound="MT5Online")
 
 @_attrs_define
 class MT5Online:
-    """ One open connection to the trade server, v2 read DTO.
+    """ One open connection to the trade server, v2 read record.
 
         Attributes:
-            session_id (int | Unset): Session identifier, unique for the trade server while the session lives.
-            login (int | Unset): Login of the account the session belongs to.
-            group (None | str | Unset): Group of the account at the time of the connection.
             address (None | str | Unset): Address the client connected from.
+            build (int | Unset): Build number of the connected application.
+            computer_id (None | str | Unset): Identifier of the computer the session was opened from.
             connection_type (None | str | Unset): Kind of the connected application — a trading terminal, a mobile app, a
                 manager terminal or an API client.
-            build (int | Unset): Build number of the connected application.
+            group (None | str | Unset): Group of the account at the time of the connection.
+            login (int | Unset): Login of the account the session belongs to.
+            session_id (int | Unset): Session identifier, unique for the trade server while the session lives.
             time (datetime.datetime | None | Unset): Connection time, as the trade server counts it. Absent when the server
                 sent no time.
-            computer_id (None | str | Unset): Identifier of the computer the session was opened from.
      """
 
-    session_id: int | Unset = UNSET
-    login: int | Unset = UNSET
-    group: None | str | Unset = UNSET
     address: None | str | Unset = UNSET
-    connection_type: None | str | Unset = UNSET
     build: int | Unset = UNSET
-    time: datetime.datetime | None | Unset = UNSET
     computer_id: None | str | Unset = UNSET
+    connection_type: None | str | Unset = UNSET
+    group: None | str | Unset = UNSET
+    login: int | Unset = UNSET
+    session_id: int | Unset = UNSET
+    time: datetime.datetime | None | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        session_id = self.session_id
-
-        login = self.login
-
-        group: None | str | Unset
-        if isinstance(self.group, Unset):
-            group = UNSET
-        else:
-            group = self.group
-
         address: None | str | Unset
         if isinstance(self.address, Unset):
             address = UNSET
         else:
             address = self.address
+
+        build = self.build
+
+        computer_id: None | str | Unset
+        if isinstance(self.computer_id, Unset):
+            computer_id = UNSET
+        else:
+            computer_id = self.computer_id
 
         connection_type: None | str | Unset
         if isinstance(self.connection_type, Unset):
@@ -74,7 +72,15 @@ class MT5Online:
         else:
             connection_type = self.connection_type
 
-        build = self.build
+        group: None | str | Unset
+        if isinstance(self.group, Unset):
+            group = UNSET
+        else:
+            group = self.group
+
+        login = self.login
+
+        session_id = self.session_id
 
         time: None | str | Unset
         if isinstance(self.time, Unset):
@@ -84,33 +90,27 @@ class MT5Online:
         else:
             time = self.time
 
-        computer_id: None | str | Unset
-        if isinstance(self.computer_id, Unset):
-            computer_id = UNSET
-        else:
-            computer_id = self.computer_id
-
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if session_id is not UNSET:
-            field_dict["sessionId"] = session_id
-        if login is not UNSET:
-            field_dict["login"] = login
-        if group is not UNSET:
-            field_dict["group"] = group
         if address is not UNSET:
             field_dict["address"] = address
-        if connection_type is not UNSET:
-            field_dict["connectionType"] = connection_type
         if build is not UNSET:
             field_dict["build"] = build
-        if time is not UNSET:
-            field_dict["time"] = time
         if computer_id is not UNSET:
             field_dict["computerId"] = computer_id
+        if connection_type is not UNSET:
+            field_dict["connectionType"] = connection_type
+        if group is not UNSET:
+            field_dict["group"] = group
+        if login is not UNSET:
+            field_dict["login"] = login
+        if session_id is not UNSET:
+            field_dict["sessionId"] = session_id
+        if time is not UNSET:
+            field_dict["time"] = time
 
         return field_dict
 
@@ -119,20 +119,6 @@ class MT5Online:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        session_id = d.pop("sessionId", UNSET)
-
-        login = d.pop("login", UNSET)
-
-        def _parse_group(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        group = _parse_group(d.pop("group", UNSET))
-
-
         def _parse_address(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -141,6 +127,18 @@ class MT5Online:
             return cast(None | str | Unset, data)
 
         address = _parse_address(d.pop("address", UNSET))
+
+
+        build = d.pop("build", UNSET)
+
+        def _parse_computer_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        computer_id = _parse_computer_id(d.pop("computerId", UNSET))
 
 
         def _parse_connection_type(data: object) -> None | str | Unset:
@@ -153,7 +151,19 @@ class MT5Online:
         connection_type = _parse_connection_type(d.pop("connectionType", UNSET))
 
 
-        build = d.pop("build", UNSET)
+        def _parse_group(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        group = _parse_group(d.pop("group", UNSET))
+
+
+        login = d.pop("login", UNSET)
+
+        session_id = d.pop("sessionId", UNSET)
 
         def _parse_time(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -175,25 +185,15 @@ class MT5Online:
         time = _parse_time(d.pop("time", UNSET))
 
 
-        def _parse_computer_id(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        computer_id = _parse_computer_id(d.pop("computerId", UNSET))
-
-
         mt5_online = cls(
-            session_id=session_id,
-            login=login,
-            group=group,
             address=address,
-            connection_type=connection_type,
             build=build,
-            time=time,
             computer_id=computer_id,
+            connection_type=connection_type,
+            group=group,
+            login=login,
+            session_id=session_id,
+            time=time,
         )
 
         return mt5_online

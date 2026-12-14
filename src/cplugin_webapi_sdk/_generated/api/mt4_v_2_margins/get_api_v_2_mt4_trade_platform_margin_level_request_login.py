@@ -79,10 +79,9 @@ def sync_detailed(
 
      Margin level for a single account — live round-trip to MT4 server.
 
-    Manager variant — bypasses the pump cache and asks the MT4 server
-    directly. Slower than `MarginLevelGet` but always fresh. Cost-
-    equivalent to other live Manager calls (billed per request, unlike
-    pump reads).
+    Asks the trade server directly instead of answering from the live connection's cache.
+    Slower than `MarginLevelGet`, but always fresh. Counts as one API call, like any other
+    request.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -126,10 +125,9 @@ def sync(
 
      Margin level for a single account — live round-trip to MT4 server.
 
-    Manager variant — bypasses the pump cache and asks the MT4 server
-    directly. Slower than `MarginLevelGet` but always fresh. Cost-
-    equivalent to other live Manager calls (billed per request, unlike
-    pump reads).
+    Asks the trade server directly instead of answering from the live connection's cache.
+    Slower than `MarginLevelGet`, but always fresh. Counts as one API call, like any other
+    request.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -168,10 +166,9 @@ async def asyncio_detailed(
 
      Margin level for a single account — live round-trip to MT4 server.
 
-    Manager variant — bypasses the pump cache and asks the MT4 server
-    directly. Slower than `MarginLevelGet` but always fresh. Cost-
-    equivalent to other live Manager calls (billed per request, unlike
-    pump reads).
+    Asks the trade server directly instead of answering from the live connection's cache.
+    Slower than `MarginLevelGet`, but always fresh. Counts as one API call, like any other
+    request.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -215,10 +212,9 @@ async def asyncio(
 
      Margin level for a single account — live round-trip to MT4 server.
 
-    Manager variant — bypasses the pump cache and asks the MT4 server
-    directly. Slower than `MarginLevelGet` but always fresh. Cost-
-    equivalent to other live Manager calls (billed per request, unlike
-    pump reads).
+    Asks the trade server directly instead of answering from the live connection's cache.
+    Slower than `MarginLevelGet`, but always fresh. Counts as one API call, like any other
+    request.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

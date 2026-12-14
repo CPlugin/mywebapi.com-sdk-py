@@ -23,25 +23,25 @@ T = TypeVar("T", bound="MT4ChartBar")
 
 @_attrs_define
 class MT4ChartBar:
-    """ v2 DTO for one OHLC chart bar. Curated from the platform's `RateInfoEx`;
+    """ v2 record for one OHLC chart bar. Curated from the platform's `RateInfoEx`;
     drops the internal `SymbolMultiply`/`Digits` scaling helpers
     (callers don't need them — the platform's `buildRI` already
     normalised Open/High/Low/Close from raw int prices into floating point).
 
         Attributes:
-            time (datetime.datetime | Unset): Bar timestamp (UTC, start of the bar's period)
-            open_ (float | Unset): Open price
+            close (float | Unset): Close price
             high (float | Unset): High price during the bar
             low (float | Unset): Low price during the bar
-            close (float | Unset): Close price
+            open_ (float | Unset): Open price
+            time (datetime.datetime | Unset): Bar timestamp (UTC, start of the bar's period)
             volume (float | Unset): Trading volume during the bar (lots × 100 in MT4 convention)
      """
 
-    time: datetime.datetime | Unset = UNSET
-    open_: float | Unset = UNSET
+    close: float | Unset = UNSET
     high: float | Unset = UNSET
     low: float | Unset = UNSET
-    close: float | Unset = UNSET
+    open_: float | Unset = UNSET
+    time: datetime.datetime | Unset = UNSET
     volume: float | Unset = UNSET
 
 
@@ -49,17 +49,17 @@ class MT4ChartBar:
 
 
     def to_dict(self) -> dict[str, Any]:
-        time: str | Unset = UNSET
-        if not isinstance(self.time, Unset):
-            time = self.time.isoformat()
-
-        open_ = self.open_
+        close = self.close
 
         high = self.high
 
         low = self.low
 
-        close = self.close
+        open_ = self.open_
+
+        time: str | Unset = UNSET
+        if not isinstance(self.time, Unset):
+            time = self.time.isoformat()
 
         volume = self.volume
 
@@ -68,16 +68,16 @@ class MT4ChartBar:
 
         field_dict.update({
         })
-        if time is not UNSET:
-            field_dict["time"] = time
-        if open_ is not UNSET:
-            field_dict["open"] = open_
+        if close is not UNSET:
+            field_dict["close"] = close
         if high is not UNSET:
             field_dict["high"] = high
         if low is not UNSET:
             field_dict["low"] = low
-        if close is not UNSET:
-            field_dict["close"] = close
+        if open_ is not UNSET:
+            field_dict["open"] = open_
+        if time is not UNSET:
+            field_dict["time"] = time
         if volume is not UNSET:
             field_dict["volume"] = volume
 
@@ -88,6 +88,14 @@ class MT4ChartBar:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        close = d.pop("close", UNSET)
+
+        high = d.pop("high", UNSET)
+
+        low = d.pop("low", UNSET)
+
+        open_ = d.pop("open", UNSET)
+
         _time = d.pop("time", UNSET)
         time: datetime.datetime | Unset
         if isinstance(_time,  Unset):
@@ -98,22 +106,14 @@ class MT4ChartBar:
 
 
 
-        open_ = d.pop("open", UNSET)
-
-        high = d.pop("high", UNSET)
-
-        low = d.pop("low", UNSET)
-
-        close = d.pop("close", UNSET)
-
         volume = d.pop("volume", UNSET)
 
         mt4_chart_bar = cls(
-            time=time,
-            open_=open_,
+            close=close,
             high=high,
             low=low,
-            close=close,
+            open_=open_,
+            time=time,
             volume=volume,
         )
 

@@ -18,7 +18,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    groups: str | Unset = UNSET,
+    groups: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -78,7 +78,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    groups: str | Unset = UNSET,
+    groups: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5ClientListApiResponse]:
@@ -94,7 +94,7 @@ def sync_detailed(
 
     Args:
         trade_platform (UUID):
-        groups (str | Unset):
+        groups (str):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -123,7 +123,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    groups: str | Unset = UNSET,
+    groups: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5ClientListApiResponse | None:
@@ -139,7 +139,7 @@ def sync(
 
     Args:
         trade_platform (UUID):
-        groups (str | Unset):
+        groups (str):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -163,7 +163,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    groups: str | Unset = UNSET,
+    groups: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5ClientListApiResponse]:
@@ -179,7 +179,7 @@ async def asyncio_detailed(
 
     Args:
         trade_platform (UUID):
-        groups (str | Unset):
+        groups (str):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -208,7 +208,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    groups: str | Unset = UNSET,
+    groups: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5ClientListApiResponse | None:
@@ -224,7 +224,7 @@ async def asyncio(
 
     Args:
         trade_platform (UUID):
-        groups (str | Unset):
+        groups (str):
         x_request_timeout (float | Unset):
 
     Raises:

@@ -86,16 +86,15 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4OnlineListApiResponse]:
-    r""" List online users (cached)
+    """ List online users (cached)
 
-     Pump-cached snapshot of currently online users, paginated by login.
+     Cached snapshot of currently online users, paginated by login.
 
-    Pump-cached read — instant local lookup, no MT4 round-trip. Sort
+    Cached read — instant local lookup, no MT4 round-trip. Sort
     order is the login ascending. `?limit=` caps the page size;
-    without it the full set returns in one page. When the pump cache
-    is not yet warmed (fresh connection) the response is a NoConnect
-    error with a retry hint, not an empty list — empty list means
-    \"warmed but currently no online sessions\".
+    without it the full set returns in one page. An unreported cached
+    read is answered as an OutcomeUnknown error with a diagnostic, never
+    as an empty success.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -138,16 +137,15 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4OnlineListApiResponse | None:
-    r""" List online users (cached)
+    """ List online users (cached)
 
-     Pump-cached snapshot of currently online users, paginated by login.
+     Cached snapshot of currently online users, paginated by login.
 
-    Pump-cached read — instant local lookup, no MT4 round-trip. Sort
+    Cached read — instant local lookup, no MT4 round-trip. Sort
     order is the login ascending. `?limit=` caps the page size;
-    without it the full set returns in one page. When the pump cache
-    is not yet warmed (fresh connection) the response is a NoConnect
-    error with a retry hint, not an empty list — empty list means
-    \"warmed but currently no online sessions\".
+    without it the full set returns in one page. An unreported cached
+    read is answered as an OutcomeUnknown error with a diagnostic, never
+    as an empty success.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -185,16 +183,15 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4OnlineListApiResponse]:
-    r""" List online users (cached)
+    """ List online users (cached)
 
-     Pump-cached snapshot of currently online users, paginated by login.
+     Cached snapshot of currently online users, paginated by login.
 
-    Pump-cached read — instant local lookup, no MT4 round-trip. Sort
+    Cached read — instant local lookup, no MT4 round-trip. Sort
     order is the login ascending. `?limit=` caps the page size;
-    without it the full set returns in one page. When the pump cache
-    is not yet warmed (fresh connection) the response is a NoConnect
-    error with a retry hint, not an empty list — empty list means
-    \"warmed but currently no online sessions\".
+    without it the full set returns in one page. An unreported cached
+    read is answered as an OutcomeUnknown error with a diagnostic, never
+    as an empty success.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -237,16 +234,15 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4OnlineListApiResponse | None:
-    r""" List online users (cached)
+    """ List online users (cached)
 
-     Pump-cached snapshot of currently online users, paginated by login.
+     Cached snapshot of currently online users, paginated by login.
 
-    Pump-cached read — instant local lookup, no MT4 round-trip. Sort
+    Cached read — instant local lookup, no MT4 round-trip. Sort
     order is the login ascending. `?limit=` caps the page size;
-    without it the full set returns in one page. When the pump cache
-    is not yet warmed (fresh connection) the response is a NoConnect
-    error with a retry hint, not an empty list — empty list means
-    \"warmed but currently no online sessions\".
+    without it the full set returns in one page. An unreported cached
+    read is answered as an OutcomeUnknown error with a diagnostic, never
+    as an empty success.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

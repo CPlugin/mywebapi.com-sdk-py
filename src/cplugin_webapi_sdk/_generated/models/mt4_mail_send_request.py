@@ -22,43 +22,29 @@ T = TypeVar("T", bound="MT4MailSendRequest")
 
 @_attrs_define
 class MT4MailSendRequest:
-    """ v2 request DTO for `POST MailSend` (sidecar-only). Sends an
+    """ v2 request record for `POST MailSend` (sidecar-only). Sends an
     email to one or more client logins. Platform signature:
     `ResultCode MailSend(MailBox mail, ICollection<int> logins)`.
 
         Attributes:
+            body (None | str | Unset): Email body (required, non-empty)
+            logins (list[int] | None | Unset): Recipient logins (at least 1, batch cap 10000)
             sender_login (int | Unset): Sender login (0 = no reply allowed; otherwise valid manager login)
             sender_name (None | str | Unset): Sender display name (optional, up to 64 chars)
             subject (None | str | Unset): Email subject line (up to 128 chars)
-            body (None | str | Unset): Email body (required, non-empty)
-            logins (list[int] | None | Unset): Recipient logins (at least 1, batch cap 10000)
      """
 
+    body: None | str | Unset = UNSET
+    logins: list[int] | None | Unset = UNSET
     sender_login: int | Unset = UNSET
     sender_name: None | str | Unset = UNSET
     subject: None | str | Unset = UNSET
-    body: None | str | Unset = UNSET
-    logins: list[int] | None | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        sender_login = self.sender_login
-
-        sender_name: None | str | Unset
-        if isinstance(self.sender_name, Unset):
-            sender_name = UNSET
-        else:
-            sender_name = self.sender_name
-
-        subject: None | str | Unset
-        if isinstance(self.subject, Unset):
-            subject = UNSET
-        else:
-            subject = self.subject
-
         body: None | str | Unset
         if isinstance(self.body, Unset):
             body = UNSET
@@ -75,21 +61,35 @@ class MT4MailSendRequest:
         else:
             logins = self.logins
 
+        sender_login = self.sender_login
+
+        sender_name: None | str | Unset
+        if isinstance(self.sender_name, Unset):
+            sender_name = UNSET
+        else:
+            sender_name = self.sender_name
+
+        subject: None | str | Unset
+        if isinstance(self.subject, Unset):
+            subject = UNSET
+        else:
+            subject = self.subject
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
+        if body is not UNSET:
+            field_dict["body"] = body
+        if logins is not UNSET:
+            field_dict["logins"] = logins
         if sender_login is not UNSET:
             field_dict["senderLogin"] = sender_login
         if sender_name is not UNSET:
             field_dict["senderName"] = sender_name
         if subject is not UNSET:
             field_dict["subject"] = subject
-        if body is not UNSET:
-            field_dict["body"] = body
-        if logins is not UNSET:
-            field_dict["logins"] = logins
 
         return field_dict
 
@@ -98,28 +98,6 @@ class MT4MailSendRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        sender_login = d.pop("senderLogin", UNSET)
-
-        def _parse_sender_name(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        sender_name = _parse_sender_name(d.pop("senderName", UNSET))
-
-
-        def _parse_subject(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        subject = _parse_subject(d.pop("subject", UNSET))
-
-
         def _parse_body(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -148,12 +126,34 @@ class MT4MailSendRequest:
         logins = _parse_logins(d.pop("logins", UNSET))
 
 
+        sender_login = d.pop("senderLogin", UNSET)
+
+        def _parse_sender_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        sender_name = _parse_sender_name(d.pop("senderName", UNSET))
+
+
+        def _parse_subject(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        subject = _parse_subject(d.pop("subject", UNSET))
+
+
         mt4_mail_send_request = cls(
+            body=body,
+            logins=logins,
             sender_login=sender_login,
             sender_name=sender_name,
             subject=subject,
-            body=body,
-            logins=logins,
         )
 
         return mt4_mail_send_request

@@ -75,9 +75,9 @@ def sync_detailed(
 ) -> Response[StringApiResponse]:
     """ Get last mail path
 
-     Path of the most recent mail received in the pump cache.
+     Path of the most recent mail received in the cached copy.
 
-    Pump-cached read — returns the path/identifier of the last mail.
+    Cached read — returns the path/identifier of the last mail.
     Empty string when no mail has been received yet on the connection.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -117,9 +117,9 @@ def sync(
 ) -> StringApiResponse | None:
     """ Get last mail path
 
-     Path of the most recent mail received in the pump cache.
+     Path of the most recent mail received in the cached copy.
 
-    Pump-cached read — returns the path/identifier of the last mail.
+    Cached read — returns the path/identifier of the last mail.
     Empty string when no mail has been received yet on the connection.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -154,9 +154,9 @@ async def asyncio_detailed(
 ) -> Response[StringApiResponse]:
     """ Get last mail path
 
-     Path of the most recent mail received in the pump cache.
+     Path of the most recent mail received in the cached copy.
 
-    Pump-cached read — returns the path/identifier of the last mail.
+    Cached read — returns the path/identifier of the last mail.
     Empty string when no mail has been received yet on the connection.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -196,9 +196,9 @@ async def asyncio(
 ) -> StringApiResponse | None:
     """ Get last mail path
 
-     Path of the most recent mail received in the pump cache.
+     Path of the most recent mail received in the cached copy.
 
-    Pump-cached read — returns the path/identifier of the last mail.
+    Cached read — returns the path/identifier of the last mail.
     Empty string when no mail has been received yet on the connection.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

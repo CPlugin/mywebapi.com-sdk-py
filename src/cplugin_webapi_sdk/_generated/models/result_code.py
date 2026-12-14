@@ -13,6 +13,7 @@ class ResultCode(str, Enum):
     OK = "Ok"
     OKNONE = "OkNone"
     OLDVERSION = "OldVersion"
+    OPERATIONPENDING = "OperationPending"
     PUBLICKEYMISSING = "PublicKeyMissing"
     SECURITYSESSION = "SecuritySession"
     TECHPROBLEM = "TechProblem"
@@ -41,6 +42,7 @@ class ResultCode(str, Enum):
     TRADETOOMANYREQ = "TradeTooManyReq"
     TRADEUSERCANCEL = "TradeUserCancel"
     UNHANDLEDEXCEPTION = "UnhandledException"
+    UNSUPPORTEDOPERATION = "UnsupportedOperation"
 
     def __str__(self) -> str:
         return str(self.value)

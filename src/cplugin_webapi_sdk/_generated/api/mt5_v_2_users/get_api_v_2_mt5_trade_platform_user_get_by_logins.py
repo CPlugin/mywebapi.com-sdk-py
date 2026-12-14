@@ -87,13 +87,13 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5UserListApiResponse]:
-    """ Read several users from the pump cache by logins
+    """ Read several users from the cached copy by logins
 
      Returns the cached records of the requested logins in one call, which is cheaper than
     reading them one by one. Logins that the cache does not hold are absent from the result.
-    The call only reads and changes nothing. It requires the pumping connection of users.
+    The call only reads and changes nothing. It requires the live connection of users.
 
-    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+    **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
@@ -131,13 +131,13 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5UserListApiResponse | None:
-    """ Read several users from the pump cache by logins
+    """ Read several users from the cached copy by logins
 
      Returns the cached records of the requested logins in one call, which is cheaper than
     reading them one by one. Logins that the cache does not hold are absent from the result.
-    The call only reads and changes nothing. It requires the pumping connection of users.
+    The call only reads and changes nothing. It requires the live connection of users.
 
-    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+    **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
@@ -170,13 +170,13 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5UserListApiResponse]:
-    """ Read several users from the pump cache by logins
+    """ Read several users from the cached copy by logins
 
      Returns the cached records of the requested logins in one call, which is cheaper than
     reading them one by one. Logins that the cache does not hold are absent from the result.
-    The call only reads and changes nothing. It requires the pumping connection of users.
+    The call only reads and changes nothing. It requires the live connection of users.
 
-    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+    **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
@@ -214,13 +214,13 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5UserListApiResponse | None:
-    """ Read several users from the pump cache by logins
+    """ Read several users from the cached copy by logins
 
      Returns the cached records of the requested logins in one call, which is cheaper than
     reading them one by one. Logins that the cache does not hold are absent from the result.
-    The call only reads and changes nothing. It requires the pumping connection of users.
+    The call only reads and changes nothing. It requires the live connection of users.
 
-    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+    **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:

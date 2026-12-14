@@ -12,7 +12,7 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
-  from ..models.mt5_tick_v2 import MT5TickV2
+  from ..models.mt5_market_tick_short import MT5MarketTickShort
 
 
 
@@ -24,15 +24,15 @@ T = TypeVar("T", bound="MT5TickPage")
 
 @_attrs_define
 class MT5TickPage:
-    """ Ticks of one history request, v2 read DTO.
+    """ Ticks of one history request, v2 read record.
 
         Attributes:
-            ticks (list[MT5TickV2] | None | Unset): Ticks of this page, ordered by time ascending.
+            ticks (list[MT5MarketTickShort] | None | Unset): Ticks of this page, ordered by time ascending.
             total (int | Unset): Total number of ticks in the requested window.
             truncated (bool | Unset): True when `Total` exceeds the page and more ticks were available than returned.
      """
 
-    ticks: list[MT5TickV2] | None | Unset = UNSET
+    ticks: list[MT5MarketTickShort] | None | Unset = UNSET
     total: int | Unset = UNSET
     truncated: bool | Unset = UNSET
 
@@ -41,7 +41,7 @@ class MT5TickPage:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.mt5_tick_v2 import MT5TickV2
+        from ..models.mt5_market_tick_short import MT5MarketTickShort
         ticks: list[dict[str, Any]] | None | Unset
         if isinstance(self.ticks, Unset):
             ticks = UNSET
@@ -77,9 +77,9 @@ class MT5TickPage:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.mt5_tick_v2 import MT5TickV2
+        from ..models.mt5_market_tick_short import MT5MarketTickShort
         d = dict(src_dict)
-        def _parse_ticks(data: object) -> list[MT5TickV2] | None | Unset:
+        def _parse_ticks(data: object) -> list[MT5MarketTickShort] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -90,7 +90,7 @@ class MT5TickPage:
                 ticks_type_0 = []
                 _ticks_type_0 = data
                 for ticks_type_0_item_data in (_ticks_type_0):
-                    ticks_type_0_item = MT5TickV2.from_dict(ticks_type_0_item_data)
+                    ticks_type_0_item = MT5MarketTickShort.from_dict(ticks_type_0_item_data)
 
 
 
@@ -99,7 +99,7 @@ class MT5TickPage:
                 return ticks_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[MT5TickV2] | None | Unset, data)
+            return cast(list[MT5MarketTickShort] | None | Unset, data)
 
         ticks = _parse_ticks(d.pop("ticks", UNSET))
 

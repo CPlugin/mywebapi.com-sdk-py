@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5Deal):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,14 +96,29 @@ def sync_detailed(
 ) -> Response[MT5DealApiResponse]:
     """ Perform a deal
 
-     Executes a trade on the account: the balance and the positions change as the trade
-    requires, which is what separates this call from storing a deal record. Login, symbol,
-    action, volume and price are mandatory; the closing of a position under the hedged
-    accounting mode also needs its identifier. The account must belong to the server this
-    request is addressed to. The reply is the deal as the server stored it, with the ticket and
-    time it assigned.
-    The operation is not idempotent — a repeat after an unclear outcome performs the trade a
-    second time and moves the balance twice.
+     <br>
+                Executes a trade on the account: the balance and the positions change as the trade
+                requires, which is what separates this call from storing a deal record. The account must
+                belong to the server this request is addressed to. The reply is the deal as the server
+                stored it, with the ticket and time it assigned.
+
+    <br>
+                The `action` is required and must name one of the defined actions: a body without it,
+                or with a value that is not an action, is rejected before the trade is attempted. Other
+                fields are optional, and a field left out is not written: it keeps the platform's
+    default
+                for the operation — the entry defaults to a market entry. A buy or sell needs the
+                `symbol` of the instrument, a positive `volume` and a finite `price`; closing
+                a position under the hedged accounting mode also needs its identifier. For `Balance`,
+                `Credit` and `Correction` no symbol, volume or price is required: `profit`
+                carries the amount and is required and finite, a positive value adds it to the account
+    and
+                a negative one subtracts it.
+
+    <br>
+                The operation is not idempotent — a repeat after an unclear outcome performs the trade a
+                second time and moves the balance twice.
+
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -148,14 +163,29 @@ def sync(
 ) -> MT5DealApiResponse | None:
     """ Perform a deal
 
-     Executes a trade on the account: the balance and the positions change as the trade
-    requires, which is what separates this call from storing a deal record. Login, symbol,
-    action, volume and price are mandatory; the closing of a position under the hedged
-    accounting mode also needs its identifier. The account must belong to the server this
-    request is addressed to. The reply is the deal as the server stored it, with the ticket and
-    time it assigned.
-    The operation is not idempotent — a repeat after an unclear outcome performs the trade a
-    second time and moves the balance twice.
+     <br>
+                Executes a trade on the account: the balance and the positions change as the trade
+                requires, which is what separates this call from storing a deal record. The account must
+                belong to the server this request is addressed to. The reply is the deal as the server
+                stored it, with the ticket and time it assigned.
+
+    <br>
+                The `action` is required and must name one of the defined actions: a body without it,
+                or with a value that is not an action, is rejected before the trade is attempted. Other
+                fields are optional, and a field left out is not written: it keeps the platform's
+    default
+                for the operation — the entry defaults to a market entry. A buy or sell needs the
+                `symbol` of the instrument, a positive `volume` and a finite `price`; closing
+                a position under the hedged accounting mode also needs its identifier. For `Balance`,
+                `Credit` and `Correction` no symbol, volume or price is required: `profit`
+                carries the amount and is required and finite, a positive value adds it to the account
+    and
+                a negative one subtracts it.
+
+    <br>
+                The operation is not idempotent — a repeat after an unclear outcome performs the trade a
+                second time and moves the balance twice.
+
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -195,14 +225,29 @@ async def asyncio_detailed(
 ) -> Response[MT5DealApiResponse]:
     """ Perform a deal
 
-     Executes a trade on the account: the balance and the positions change as the trade
-    requires, which is what separates this call from storing a deal record. Login, symbol,
-    action, volume and price are mandatory; the closing of a position under the hedged
-    accounting mode also needs its identifier. The account must belong to the server this
-    request is addressed to. The reply is the deal as the server stored it, with the ticket and
-    time it assigned.
-    The operation is not idempotent — a repeat after an unclear outcome performs the trade a
-    second time and moves the balance twice.
+     <br>
+                Executes a trade on the account: the balance and the positions change as the trade
+                requires, which is what separates this call from storing a deal record. The account must
+                belong to the server this request is addressed to. The reply is the deal as the server
+                stored it, with the ticket and time it assigned.
+
+    <br>
+                The `action` is required and must name one of the defined actions: a body without it,
+                or with a value that is not an action, is rejected before the trade is attempted. Other
+                fields are optional, and a field left out is not written: it keeps the platform's
+    default
+                for the operation — the entry defaults to a market entry. A buy or sell needs the
+                `symbol` of the instrument, a positive `volume` and a finite `price`; closing
+                a position under the hedged accounting mode also needs its identifier. For `Balance`,
+                `Credit` and `Correction` no symbol, volume or price is required: `profit`
+                carries the amount and is required and finite, a positive value adds it to the account
+    and
+                a negative one subtracts it.
+
+    <br>
+                The operation is not idempotent — a repeat after an unclear outcome performs the trade a
+                second time and moves the balance twice.
+
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -247,14 +292,29 @@ async def asyncio(
 ) -> MT5DealApiResponse | None:
     """ Perform a deal
 
-     Executes a trade on the account: the balance and the positions change as the trade
-    requires, which is what separates this call from storing a deal record. Login, symbol,
-    action, volume and price are mandatory; the closing of a position under the hedged
-    accounting mode also needs its identifier. The account must belong to the server this
-    request is addressed to. The reply is the deal as the server stored it, with the ticket and
-    time it assigned.
-    The operation is not idempotent — a repeat after an unclear outcome performs the trade a
-    second time and moves the balance twice.
+     <br>
+                Executes a trade on the account: the balance and the positions change as the trade
+                requires, which is what separates this call from storing a deal record. The account must
+                belong to the server this request is addressed to. The reply is the deal as the server
+                stored it, with the ticket and time it assigned.
+
+    <br>
+                The `action` is required and must name one of the defined actions: a body without it,
+                or with a value that is not an action, is rejected before the trade is attempted. Other
+                fields are optional, and a field left out is not written: it keeps the platform's
+    default
+                for the operation — the entry defaults to a market entry. A buy or sell needs the
+                `symbol` of the instrument, a positive `volume` and a finite `price`; closing
+                a position under the hedged accounting mode also needs its identifier. For `Balance`,
+                `Credit` and `Correction` no symbol, volume or price is required: `profit`
+                carries the amount and is required and finite, a positive value adds it to the account
+    and
+                a negative one subtracts it.
+
+    <br>
+                The operation is not idempotent — a repeat after an unclear outcome performs the trade a
+                second time and moves the balance twice.
+
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server

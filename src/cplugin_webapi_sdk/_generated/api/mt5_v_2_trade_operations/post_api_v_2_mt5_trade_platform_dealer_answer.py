@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5Confirm):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -103,10 +103,17 @@ def sync_detailed(
                 request is processed by the trade server immediately and cannot be answered twice.
 
     <br>
-                The identifier in the confirmation is the identifier of the original request, not the
-                caller-side one. The queue must be opened with `DealerStart` first. A rejected
-                answer is returned as the platform error that explains it, and the request then stays
-                for the platform to expire.
+                The answer code (`retCode`) is required: a confirmation without it is rejected
+                before the request is answered. The identifier in the confirmation is the identifier of
+                the original request, not the caller-side one. The queue must be opened with
+                `DealerStart` first. A rejected answer is returned as the platform error that
+                explains it, and the request then stays for the platform to expire.
+
+    <br>
+                An uncertain result code is answered as `OutcomeUnknown`: the request may have been
+                answered. `MT_RET_REQUEST_DONE` and `MT_RET_REQUEST_DONE_PARTIAL` are reported
+                the same way, with a wording that the operation was executed. The request cannot be
+                answered twice — check its state instead of repeating the call.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -159,10 +166,17 @@ def sync(
                 request is processed by the trade server immediately and cannot be answered twice.
 
     <br>
-                The identifier in the confirmation is the identifier of the original request, not the
-                caller-side one. The queue must be opened with `DealerStart` first. A rejected
-                answer is returned as the platform error that explains it, and the request then stays
-                for the platform to expire.
+                The answer code (`retCode`) is required: a confirmation without it is rejected
+                before the request is answered. The identifier in the confirmation is the identifier of
+                the original request, not the caller-side one. The queue must be opened with
+                `DealerStart` first. A rejected answer is returned as the platform error that
+                explains it, and the request then stays for the platform to expire.
+
+    <br>
+                An uncertain result code is answered as `OutcomeUnknown`: the request may have been
+                answered. `MT_RET_REQUEST_DONE` and `MT_RET_REQUEST_DONE_PARTIAL` are reported
+                the same way, with a wording that the operation was executed. The request cannot be
+                answered twice — check its state instead of repeating the call.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -210,10 +224,17 @@ async def asyncio_detailed(
                 request is processed by the trade server immediately and cannot be answered twice.
 
     <br>
-                The identifier in the confirmation is the identifier of the original request, not the
-                caller-side one. The queue must be opened with `DealerStart` first. A rejected
-                answer is returned as the platform error that explains it, and the request then stays
-                for the platform to expire.
+                The answer code (`retCode`) is required: a confirmation without it is rejected
+                before the request is answered. The identifier in the confirmation is the identifier of
+                the original request, not the caller-side one. The queue must be opened with
+                `DealerStart` first. A rejected answer is returned as the platform error that
+                explains it, and the request then stays for the platform to expire.
+
+    <br>
+                An uncertain result code is answered as `OutcomeUnknown`: the request may have been
+                answered. `MT_RET_REQUEST_DONE` and `MT_RET_REQUEST_DONE_PARTIAL` are reported
+                the same way, with a wording that the operation was executed. The request cannot be
+                answered twice — check its state instead of repeating the call.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -266,10 +287,17 @@ async def asyncio(
                 request is processed by the trade server immediately and cannot be answered twice.
 
     <br>
-                The identifier in the confirmation is the identifier of the original request, not the
-                caller-side one. The queue must be opened with `DealerStart` first. A rejected
-                answer is returned as the platform error that explains it, and the request then stays
-                for the platform to expire.
+                The answer code (`retCode`) is required: a confirmation without it is rejected
+                before the request is answered. The identifier in the confirmation is the identifier of
+                the original request, not the caller-side one. The queue must be opened with
+                `DealerStart` first. A rejected answer is returned as the platform error that
+                explains it, and the request then stays for the platform to expire.
+
+    <br>
+                An uncertain result code is answered as `OutcomeUnknown`: the request may have been
+                answered. `MT_RET_REQUEST_DONE` and `MT_RET_REQUEST_DONE_PARTIAL` are reported
+                the same way, with a wording that the operation was executed. The request cannot be
+                answered twice — check its state instead of repeating the call.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
