@@ -23,8 +23,8 @@ T = TypeVar("T", bound="MT4GroupSec")
 @_attrs_define
 class MT4GroupSec:
     """ v2 record for one entry in a group's `SecGroups` array (32 elements
-    indexed by symbol-group). Curated from `ConGroupSec`; drops the
-    `Reserved` int[3] padding. Enum fields are returned as their names.
+    indexed by symbol-group). From `ConGroupSec`, the `Reserved`
+    int[3] block included. Enum fields are returned as their names.
 
         Attributes:
             agent_commission (float | Unset): Agent commission
@@ -42,6 +42,7 @@ class MT4GroupSec:
             lot_max (int | Unset): Maximum allowed lot size
             lot_min (int | Unset): Minimum allowed lot size (in 1/100 lot units, e.g. 100 = 1 lot)
             lot_step (int | Unset): Lot step (10 lot = 1000, 1 lot = 100, 0.1 lot = 10)
+            reserved (list[int] | None | Unset): Platform reserved block (3 ints)
             show (int | Unset): 0 = security group hidden from clients, non-zero = visible
             spread_diff (int | Unset): Spread difference compared to default symbol spread
             standard_commission (float | Unset): Standard commission
@@ -64,6 +65,7 @@ class MT4GroupSec:
     lot_max: int | Unset = UNSET
     lot_min: int | Unset = UNSET
     lot_step: int | Unset = UNSET
+    reserved: list[int] | None | Unset = UNSET
     show: int | Unset = UNSET
     spread_diff: int | Unset = UNSET
     standard_commission: float | Unset = UNSET
@@ -129,6 +131,16 @@ class MT4GroupSec:
 
         lot_step = self.lot_step
 
+        reserved: list[int] | None | Unset
+        if isinstance(self.reserved, Unset):
+            reserved = UNSET
+        elif isinstance(self.reserved, list):
+            reserved = self.reserved
+
+
+        else:
+            reserved = self.reserved
+
         show = self.show
 
         spread_diff = self.spread_diff
@@ -178,6 +190,8 @@ class MT4GroupSec:
             field_dict["lotMin"] = lot_min
         if lot_step is not UNSET:
             field_dict["lotStep"] = lot_step
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
         if show is not UNSET:
             field_dict["show"] = show
         if spread_diff is not UNSET:
@@ -274,6 +288,24 @@ class MT4GroupSec:
 
         lot_step = d.pop("lotStep", UNSET)
 
+        def _parse_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reserved_type_0 = cast(list[int], data)
+
+                return reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        reserved = _parse_reserved(d.pop("reserved", UNSET))
+
+
         show = d.pop("show", UNSET)
 
         spread_diff = d.pop("spreadDiff", UNSET)
@@ -308,6 +340,7 @@ class MT4GroupSec:
             lot_max=lot_max,
             lot_min=lot_min,
             lot_step=lot_step,
+            reserved=reserved,
             show=show,
             spread_diff=spread_diff,
             standard_commission=standard_commission,

@@ -92,11 +92,10 @@ def sync_detailed(
     identity.
 
     Each entry: Name, File (loader
-    path), Server (upstream), Login, Keywords (news filter),
+    path), Server (upstream), Login, the datafeed credential (`Password`), Keywords (news filter),
     Enable flag, DataFeedMode (quotes/news/both), connection timeouts
     (Timeout, TimeoutReconnect, TimeoutSleep, AttempsSleep),
-    NewsLangId. The platform's `Password` (datafeed credentials)
-    is intentionally excluded from the v2 contract.
+    NewsLangId. The answer can contain that credential, so treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -145,11 +144,10 @@ def sync(
     identity.
 
     Each entry: Name, File (loader
-    path), Server (upstream), Login, Keywords (news filter),
+    path), Server (upstream), Login, the datafeed credential (`Password`), Keywords (news filter),
     Enable flag, DataFeedMode (quotes/news/both), connection timeouts
     (Timeout, TimeoutReconnect, TimeoutSleep, AttempsSleep),
-    NewsLangId. The platform's `Password` (datafeed credentials)
-    is intentionally excluded from the v2 contract.
+    NewsLangId. The answer can contain that credential, so treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -193,11 +191,10 @@ async def asyncio_detailed(
     identity.
 
     Each entry: Name, File (loader
-    path), Server (upstream), Login, Keywords (news filter),
+    path), Server (upstream), Login, the datafeed credential (`Password`), Keywords (news filter),
     Enable flag, DataFeedMode (quotes/news/both), connection timeouts
     (Timeout, TimeoutReconnect, TimeoutSleep, AttempsSleep),
-    NewsLangId. The platform's `Password` (datafeed credentials)
-    is intentionally excluded from the v2 contract.
+    NewsLangId. The answer can contain that credential, so treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -246,11 +243,10 @@ async def asyncio(
     identity.
 
     Each entry: Name, File (loader
-    path), Server (upstream), Login, Keywords (news filter),
+    path), Server (upstream), Login, the datafeed credential (`Password`), Keywords (news filter),
     Enable flag, DataFeedMode (quotes/news/both), connection timeouts
     (Timeout, TimeoutReconnect, TimeoutSleep, AttempsSleep),
-    NewsLangId. The platform's `Password` (datafeed credentials)
-    is intentionally excluded from the v2 contract.
+    NewsLangId. The answer can contain that credential, so treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

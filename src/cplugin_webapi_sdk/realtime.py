@@ -1003,8 +1003,10 @@ class MT5RealtimeClient(_BaseRealtimeClient):
     def on_user(self, handler: Callable[[list[MT5UserUpdatePayload]], None]) -> None:
         """``OnUser``: an account record was added, changed, deleted, archived or restored.
 
-        Needs :meth:`subscribe_to_users`. The payload carries no passwords, OTP
-        secrets or MQID.
+        Needs :meth:`subscribe_to_users`. The payload is the full account record
+        of :class:`~cplugin_webapi_sdk.realtime_payloads.MT5UserUpdatePayload`,
+        credentials included: treat ``phonePassword`` and ``otpSecret`` as
+        secrets and never log the payload as is.
         """
         self._on_record("OnUser", handler)
 
@@ -1056,8 +1058,10 @@ class MT5RealtimeClient(_BaseRealtimeClient):
     def on_symbol(self, handler: Callable[[list[MT5SymbolUpdatePayload]], None]) -> None:
         """``OnSymbol``: a symbol configuration was added, changed or deleted.
 
-        Needs :meth:`subscribe_to_symbols`. Only the trading-relevant fields are
-        pushed; session calendars and tick filters stay on the REST surface.
+        Needs :meth:`subscribe_to_symbols`. The payload is the full
+        configuration record of
+        :class:`~cplugin_webapi_sdk.realtime_payloads.MT5SymbolUpdatePayload`,
+        session calendars included.
         """
         self._on_record("OnSymbol", handler)
 

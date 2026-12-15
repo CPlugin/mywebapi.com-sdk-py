@@ -31,6 +31,7 @@ class MT4SymbolDaySessions:
             day_of_week (int | Unset): Day of week: 0=Sunday ... 6=Saturday (.NET DayOfWeek numeric)
             quote (list[MT4SymbolSession] | None | Unset): Up to three quote (price) session windows for the day
             quote_overnight (int | Unset): Whether quote sessions roll over midnight
+            reserved (list[int] | None | Unset): Platform reserved block for the day row (2 ints)
             trade (list[MT4SymbolSession] | None | Unset): Up to three trade (order acceptance) session windows for the day
             trade_overnight (int | Unset): Whether trade sessions roll over midnight
      """
@@ -38,6 +39,7 @@ class MT4SymbolDaySessions:
     day_of_week: int | Unset = UNSET
     quote: list[MT4SymbolSession] | None | Unset = UNSET
     quote_overnight: int | Unset = UNSET
+    reserved: list[int] | None | Unset = UNSET
     trade: list[MT4SymbolSession] | None | Unset = UNSET
     trade_overnight: int | Unset = UNSET
 
@@ -63,6 +65,16 @@ class MT4SymbolDaySessions:
             quote = self.quote
 
         quote_overnight = self.quote_overnight
+
+        reserved: list[int] | None | Unset
+        if isinstance(self.reserved, Unset):
+            reserved = UNSET
+        elif isinstance(self.reserved, list):
+            reserved = self.reserved
+
+
+        else:
+            reserved = self.reserved
 
         trade: list[dict[str, Any]] | None | Unset
         if isinstance(self.trade, Unset):
@@ -90,6 +102,8 @@ class MT4SymbolDaySessions:
             field_dict["quote"] = quote
         if quote_overnight is not UNSET:
             field_dict["quoteOvernight"] = quote_overnight
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
         if trade is not UNSET:
             field_dict["trade"] = trade
         if trade_overnight is not UNSET:
@@ -132,6 +146,24 @@ class MT4SymbolDaySessions:
 
         quote_overnight = d.pop("quoteOvernight", UNSET)
 
+        def _parse_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reserved_type_0 = cast(list[int], data)
+
+                return reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        reserved = _parse_reserved(d.pop("reserved", UNSET))
+
+
         def _parse_trade(data: object) -> list[MT4SymbolSession] | None | Unset:
             if data is None:
                 return data
@@ -163,6 +195,7 @@ class MT4SymbolDaySessions:
             day_of_week=day_of_week,
             quote=quote,
             quote_overnight=quote_overnight,
+            reserved=reserved,
             trade=trade,
             trade_overnight=trade_overnight,
         )

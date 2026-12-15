@@ -31,8 +31,9 @@ T = TypeVar("T", bound="MT4Backup")
 
 @_attrs_define
 class MT4Backup:
-    """ Backup configuration of the MT4 server. All fields except the slave-server password, which is never
-    returned. Enumerations are returned as their names.
+    """ Backup configuration of the MT4 server: every member of the platform's
+    `ConBackup`, including the slave-server password. Enumerations are
+    returned as their names.
 
         Attributes:
             archive_last_time (datetime.datetime | Unset): Last archive backup completion timestamp (UTC)
@@ -53,6 +54,7 @@ class MT4Backup:
             watch_ip (int | Unset): Watchdog IP (32-bit, raw platform representation)
             watch_login (int | Unset): Watchdog login
             watch_opposite (None | str | Unset): Opposite server's IP:port string (not secret)
+            watch_password (None | str | Unset): Slave-server (watchdog peer) password
             watch_role (ServerRole | Unset):
             watch_state (WatchdogState | Unset):
             watch_timeout (int | Unset): Watchdog response timeout, seconds
@@ -77,6 +79,7 @@ class MT4Backup:
     watch_ip: int | Unset = UNSET
     watch_login: int | Unset = UNSET
     watch_opposite: None | str | Unset = UNSET
+    watch_password: None | str | Unset = UNSET
     watch_role: ServerRole | Unset = UNSET
     watch_state: WatchdogState | Unset = UNSET
     watch_timeout: int | Unset = UNSET
@@ -167,6 +170,12 @@ class MT4Backup:
         else:
             watch_opposite = self.watch_opposite
 
+        watch_password: None | str | Unset
+        if isinstance(self.watch_password, Unset):
+            watch_password = UNSET
+        else:
+            watch_password = self.watch_password
+
         watch_role: str | Unset = UNSET
         if not isinstance(self.watch_role, Unset):
             watch_role = self.watch_role.value
@@ -222,6 +231,8 @@ class MT4Backup:
             field_dict["watchLogin"] = watch_login
         if watch_opposite is not UNSET:
             field_dict["watchOpposite"] = watch_opposite
+        if watch_password is not UNSET:
+            field_dict["watchPassword"] = watch_password
         if watch_role is not UNSET:
             field_dict["watchRole"] = watch_role
         if watch_state is not UNSET:
@@ -386,6 +397,16 @@ class MT4Backup:
         watch_opposite = _parse_watch_opposite(d.pop("watchOpposite", UNSET))
 
 
+        def _parse_watch_password(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        watch_password = _parse_watch_password(d.pop("watchPassword", UNSET))
+
+
         _watch_role = d.pop("watchRole", UNSET)
         watch_role: ServerRole | Unset
         if isinstance(_watch_role,  Unset):
@@ -429,6 +450,7 @@ class MT4Backup:
             watch_ip=watch_ip,
             watch_login=watch_login,
             watch_opposite=watch_opposite,
+            watch_password=watch_password,
             watch_role=watch_role,
             watch_state=watch_state,
             watch_timeout=watch_timeout,

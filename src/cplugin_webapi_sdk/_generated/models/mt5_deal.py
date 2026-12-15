@@ -15,6 +15,8 @@ from ..types import UNSET, Unset
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.mt5_api_data_entry import MT5ApiDataEntry
 
 
 
@@ -26,11 +28,15 @@ T = TypeVar("T", bound="MT5Deal")
 
 @_attrs_define
 class MT5Deal:
-    """ 
+    """ Deal, v2 read record: the whole v1 deal record plus the per-application ApiData store.
+
         Attributes:
             deal (int): deal ticket
             action (DealAction | None | Unset): DealAction
             action_gateway (int | None | Unset): action performed on the gateway side
+            api_data (list[MT5ApiDataEntry] | None | Unset): Parameters the applications stored on the deal, in table order;
+                `null` when the
+                store is empty. The platform provides at most eight slots for a deal.
             comment (None | str | Unset): deal comment
             commission (float | None | Unset): deal commission
             contract_size (float | None | Unset): symbol contract size
@@ -85,6 +91,7 @@ class MT5Deal:
     deal: int
     action: DealAction | None | Unset = UNSET
     action_gateway: int | None | Unset = UNSET
+    api_data: list[MT5ApiDataEntry] | None | Unset = UNSET
     comment: None | str | Unset = UNSET
     commission: float | None | Unset = UNSET
     contract_size: float | None | Unset = UNSET
@@ -134,6 +141,7 @@ class MT5Deal:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.mt5_api_data_entry import MT5ApiDataEntry
         deal = self.deal
 
         action: None | str | Unset
@@ -149,6 +157,19 @@ class MT5Deal:
             action_gateway = UNSET
         else:
             action_gateway = self.action_gateway
+
+        api_data: list[dict[str, Any]] | None | Unset
+        if isinstance(self.api_data, Unset):
+            api_data = UNSET
+        elif isinstance(self.api_data, list):
+            api_data = []
+            for api_data_type_0_item_data in self.api_data:
+                api_data_type_0_item = api_data_type_0_item_data.to_dict()
+                api_data.append(api_data_type_0_item)
+
+
+        else:
+            api_data = self.api_data
 
         comment: None | str | Unset
         if isinstance(self.comment, Unset):
@@ -426,6 +447,8 @@ class MT5Deal:
             field_dict["action"] = action
         if action_gateway is not UNSET:
             field_dict["actionGateway"] = action_gateway
+        if api_data is not UNSET:
+            field_dict["apiData"] = api_data
         if comment is not UNSET:
             field_dict["comment"] = comment
         if commission is not UNSET:
@@ -519,6 +542,7 @@ class MT5Deal:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.mt5_api_data_entry import MT5ApiDataEntry
         d = dict(src_dict)
         deal = d.pop("deal")
 
@@ -550,6 +574,31 @@ class MT5Deal:
             return cast(int | None | Unset, data)
 
         action_gateway = _parse_action_gateway(d.pop("actionGateway", UNSET))
+
+
+        def _parse_api_data(data: object) -> list[MT5ApiDataEntry] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                api_data_type_0 = []
+                _api_data_type_0 = data
+                for api_data_type_0_item_data in (_api_data_type_0):
+                    api_data_type_0_item = MT5ApiDataEntry.from_dict(api_data_type_0_item_data)
+
+
+
+                    api_data_type_0.append(api_data_type_0_item)
+
+                return api_data_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MT5ApiDataEntry] | None | Unset, data)
+
+        api_data = _parse_api_data(d.pop("apiData", UNSET))
 
 
         def _parse_comment(data: object) -> None | str | Unset:
@@ -1026,6 +1075,7 @@ class MT5Deal:
             deal=deal,
             action=action,
             action_gateway=action_gateway,
+            api_data=api_data,
             comment=comment,
             commission=commission,
             contract_size=contract_size,

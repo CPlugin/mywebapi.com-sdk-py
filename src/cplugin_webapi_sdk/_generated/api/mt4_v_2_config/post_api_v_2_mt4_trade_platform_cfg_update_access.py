@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4Access  |     MT4Access  |     MT4Access  | Unset = UNSET,
+    body: MT4Access | Unset = UNSET,
     ip_from: int | Unset = UNSET,
     ip_to: int | Unset = UNSET,
     action: int | Unset = UNSET,
@@ -53,24 +53,11 @@ def _get_kwargs(
         "params": params,
     }
 
-    if isinstance(body, MT4Access):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4Access):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4Access):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -104,7 +91,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Access  |     MT4Access  |     MT4Access  | Unset = UNSET,
+    body: MT4Access | Unset = UNSET,
     ip_from: int | Unset = UNSET,
     ip_to: int | Unset = UNSET,
     action: int | Unset = UNSET,
@@ -130,8 +117,11 @@ def sync_detailed(
     anything is written.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
@@ -139,19 +129,9 @@ def sync_detailed(
         ip_to (int | Unset):
         action (int | Unset):
         x_request_timeout (float | Unset):
-        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule. Curated
-            subset of
-            the platform's ConAccess struct — drops the 17-int Reserved padding.
-            IpFrom/IpTo are widened from uint to long so the JSON-serialized
-            numeric value fits inside JS Number safely (no precision loss).
-        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule. Curated
-            subset of
-            the platform's ConAccess struct — drops the 17-int Reserved padding.
-            IpFrom/IpTo are widened from uint to long so the JSON-serialized
-            numeric value fits inside JS Number safely (no precision loss).
-        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule. Curated
-            subset of
-            the platform's ConAccess struct — drops the 17-int Reserved padding.
+        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule: the action,
+            the address
+            range and the comment, plus the platform's reserved block.
             IpFrom/IpTo are widened from uint to long so the JSON-serialized
             numeric value fits inside JS Number safely (no precision loss).
 
@@ -184,7 +164,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Access  |     MT4Access  |     MT4Access  | Unset = UNSET,
+    body: MT4Access | Unset = UNSET,
     ip_from: int | Unset = UNSET,
     ip_to: int | Unset = UNSET,
     action: int | Unset = UNSET,
@@ -210,8 +190,11 @@ def sync(
     anything is written.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
@@ -219,19 +202,9 @@ def sync(
         ip_to (int | Unset):
         action (int | Unset):
         x_request_timeout (float | Unset):
-        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule. Curated
-            subset of
-            the platform's ConAccess struct — drops the 17-int Reserved padding.
-            IpFrom/IpTo are widened from uint to long so the JSON-serialized
-            numeric value fits inside JS Number safely (no precision loss).
-        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule. Curated
-            subset of
-            the platform's ConAccess struct — drops the 17-int Reserved padding.
-            IpFrom/IpTo are widened from uint to long so the JSON-serialized
-            numeric value fits inside JS Number safely (no precision loss).
-        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule. Curated
-            subset of
-            the platform's ConAccess struct — drops the 17-int Reserved padding.
+        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule: the action,
+            the address
+            range and the comment, plus the platform's reserved block.
             IpFrom/IpTo are widened from uint to long so the JSON-serialized
             numeric value fits inside JS Number safely (no precision loss).
 
@@ -259,7 +232,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Access  |     MT4Access  |     MT4Access  | Unset = UNSET,
+    body: MT4Access | Unset = UNSET,
     ip_from: int | Unset = UNSET,
     ip_to: int | Unset = UNSET,
     action: int | Unset = UNSET,
@@ -285,8 +258,11 @@ async def asyncio_detailed(
     anything is written.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
@@ -294,19 +270,9 @@ async def asyncio_detailed(
         ip_to (int | Unset):
         action (int | Unset):
         x_request_timeout (float | Unset):
-        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule. Curated
-            subset of
-            the platform's ConAccess struct — drops the 17-int Reserved padding.
-            IpFrom/IpTo are widened from uint to long so the JSON-serialized
-            numeric value fits inside JS Number safely (no precision loss).
-        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule. Curated
-            subset of
-            the platform's ConAccess struct — drops the 17-int Reserved padding.
-            IpFrom/IpTo are widened from uint to long so the JSON-serialized
-            numeric value fits inside JS Number safely (no precision loss).
-        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule. Curated
-            subset of
-            the platform's ConAccess struct — drops the 17-int Reserved padding.
+        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule: the action,
+            the address
+            range and the comment, plus the platform's reserved block.
             IpFrom/IpTo are widened from uint to long so the JSON-serialized
             numeric value fits inside JS Number safely (no precision loss).
 
@@ -339,7 +305,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Access  |     MT4Access  |     MT4Access  | Unset = UNSET,
+    body: MT4Access | Unset = UNSET,
     ip_from: int | Unset = UNSET,
     ip_to: int | Unset = UNSET,
     action: int | Unset = UNSET,
@@ -365,8 +331,11 @@ async def asyncio(
     anything is written.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
@@ -374,19 +343,9 @@ async def asyncio(
         ip_to (int | Unset):
         action (int | Unset):
         x_request_timeout (float | Unset):
-        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule. Curated
-            subset of
-            the platform's ConAccess struct — drops the 17-int Reserved padding.
-            IpFrom/IpTo are widened from uint to long so the JSON-serialized
-            numeric value fits inside JS Number safely (no precision loss).
-        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule. Curated
-            subset of
-            the platform's ConAccess struct — drops the 17-int Reserved padding.
-            IpFrom/IpTo are widened from uint to long so the JSON-serialized
-            numeric value fits inside JS Number safely (no precision loss).
-        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule. Curated
-            subset of
-            the platform's ConAccess struct — drops the 17-int Reserved padding.
+        body (MT4Access | Unset): v2 record for a single MT4 firewall (access) rule: the action,
+            the address
+            range and the comment, plus the platform's reserved block.
             IpFrom/IpTo are widened from uint to long so the JSON-serialized
             numeric value fits inside JS Number safely (no precision loss).
 

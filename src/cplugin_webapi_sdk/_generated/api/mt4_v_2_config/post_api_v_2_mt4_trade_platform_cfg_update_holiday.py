@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4Holiday  |     MT4Holiday  |     MT4Holiday  | Unset = UNSET,
+    body: MT4Holiday | Unset = UNSET,
     year: int | Unset = UNSET,
     month: int | Unset = UNSET,
     day: int | Unset = UNSET,
@@ -59,24 +59,11 @@ def _get_kwargs(
         "params": params,
     }
 
-    if isinstance(body, MT4Holiday):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4Holiday):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4Holiday):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -110,7 +97,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Holiday  |     MT4Holiday  |     MT4Holiday  | Unset = UNSET,
+    body: MT4Holiday | Unset = UNSET,
     year: int | Unset = UNSET,
     month: int | Unset = UNSET,
     day: int | Unset = UNSET,
@@ -133,8 +120,11 @@ def sync_detailed(
     and `Next` pointer are preserved.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
@@ -144,18 +134,6 @@ def sync_detailed(
         from_ (int | Unset):
         symbol (str | Unset):
         x_request_timeout (float | Unset):
-        body (MT4Holiday | Unset): v2 record for a single MT4 holiday-calendar entry. Curated
-            subset of the
-            the platform's ConHoliday struct — exposes the broker-facing fields and
-            drops the internal Reserved/Next pointer block. Date is split into
-            Year/Month/Day ints (wire-compatible with the platform, no DateTime
-            conversion to avoid timezone ambiguity for date-only entries).
-        body (MT4Holiday | Unset): v2 record for a single MT4 holiday-calendar entry. Curated
-            subset of the
-            the platform's ConHoliday struct — exposes the broker-facing fields and
-            drops the internal Reserved/Next pointer block. Date is split into
-            Year/Month/Day ints (wire-compatible with the platform, no DateTime
-            conversion to avoid timezone ambiguity for date-only entries).
         body (MT4Holiday | Unset): v2 record for a single MT4 holiday-calendar entry. Curated
             subset of the
             the platform's ConHoliday struct — exposes the broker-facing fields and
@@ -194,7 +172,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Holiday  |     MT4Holiday  |     MT4Holiday  | Unset = UNSET,
+    body: MT4Holiday | Unset = UNSET,
     year: int | Unset = UNSET,
     month: int | Unset = UNSET,
     day: int | Unset = UNSET,
@@ -217,8 +195,11 @@ def sync(
     and `Next` pointer are preserved.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
@@ -228,18 +209,6 @@ def sync(
         from_ (int | Unset):
         symbol (str | Unset):
         x_request_timeout (float | Unset):
-        body (MT4Holiday | Unset): v2 record for a single MT4 holiday-calendar entry. Curated
-            subset of the
-            the platform's ConHoliday struct — exposes the broker-facing fields and
-            drops the internal Reserved/Next pointer block. Date is split into
-            Year/Month/Day ints (wire-compatible with the platform, no DateTime
-            conversion to avoid timezone ambiguity for date-only entries).
-        body (MT4Holiday | Unset): v2 record for a single MT4 holiday-calendar entry. Curated
-            subset of the
-            the platform's ConHoliday struct — exposes the broker-facing fields and
-            drops the internal Reserved/Next pointer block. Date is split into
-            Year/Month/Day ints (wire-compatible with the platform, no DateTime
-            conversion to avoid timezone ambiguity for date-only entries).
         body (MT4Holiday | Unset): v2 record for a single MT4 holiday-calendar entry. Curated
             subset of the
             the platform's ConHoliday struct — exposes the broker-facing fields and
@@ -273,7 +242,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Holiday  |     MT4Holiday  |     MT4Holiday  | Unset = UNSET,
+    body: MT4Holiday | Unset = UNSET,
     year: int | Unset = UNSET,
     month: int | Unset = UNSET,
     day: int | Unset = UNSET,
@@ -296,8 +265,11 @@ async def asyncio_detailed(
     and `Next` pointer are preserved.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
@@ -307,18 +279,6 @@ async def asyncio_detailed(
         from_ (int | Unset):
         symbol (str | Unset):
         x_request_timeout (float | Unset):
-        body (MT4Holiday | Unset): v2 record for a single MT4 holiday-calendar entry. Curated
-            subset of the
-            the platform's ConHoliday struct — exposes the broker-facing fields and
-            drops the internal Reserved/Next pointer block. Date is split into
-            Year/Month/Day ints (wire-compatible with the platform, no DateTime
-            conversion to avoid timezone ambiguity for date-only entries).
-        body (MT4Holiday | Unset): v2 record for a single MT4 holiday-calendar entry. Curated
-            subset of the
-            the platform's ConHoliday struct — exposes the broker-facing fields and
-            drops the internal Reserved/Next pointer block. Date is split into
-            Year/Month/Day ints (wire-compatible with the platform, no DateTime
-            conversion to avoid timezone ambiguity for date-only entries).
         body (MT4Holiday | Unset): v2 record for a single MT4 holiday-calendar entry. Curated
             subset of the
             the platform's ConHoliday struct — exposes the broker-facing fields and
@@ -357,7 +317,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Holiday  |     MT4Holiday  |     MT4Holiday  | Unset = UNSET,
+    body: MT4Holiday | Unset = UNSET,
     year: int | Unset = UNSET,
     month: int | Unset = UNSET,
     day: int | Unset = UNSET,
@@ -380,8 +340,11 @@ async def asyncio(
     and `Next` pointer are preserved.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
@@ -391,18 +354,6 @@ async def asyncio(
         from_ (int | Unset):
         symbol (str | Unset):
         x_request_timeout (float | Unset):
-        body (MT4Holiday | Unset): v2 record for a single MT4 holiday-calendar entry. Curated
-            subset of the
-            the platform's ConHoliday struct — exposes the broker-facing fields and
-            drops the internal Reserved/Next pointer block. Date is split into
-            Year/Month/Day ints (wire-compatible with the platform, no DateTime
-            conversion to avoid timezone ambiguity for date-only entries).
-        body (MT4Holiday | Unset): v2 record for a single MT4 holiday-calendar entry. Curated
-            subset of the
-            the platform's ConHoliday struct — exposes the broker-facing fields and
-            drops the internal Reserved/Next pointer block. Date is split into
-            Year/Month/Day ints (wire-compatible with the platform, no DateTime
-            conversion to avoid timezone ambiguity for date-only entries).
         body (MT4Holiday | Unset): v2 record for a single MT4 holiday-calendar entry. Curated
             subset of the
             the platform's ConHoliday struct — exposes the broker-facing fields and

@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    TradeMarginCheckRequest  |     TradeMarginCheckRequest  |     TradeMarginCheckRequest  | Unset = UNSET,
+    body: TradeMarginCheckRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT5/{trade_platform}/TradeMarginCheck".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, TradeMarginCheckRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, TradeMarginCheckRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, TradeMarginCheckRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    TradeMarginCheckRequest  |     TradeMarginCheckRequest  |     TradeMarginCheckRequest  | Unset = UNSET,
+    body: TradeMarginCheckRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[TradeMarginCheckResultApiResponse]:
@@ -114,10 +101,6 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request record.
-        body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request record.
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
             request record.
 
@@ -147,7 +130,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    TradeMarginCheckRequest  |     TradeMarginCheckRequest  |     TradeMarginCheckRequest  | Unset = UNSET,
+    body: TradeMarginCheckRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> TradeMarginCheckResultApiResponse | None:
@@ -173,10 +156,6 @@ def sync(
         x_request_timeout (float | Unset):
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
             request record.
-        body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request record.
-        body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -199,7 +178,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    TradeMarginCheckRequest  |     TradeMarginCheckRequest  |     TradeMarginCheckRequest  | Unset = UNSET,
+    body: TradeMarginCheckRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[TradeMarginCheckResultApiResponse]:
@@ -223,10 +202,6 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request record.
-        body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request record.
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
             request record.
 
@@ -256,7 +231,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    TradeMarginCheckRequest  |     TradeMarginCheckRequest  |     TradeMarginCheckRequest  | Unset = UNSET,
+    body: TradeMarginCheckRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> TradeMarginCheckResultApiResponse | None:
@@ -280,10 +255,6 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request record.
-        body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
-            request record.
         body (TradeMarginCheckRequest | Unset): Order whose margin requirement is checked, v2
             request record.
 

@@ -22,11 +22,10 @@ T = TypeVar("T", bound="MT4DataServer")
 
 @_attrs_define
 class MT4DataServer:
-    """ v2 record for a single MT4 access-server (DataServer) configuration entry.
-    Curated subset of the platform's ConDataServer — drops the internal
-    Reserved1/Reserved2 padding and the Next pointer chain. Loading and
-    IpInternal are widened from uint to long for JSON-safe numeric
-    serialization.
+    """ v2 record for a single MT4 access-server (DataServer) configuration entry:
+    every stored member of the platform's `ConDataServer`, including both
+    reserved blocks. Loading and IpInternal are widened from uint to long for
+    JSON-safe numeric serialization.
 
         Attributes:
             description (None | str | Unset): Free-form server description
@@ -36,6 +35,8 @@ class MT4DataServer:
             is_witness (int | Unset): Failover-witness flag (0 / 1)
             loading (int | Unset): Reported server load (UINT_MAX = no information reported)
             priority (int | Unset): Connection priority: 0-7 base, 255 = idle
+            reserved1 (None | str | Unset): Platform reserved block (3 bytes)
+            reserved2 (int | Unset): Platform reserved value
             server (None | str | Unset): Server address as "host:port" or "host"
      """
 
@@ -46,6 +47,8 @@ class MT4DataServer:
     is_witness: int | Unset = UNSET
     loading: int | Unset = UNSET
     priority: int | Unset = UNSET
+    reserved1: None | str | Unset = UNSET
+    reserved2: int | Unset = UNSET
     server: None | str | Unset = UNSET
 
 
@@ -70,6 +73,14 @@ class MT4DataServer:
         loading = self.loading
 
         priority = self.priority
+
+        reserved1: None | str | Unset
+        if isinstance(self.reserved1, Unset):
+            reserved1 = UNSET
+        else:
+            reserved1 = self.reserved1
+
+        reserved2 = self.reserved2
 
         server: None | str | Unset
         if isinstance(self.server, Unset):
@@ -96,6 +107,10 @@ class MT4DataServer:
             field_dict["loading"] = loading
         if priority is not UNSET:
             field_dict["priority"] = priority
+        if reserved1 is not UNSET:
+            field_dict["reserved1"] = reserved1
+        if reserved2 is not UNSET:
+            field_dict["reserved2"] = reserved2
         if server is not UNSET:
             field_dict["server"] = server
 
@@ -128,6 +143,18 @@ class MT4DataServer:
 
         priority = d.pop("priority", UNSET)
 
+        def _parse_reserved1(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        reserved1 = _parse_reserved1(d.pop("reserved1", UNSET))
+
+
+        reserved2 = d.pop("reserved2", UNSET)
+
         def _parse_server(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -146,6 +173,8 @@ class MT4DataServer:
             is_witness=is_witness,
             loading=loading,
             priority=priority,
+            reserved1=reserved1,
+            reserved2=reserved2,
             server=server,
         )
 

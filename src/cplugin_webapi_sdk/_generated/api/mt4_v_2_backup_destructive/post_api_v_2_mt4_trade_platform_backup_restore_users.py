@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    list[MT4UserRestoreInput]  |     list[MT4UserRestoreInput]  |     list[MT4UserRestoreInput]  | Unset = UNSET,
+    body: list[MT4UserRestoreInput] | Unset = UNSET,
     confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
@@ -47,39 +47,16 @@ def _get_kwargs(
         "params": params,
     }
 
-    if isinstance(body, list[MT4UserRestoreInput]):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = []
-            for body_item_data in body:
-                body_item = body_item_data.to_dict()
-                _kwargs["json"].append(body_item)
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = []
+        for body_item_data in body:
+            body_item = body_item_data.to_dict()
+            _kwargs["json"].append(body_item)
 
 
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, list[MT4UserRestoreInput]):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = []
-            for body_item_data in body:
-                body_item = body_item_data.to_dict()
-                _kwargs["json"].append(body_item)
-
-
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, list[MT4UserRestoreInput]):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = []
-            for body_item_data in body:
-                body_item = body_item_data.to_dict()
-                _kwargs["json"].append(body_item)
-
-
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -113,7 +90,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[MT4UserRestoreInput]  |     list[MT4UserRestoreInput]  |     list[MT4UserRestoreInput]  | Unset = UNSET,
+    body: list[MT4UserRestoreInput] | Unset = UNSET,
     confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
@@ -122,11 +99,24 @@ def sync_detailed(
 
      Restore user records into the live MT4 database. Destructive — requires `?confirm=true`.
 
-    Server-side call to the platform's
-    `BackupRestoreUsers(UserRecordUnsafe[] users)`. Each input
-    `MT4UserRestoreInput` is mapped to a fresh `UserRecordUnsafe`
-    with the narrow restore field set — secrets, OTP, server-managed
-    timestamps, and reserved blobs are NOT carried (the §MT4User fields are listed on the users page).
+    The batch is built from the record the trade server actually holds for each login. For an
+    existing account that stored record is the base: the fields the body carries replace their
+    stored values, and every other field keeps the value the server has. For a login that does
+    not exist the platform's default record is used and the body fills it. The account record is
+    read once per batch; if the answer leaves any requested login out, the full account list is
+    read once to tell a new account from an existing one, and a login the list holds although the
+    read did not refuses the whole batch.
+    <br>
+    The reserved blocks are optional and follow the same rule: `enableReserved` is exactly
+    one integer, `reserved2` 16 bytes, `unused` 40 bytes and `apiData` 16 bytes
+    (bytes travel as Base64). Omitted or `null`, an existing account keeps the stored value;
+    a block of the exact size replaces it, including all zeros, which clears it explicitly. A
+    wrong size is refused as `Validation` before anything is written. A new account has no
+    stored value, so an omitted block stays zero.
+    <br>
+    The account's password fields are not part of the request. The trade server decides which
+    fields it keeps on restore; the request no longer sends a zeroed record over an existing
+    account, so it does not blank data by omission.
     <br>
     Idempotency-Key header is <b>strongly recommended</b>: a network
     blip during a multi-user restore can leave the client uncertain
@@ -136,15 +126,16 @@ def sync_detailed(
 
 
     **Timeout:** 60 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
-        body (list[MT4UserRestoreInput] | Unset):
-        body (list[MT4UserRestoreInput] | Unset):
         body (list[MT4UserRestoreInput] | Unset):
 
     Raises:
@@ -174,7 +165,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[MT4UserRestoreInput]  |     list[MT4UserRestoreInput]  |     list[MT4UserRestoreInput]  | Unset = UNSET,
+    body: list[MT4UserRestoreInput] | Unset = UNSET,
     confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
@@ -183,11 +174,24 @@ def sync(
 
      Restore user records into the live MT4 database. Destructive — requires `?confirm=true`.
 
-    Server-side call to the platform's
-    `BackupRestoreUsers(UserRecordUnsafe[] users)`. Each input
-    `MT4UserRestoreInput` is mapped to a fresh `UserRecordUnsafe`
-    with the narrow restore field set — secrets, OTP, server-managed
-    timestamps, and reserved blobs are NOT carried (the §MT4User fields are listed on the users page).
+    The batch is built from the record the trade server actually holds for each login. For an
+    existing account that stored record is the base: the fields the body carries replace their
+    stored values, and every other field keeps the value the server has. For a login that does
+    not exist the platform's default record is used and the body fills it. The account record is
+    read once per batch; if the answer leaves any requested login out, the full account list is
+    read once to tell a new account from an existing one, and a login the list holds although the
+    read did not refuses the whole batch.
+    <br>
+    The reserved blocks are optional and follow the same rule: `enableReserved` is exactly
+    one integer, `reserved2` 16 bytes, `unused` 40 bytes and `apiData` 16 bytes
+    (bytes travel as Base64). Omitted or `null`, an existing account keeps the stored value;
+    a block of the exact size replaces it, including all zeros, which clears it explicitly. A
+    wrong size is refused as `Validation` before anything is written. A new account has no
+    stored value, so an omitted block stays zero.
+    <br>
+    The account's password fields are not part of the request. The trade server decides which
+    fields it keeps on restore; the request no longer sends a zeroed record over an existing
+    account, so it does not blank data by omission.
     <br>
     Idempotency-Key header is <b>strongly recommended</b>: a network
     blip during a multi-user restore can leave the client uncertain
@@ -197,15 +201,16 @@ def sync(
 
 
     **Timeout:** 60 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
-        body (list[MT4UserRestoreInput] | Unset):
-        body (list[MT4UserRestoreInput] | Unset):
         body (list[MT4UserRestoreInput] | Unset):
 
     Raises:
@@ -230,7 +235,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[MT4UserRestoreInput]  |     list[MT4UserRestoreInput]  |     list[MT4UserRestoreInput]  | Unset = UNSET,
+    body: list[MT4UserRestoreInput] | Unset = UNSET,
     confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
@@ -239,11 +244,24 @@ async def asyncio_detailed(
 
      Restore user records into the live MT4 database. Destructive — requires `?confirm=true`.
 
-    Server-side call to the platform's
-    `BackupRestoreUsers(UserRecordUnsafe[] users)`. Each input
-    `MT4UserRestoreInput` is mapped to a fresh `UserRecordUnsafe`
-    with the narrow restore field set — secrets, OTP, server-managed
-    timestamps, and reserved blobs are NOT carried (the §MT4User fields are listed on the users page).
+    The batch is built from the record the trade server actually holds for each login. For an
+    existing account that stored record is the base: the fields the body carries replace their
+    stored values, and every other field keeps the value the server has. For a login that does
+    not exist the platform's default record is used and the body fills it. The account record is
+    read once per batch; if the answer leaves any requested login out, the full account list is
+    read once to tell a new account from an existing one, and a login the list holds although the
+    read did not refuses the whole batch.
+    <br>
+    The reserved blocks are optional and follow the same rule: `enableReserved` is exactly
+    one integer, `reserved2` 16 bytes, `unused` 40 bytes and `apiData` 16 bytes
+    (bytes travel as Base64). Omitted or `null`, an existing account keeps the stored value;
+    a block of the exact size replaces it, including all zeros, which clears it explicitly. A
+    wrong size is refused as `Validation` before anything is written. A new account has no
+    stored value, so an omitted block stays zero.
+    <br>
+    The account's password fields are not part of the request. The trade server decides which
+    fields it keeps on restore; the request no longer sends a zeroed record over an existing
+    account, so it does not blank data by omission.
     <br>
     Idempotency-Key header is <b>strongly recommended</b>: a network
     blip during a multi-user restore can leave the client uncertain
@@ -253,15 +271,16 @@ async def asyncio_detailed(
 
 
     **Timeout:** 60 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
-        body (list[MT4UserRestoreInput] | Unset):
-        body (list[MT4UserRestoreInput] | Unset):
         body (list[MT4UserRestoreInput] | Unset):
 
     Raises:
@@ -291,7 +310,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[MT4UserRestoreInput]  |     list[MT4UserRestoreInput]  |     list[MT4UserRestoreInput]  | Unset = UNSET,
+    body: list[MT4UserRestoreInput] | Unset = UNSET,
     confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
@@ -300,11 +319,24 @@ async def asyncio(
 
      Restore user records into the live MT4 database. Destructive — requires `?confirm=true`.
 
-    Server-side call to the platform's
-    `BackupRestoreUsers(UserRecordUnsafe[] users)`. Each input
-    `MT4UserRestoreInput` is mapped to a fresh `UserRecordUnsafe`
-    with the narrow restore field set — secrets, OTP, server-managed
-    timestamps, and reserved blobs are NOT carried (the §MT4User fields are listed on the users page).
+    The batch is built from the record the trade server actually holds for each login. For an
+    existing account that stored record is the base: the fields the body carries replace their
+    stored values, and every other field keeps the value the server has. For a login that does
+    not exist the platform's default record is used and the body fills it. The account record is
+    read once per batch; if the answer leaves any requested login out, the full account list is
+    read once to tell a new account from an existing one, and a login the list holds although the
+    read did not refuses the whole batch.
+    <br>
+    The reserved blocks are optional and follow the same rule: `enableReserved` is exactly
+    one integer, `reserved2` 16 bytes, `unused` 40 bytes and `apiData` 16 bytes
+    (bytes travel as Base64). Omitted or `null`, an existing account keeps the stored value;
+    a block of the exact size replaces it, including all zeros, which clears it explicitly. A
+    wrong size is refused as `Validation` before anything is written. A new account has no
+    stored value, so an omitted block stays zero.
+    <br>
+    The account's password fields are not part of the request. The trade server decides which
+    fields it keeps on restore; the request no longer sends a zeroed record over an existing
+    account, so it does not blank data by omission.
     <br>
     Idempotency-Key header is <b>strongly recommended</b>: a network
     blip during a multi-user restore can leave the client uncertain
@@ -314,15 +346,16 @@ async def asyncio(
 
 
     **Timeout:** 60 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
-        body (list[MT4UserRestoreInput] | Unset):
-        body (list[MT4UserRestoreInput] | Unset):
         body (list[MT4UserRestoreInput] | Unset):
 
     Raises:

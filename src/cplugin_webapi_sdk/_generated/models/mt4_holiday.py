@@ -34,6 +34,7 @@ class MT4Holiday:
             enable (bool | Unset): Whether the holiday entry is active
             from_ (int | Unset): Work-day start time, in minutes from midnight (0 if closed all day)
             month (int | Unset): Calendar month, 1..12
+            reserved (list[int] | None | Unset): Platform reserved block (13 ints)
             symbol (None | str | Unset): Symbol name, symbol group name, or "All" for global holiday
             to (int | Unset): Work-day end time, in minutes from midnight
             year (int | Unset): Calendar year of the holiday (e.g. 2026)
@@ -44,6 +45,7 @@ class MT4Holiday:
     enable: bool | Unset = UNSET
     from_: int | Unset = UNSET
     month: int | Unset = UNSET
+    reserved: list[int] | None | Unset = UNSET
     symbol: None | str | Unset = UNSET
     to: int | Unset = UNSET
     year: int | Unset = UNSET
@@ -66,6 +68,16 @@ class MT4Holiday:
         from_ = self.from_
 
         month = self.month
+
+        reserved: list[int] | None | Unset
+        if isinstance(self.reserved, Unset):
+            reserved = UNSET
+        elif isinstance(self.reserved, list):
+            reserved = self.reserved
+
+
+        else:
+            reserved = self.reserved
 
         symbol: None | str | Unset
         if isinstance(self.symbol, Unset):
@@ -92,6 +104,8 @@ class MT4Holiday:
             field_dict["from"] = from_
         if month is not UNSET:
             field_dict["month"] = month
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
         if symbol is not UNSET:
             field_dict["symbol"] = symbol
         if to is not UNSET:
@@ -124,6 +138,24 @@ class MT4Holiday:
 
         month = d.pop("month", UNSET)
 
+        def _parse_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reserved_type_0 = cast(list[int], data)
+
+                return reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        reserved = _parse_reserved(d.pop("reserved", UNSET))
+
+
         def _parse_symbol(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -144,6 +176,7 @@ class MT4Holiday:
             enable=enable,
             from_=from_,
             month=month,
+            reserved=reserved,
             symbol=symbol,
             to=to,
             year=year,

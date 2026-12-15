@@ -18,7 +18,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    list[int]  |     list[int]  |     list[int]  | Unset = UNSET,
+    body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -38,30 +38,13 @@ def _get_kwargs(
         "url": "/api/v2/MT5/{trade_platform}/PositionRequestByTickets".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, list[int]):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body
 
 
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, list[int]):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body
-
-
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, list[int]):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body
-
-
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -95,7 +78,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[int]  |     list[int]  |     list[int]  | Unset = UNSET,
+    body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5PositionListApiResponse]:
@@ -110,8 +93,6 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (list[int] | Unset):
-        body (list[int] | Unset):
         body (list[int] | Unset):
 
     Raises:
@@ -140,7 +121,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[int]  |     list[int]  |     list[int]  | Unset = UNSET,
+    body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5PositionListApiResponse | None:
@@ -155,8 +136,6 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (list[int] | Unset):
-        body (list[int] | Unset):
         body (list[int] | Unset):
 
     Raises:
@@ -180,7 +159,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[int]  |     list[int]  |     list[int]  | Unset = UNSET,
+    body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5PositionListApiResponse]:
@@ -195,8 +174,6 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (list[int] | Unset):
-        body (list[int] | Unset):
         body (list[int] | Unset):
 
     Raises:
@@ -225,7 +202,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[int]  |     list[int]  |     list[int]  | Unset = UNSET,
+    body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5PositionListApiResponse | None:
@@ -240,8 +217,6 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (list[int] | Unset):
-        body (list[int] | Unset):
         body (list[int] | Unset):
 
     Raises:

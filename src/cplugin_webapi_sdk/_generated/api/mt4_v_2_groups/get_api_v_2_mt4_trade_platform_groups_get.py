@@ -77,10 +77,12 @@ def sync_detailed(
 
      All trading groups configured on the MT4 server from the cached copy.
 
-    Cached read. Curated record drops SMTP credentials, template paths,
-    and nested SecGroups/SecMargins arrays (those are read with
-    `GroupSecGroupsGet` and `GroupSecMarginsGet`). Typical group
-    counts are small (dozens), so no pagination is needed.
+    Cached read. Each record is the complete group the platform holds: the mail-server
+    settings including the SMTP password, the statement template path, the securities hash,
+    the reserved blocks and the nested `SecGroups`/`SecMargins` tables (also served
+    on their own by `GroupSecGroupsGet` and `GroupSecMarginsGet`). The answer can
+    therefore contain the broker's SMTP credential: treat it as sensitive. Typical group counts
+    are small (dozens), so no pagination is needed.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -121,10 +123,12 @@ def sync(
 
      All trading groups configured on the MT4 server from the cached copy.
 
-    Cached read. Curated record drops SMTP credentials, template paths,
-    and nested SecGroups/SecMargins arrays (those are read with
-    `GroupSecGroupsGet` and `GroupSecMarginsGet`). Typical group
-    counts are small (dozens), so no pagination is needed.
+    Cached read. Each record is the complete group the platform holds: the mail-server
+    settings including the SMTP password, the statement template path, the securities hash,
+    the reserved blocks and the nested `SecGroups`/`SecMargins` tables (also served
+    on their own by `GroupSecGroupsGet` and `GroupSecMarginsGet`). The answer can
+    therefore contain the broker's SMTP credential: treat it as sensitive. Typical group counts
+    are small (dozens), so no pagination is needed.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -160,10 +164,12 @@ async def asyncio_detailed(
 
      All trading groups configured on the MT4 server from the cached copy.
 
-    Cached read. Curated record drops SMTP credentials, template paths,
-    and nested SecGroups/SecMargins arrays (those are read with
-    `GroupSecGroupsGet` and `GroupSecMarginsGet`). Typical group
-    counts are small (dozens), so no pagination is needed.
+    Cached read. Each record is the complete group the platform holds: the mail-server
+    settings including the SMTP password, the statement template path, the securities hash,
+    the reserved blocks and the nested `SecGroups`/`SecMargins` tables (also served
+    on their own by `GroupSecGroupsGet` and `GroupSecMarginsGet`). The answer can
+    therefore contain the broker's SMTP credential: treat it as sensitive. Typical group counts
+    are small (dozens), so no pagination is needed.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -204,10 +210,12 @@ async def asyncio(
 
      All trading groups configured on the MT4 server from the cached copy.
 
-    Cached read. Curated record drops SMTP credentials, template paths,
-    and nested SecGroups/SecMargins arrays (those are read with
-    `GroupSecGroupsGet` and `GroupSecMarginsGet`). Typical group
-    counts are small (dozens), so no pagination is needed.
+    Cached read. Each record is the complete group the platform holds: the mail-server
+    settings including the SMTP password, the statement template path, the securities hash,
+    the reserved blocks and the nested `SecGroups`/`SecMargins` tables (also served
+    on their own by `GroupSecGroupsGet` and `GroupSecMarginsGet`). The answer can
+    therefore contain the broker's SMTP credential: treat it as sensitive. Typical group counts
+    are small (dozens), so no pagination is needed.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

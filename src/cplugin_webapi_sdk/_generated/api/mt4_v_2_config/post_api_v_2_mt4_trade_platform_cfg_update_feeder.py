@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4Feeder  |     MT4Feeder  |     MT4Feeder  | Unset = UNSET,
+    body: MT4Feeder | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/CfgUpdateFeeder".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT4Feeder):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4Feeder):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4Feeder):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Feeder  |     MT4Feeder  |     MT4Feeder  | Unset = UNSET,
+    body: MT4Feeder | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4FeederApiResponse]:
@@ -105,24 +92,19 @@ def sync_detailed(
     is preserved server-side.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
-            Curated
-            subset of the platform's ConFeeder — drops the platform's Unused
-            reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
-            Curated
-            subset of the platform's ConFeeder — drops the platform's Unused
-            reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
-            Curated
-            subset of the platform's ConFeeder — drops the platform's Unused
-            reserved blob AND the `Password` field (datafeed credentials).
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration:
+            every member of
+            the platform's `ConFeeder`, including the datafeed password and the
+            reserved blob.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -150,7 +132,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Feeder  |     MT4Feeder  |     MT4Feeder  | Unset = UNSET,
+    body: MT4Feeder | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4FeederApiResponse | None:
@@ -165,24 +147,19 @@ def sync(
     is preserved server-side.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
-            Curated
-            subset of the platform's ConFeeder — drops the platform's Unused
-            reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
-            Curated
-            subset of the platform's ConFeeder — drops the platform's Unused
-            reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
-            Curated
-            subset of the platform's ConFeeder — drops the platform's Unused
-            reserved blob AND the `Password` field (datafeed credentials).
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration:
+            every member of
+            the platform's `ConFeeder`, including the datafeed password and the
+            reserved blob.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -205,7 +182,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Feeder  |     MT4Feeder  |     MT4Feeder  | Unset = UNSET,
+    body: MT4Feeder | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4FeederApiResponse]:
@@ -220,24 +197,19 @@ async def asyncio_detailed(
     is preserved server-side.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
-            Curated
-            subset of the platform's ConFeeder — drops the platform's Unused
-            reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
-            Curated
-            subset of the platform's ConFeeder — drops the platform's Unused
-            reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
-            Curated
-            subset of the platform's ConFeeder — drops the platform's Unused
-            reserved blob AND the `Password` field (datafeed credentials).
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration:
+            every member of
+            the platform's `ConFeeder`, including the datafeed password and the
+            reserved blob.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -265,7 +237,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Feeder  |     MT4Feeder  |     MT4Feeder  | Unset = UNSET,
+    body: MT4Feeder | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4FeederApiResponse | None:
@@ -280,24 +252,19 @@ async def asyncio(
     is preserved server-side.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
-            Curated
-            subset of the platform's ConFeeder — drops the platform's Unused
-            reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
-            Curated
-            subset of the platform's ConFeeder — drops the platform's Unused
-            reserved blob AND the `Password` field (datafeed credentials).
-        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration.
-            Curated
-            subset of the platform's ConFeeder — drops the platform's Unused
-            reserved blob AND the `Password` field (datafeed credentials).
+        body (MT4Feeder | Unset): v2 record for a single MT4 quote/news feeder configuration:
+            every member of
+            the platform's `ConFeeder`, including the datafeed password and the
+            reserved blob.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

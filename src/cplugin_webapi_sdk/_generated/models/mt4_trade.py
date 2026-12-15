@@ -27,23 +27,29 @@ T = TypeVar("T", bound="MT4Trade")
 
 @_attrs_define
 class MT4Trade:
-    """ v2 record mirroring the platform's TradeRecord. The set of fields is curated
-    for typical client use-cases — order monitoring, P&L reporting, trade
-    history reconciliation. Internal padding/reserved/gateway-internal/raw
-    underscore-prefixed fields are intentionally excluded, as are the raw
-    conversion-rate and API data blocks (ConvRates, ConvReserv, APIData).
+    """ v2 record mirroring the platform's `TradeRecord`: the order itself, its
+    accounting, the gateway execution details and the native conversion-rate,
+    conversion-reserve and API-data blocks.
     Enum members (TradeCommand, TradeRecordState, TradeRecordReason,
     ActivationType) are returned as their names — e.g. "Buy" rather than 0.
 
         Attributes:
             activation_type (ActivationType | Unset):
+            api_data (list[int] | None | Unset): Native API data block (4 values)
             close_price (float | Unset): Price at which the order was closed
             close_time (datetime.datetime | Unset): Order close timestamp (default for still-open orders)
             comment (None | str | Unset): Free-form order comment
             commission (float | Unset): Broker commission
             commission_agent (float | Unset): Agent (IB) commission
+            conv_rates (list[float] | None | Unset): Native conversion rates block (2 values)
+            conv_reserv (None | str | Unset): Native conversion reserve block (3 bytes)
             digits (int | Unset): Symbol precision (number of digits after the decimal point)
             expiration (datetime.datetime | Unset): Expiration timestamp for pending orders
+            gateway_close_price (int | Unset): Gateway execution close price
+            gateway_open_price (int | Unset): Gateway execution open price
+            gateway_order (int | Unset): Gateway order ticket on the execution venue (0 when not routed)
+            gateway_volume (int | Unset): Volume routed to the gateway, stored ×100 (see GatewayVolumeLots)
+            gateway_volume_lots (float | Unset): Volume routed to the gateway, in lots (GatewayVolume / 100)
             login (int | Unset): Owner account login
             magic (int | Unset): Expert advisor magic number — client-supplied tag
             margin_rate (float | Unset): Margin conversion rate (margin currency → deposit currency)
@@ -65,13 +71,21 @@ class MT4Trade:
      """
 
     activation_type: ActivationType | Unset = UNSET
+    api_data: list[int] | None | Unset = UNSET
     close_price: float | Unset = UNSET
     close_time: datetime.datetime | Unset = UNSET
     comment: None | str | Unset = UNSET
     commission: float | Unset = UNSET
     commission_agent: float | Unset = UNSET
+    conv_rates: list[float] | None | Unset = UNSET
+    conv_reserv: None | str | Unset = UNSET
     digits: int | Unset = UNSET
     expiration: datetime.datetime | Unset = UNSET
+    gateway_close_price: int | Unset = UNSET
+    gateway_open_price: int | Unset = UNSET
+    gateway_order: int | Unset = UNSET
+    gateway_volume: int | Unset = UNSET
+    gateway_volume_lots: float | Unset = UNSET
     login: int | Unset = UNSET
     magic: int | Unset = UNSET
     margin_rate: float | Unset = UNSET
@@ -101,6 +115,16 @@ class MT4Trade:
             activation_type = self.activation_type.value
 
 
+        api_data: list[int] | None | Unset
+        if isinstance(self.api_data, Unset):
+            api_data = UNSET
+        elif isinstance(self.api_data, list):
+            api_data = self.api_data
+
+
+        else:
+            api_data = self.api_data
+
         close_price = self.close_price
 
         close_time: str | Unset = UNSET
@@ -117,11 +141,37 @@ class MT4Trade:
 
         commission_agent = self.commission_agent
 
+        conv_rates: list[float] | None | Unset
+        if isinstance(self.conv_rates, Unset):
+            conv_rates = UNSET
+        elif isinstance(self.conv_rates, list):
+            conv_rates = self.conv_rates
+
+
+        else:
+            conv_rates = self.conv_rates
+
+        conv_reserv: None | str | Unset
+        if isinstance(self.conv_reserv, Unset):
+            conv_reserv = UNSET
+        else:
+            conv_reserv = self.conv_reserv
+
         digits = self.digits
 
         expiration: str | Unset = UNSET
         if not isinstance(self.expiration, Unset):
             expiration = self.expiration.isoformat()
+
+        gateway_close_price = self.gateway_close_price
+
+        gateway_open_price = self.gateway_open_price
+
+        gateway_order = self.gateway_order
+
+        gateway_volume = self.gateway_volume
+
+        gateway_volume_lots = self.gateway_volume_lots
 
         login = self.login
 
@@ -183,6 +233,8 @@ class MT4Trade:
         })
         if activation_type is not UNSET:
             field_dict["activationType"] = activation_type
+        if api_data is not UNSET:
+            field_dict["apiData"] = api_data
         if close_price is not UNSET:
             field_dict["closePrice"] = close_price
         if close_time is not UNSET:
@@ -193,10 +245,24 @@ class MT4Trade:
             field_dict["commission"] = commission
         if commission_agent is not UNSET:
             field_dict["commissionAgent"] = commission_agent
+        if conv_rates is not UNSET:
+            field_dict["convRates"] = conv_rates
+        if conv_reserv is not UNSET:
+            field_dict["convReserv"] = conv_reserv
         if digits is not UNSET:
             field_dict["digits"] = digits
         if expiration is not UNSET:
             field_dict["expiration"] = expiration
+        if gateway_close_price is not UNSET:
+            field_dict["gatewayClosePrice"] = gateway_close_price
+        if gateway_open_price is not UNSET:
+            field_dict["gatewayOpenPrice"] = gateway_open_price
+        if gateway_order is not UNSET:
+            field_dict["gatewayOrder"] = gateway_order
+        if gateway_volume is not UNSET:
+            field_dict["gatewayVolume"] = gateway_volume
+        if gateway_volume_lots is not UNSET:
+            field_dict["gatewayVolumeLots"] = gateway_volume_lots
         if login is not UNSET:
             field_dict["login"] = login
         if magic is not UNSET:
@@ -251,6 +317,24 @@ class MT4Trade:
 
 
 
+        def _parse_api_data(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                api_data_type_0 = cast(list[int], data)
+
+                return api_data_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        api_data = _parse_api_data(d.pop("apiData", UNSET))
+
+
         close_price = d.pop("closePrice", UNSET)
 
         _close_time = d.pop("closeTime", UNSET)
@@ -277,6 +361,34 @@ class MT4Trade:
 
         commission_agent = d.pop("commissionAgent", UNSET)
 
+        def _parse_conv_rates(data: object) -> list[float] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                conv_rates_type_0 = cast(list[float], data)
+
+                return conv_rates_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[float] | None | Unset, data)
+
+        conv_rates = _parse_conv_rates(d.pop("convRates", UNSET))
+
+
+        def _parse_conv_reserv(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        conv_reserv = _parse_conv_reserv(d.pop("convReserv", UNSET))
+
+
         digits = d.pop("digits", UNSET)
 
         _expiration = d.pop("expiration", UNSET)
@@ -288,6 +400,16 @@ class MT4Trade:
 
 
 
+
+        gateway_close_price = d.pop("gatewayClosePrice", UNSET)
+
+        gateway_open_price = d.pop("gatewayOpenPrice", UNSET)
+
+        gateway_order = d.pop("gatewayOrder", UNSET)
+
+        gateway_volume = d.pop("gatewayVolume", UNSET)
+
+        gateway_volume_lots = d.pop("gatewayVolumeLots", UNSET)
 
         login = d.pop("login", UNSET)
 
@@ -375,13 +497,21 @@ class MT4Trade:
 
         mt4_trade = cls(
             activation_type=activation_type,
+            api_data=api_data,
             close_price=close_price,
             close_time=close_time,
             comment=comment,
             commission=commission,
             commission_agent=commission_agent,
+            conv_rates=conv_rates,
+            conv_reserv=conv_reserv,
             digits=digits,
             expiration=expiration,
+            gateway_close_price=gateway_close_price,
+            gateway_open_price=gateway_open_price,
+            gateway_order=gateway_order,
+            gateway_volume=gateway_volume,
+            gateway_volume_lots=gateway_volume_lots,
             login=login,
             magic=magic,
             margin_rate=margin_rate,

@@ -80,8 +80,8 @@ def sync_detailed(
      The configuration of the group as the service already holds it, without a round trip
     to the trade server: cheap, and as fresh as the last update the connection applied.
 
-    Use `GroupRequest` when the answer has to come from the server. The SMTP
-    credentials of the mail reports server are never returned here either.
+    Use `GroupRequest` when the answer has to come from the server. The answer carries
+    the same whole record, including the SMTP credentials of the mail reports server.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -126,8 +126,8 @@ def sync(
      The configuration of the group as the service already holds it, without a round trip
     to the trade server: cheap, and as fresh as the last update the connection applied.
 
-    Use `GroupRequest` when the answer has to come from the server. The SMTP
-    credentials of the mail reports server are never returned here either.
+    Use `GroupRequest` when the answer has to come from the server. The answer carries
+    the same whole record, including the SMTP credentials of the mail reports server.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -167,8 +167,8 @@ async def asyncio_detailed(
      The configuration of the group as the service already holds it, without a round trip
     to the trade server: cheap, and as fresh as the last update the connection applied.
 
-    Use `GroupRequest` when the answer has to come from the server. The SMTP
-    credentials of the mail reports server are never returned here either.
+    Use `GroupRequest` when the answer has to come from the server. The answer carries
+    the same whole record, including the SMTP credentials of the mail reports server.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -213,8 +213,8 @@ async def asyncio(
      The configuration of the group as the service already holds it, without a round trip
     to the trade server: cheap, and as fresh as the last update the connection applied.
 
-    Use `GroupRequest` when the answer has to come from the server. The SMTP
-    credentials of the mail reports server are never returned here either.
+    Use `GroupRequest` when the answer has to come from the server. The answer carries
+    the same whole record, including the SMTP credentials of the mail reports server.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

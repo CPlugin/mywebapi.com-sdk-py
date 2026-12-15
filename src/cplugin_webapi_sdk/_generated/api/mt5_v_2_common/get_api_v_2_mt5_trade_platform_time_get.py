@@ -75,7 +75,11 @@ def sync_detailed(
 ) -> Response[MT5TimeApiResponse]:
     """ Get server time configuration
 
-     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+     Returns the platform's server-time settings together with the weekly time table: seven
+    days, Monday first, each with twenty-four hours counted from midnight, where a mode of
+    `0` disables the hour and `1` enables it.
+
+    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
@@ -112,7 +116,11 @@ def sync(
 ) -> MT5TimeApiResponse | None:
     """ Get server time configuration
 
-     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+     Returns the platform's server-time settings together with the weekly time table: seven
+    days, Monday first, each with twenty-four hours counted from midnight, where a mode of
+    `0` disables the hour and `1` enables it.
+
+    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
@@ -144,7 +152,11 @@ async def asyncio_detailed(
 ) -> Response[MT5TimeApiResponse]:
     """ Get server time configuration
 
-     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+     Returns the platform's server-time settings together with the weekly time table: seven
+    days, Monday first, each with twenty-four hours counted from midnight, where a mode of
+    `0` disables the hour and `1` enables it.
+
+    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
@@ -181,7 +193,11 @@ async def asyncio(
 ) -> MT5TimeApiResponse | None:
     """ Get server time configuration
 
-     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+     Returns the platform's server-time settings together with the weekly time table: seven
+    days, Monday first, each with twenty-four hours counted from midnight, where a mode of
+    `0` disables the hour and `1` enables it.
+
+    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:

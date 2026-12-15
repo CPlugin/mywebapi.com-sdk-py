@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    list[MT5Document]  |     list[MT5Document]  |     list[MT5Document]  | Unset = UNSET,
+    body: list[MT5Document] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,39 +39,16 @@ def _get_kwargs(
         "url": "/api/v2/MT5/{trade_platform}/DocumentUpdateBatch".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, list[MT5Document]):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = []
-            for body_item_data in body:
-                body_item = body_item_data.to_dict()
-                _kwargs["json"].append(body_item)
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = []
+        for body_item_data in body:
+            body_item = body_item_data.to_dict()
+            _kwargs["json"].append(body_item)
 
 
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, list[MT5Document]):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = []
-            for body_item_data in body:
-                body_item = body_item_data.to_dict()
-                _kwargs["json"].append(body_item)
-
-
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, list[MT5Document]):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = []
-            for body_item_data in body:
-                body_item = body_item_data.to_dict()
-                _kwargs["json"].append(body_item)
-
-
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -105,7 +82,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[MT5Document]  |     list[MT5Document]  |     list[MT5Document]  | Unset = UNSET,
+    body: list[MT5Document] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5BatchResultListApiResponse]:
@@ -115,14 +92,15 @@ def sync_detailed(
     every record must be complete. One entry per document is returned.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (list[MT5Document] | Unset):
-        body (list[MT5Document] | Unset):
         body (list[MT5Document] | Unset):
 
     Raises:
@@ -151,7 +129,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[MT5Document]  |     list[MT5Document]  |     list[MT5Document]  | Unset = UNSET,
+    body: list[MT5Document] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5BatchResultListApiResponse | None:
@@ -161,14 +139,15 @@ def sync(
     every record must be complete. One entry per document is returned.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (list[MT5Document] | Unset):
-        body (list[MT5Document] | Unset):
         body (list[MT5Document] | Unset):
 
     Raises:
@@ -192,7 +171,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[MT5Document]  |     list[MT5Document]  |     list[MT5Document]  | Unset = UNSET,
+    body: list[MT5Document] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5BatchResultListApiResponse]:
@@ -202,14 +181,15 @@ async def asyncio_detailed(
     every record must be complete. One entry per document is returned.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (list[MT5Document] | Unset):
-        body (list[MT5Document] | Unset):
         body (list[MT5Document] | Unset):
 
     Raises:
@@ -238,7 +218,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[MT5Document]  |     list[MT5Document]  |     list[MT5Document]  | Unset = UNSET,
+    body: list[MT5Document] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5BatchResultListApiResponse | None:
@@ -248,14 +228,15 @@ async def asyncio(
     every record must be complete. One entry per document is returned.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (list[MT5Document] | Unset):
-        body (list[MT5Document] | Unset):
         body (list[MT5Document] | Unset):
 
     Raises:

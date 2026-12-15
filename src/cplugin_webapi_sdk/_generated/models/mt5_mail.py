@@ -14,6 +14,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.mt5_mail_attachment import MT5MailAttachment
+  from ..models.mt5_mail_range import MT5MailRange
 
 
 
@@ -44,6 +45,9 @@ class MT5Mail:
             time (datetime.datetime | None | Unset): Time the message was sent, in UTC.
             to (int | Unset): Login of the recipient.
             to_name (None | str | Unset): Name of the recipient.
+            to_ranges (list[MT5MailRange] | None | Unset): Ranges of logins the message is addressed to, when it was sent to
+                a range instead of a
+                single account. Empty when the message names its recipient in `To`.
      """
 
     attachments: list[MT5MailAttachment] | None | Unset = UNSET
@@ -58,6 +62,7 @@ class MT5Mail:
     time: datetime.datetime | None | Unset = UNSET
     to: int | Unset = UNSET
     to_name: None | str | Unset = UNSET
+    to_ranges: list[MT5MailRange] | None | Unset = UNSET
 
 
 
@@ -65,6 +70,7 @@ class MT5Mail:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.mt5_mail_attachment import MT5MailAttachment
+        from ..models.mt5_mail_range import MT5MailRange
         attachments: list[dict[str, Any]] | None | Unset
         if isinstance(self.attachments, Unset):
             attachments = UNSET
@@ -122,6 +128,19 @@ class MT5Mail:
         else:
             to_name = self.to_name
 
+        to_ranges: list[dict[str, Any]] | None | Unset
+        if isinstance(self.to_ranges, Unset):
+            to_ranges = UNSET
+        elif isinstance(self.to_ranges, list):
+            to_ranges = []
+            for to_ranges_type_0_item_data in self.to_ranges:
+                to_ranges_type_0_item = to_ranges_type_0_item_data.to_dict()
+                to_ranges.append(to_ranges_type_0_item)
+
+
+        else:
+            to_ranges = self.to_ranges
+
 
         field_dict: dict[str, Any] = {}
 
@@ -151,6 +170,8 @@ class MT5Mail:
             field_dict["to"] = to
         if to_name is not UNSET:
             field_dict["toName"] = to_name
+        if to_ranges is not UNSET:
+            field_dict["toRanges"] = to_ranges
 
         return field_dict
 
@@ -159,6 +180,7 @@ class MT5Mail:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.mt5_mail_attachment import MT5MailAttachment
+        from ..models.mt5_mail_range import MT5MailRange
         d = dict(src_dict)
         def _parse_attachments(data: object) -> list[MT5MailAttachment] | None | Unset:
             if data is None:
@@ -257,6 +279,31 @@ class MT5Mail:
         to_name = _parse_to_name(d.pop("toName", UNSET))
 
 
+        def _parse_to_ranges(data: object) -> list[MT5MailRange] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                to_ranges_type_0 = []
+                _to_ranges_type_0 = data
+                for to_ranges_type_0_item_data in (_to_ranges_type_0):
+                    to_ranges_type_0_item = MT5MailRange.from_dict(to_ranges_type_0_item_data)
+
+
+
+                    to_ranges_type_0.append(to_ranges_type_0_item)
+
+                return to_ranges_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MT5MailRange] | None | Unset, data)
+
+        to_ranges = _parse_to_ranges(d.pop("toRanges", UNSET))
+
+
         mt5_mail = cls(
             attachments=attachments,
             attachments_total=attachments_total,
@@ -270,6 +317,7 @@ class MT5Mail:
             time=time,
             to=to,
             to_name=to_name,
+            to_ranges=to_ranges,
         )
 
         return mt5_mail

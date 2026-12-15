@@ -80,10 +80,12 @@ def sync_detailed(
      Account record for a single login from the connected trade platform's pumping view.
 
     Read of the platform's `UserRecord` from the pumping connection, mapped to the v2
-    `MT4User` record. Secrets (passwords, OTP secret, API blob) are
-    never returned, whatever the client's permissions — they cannot be exposed via this endpoint
-    regardless of caller permissions. Returns NotFound envelope when the
-    cached copy does not contain the requested login.
+    `MT4User` record. Every field the platform holds for the account is returned as the
+    platform stores it, including the password fields, the one-time-password secret and the API
+    data blob; a zero or empty native value is returned as it is, never replaced by a default.
+    The answer can therefore contain account credentials: treat it as sensitive, and do not log
+    it or forward it to an untrusted party. Returns a NotFound envelope when the cached copy does
+    not contain the requested login.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -128,10 +130,12 @@ def sync(
      Account record for a single login from the connected trade platform's pumping view.
 
     Read of the platform's `UserRecord` from the pumping connection, mapped to the v2
-    `MT4User` record. Secrets (passwords, OTP secret, API blob) are
-    never returned, whatever the client's permissions — they cannot be exposed via this endpoint
-    regardless of caller permissions. Returns NotFound envelope when the
-    cached copy does not contain the requested login.
+    `MT4User` record. Every field the platform holds for the account is returned as the
+    platform stores it, including the password fields, the one-time-password secret and the API
+    data blob; a zero or empty native value is returned as it is, never replaced by a default.
+    The answer can therefore contain account credentials: treat it as sensitive, and do not log
+    it or forward it to an untrusted party. Returns a NotFound envelope when the cached copy does
+    not contain the requested login.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -171,10 +175,12 @@ async def asyncio_detailed(
      Account record for a single login from the connected trade platform's pumping view.
 
     Read of the platform's `UserRecord` from the pumping connection, mapped to the v2
-    `MT4User` record. Secrets (passwords, OTP secret, API blob) are
-    never returned, whatever the client's permissions — they cannot be exposed via this endpoint
-    regardless of caller permissions. Returns NotFound envelope when the
-    cached copy does not contain the requested login.
+    `MT4User` record. Every field the platform holds for the account is returned as the
+    platform stores it, including the password fields, the one-time-password secret and the API
+    data blob; a zero or empty native value is returned as it is, never replaced by a default.
+    The answer can therefore contain account credentials: treat it as sensitive, and do not log
+    it or forward it to an untrusted party. Returns a NotFound envelope when the cached copy does
+    not contain the requested login.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -219,10 +225,12 @@ async def asyncio(
      Account record for a single login from the connected trade platform's pumping view.
 
     Read of the platform's `UserRecord` from the pumping connection, mapped to the v2
-    `MT4User` record. Secrets (passwords, OTP secret, API blob) are
-    never returned, whatever the client's permissions — they cannot be exposed via this endpoint
-    regardless of caller permissions. Returns NotFound envelope when the
-    cached copy does not contain the requested login.
+    `MT4User` record. Every field the platform holds for the account is returned as the
+    platform stores it, including the password fields, the one-time-password secret and the API
+    data blob; a zero or empty native value is returned as it is, never replaced by a default.
+    The answer can therefore contain account credentials: treat it as sensitive, and do not log
+    it or forward it to an untrusted party. Returns a NotFound envelope when the cached copy does
+    not contain the requested login.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

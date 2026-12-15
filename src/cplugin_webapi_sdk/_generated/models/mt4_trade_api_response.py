@@ -32,11 +32,9 @@ class MT4TradeApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4Trade | None | Unset): v2 record mirroring the platform's TradeRecord. The set of fields is curated
-                for typical client use-cases — order monitoring, P&L reporting, trade
-                history reconciliation. Internal padding/reserved/gateway-internal/raw
-                underscore-prefixed fields are intentionally excluded, as are the raw
-                conversion-rate and API data blocks (ConvRates, ConvReserv, APIData).
+            data (MT4Trade | None | Unset): v2 record mirroring the platform's `TradeRecord`: the order itself, its
+                accounting, the gateway execution details and the native conversion-rate,
+                conversion-reserve and API-data blocks.
                 Enum members (TradeCommand, TradeRecordState, TradeRecordReason,
                 ActivationType) are returned as their names — e.g. "Buy" rather than 0.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.

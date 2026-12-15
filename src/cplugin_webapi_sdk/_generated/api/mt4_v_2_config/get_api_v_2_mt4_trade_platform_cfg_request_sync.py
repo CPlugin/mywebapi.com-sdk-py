@@ -93,10 +93,10 @@ def sync_detailed(
     Each rule pulls historical bars
     from an upstream source — Server + Login identify
     the source and together form the page key, so two rules for the same
-    server with different logins are both returned. Mode/From/To/Securities define the sync scope, and
-    TimeCorrection (minutes) adjusts incoming bar timestamps. The
-    the platform's `Password` (replication credentials) is
-    intentionally excluded from the v2 contract.
+    server with different logins are both returned. Mode/From/To/Securities define the sync scope,
+    TimeCorrection (minutes) adjusts incoming bar timestamps, and `Password` carries the
+    replication credential as the platform stores it. The answer can contain that credential,
+    so treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -146,10 +146,10 @@ def sync(
     Each rule pulls historical bars
     from an upstream source — Server + Login identify
     the source and together form the page key, so two rules for the same
-    server with different logins are both returned. Mode/From/To/Securities define the sync scope, and
-    TimeCorrection (minutes) adjusts incoming bar timestamps. The
-    the platform's `Password` (replication credentials) is
-    intentionally excluded from the v2 contract.
+    server with different logins are both returned. Mode/From/To/Securities define the sync scope,
+    TimeCorrection (minutes) adjusts incoming bar timestamps, and `Password` carries the
+    replication credential as the platform stores it. The answer can contain that credential,
+    so treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -194,10 +194,10 @@ async def asyncio_detailed(
     Each rule pulls historical bars
     from an upstream source — Server + Login identify
     the source and together form the page key, so two rules for the same
-    server with different logins are both returned. Mode/From/To/Securities define the sync scope, and
-    TimeCorrection (minutes) adjusts incoming bar timestamps. The
-    the platform's `Password` (replication credentials) is
-    intentionally excluded from the v2 contract.
+    server with different logins are both returned. Mode/From/To/Securities define the sync scope,
+    TimeCorrection (minutes) adjusts incoming bar timestamps, and `Password` carries the
+    replication credential as the platform stores it. The answer can contain that credential,
+    so treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -247,10 +247,10 @@ async def asyncio(
     Each rule pulls historical bars
     from an upstream source — Server + Login identify
     the source and together form the page key, so two rules for the same
-    server with different logins are both returned. Mode/From/To/Securities define the sync scope, and
-    TimeCorrection (minutes) adjusts incoming bar timestamps. The
-    the platform's `Password` (replication credentials) is
-    intentionally excluded from the v2 contract.
+    server with different logins are both returned. Mode/From/To/Securities define the sync scope,
+    TimeCorrection (minutes) adjusts incoming bar timestamps, and `Password` carries the
+    replication credential as the platform stores it. The answer can contain that credential,
+    so treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

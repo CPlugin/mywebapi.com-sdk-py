@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT5UserAddRequest  |     MT5UserAddRequest  |     MT5UserAddRequest  | Unset = UNSET,
+    body: MT5UserAddRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT5/{trade_platform}/UserAdd".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT5UserAddRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT5UserAddRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT5UserAddRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5UserAddRequest  |     MT5UserAddRequest  |     MT5UserAddRequest  | Unset = UNSET,
+    body: MT5UserAddRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5UserAddResultApiResponse]:
@@ -120,25 +107,29 @@ def sync_detailed(
                  times. A failure of any other kind ends the call at once — a retry after a timeout
     could
                  create a second account, since the first attempt may have succeeded unseen.
-                 The response carries the record as stored by the server, including the allocated login.
-                 The generated passwords are returned once, with `passwordsAvailable` set; passwords
-                 you supplied yourself are not echoed back. A repeated call that is answered from the
-                 idempotent cache never contains a password and reports `passwordsAvailable: false`.
+                 The response carries the record as stored by the server, including the allocated login
+    and
+                 the credential fields the platform keeps readable, such as the phone password and the
+                 one-time-password secret. The generated master and investor passwords are returned in
+    this
+                 live answer, with `passwordsAvailable` set; values you supplied yourself are not echoed
+                 back, and a later read cannot return them either. A repeated call served from the
+    stored
+                 answer returns the first answer exactly, with the same passwords and
+                 `passwordsAvailable` value; while encrypted answer storage is disabled, a keyed call
+                 with no stored answer is refused before execution.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5UserAddRequest | Unset): Request body of the account-creation operation: the
-            editable record plus the
-                        optional login and the two passwords.
-        body (MT5UserAddRequest | Unset): Request body of the account-creation operation: the
-            editable record plus the
-                        optional login and the two passwords.
         body (MT5UserAddRequest | Unset): Request body of the account-creation operation: the
             editable record plus the
                         optional login and the two passwords.
@@ -169,7 +160,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5UserAddRequest  |     MT5UserAddRequest  |     MT5UserAddRequest  | Unset = UNSET,
+    body: MT5UserAddRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5UserAddResultApiResponse | None:
@@ -199,25 +190,29 @@ def sync(
                  times. A failure of any other kind ends the call at once — a retry after a timeout
     could
                  create a second account, since the first attempt may have succeeded unseen.
-                 The response carries the record as stored by the server, including the allocated login.
-                 The generated passwords are returned once, with `passwordsAvailable` set; passwords
-                 you supplied yourself are not echoed back. A repeated call that is answered from the
-                 idempotent cache never contains a password and reports `passwordsAvailable: false`.
+                 The response carries the record as stored by the server, including the allocated login
+    and
+                 the credential fields the platform keeps readable, such as the phone password and the
+                 one-time-password secret. The generated master and investor passwords are returned in
+    this
+                 live answer, with `passwordsAvailable` set; values you supplied yourself are not echoed
+                 back, and a later read cannot return them either. A repeated call served from the
+    stored
+                 answer returns the first answer exactly, with the same passwords and
+                 `passwordsAvailable` value; while encrypted answer storage is disabled, a keyed call
+                 with no stored answer is refused before execution.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5UserAddRequest | Unset): Request body of the account-creation operation: the
-            editable record plus the
-                        optional login and the two passwords.
-        body (MT5UserAddRequest | Unset): Request body of the account-creation operation: the
-            editable record plus the
-                        optional login and the two passwords.
         body (MT5UserAddRequest | Unset): Request body of the account-creation operation: the
             editable record plus the
                         optional login and the two passwords.
@@ -243,7 +238,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5UserAddRequest  |     MT5UserAddRequest  |     MT5UserAddRequest  | Unset = UNSET,
+    body: MT5UserAddRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5UserAddResultApiResponse]:
@@ -273,25 +268,29 @@ async def asyncio_detailed(
                  times. A failure of any other kind ends the call at once — a retry after a timeout
     could
                  create a second account, since the first attempt may have succeeded unseen.
-                 The response carries the record as stored by the server, including the allocated login.
-                 The generated passwords are returned once, with `passwordsAvailable` set; passwords
-                 you supplied yourself are not echoed back. A repeated call that is answered from the
-                 idempotent cache never contains a password and reports `passwordsAvailable: false`.
+                 The response carries the record as stored by the server, including the allocated login
+    and
+                 the credential fields the platform keeps readable, such as the phone password and the
+                 one-time-password secret. The generated master and investor passwords are returned in
+    this
+                 live answer, with `passwordsAvailable` set; values you supplied yourself are not echoed
+                 back, and a later read cannot return them either. A repeated call served from the
+    stored
+                 answer returns the first answer exactly, with the same passwords and
+                 `passwordsAvailable` value; while encrypted answer storage is disabled, a keyed call
+                 with no stored answer is refused before execution.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5UserAddRequest | Unset): Request body of the account-creation operation: the
-            editable record plus the
-                        optional login and the two passwords.
-        body (MT5UserAddRequest | Unset): Request body of the account-creation operation: the
-            editable record plus the
-                        optional login and the two passwords.
         body (MT5UserAddRequest | Unset): Request body of the account-creation operation: the
             editable record plus the
                         optional login and the two passwords.
@@ -322,7 +321,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5UserAddRequest  |     MT5UserAddRequest  |     MT5UserAddRequest  | Unset = UNSET,
+    body: MT5UserAddRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5UserAddResultApiResponse | None:
@@ -352,25 +351,29 @@ async def asyncio(
                  times. A failure of any other kind ends the call at once — a retry after a timeout
     could
                  create a second account, since the first attempt may have succeeded unseen.
-                 The response carries the record as stored by the server, including the allocated login.
-                 The generated passwords are returned once, with `passwordsAvailable` set; passwords
-                 you supplied yourself are not echoed back. A repeated call that is answered from the
-                 idempotent cache never contains a password and reports `passwordsAvailable: false`.
+                 The response carries the record as stored by the server, including the allocated login
+    and
+                 the credential fields the platform keeps readable, such as the phone password and the
+                 one-time-password secret. The generated master and investor passwords are returned in
+    this
+                 live answer, with `passwordsAvailable` set; values you supplied yourself are not echoed
+                 back, and a later read cannot return them either. A repeated call served from the
+    stored
+                 answer returns the first answer exactly, with the same passwords and
+                 `passwordsAvailable` value; while encrypted answer storage is disabled, a keyed call
+                 with no stored answer is refused before execution.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5UserAddRequest | Unset): Request body of the account-creation operation: the
-            editable record plus the
-                        optional login and the two passwords.
-        body (MT5UserAddRequest | Unset): Request body of the account-creation operation: the
-            editable record plus the
-                        optional login and the two passwords.
         body (MT5UserAddRequest | Unset): Request body of the account-creation operation: the
             editable record plus the
                         optional login and the two passwords.

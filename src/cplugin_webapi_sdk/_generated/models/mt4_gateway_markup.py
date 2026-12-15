@@ -22,8 +22,8 @@ T = TypeVar("T", bound="MT4GatewayMarkup")
 
 @_attrs_define
 class MT4GatewayMarkup:
-    """ v2 record for a single MT4 gateway markup rule. Curated subset of the
-    the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
+    """ v2 record for a single MT4 gateway markup rule: every member of the
+    platform's `ConGatewayMarkup`, including the reserved block.
     Source describes the external symbol (or a wildcard/group mask)
     being mapped onto Symbol on this server, with per-side spread
     adjustments BidMarkup and AskMarkup expressed in pips.
@@ -35,6 +35,7 @@ class MT4GatewayMarkup:
             ask_markup (int | Unset): Ask-side markup in pips (added to the external ask quote)
             bid_markup (int | Unset): Bid-side markup in pips (added to the external bid quote)
             enable (bool | Unset): Whether the markup rule is active
+            reserved (list[int] | None | Unset): Platform reserved block (16 ints)
             source (None | str | Unset): External symbol name, mask, or symbol-group identifier
             symbol (None | str | Unset): Local symbol name this markup applies to
      """
@@ -44,6 +45,7 @@ class MT4GatewayMarkup:
     ask_markup: int | Unset = UNSET
     bid_markup: int | Unset = UNSET
     enable: bool | Unset = UNSET
+    reserved: list[int] | None | Unset = UNSET
     source: None | str | Unset = UNSET
     symbol: None | str | Unset = UNSET
 
@@ -65,6 +67,16 @@ class MT4GatewayMarkup:
         bid_markup = self.bid_markup
 
         enable = self.enable
+
+        reserved: list[int] | None | Unset
+        if isinstance(self.reserved, Unset):
+            reserved = UNSET
+        elif isinstance(self.reserved, list):
+            reserved = self.reserved
+
+
+        else:
+            reserved = self.reserved
 
         source: None | str | Unset
         if isinstance(self.source, Unset):
@@ -93,6 +105,8 @@ class MT4GatewayMarkup:
             field_dict["bidMarkup"] = bid_markup
         if enable is not UNSET:
             field_dict["enable"] = enable
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
         if source is not UNSET:
             field_dict["source"] = source
         if symbol is not UNSET:
@@ -123,6 +137,24 @@ class MT4GatewayMarkup:
 
         enable = d.pop("enable", UNSET)
 
+        def _parse_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reserved_type_0 = cast(list[int], data)
+
+                return reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        reserved = _parse_reserved(d.pop("reserved", UNSET))
+
+
         def _parse_source(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -149,6 +181,7 @@ class MT4GatewayMarkup:
             ask_markup=ask_markup,
             bid_markup=bid_markup,
             enable=enable,
+            reserved=reserved,
             source=source,
             symbol=symbol,
         )

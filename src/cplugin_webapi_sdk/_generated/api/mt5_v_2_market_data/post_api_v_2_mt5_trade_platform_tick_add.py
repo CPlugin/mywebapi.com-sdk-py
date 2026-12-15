@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT5MarketTick  |     MT5MarketTick  |     MT5MarketTick  | Unset = UNSET,
+    body: MT5MarketTick | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT5/{trade_platform}/TickAdd".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT5MarketTick):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT5MarketTick):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT5MarketTick):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5MarketTick  |     MT5MarketTick  |     MT5MarketTick  | Unset = UNSET,
+    body: MT5MarketTick | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -117,14 +104,15 @@ def sync_detailed(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5MarketTick | Unset): A full quote record of a symbol.
-        body (MT5MarketTick | Unset): A full quote record of a symbol.
         body (MT5MarketTick | Unset): A full quote record of a symbol.
 
     Raises:
@@ -153,7 +141,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5MarketTick  |     MT5MarketTick  |     MT5MarketTick  | Unset = UNSET,
+    body: MT5MarketTick | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -180,14 +168,15 @@ def sync(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5MarketTick | Unset): A full quote record of a symbol.
-        body (MT5MarketTick | Unset): A full quote record of a symbol.
         body (MT5MarketTick | Unset): A full quote record of a symbol.
 
     Raises:
@@ -211,7 +200,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5MarketTick  |     MT5MarketTick  |     MT5MarketTick  | Unset = UNSET,
+    body: MT5MarketTick | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -238,14 +227,15 @@ async def asyncio_detailed(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5MarketTick | Unset): A full quote record of a symbol.
-        body (MT5MarketTick | Unset): A full quote record of a symbol.
         body (MT5MarketTick | Unset): A full quote record of a symbol.
 
     Raises:
@@ -274,7 +264,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5MarketTick  |     MT5MarketTick  |     MT5MarketTick  | Unset = UNSET,
+    body: MT5MarketTick | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -301,14 +291,15 @@ async def asyncio(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5MarketTick | Unset): A full quote record of a symbol.
-        body (MT5MarketTick | Unset): A full quote record of a symbol.
         body (MT5MarketTick | Unset): A full quote record of a symbol.
 
     Raises:

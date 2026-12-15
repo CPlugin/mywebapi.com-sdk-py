@@ -25,15 +25,18 @@ T = TypeVar("T", bound="MT4MailBox")
 @_attrs_define
 class MT4MailBox:
     """ v2 record for a single mailbox entry returned by `GET MailsRequest`
-    (sidecar-only). Curated subset of the platform's `MailBox` —
-    keeps the consumer-facing fields, drops the internal
-    `ReceiversCount` bookkeeping.
+    (sidecar-only): the full platform `MailBox` record — header, recipient,
+    read flag, the build range it was addressed to, the body and its state, and
+    the native reserved word.
 
         Attributes:
             body (None | str | Unset): Body text. Empty when the record reported no body, when a body exists but
                 is not part of the record, or when no text was published; read
                 MT4MailBox.BodyState to tell those cases apart from a real empty body.
             body_state (Mt4BodyState | Unset):
+            build_max (int | Unset): Maximum terminal build the mail is addressed to
+            build_min (int | Unset): Minimum terminal build the mail is addressed to
+            readed (bool | Unset): Whether the recipient has read the mail
             reported_body_byte_length (int | None | Unset): Raw body length (`bodylen`) the record declared, as a diagnostic
                 value;
                 `null` when no native record supplied one (a mailbox record built in
@@ -41,19 +44,26 @@ class MT4MailBox:
                 Mt4BodyState.Malformed, where MT4MailBox.Body holds no text,
                 and it is `0` for Mt4BodyState.NotReported. Do not use it
                 to infer MT4MailBox.BodyState.
+            reserved (int | Unset): Platform reserved word carried with the record
             sender_login (int | Unset): Sender login (0 when sent by anonymous source)
             sender_name (None | str | Unset): Sender display name
             subject (None | str | Unset): Subject line
             time (datetime.datetime | Unset): Receive time (UTC)
+            to (int | Unset): Recipient login the mail was addressed to (0 when not addressed)
      """
 
     body: None | str | Unset = UNSET
     body_state: Mt4BodyState | Unset = UNSET
+    build_max: int | Unset = UNSET
+    build_min: int | Unset = UNSET
+    readed: bool | Unset = UNSET
     reported_body_byte_length: int | None | Unset = UNSET
+    reserved: int | Unset = UNSET
     sender_login: int | Unset = UNSET
     sender_name: None | str | Unset = UNSET
     subject: None | str | Unset = UNSET
     time: datetime.datetime | Unset = UNSET
+    to: int | Unset = UNSET
 
 
 
@@ -71,11 +81,19 @@ class MT4MailBox:
             body_state = self.body_state.value
 
 
+        build_max = self.build_max
+
+        build_min = self.build_min
+
+        readed = self.readed
+
         reported_body_byte_length: int | None | Unset
         if isinstance(self.reported_body_byte_length, Unset):
             reported_body_byte_length = UNSET
         else:
             reported_body_byte_length = self.reported_body_byte_length
+
+        reserved = self.reserved
 
         sender_login = self.sender_login
 
@@ -95,6 +113,8 @@ class MT4MailBox:
         if not isinstance(self.time, Unset):
             time = self.time.isoformat()
 
+        to = self.to
+
 
         field_dict: dict[str, Any] = {}
 
@@ -104,8 +124,16 @@ class MT4MailBox:
             field_dict["body"] = body
         if body_state is not UNSET:
             field_dict["bodyState"] = body_state
+        if build_max is not UNSET:
+            field_dict["buildMax"] = build_max
+        if build_min is not UNSET:
+            field_dict["buildMin"] = build_min
+        if readed is not UNSET:
+            field_dict["readed"] = readed
         if reported_body_byte_length is not UNSET:
             field_dict["reportedBodyByteLength"] = reported_body_byte_length
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
         if sender_login is not UNSET:
             field_dict["senderLogin"] = sender_login
         if sender_name is not UNSET:
@@ -114,6 +142,8 @@ class MT4MailBox:
             field_dict["subject"] = subject
         if time is not UNSET:
             field_dict["time"] = time
+        if to is not UNSET:
+            field_dict["to"] = to
 
         return field_dict
 
@@ -142,6 +172,12 @@ class MT4MailBox:
 
 
 
+        build_max = d.pop("buildMax", UNSET)
+
+        build_min = d.pop("buildMin", UNSET)
+
+        readed = d.pop("readed", UNSET)
+
         def _parse_reported_body_byte_length(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -151,6 +187,8 @@ class MT4MailBox:
 
         reported_body_byte_length = _parse_reported_body_byte_length(d.pop("reportedBodyByteLength", UNSET))
 
+
+        reserved = d.pop("reserved", UNSET)
 
         sender_login = d.pop("senderLogin", UNSET)
 
@@ -184,14 +222,21 @@ class MT4MailBox:
 
 
 
+        to = d.pop("to", UNSET)
+
         mt4_mail_box = cls(
             body=body,
             body_state=body_state,
+            build_max=build_max,
+            build_min=build_min,
+            readed=readed,
             reported_body_byte_length=reported_body_byte_length,
+            reserved=reserved,
             sender_login=sender_login,
             sender_name=sender_name,
             subject=subject,
             time=time,
+            to=to,
         )
 
         return mt4_mail_box

@@ -90,11 +90,10 @@ def sync_detailed(
 
      All MT4 manager-account configurations on the connected server, paginated by Login.
 
-    Each entry surfaces the manager's
-    Login/Name/Groups/MailBox, the 19 boolean permission rights (Manager,
-    Money, Broker, Admin, Reports, Trades, MarketWatch, etc.), IP-filter
-    range, and InfoDepth. Internal platform fields (SecGroups, Unused,
-    ExpTime, Reserved) are dropped from the v2 contract.
+    Each entry is the complete manager record: Login/Name/Groups/MailBox, the 19 boolean
+    permission rights (Manager, Money, Broker, Admin, Reports, Trades, MarketWatch, etc.),
+    IP-filter range, InfoDepth, the account expiry (`ExpTime`), the 32 per-security-group
+    rights, and the platform's unused and reserved blocks.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -141,11 +140,10 @@ def sync(
 
      All MT4 manager-account configurations on the connected server, paginated by Login.
 
-    Each entry surfaces the manager's
-    Login/Name/Groups/MailBox, the 19 boolean permission rights (Manager,
-    Money, Broker, Admin, Reports, Trades, MarketWatch, etc.), IP-filter
-    range, and InfoDepth. Internal platform fields (SecGroups, Unused,
-    ExpTime, Reserved) are dropped from the v2 contract.
+    Each entry is the complete manager record: Login/Name/Groups/MailBox, the 19 boolean
+    permission rights (Manager, Money, Broker, Admin, Reports, Trades, MarketWatch, etc.),
+    IP-filter range, InfoDepth, the account expiry (`ExpTime`), the 32 per-security-group
+    rights, and the platform's unused and reserved blocks.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -187,11 +185,10 @@ async def asyncio_detailed(
 
      All MT4 manager-account configurations on the connected server, paginated by Login.
 
-    Each entry surfaces the manager's
-    Login/Name/Groups/MailBox, the 19 boolean permission rights (Manager,
-    Money, Broker, Admin, Reports, Trades, MarketWatch, etc.), IP-filter
-    range, and InfoDepth. Internal platform fields (SecGroups, Unused,
-    ExpTime, Reserved) are dropped from the v2 contract.
+    Each entry is the complete manager record: Login/Name/Groups/MailBox, the 19 boolean
+    permission rights (Manager, Money, Broker, Admin, Reports, Trades, MarketWatch, etc.),
+    IP-filter range, InfoDepth, the account expiry (`ExpTime`), the 32 per-security-group
+    rights, and the platform's unused and reserved blocks.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -238,11 +235,10 @@ async def asyncio(
 
      All MT4 manager-account configurations on the connected server, paginated by Login.
 
-    Each entry surfaces the manager's
-    Login/Name/Groups/MailBox, the 19 boolean permission rights (Manager,
-    Money, Broker, Admin, Reports, Trades, MarketWatch, etc.), IP-filter
-    range, and InfoDepth. Internal platform fields (SecGroups, Unused,
-    ExpTime, Reserved) are dropped from the v2 contract.
+    Each entry is the complete manager record: Login/Name/Groups/MailBox, the 19 boolean
+    permission rights (Manager, Money, Broker, Admin, Reports, Trades, MarketWatch, etc.),
+    IP-filter range, InfoDepth, the account expiry (`ExpTime`), the 32 per-security-group
+    rights, and the platform's unused and reserved blocks.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

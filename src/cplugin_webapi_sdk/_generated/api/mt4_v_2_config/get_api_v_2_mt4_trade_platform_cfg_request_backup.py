@@ -77,12 +77,10 @@ def sync_detailed(
 
      MT4 server backup configuration (full + archive + export schedules, watchdog HA pair settings).
 
-    Returns the platform's ConBackup as
-    Backup schedule — full/archive/export schedule enums and paths, last
-    completion timestamps, and HA-watchdog fields. The platform's
-    `WatchPassword` (slave-server credential) is intentionally
-    dropped from the v2 contract for security and is NOT present in
-    the response payload.
+    Returns the complete platform backup configuration: full/archive/export schedule enums and
+    paths, last completion timestamps, the HA-watchdog fields and the watchdog credential
+    (`WatchPassword`) as the platform stores it. The answer can contain that credential, so
+    treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -123,12 +121,10 @@ def sync(
 
      MT4 server backup configuration (full + archive + export schedules, watchdog HA pair settings).
 
-    Returns the platform's ConBackup as
-    Backup schedule — full/archive/export schedule enums and paths, last
-    completion timestamps, and HA-watchdog fields. The platform's
-    `WatchPassword` (slave-server credential) is intentionally
-    dropped from the v2 contract for security and is NOT present in
-    the response payload.
+    Returns the complete platform backup configuration: full/archive/export schedule enums and
+    paths, last completion timestamps, the HA-watchdog fields and the watchdog credential
+    (`WatchPassword`) as the platform stores it. The answer can contain that credential, so
+    treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -164,12 +160,10 @@ async def asyncio_detailed(
 
      MT4 server backup configuration (full + archive + export schedules, watchdog HA pair settings).
 
-    Returns the platform's ConBackup as
-    Backup schedule — full/archive/export schedule enums and paths, last
-    completion timestamps, and HA-watchdog fields. The platform's
-    `WatchPassword` (slave-server credential) is intentionally
-    dropped from the v2 contract for security and is NOT present in
-    the response payload.
+    Returns the complete platform backup configuration: full/archive/export schedule enums and
+    paths, last completion timestamps, the HA-watchdog fields and the watchdog credential
+    (`WatchPassword`) as the platform stores it. The answer can contain that credential, so
+    treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -210,12 +204,10 @@ async def asyncio(
 
      MT4 server backup configuration (full + archive + export schedules, watchdog HA pair settings).
 
-    Returns the platform's ConBackup as
-    Backup schedule — full/archive/export schedule enums and paths, last
-    completion timestamps, and HA-watchdog fields. The platform's
-    `WatchPassword` (slave-server credential) is intentionally
-    dropped from the v2 contract for security and is NOT present in
-    the response payload.
+    Returns the complete platform backup configuration: full/archive/export schedule enums and
+    paths, last completion timestamps, the HA-watchdog fields and the watchdog credential
+    (`WatchPassword`) as the platform stores it. The answer can contain that credential, so
+    treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

@@ -75,7 +75,12 @@ def sync_detailed(
 ) -> Response[MT5ConManagerApiResponse]:
     """ Get the current session manager
 
-     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+     Returns the account the service uses to connect to the trade server: its login, mailbox,
+    rights and limits, together with the groups it processes (`Groups`), the ranges of IP
+    addresses it may connect from (`Access`) and the reports it may see (`Reports`).
+    The call requires access to the sensitive settings of the trade platform.
+
+    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
@@ -112,7 +117,12 @@ def sync(
 ) -> MT5ConManagerApiResponse | None:
     """ Get the current session manager
 
-     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+     Returns the account the service uses to connect to the trade server: its login, mailbox,
+    rights and limits, together with the groups it processes (`Groups`), the ranges of IP
+    addresses it may connect from (`Access`) and the reports it may see (`Reports`).
+    The call requires access to the sensitive settings of the trade platform.
+
+    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
@@ -144,7 +154,12 @@ async def asyncio_detailed(
 ) -> Response[MT5ConManagerApiResponse]:
     """ Get the current session manager
 
-     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+     Returns the account the service uses to connect to the trade server: its login, mailbox,
+    rights and limits, together with the groups it processes (`Groups`), the ranges of IP
+    addresses it may connect from (`Access`) and the reports it may see (`Reports`).
+    The call requires access to the sensitive settings of the trade platform.
+
+    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
@@ -181,7 +196,12 @@ async def asyncio(
 ) -> MT5ConManagerApiResponse | None:
     """ Get the current session manager
 
-     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+     Returns the account the service uses to connect to the trade server: its login, mailbox,
+    rights and limits, together with the groups it processes (`Groups`), the ranges of IP
+    addresses it may connect from (`Access`) and the reports it may see (`Reports`).
+    The call requires access to the sensitive settings of the trade platform.
+
+    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:

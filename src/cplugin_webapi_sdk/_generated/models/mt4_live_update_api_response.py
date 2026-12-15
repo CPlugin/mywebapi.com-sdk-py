@@ -32,14 +32,10 @@ class MT4LiveUpdateApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4LiveUpdate | None | Unset): v2 record for a single MT4 LiveUpdate configuration entry. Curated
-                subset of the platform's ConLiveUpdate — exposes the metadata
-                (Company, Path, Version/Build, connection limits and counters,
-                Type, Enable, TotalFiles). The platform's `Files` array
-                (128-element LiveInfoFile descriptor table) is intentionally
-                deferred to a future endpoint to keep this payload tractable; v2
-                callers needing per-file detail will get a separate
-                `CfgRequestLiveUpdateFiles` in a later slice.
+            data (MT4LiveUpdate | None | Unset): v2 record for a single MT4 LiveUpdate configuration entry: the metadata
+                (Company, Path, Version/Build, connection limits and counters, Type, Enable,
+                TotalFiles), the full 128-slot MT4LiveUpdate.Files descriptor table and the
+                reserved block.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
                 Code is the
                 stable error category. ManagerCode is the raw result code of the trade server on MT4

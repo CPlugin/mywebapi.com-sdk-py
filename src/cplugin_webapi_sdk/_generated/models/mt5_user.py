@@ -12,6 +12,9 @@ from ..types import UNSET, Unset
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.mt5_api_data_entry import MT5ApiDataEntry
+  from ..models.mt5_external_account import MT5ExternalAccount
 
 
 
@@ -31,6 +34,9 @@ class MT5User:
             account (None | str | Unset): Account ID string (external account identifier).
             address (None | str | Unset): Client postal/physical address.
             agent (int | Unset): Introducing agent login.
+            api_data (list[MT5ApiDataEntry] | None | Unset): Parameters the applications stored on the account, in table
+                order; `null` when the
+                store is empty. The platform provides at most sixteen slots for a user.
             balance (float | Unset): Current account balance.
             balance_prev_day (float | Unset): Balance at end of previous trading day.
             balance_prev_month (float | Unset): Balance at end of previous calendar month.
@@ -49,6 +55,12 @@ class MT5User:
             e_mail (None | str | Unset): Client email address.
             equity_prev_day (float | Unset): Equity at end of previous trading day.
             equity_prev_month (float | Unset): Equity at end of previous calendar month.
+            external_accounts (list[MT5ExternalAccount] | None | Unset): Accounts the user holds in external trading
+                systems, each with the identifier of the gateway
+                that links it to the platform; `null` when the record has none. The gateway identifier
+                is a 64-bit unsigned integer carried as a decimal string, so every value survives a
+                JavaScript client unchanged; the account number is returned exactly as the trade server
+                stores it.
             first_name (None | str | Unset): Given name (first name).
             group (None | str | Unset): User group name.
             id (None | str | Unset): Client document ID (passport, national ID, etc.).
@@ -61,10 +73,20 @@ class MT5User:
             lead_campaign (None | str | Unset): Marketing lead campaign name.
             lead_source (None | str | Unset): Marketing lead source name.
             leverage (int | Unset): Account leverage (e.g. 100 = 1:100).
+            limit_orders (int | Unset): Maximum number of open orders for the account; zero means no per-account limit.
+            limit_positions_value (float | Unset): Maximum total value of open positions for the account; zero means no per-
+                account limit.
             login (int | Unset): User login (identity, read-only).
             middle_name (None | str | Unset): Patronymic / middle name.
+            mqid (None | str | Unset): MetaQuotes ID of the client's mobile terminal, used for push notifications. Usually
+                empty —
+                            the platform records it when the client signs in from a mobile application.
             name (None | str | Unset): Full display name of the account holder.
+            otp_secret (None | str | Unset): Shared secret that links the account to a one-time-password (2FA) generator. A
+                credential.
             phone (None | str | Unset): Client phone number.
+            phone_password (None | str | Unset): Password a client uses for telephone trading. A credential: handle it like
+                any other account password.
             registration (datetime.datetime | None | Unset): Account registration timestamp (UTC). Null when not set (unix
                 0).
             rights (str | Unset): MT5 user permission flags. The bit positions match the platform's user rights.<br/>Flags:
@@ -75,12 +97,17 @@ class MT5User:
                 0x10000, ExcludeReports = 0x20000. Example: Enabled, Password.
             state (None | str | Unset): Client state or province.
             status (None | str | Unset): Client KYC / account status label.
+            visitor_id (None | str | Unset): Platform-assigned visitor identifier of the account, as a decimal string: the
+                platform
+                            value is an unsigned 64-bit integer, and a JSON number cannot carry every value through
+                            JavaScript clients unchanged.
             zip_code (None | str | Unset): Client postal code.
      """
 
     account: None | str | Unset = UNSET
     address: None | str | Unset = UNSET
     agent: int | Unset = UNSET
+    api_data: list[MT5ApiDataEntry] | None | Unset = UNSET
     balance: float | Unset = UNSET
     balance_prev_day: float | Unset = UNSET
     balance_prev_month: float | Unset = UNSET
@@ -99,6 +126,7 @@ class MT5User:
     e_mail: None | str | Unset = UNSET
     equity_prev_day: float | Unset = UNSET
     equity_prev_month: float | Unset = UNSET
+    external_accounts: list[MT5ExternalAccount] | None | Unset = UNSET
     first_name: None | str | Unset = UNSET
     group: None | str | Unset = UNSET
     id: None | str | Unset = UNSET
@@ -111,14 +139,20 @@ class MT5User:
     lead_campaign: None | str | Unset = UNSET
     lead_source: None | str | Unset = UNSET
     leverage: int | Unset = UNSET
+    limit_orders: int | Unset = UNSET
+    limit_positions_value: float | Unset = UNSET
     login: int | Unset = UNSET
     middle_name: None | str | Unset = UNSET
+    mqid: None | str | Unset = UNSET
     name: None | str | Unset = UNSET
+    otp_secret: None | str | Unset = UNSET
     phone: None | str | Unset = UNSET
+    phone_password: None | str | Unset = UNSET
     registration: datetime.datetime | None | Unset = UNSET
     rights: str | Unset = UNSET
     state: None | str | Unset = UNSET
     status: None | str | Unset = UNSET
+    visitor_id: None | str | Unset = UNSET
     zip_code: None | str | Unset = UNSET
 
 
@@ -126,6 +160,8 @@ class MT5User:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.mt5_api_data_entry import MT5ApiDataEntry
+        from ..models.mt5_external_account import MT5ExternalAccount
         account: None | str | Unset
         if isinstance(self.account, Unset):
             account = UNSET
@@ -139,6 +175,19 @@ class MT5User:
             address = self.address
 
         agent = self.agent
+
+        api_data: list[dict[str, Any]] | None | Unset
+        if isinstance(self.api_data, Unset):
+            api_data = UNSET
+        elif isinstance(self.api_data, list):
+            api_data = []
+            for api_data_type_0_item_data in self.api_data:
+                api_data_type_0_item = api_data_type_0_item_data.to_dict()
+                api_data.append(api_data_type_0_item)
+
+
+        else:
+            api_data = self.api_data
 
         balance = self.balance
 
@@ -195,6 +244,19 @@ class MT5User:
         equity_prev_day = self.equity_prev_day
 
         equity_prev_month = self.equity_prev_month
+
+        external_accounts: list[dict[str, Any]] | None | Unset
+        if isinstance(self.external_accounts, Unset):
+            external_accounts = UNSET
+        elif isinstance(self.external_accounts, list):
+            external_accounts = []
+            for external_accounts_type_0_item_data in self.external_accounts:
+                external_accounts_type_0_item = external_accounts_type_0_item_data.to_dict()
+                external_accounts.append(external_accounts_type_0_item)
+
+
+        else:
+            external_accounts = self.external_accounts
 
         first_name: None | str | Unset
         if isinstance(self.first_name, Unset):
@@ -260,6 +322,10 @@ class MT5User:
 
         leverage = self.leverage
 
+        limit_orders = self.limit_orders
+
+        limit_positions_value = self.limit_positions_value
+
         login = self.login
 
         middle_name: None | str | Unset
@@ -268,17 +334,35 @@ class MT5User:
         else:
             middle_name = self.middle_name
 
+        mqid: None | str | Unset
+        if isinstance(self.mqid, Unset):
+            mqid = UNSET
+        else:
+            mqid = self.mqid
+
         name: None | str | Unset
         if isinstance(self.name, Unset):
             name = UNSET
         else:
             name = self.name
 
+        otp_secret: None | str | Unset
+        if isinstance(self.otp_secret, Unset):
+            otp_secret = UNSET
+        else:
+            otp_secret = self.otp_secret
+
         phone: None | str | Unset
         if isinstance(self.phone, Unset):
             phone = UNSET
         else:
             phone = self.phone
+
+        phone_password: None | str | Unset
+        if isinstance(self.phone_password, Unset):
+            phone_password = UNSET
+        else:
+            phone_password = self.phone_password
 
         registration: None | str | Unset
         if isinstance(self.registration, Unset):
@@ -302,6 +386,12 @@ class MT5User:
         else:
             status = self.status
 
+        visitor_id: None | str | Unset
+        if isinstance(self.visitor_id, Unset):
+            visitor_id = UNSET
+        else:
+            visitor_id = self.visitor_id
+
         zip_code: None | str | Unset
         if isinstance(self.zip_code, Unset):
             zip_code = UNSET
@@ -319,6 +409,8 @@ class MT5User:
             field_dict["address"] = address
         if agent is not UNSET:
             field_dict["agent"] = agent
+        if api_data is not UNSET:
+            field_dict["apiData"] = api_data
         if balance is not UNSET:
             field_dict["balance"] = balance
         if balance_prev_day is not UNSET:
@@ -355,6 +447,8 @@ class MT5User:
             field_dict["equityPrevDay"] = equity_prev_day
         if equity_prev_month is not UNSET:
             field_dict["equityPrevMonth"] = equity_prev_month
+        if external_accounts is not UNSET:
+            field_dict["externalAccounts"] = external_accounts
         if first_name is not UNSET:
             field_dict["firstName"] = first_name
         if group is not UNSET:
@@ -379,14 +473,24 @@ class MT5User:
             field_dict["leadSource"] = lead_source
         if leverage is not UNSET:
             field_dict["leverage"] = leverage
+        if limit_orders is not UNSET:
+            field_dict["limitOrders"] = limit_orders
+        if limit_positions_value is not UNSET:
+            field_dict["limitPositionsValue"] = limit_positions_value
         if login is not UNSET:
             field_dict["login"] = login
         if middle_name is not UNSET:
             field_dict["middleName"] = middle_name
+        if mqid is not UNSET:
+            field_dict["mqid"] = mqid
         if name is not UNSET:
             field_dict["name"] = name
+        if otp_secret is not UNSET:
+            field_dict["otpSecret"] = otp_secret
         if phone is not UNSET:
             field_dict["phone"] = phone
+        if phone_password is not UNSET:
+            field_dict["phonePassword"] = phone_password
         if registration is not UNSET:
             field_dict["registration"] = registration
         if rights is not UNSET:
@@ -395,6 +499,8 @@ class MT5User:
             field_dict["state"] = state
         if status is not UNSET:
             field_dict["status"] = status
+        if visitor_id is not UNSET:
+            field_dict["visitorID"] = visitor_id
         if zip_code is not UNSET:
             field_dict["zipCode"] = zip_code
 
@@ -404,6 +510,8 @@ class MT5User:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.mt5_api_data_entry import MT5ApiDataEntry
+        from ..models.mt5_external_account import MT5ExternalAccount
         d = dict(src_dict)
         def _parse_account(data: object) -> None | str | Unset:
             if data is None:
@@ -426,6 +534,31 @@ class MT5User:
 
 
         agent = d.pop("agent", UNSET)
+
+        def _parse_api_data(data: object) -> list[MT5ApiDataEntry] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                api_data_type_0 = []
+                _api_data_type_0 = data
+                for api_data_type_0_item_data in (_api_data_type_0):
+                    api_data_type_0_item = MT5ApiDataEntry.from_dict(api_data_type_0_item_data)
+
+
+
+                    api_data_type_0.append(api_data_type_0_item)
+
+                return api_data_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MT5ApiDataEntry] | None | Unset, data)
+
+        api_data = _parse_api_data(d.pop("apiData", UNSET))
+
 
         balance = d.pop("balance", UNSET)
 
@@ -502,6 +635,31 @@ class MT5User:
         equity_prev_day = d.pop("equityPrevDay", UNSET)
 
         equity_prev_month = d.pop("equityPrevMonth", UNSET)
+
+        def _parse_external_accounts(data: object) -> list[MT5ExternalAccount] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                external_accounts_type_0 = []
+                _external_accounts_type_0 = data
+                for external_accounts_type_0_item_data in (_external_accounts_type_0):
+                    external_accounts_type_0_item = MT5ExternalAccount.from_dict(external_accounts_type_0_item_data)
+
+
+
+                    external_accounts_type_0.append(external_accounts_type_0_item)
+
+                return external_accounts_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MT5ExternalAccount] | None | Unset, data)
+
+        external_accounts = _parse_external_accounts(d.pop("externalAccounts", UNSET))
+
 
         def _parse_first_name(data: object) -> None | str | Unset:
             if data is None:
@@ -619,6 +777,10 @@ class MT5User:
 
         leverage = d.pop("leverage", UNSET)
 
+        limit_orders = d.pop("limitOrders", UNSET)
+
+        limit_positions_value = d.pop("limitPositionsValue", UNSET)
+
         login = d.pop("login", UNSET)
 
         def _parse_middle_name(data: object) -> None | str | Unset:
@@ -631,6 +793,16 @@ class MT5User:
         middle_name = _parse_middle_name(d.pop("middleName", UNSET))
 
 
+        def _parse_mqid(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        mqid = _parse_mqid(d.pop("mqid", UNSET))
+
+
         def _parse_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -641,6 +813,16 @@ class MT5User:
         name = _parse_name(d.pop("name", UNSET))
 
 
+        def _parse_otp_secret(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        otp_secret = _parse_otp_secret(d.pop("otpSecret", UNSET))
+
+
         def _parse_phone(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -649,6 +831,16 @@ class MT5User:
             return cast(None | str | Unset, data)
 
         phone = _parse_phone(d.pop("phone", UNSET))
+
+
+        def _parse_phone_password(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        phone_password = _parse_phone_password(d.pop("phonePassword", UNSET))
 
 
         def _parse_registration(data: object) -> datetime.datetime | None | Unset:
@@ -693,6 +885,16 @@ class MT5User:
         status = _parse_status(d.pop("status", UNSET))
 
 
+        def _parse_visitor_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        visitor_id = _parse_visitor_id(d.pop("visitorID", UNSET))
+
+
         def _parse_zip_code(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -707,6 +909,7 @@ class MT5User:
             account=account,
             address=address,
             agent=agent,
+            api_data=api_data,
             balance=balance,
             balance_prev_day=balance_prev_day,
             balance_prev_month=balance_prev_month,
@@ -725,6 +928,7 @@ class MT5User:
             e_mail=e_mail,
             equity_prev_day=equity_prev_day,
             equity_prev_month=equity_prev_month,
+            external_accounts=external_accounts,
             first_name=first_name,
             group=group,
             id=id,
@@ -737,14 +941,20 @@ class MT5User:
             lead_campaign=lead_campaign,
             lead_source=lead_source,
             leverage=leverage,
+            limit_orders=limit_orders,
+            limit_positions_value=limit_positions_value,
             login=login,
             middle_name=middle_name,
+            mqid=mqid,
             name=name,
+            otp_secret=otp_secret,
             phone=phone,
+            phone_password=phone_password,
             registration=registration,
             rights=rights,
             state=state,
             status=status,
+            visitor_id=visitor_id,
             zip_code=zip_code,
         )
 

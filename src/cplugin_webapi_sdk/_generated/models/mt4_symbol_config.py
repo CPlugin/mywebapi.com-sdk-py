@@ -12,6 +12,8 @@ from ..types import UNSET, Unset
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.mt4_symbol_day_sessions import MT4SymbolDaySessions
 
 
 
@@ -23,9 +25,10 @@ T = TypeVar("T", bound="MT4SymbolConfig")
 
 @_attrs_define
 class MT4SymbolConfig:
-    """ v2 record for a symbol's full server-side configuration. Curated from
-    `ConSymbol`; drops reserved / unused arrays and the nested
-    `Sessions` table (planned as its own endpoint).
+    """ v2 record for a symbol's full server-side configuration, from `ConSymbol`.
+    Every platform member is represented, including the reserved and unused arrays
+    and the nested MT4SymbolConfig.Sessions trading-schedule table (also served by
+    `SymbolSessionsGet`).
 
     Seven platform enum fields (`TradeMode`, `ProfitCalculationMode`,
     `SymbolExecMode`, `SwapType`, `GTCMode`,
@@ -42,9 +45,11 @@ class MT4SymbolConfig:
             description (None | str | Unset): Human-readable description
             digits (int | Unset): Number of decimal digits in the quote
             expiration (datetime.datetime | Unset): Symbol expiration date (UTC)
+            external_unused (list[int] | None | Unset): Platform external unused block (7 ints)
             filter_ (int | Unset): Tick filter type
             filter_counter (int | Unset): Tick filter counter (computed)
             filter_limit (float | Unset): Tick filter price-change limit
+            filter_reserved (float | Unset): Platform filter-reserved value
             filter_smoothing (int | Unset): Tick filter smoothing factor
             freeze_level (int | Unset): Freeze level (points before expiration to freeze trading)
             gtc_mode (None | str | Unset): Pending order GTC mode
@@ -63,8 +68,10 @@ class MT4SymbolConfig:
             percentage (float | Unset): Percentage
             point (float | Unset): Point size
             profit_calculation_mode (None | str | Unset): Profit calculation mode (Forex / CFD / Futures)
+            profit_reserved (int | Unset): Platform profit-reserved value
             quotes_delay (int | Unset): Quotes delay in seconds (0 = real time)
             realtime (int | Unset): 0 = synthetic, non-zero = real-time feed
+            sessions (list[MT4SymbolDaySessions] | None | Unset): Seven-weekday trading schedule (index = day, 0 = Sunday)
             source (None | str | Unset): Data feed source identifier
             spread (int | Unset): Spread in points (0 = floating)
             spread_balance (int | Unset): Spread balance correction
@@ -83,6 +90,7 @@ class MT4SymbolConfig:
             tick_value (float | Unset): Tick value in deposit currency
             trade_mode (None | str | Unset): Trading mode (Disabled / CloseOnly / Full)
             type_ (int | Unset): Symbol type identifier
+            unused (list[int] | None | Unset): Platform unused block (21 ints)
             value_date (datetime.datetime | Unset): Value date (UTC)
      """
 
@@ -96,9 +104,11 @@ class MT4SymbolConfig:
     description: None | str | Unset = UNSET
     digits: int | Unset = UNSET
     expiration: datetime.datetime | Unset = UNSET
+    external_unused: list[int] | None | Unset = UNSET
     filter_: int | Unset = UNSET
     filter_counter: int | Unset = UNSET
     filter_limit: float | Unset = UNSET
+    filter_reserved: float | Unset = UNSET
     filter_smoothing: int | Unset = UNSET
     freeze_level: int | Unset = UNSET
     gtc_mode: None | str | Unset = UNSET
@@ -116,8 +126,10 @@ class MT4SymbolConfig:
     percentage: float | Unset = UNSET
     point: float | Unset = UNSET
     profit_calculation_mode: None | str | Unset = UNSET
+    profit_reserved: int | Unset = UNSET
     quotes_delay: int | Unset = UNSET
     realtime: int | Unset = UNSET
+    sessions: list[MT4SymbolDaySessions] | None | Unset = UNSET
     source: None | str | Unset = UNSET
     spread: int | Unset = UNSET
     spread_balance: int | Unset = UNSET
@@ -136,6 +148,7 @@ class MT4SymbolConfig:
     tick_value: float | Unset = UNSET
     trade_mode: None | str | Unset = UNSET
     type_: int | Unset = UNSET
+    unused: list[int] | None | Unset = UNSET
     value_date: datetime.datetime | Unset = UNSET
 
 
@@ -143,6 +156,7 @@ class MT4SymbolConfig:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.mt4_symbol_day_sessions import MT4SymbolDaySessions
         ask_tick_value = self.ask_tick_value
 
         background_color = self.background_color
@@ -173,11 +187,23 @@ class MT4SymbolConfig:
         if not isinstance(self.expiration, Unset):
             expiration = self.expiration.isoformat()
 
+        external_unused: list[int] | None | Unset
+        if isinstance(self.external_unused, Unset):
+            external_unused = UNSET
+        elif isinstance(self.external_unused, list):
+            external_unused = self.external_unused
+
+
+        else:
+            external_unused = self.external_unused
+
         filter_ = self.filter_
 
         filter_counter = self.filter_counter
 
         filter_limit = self.filter_limit
+
+        filter_reserved = self.filter_reserved
 
         filter_smoothing = self.filter_smoothing
 
@@ -229,9 +255,24 @@ class MT4SymbolConfig:
         else:
             profit_calculation_mode = self.profit_calculation_mode
 
+        profit_reserved = self.profit_reserved
+
         quotes_delay = self.quotes_delay
 
         realtime = self.realtime
+
+        sessions: list[dict[str, Any]] | None | Unset
+        if isinstance(self.sessions, Unset):
+            sessions = UNSET
+        elif isinstance(self.sessions, list):
+            sessions = []
+            for sessions_type_0_item_data in self.sessions:
+                sessions_type_0_item = sessions_type_0_item_data.to_dict()
+                sessions.append(sessions_type_0_item)
+
+
+        else:
+            sessions = self.sessions
 
         source: None | str | Unset
         if isinstance(self.source, Unset):
@@ -291,6 +332,16 @@ class MT4SymbolConfig:
 
         type_ = self.type_
 
+        unused: list[int] | None | Unset
+        if isinstance(self.unused, Unset):
+            unused = UNSET
+        elif isinstance(self.unused, list):
+            unused = self.unused
+
+
+        else:
+            unused = self.unused
+
         value_date: str | Unset = UNSET
         if not isinstance(self.value_date, Unset):
             value_date = self.value_date.isoformat()
@@ -320,12 +371,16 @@ class MT4SymbolConfig:
             field_dict["digits"] = digits
         if expiration is not UNSET:
             field_dict["expiration"] = expiration
+        if external_unused is not UNSET:
+            field_dict["externalUnused"] = external_unused
         if filter_ is not UNSET:
             field_dict["filter"] = filter_
         if filter_counter is not UNSET:
             field_dict["filterCounter"] = filter_counter
         if filter_limit is not UNSET:
             field_dict["filterLimit"] = filter_limit
+        if filter_reserved is not UNSET:
+            field_dict["filterReserved"] = filter_reserved
         if filter_smoothing is not UNSET:
             field_dict["filterSmoothing"] = filter_smoothing
         if freeze_level is not UNSET:
@@ -360,10 +415,14 @@ class MT4SymbolConfig:
             field_dict["point"] = point
         if profit_calculation_mode is not UNSET:
             field_dict["profitCalculationMode"] = profit_calculation_mode
+        if profit_reserved is not UNSET:
+            field_dict["profitReserved"] = profit_reserved
         if quotes_delay is not UNSET:
             field_dict["quotesDelay"] = quotes_delay
         if realtime is not UNSET:
             field_dict["realtime"] = realtime
+        if sessions is not UNSET:
+            field_dict["sessions"] = sessions
         if source is not UNSET:
             field_dict["source"] = source
         if spread is not UNSET:
@@ -400,6 +459,8 @@ class MT4SymbolConfig:
             field_dict["tradeMode"] = trade_mode
         if type_ is not UNSET:
             field_dict["type"] = type_
+        if unused is not UNSET:
+            field_dict["unused"] = unused
         if value_date is not UNSET:
             field_dict["valueDate"] = value_date
 
@@ -409,6 +470,7 @@ class MT4SymbolConfig:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.mt4_symbol_day_sessions import MT4SymbolDaySessions
         d = dict(src_dict)
         ask_tick_value = d.pop("askTickValue", UNSET)
 
@@ -454,11 +516,31 @@ class MT4SymbolConfig:
 
 
 
+        def _parse_external_unused(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                external_unused_type_0 = cast(list[int], data)
+
+                return external_unused_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        external_unused = _parse_external_unused(d.pop("externalUnused", UNSET))
+
+
         filter_ = d.pop("filter", UNSET)
 
         filter_counter = d.pop("filterCounter", UNSET)
 
         filter_limit = d.pop("filterLimit", UNSET)
+
+        filter_reserved = d.pop("filterReserved", UNSET)
 
         filter_smoothing = d.pop("filterSmoothing", UNSET)
 
@@ -526,9 +608,36 @@ class MT4SymbolConfig:
         profit_calculation_mode = _parse_profit_calculation_mode(d.pop("profitCalculationMode", UNSET))
 
 
+        profit_reserved = d.pop("profitReserved", UNSET)
+
         quotes_delay = d.pop("quotesDelay", UNSET)
 
         realtime = d.pop("realtime", UNSET)
+
+        def _parse_sessions(data: object) -> list[MT4SymbolDaySessions] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                sessions_type_0 = []
+                _sessions_type_0 = data
+                for sessions_type_0_item_data in (_sessions_type_0):
+                    sessions_type_0_item = MT4SymbolDaySessions.from_dict(sessions_type_0_item_data)
+
+
+
+                    sessions_type_0.append(sessions_type_0_item)
+
+                return sessions_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MT4SymbolDaySessions] | None | Unset, data)
+
+        sessions = _parse_sessions(d.pop("sessions", UNSET))
+
 
         def _parse_source(data: object) -> None | str | Unset:
             if data is None:
@@ -614,6 +723,24 @@ class MT4SymbolConfig:
 
         type_ = d.pop("type", UNSET)
 
+        def _parse_unused(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                unused_type_0 = cast(list[int], data)
+
+                return unused_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        unused = _parse_unused(d.pop("unused", UNSET))
+
+
         _value_date = d.pop("valueDate", UNSET)
         value_date: datetime.datetime | Unset
         if isinstance(_value_date,  Unset):
@@ -635,9 +762,11 @@ class MT4SymbolConfig:
             description=description,
             digits=digits,
             expiration=expiration,
+            external_unused=external_unused,
             filter_=filter_,
             filter_counter=filter_counter,
             filter_limit=filter_limit,
+            filter_reserved=filter_reserved,
             filter_smoothing=filter_smoothing,
             freeze_level=freeze_level,
             gtc_mode=gtc_mode,
@@ -655,8 +784,10 @@ class MT4SymbolConfig:
             percentage=percentage,
             point=point,
             profit_calculation_mode=profit_calculation_mode,
+            profit_reserved=profit_reserved,
             quotes_delay=quotes_delay,
             realtime=realtime,
+            sessions=sessions,
             source=source,
             spread=spread,
             spread_balance=spread_balance,
@@ -675,6 +806,7 @@ class MT4SymbolConfig:
             tick_value=tick_value,
             trade_mode=trade_mode,
             type_=type_,
+            unused=unused,
             value_date=value_date,
         )
 

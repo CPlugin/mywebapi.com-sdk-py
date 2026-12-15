@@ -82,8 +82,9 @@ def sync_detailed(
     the wildcards `*` (any value) and `!` (exclude), for example
     `demo*,!demoforex` — every group whose name starts with `demo` except
     `demoforex`.
-    The SMTP credentials of the mail reports server (`ReportsSMTPLogin`,
-    `ReportsSMTPPass`) are never returned: both fields are always empty.
+    Every group is returned as its whole platform record, including the SMTP credentials of
+    the mail reports server (`ReportsSMTPLogin`, `ReportsSMTPPass`), which are
+    masked when the record is written to the service log.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -130,8 +131,9 @@ def sync(
     the wildcards `*` (any value) and `!` (exclude), for example
     `demo*,!demoforex` — every group whose name starts with `demo` except
     `demoforex`.
-    The SMTP credentials of the mail reports server (`ReportsSMTPLogin`,
-    `ReportsSMTPPass`) are never returned: both fields are always empty.
+    Every group is returned as its whole platform record, including the SMTP credentials of
+    the mail reports server (`ReportsSMTPLogin`, `ReportsSMTPPass`), which are
+    masked when the record is written to the service log.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -173,8 +175,9 @@ async def asyncio_detailed(
     the wildcards `*` (any value) and `!` (exclude), for example
     `demo*,!demoforex` — every group whose name starts with `demo` except
     `demoforex`.
-    The SMTP credentials of the mail reports server (`ReportsSMTPLogin`,
-    `ReportsSMTPPass`) are never returned: both fields are always empty.
+    Every group is returned as its whole platform record, including the SMTP credentials of
+    the mail reports server (`ReportsSMTPLogin`, `ReportsSMTPPass`), which are
+    masked when the record is written to the service log.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -221,8 +224,9 @@ async def asyncio(
     the wildcards `*` (any value) and `!` (exclude), for example
     `demo*,!demoforex` — every group whose name starts with `demo` except
     `demoforex`.
-    The SMTP credentials of the mail reports server (`ReportsSMTPLogin`,
-    `ReportsSMTPPass`) are never returned: both fields are always empty.
+    Every group is returned as its whole platform record, including the SMTP credentials of
+    the mail reports server (`ReportsSMTPLogin`, `ReportsSMTPPass`), which are
+    masked when the record is written to the service log.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

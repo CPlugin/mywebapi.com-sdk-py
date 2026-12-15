@@ -23,14 +23,17 @@ T = TypeVar("T", bound="MT4PluginConfig")
 @_attrs_define
 class MT4PluginConfig:
     """ v2 record for a single plugin parameter pair (sidecar-only).
-    Mirrors the platform's `PluginCfg`.
+    Mirrors the platform's `PluginCfg`, the reserved block included.
 
         Attributes:
             name (None | str | Unset): Parameter name
+            reserved (list[int] | None | Unset): Platform reserved block (16 ints); the fixed slot count is part of the
+                record
             value (None | str | Unset): Parameter value (free-form string)
      """
 
     name: None | str | Unset = UNSET
+    reserved: list[int] | None | Unset = UNSET
     value: None | str | Unset = UNSET
 
 
@@ -43,6 +46,16 @@ class MT4PluginConfig:
             name = UNSET
         else:
             name = self.name
+
+        reserved: list[int] | None | Unset
+        if isinstance(self.reserved, Unset):
+            reserved = UNSET
+        elif isinstance(self.reserved, list):
+            reserved = self.reserved
+
+
+        else:
+            reserved = self.reserved
 
         value: None | str | Unset
         if isinstance(self.value, Unset):
@@ -57,6 +70,8 @@ class MT4PluginConfig:
         })
         if name is not UNSET:
             field_dict["name"] = name
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
         if value is not UNSET:
             field_dict["value"] = value
 
@@ -77,6 +92,24 @@ class MT4PluginConfig:
         name = _parse_name(d.pop("name", UNSET))
 
 
+        def _parse_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reserved_type_0 = cast(list[int], data)
+
+                return reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        reserved = _parse_reserved(d.pop("reserved", UNSET))
+
+
         def _parse_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -89,6 +122,7 @@ class MT4PluginConfig:
 
         mt4_plugin_config = cls(
             name=name,
+            reserved=reserved,
             value=value,
         )
 

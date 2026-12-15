@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4LogsModeRequest  |     MT4LogsModeRequest  |     MT4LogsModeRequest  | Unset = UNSET,
+    body: MT4LogsModeRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/LogsMode".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT4LogsModeRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4LogsModeRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4LogsModeRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4LogsModeRequest  |     MT4LogsModeRequest  |     MT4LogsModeRequest  | Unset = UNSET,
+    body: MT4LogsModeRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -115,8 +102,6 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4LogsModeRequest | Unset): Logging mode of the connection that serves the request.
-        body (MT4LogsModeRequest | Unset): Logging mode of the connection that serves the request.
         body (MT4LogsModeRequest | Unset): Logging mode of the connection that serves the request.
 
     Raises:
@@ -145,7 +130,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4LogsModeRequest  |     MT4LogsModeRequest  |     MT4LogsModeRequest  | Unset = UNSET,
+    body: MT4LogsModeRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -171,8 +156,6 @@ def sync(
         trade_platform (UUID):
         x_request_timeout (float | Unset):
         body (MT4LogsModeRequest | Unset): Logging mode of the connection that serves the request.
-        body (MT4LogsModeRequest | Unset): Logging mode of the connection that serves the request.
-        body (MT4LogsModeRequest | Unset): Logging mode of the connection that serves the request.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -195,7 +178,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4LogsModeRequest  |     MT4LogsModeRequest  |     MT4LogsModeRequest  | Unset = UNSET,
+    body: MT4LogsModeRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -220,8 +203,6 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4LogsModeRequest | Unset): Logging mode of the connection that serves the request.
-        body (MT4LogsModeRequest | Unset): Logging mode of the connection that serves the request.
         body (MT4LogsModeRequest | Unset): Logging mode of the connection that serves the request.
 
     Raises:
@@ -250,7 +231,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4LogsModeRequest  |     MT4LogsModeRequest  |     MT4LogsModeRequest  | Unset = UNSET,
+    body: MT4LogsModeRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -275,8 +256,6 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4LogsModeRequest | Unset): Logging mode of the connection that serves the request.
-        body (MT4LogsModeRequest | Unset): Logging mode of the connection that serves the request.
         body (MT4LogsModeRequest | Unset): Logging mode of the connection that serves the request.
 
     Raises:

@@ -24,9 +24,10 @@ T = TypeVar("T", bound="MT4ServerFeed")
 class MT4ServerFeed:
     """ v2 record for a single MT4 server datafeed description, projected from the
     SDK's `ServerFeed` (`char file[256]` plus the embedded
-    `FeedDescription`). This is a different source than
-    MT4Feeder, which is a `ConFeeder` configuration
-    projection and does not carry the DLL description block.
+    `FeedDescription`), including the datafeed user password and the
+    reserved block. This is a different source than MT4Feeder,
+    which is a `ConFeeder` configuration projection and does not carry the
+    DLL description block.
 
         Attributes:
             copyright_ (None | str | Unset): Feed copyright notice
@@ -37,8 +38,10 @@ class MT4ServerFeed:
                 `DataFeedMode` has no member for 3 = quotes-or-news.
             module (None | str | Unset): Datafeed module name (the name used in the license)
             name (None | str | Unset): Feed name
+            reserved (list[int] | None | Unset): Platform reserved block (54 ints)
             server (None | str | Unset): Feed server address
             username (None | str | Unset): Default feeder user name (not a credential)
+            userpass (None | str | Unset): Datafeed user password reported by the DLL
             version (int | Unset): Feed protocol version
             web (None | str | Unset): Feed website URL
      """
@@ -50,8 +53,10 @@ class MT4ServerFeed:
     modes: int | Unset = UNSET
     module: None | str | Unset = UNSET
     name: None | str | Unset = UNSET
+    reserved: list[int] | None | Unset = UNSET
     server: None | str | Unset = UNSET
     username: None | str | Unset = UNSET
+    userpass: None | str | Unset = UNSET
     version: int | Unset = UNSET
     web: None | str | Unset = UNSET
 
@@ -98,6 +103,16 @@ class MT4ServerFeed:
         else:
             name = self.name
 
+        reserved: list[int] | None | Unset
+        if isinstance(self.reserved, Unset):
+            reserved = UNSET
+        elif isinstance(self.reserved, list):
+            reserved = self.reserved
+
+
+        else:
+            reserved = self.reserved
+
         server: None | str | Unset
         if isinstance(self.server, Unset):
             server = UNSET
@@ -109,6 +124,12 @@ class MT4ServerFeed:
             username = UNSET
         else:
             username = self.username
+
+        userpass: None | str | Unset
+        if isinstance(self.userpass, Unset):
+            userpass = UNSET
+        else:
+            userpass = self.userpass
 
         version = self.version
 
@@ -137,10 +158,14 @@ class MT4ServerFeed:
             field_dict["module"] = module
         if name is not UNSET:
             field_dict["name"] = name
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
         if server is not UNSET:
             field_dict["server"] = server
         if username is not UNSET:
             field_dict["username"] = username
+        if userpass is not UNSET:
+            field_dict["userpass"] = userpass
         if version is not UNSET:
             field_dict["version"] = version
         if web is not UNSET:
@@ -215,6 +240,24 @@ class MT4ServerFeed:
         name = _parse_name(d.pop("name", UNSET))
 
 
+        def _parse_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reserved_type_0 = cast(list[int], data)
+
+                return reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        reserved = _parse_reserved(d.pop("reserved", UNSET))
+
+
         def _parse_server(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -233,6 +276,16 @@ class MT4ServerFeed:
             return cast(None | str | Unset, data)
 
         username = _parse_username(d.pop("username", UNSET))
+
+
+        def _parse_userpass(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        userpass = _parse_userpass(d.pop("userpass", UNSET))
 
 
         version = d.pop("version", UNSET)
@@ -255,8 +308,10 @@ class MT4ServerFeed:
             modes=modes,
             module=module,
             name=name,
+            reserved=reserved,
             server=server,
             username=username,
+            userpass=userpass,
             version=version,
             web=web,
         )

@@ -32,7 +32,9 @@ class MT5ConGroupApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT5ConGroup | None | Unset):
+            data (MT5ConGroup | None | Unset): Group configuration, v2 read record: the whole v1 group record plus the
+                fields the frozen v1
+                answer does not read.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
                 Code is the
                 stable error category. ManagerCode is the raw result code of the trade server on MT4

@@ -30,6 +30,11 @@ class MT5Book:
         Attributes:
             flags (None | str | Unset): Depth of Market flags, comma-separated: `None`, `PreAuction` or `Snapshot`.
             items (list[MT5BookItem] | None | Unset): Depth of Market entries.
+            items_total (int | Unset): Number of entries the trade server holds in the book; when it exceeds
+                            MT5Book.Items the rest were not transferred.
+            reserved (list[int] | None | Unset): Reserved words of the book record, returned exactly as the trade server
+                holds them.
+                Always 58 elements; empty when the record was not read from the platform.
             symbol (None | str | Unset): Symbol the Depth of Market belongs to.
             time (datetime.datetime | None | Unset): Time of the last Depth of Market change, as the trade server counts it.
                 Absent when the server sent no time.
@@ -39,6 +44,8 @@ class MT5Book:
 
     flags: None | str | Unset = UNSET
     items: list[MT5BookItem] | None | Unset = UNSET
+    items_total: int | Unset = UNSET
+    reserved: list[int] | None | Unset = UNSET
     symbol: None | str | Unset = UNSET
     time: datetime.datetime | None | Unset = UNSET
     time_msc: datetime.datetime | None | Unset = UNSET
@@ -67,6 +74,18 @@ class MT5Book:
 
         else:
             items = self.items
+
+        items_total = self.items_total
+
+        reserved: list[int] | None | Unset
+        if isinstance(self.reserved, Unset):
+            reserved = UNSET
+        elif isinstance(self.reserved, list):
+            reserved = self.reserved
+
+
+        else:
+            reserved = self.reserved
 
         symbol: None | str | Unset
         if isinstance(self.symbol, Unset):
@@ -99,6 +118,10 @@ class MT5Book:
             field_dict["flags"] = flags
         if items is not UNSET:
             field_dict["items"] = items
+        if items_total is not UNSET:
+            field_dict["itemsTotal"] = items_total
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
         if symbol is not UNSET:
             field_dict["symbol"] = symbol
         if time is not UNSET:
@@ -147,6 +170,26 @@ class MT5Book:
             return cast(list[MT5BookItem] | None | Unset, data)
 
         items = _parse_items(d.pop("items", UNSET))
+
+
+        items_total = d.pop("itemsTotal", UNSET)
+
+        def _parse_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reserved_type_0 = cast(list[int], data)
+
+                return reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        reserved = _parse_reserved(d.pop("reserved", UNSET))
 
 
         def _parse_symbol(data: object) -> None | str | Unset:
@@ -202,6 +245,8 @@ class MT5Book:
         mt5_book = cls(
             flags=flags,
             items=items,
+            items_total=items_total,
+            reserved=reserved,
             symbol=symbol,
             time=time,
             time_msc=time_msc,

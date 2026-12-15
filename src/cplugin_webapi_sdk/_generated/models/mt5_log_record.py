@@ -29,6 +29,9 @@ class MT5LogRecord:
             code (int | Unset): Platform code of the event.
             flags (int | Unset): Entry flags as a bit mask.
             message (None | str | Unset): Text of the entry.
+            reserved (list[int] | None | Unset): Reserved words of the journal record, returned exactly as the trade server
+                holds them.
+                Always 2 elements; empty when the record was not read from the platform.
             source (None | str | Unset): Source of the entry: the component of the trade server that recorded it.
             time (datetime.datetime | None | Unset): Time of the entry, in UTC.
             time_msc (datetime.datetime | None | Unset): Time of the entry with millisecond precision, in UTC.
@@ -38,6 +41,7 @@ class MT5LogRecord:
     code: int | Unset = UNSET
     flags: int | Unset = UNSET
     message: None | str | Unset = UNSET
+    reserved: list[int] | None | Unset = UNSET
     source: None | str | Unset = UNSET
     time: datetime.datetime | None | Unset = UNSET
     time_msc: datetime.datetime | None | Unset = UNSET
@@ -57,6 +61,16 @@ class MT5LogRecord:
             message = UNSET
         else:
             message = self.message
+
+        reserved: list[int] | None | Unset
+        if isinstance(self.reserved, Unset):
+            reserved = UNSET
+        elif isinstance(self.reserved, list):
+            reserved = self.reserved
+
+
+        else:
+            reserved = self.reserved
 
         source: None | str | Unset
         if isinstance(self.source, Unset):
@@ -93,6 +107,8 @@ class MT5LogRecord:
             field_dict["flags"] = flags
         if message is not UNSET:
             field_dict["message"] = message
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
         if source is not UNSET:
             field_dict["source"] = source
         if time is not UNSET:
@@ -121,6 +137,24 @@ class MT5LogRecord:
             return cast(None | str | Unset, data)
 
         message = _parse_message(d.pop("message", UNSET))
+
+
+        def _parse_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reserved_type_0 = cast(list[int], data)
+
+                return reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        reserved = _parse_reserved(d.pop("reserved", UNSET))
 
 
         def _parse_source(data: object) -> None | str | Unset:
@@ -179,6 +213,7 @@ class MT5LogRecord:
             code=code,
             flags=flags,
             message=message,
+            reserved=reserved,
             source=source,
             time=time,
             time_msc=time_msc,

@@ -26,8 +26,9 @@ class MT4DailyReport:
     """ v2 record mirroring the platform's `DailyReport`: one end-of-day
     balance/equity/PnL snapshot for a single account. Used by the broker
     daily-report family (per-login query, bulk pull, incremental sync).
-    Internal underscore-prefixed unix-time field, the `Next` pointer
-    chain, and the 3-int `Reserved` padding are intentionally excluded.
+    The native reserved block is included; the raw unix-time backing field is
+    not repeated (it holds the same instant as `Ctm`), and the `Next`
+    member is a linked-list pointer to the following report, not caller data.
     Note: `Ctm` is reported by the MT4 server in its local time zone,
     not UTC — clients should treat it as "broker day boundary" and convert
     as appropriate.
@@ -46,6 +47,7 @@ class MT4DailyReport:
             margin_free (float | Unset): Free margin at end-of-day (Equity - Margin)
             profit (float | Unset): Floating (open-position) profit/loss at end-of-day
             profit_closed (float | Unset): Closed-position profit/loss realised within the day
+            reserved (list[int] | None | Unset): Platform reserved block (3 ints)
      """
 
     balance: float | Unset = UNSET
@@ -61,6 +63,7 @@ class MT4DailyReport:
     margin_free: float | Unset = UNSET
     profit: float | Unset = UNSET
     profit_closed: float | Unset = UNSET
+    reserved: list[int] | None | Unset = UNSET
 
 
 
@@ -103,6 +106,16 @@ class MT4DailyReport:
 
         profit_closed = self.profit_closed
 
+        reserved: list[int] | None | Unset
+        if isinstance(self.reserved, Unset):
+            reserved = UNSET
+        elif isinstance(self.reserved, list):
+            reserved = self.reserved
+
+
+        else:
+            reserved = self.reserved
+
 
         field_dict: dict[str, Any] = {}
 
@@ -134,6 +147,8 @@ class MT4DailyReport:
             field_dict["profit"] = profit
         if profit_closed is not UNSET:
             field_dict["profitClosed"] = profit_closed
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
 
         return field_dict
 
@@ -192,6 +207,24 @@ class MT4DailyReport:
 
         profit_closed = d.pop("profitClosed", UNSET)
 
+        def _parse_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reserved_type_0 = cast(list[int], data)
+
+                return reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        reserved = _parse_reserved(d.pop("reserved", UNSET))
+
+
         mt4_daily_report = cls(
             balance=balance,
             balance_prev=balance_prev,
@@ -206,6 +239,7 @@ class MT4DailyReport:
             margin_free=margin_free,
             profit=profit,
             profit_closed=profit_closed,
+            reserved=reserved,
         )
 
         return mt4_daily_report

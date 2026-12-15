@@ -19,7 +19,7 @@ def _get_kwargs(
     trade_platform: UUID,
     login: int,
     *,
-    body:    str  |     str  |     str  | Unset = UNSET,
+    body: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,21 +39,10 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/UserPasswordCheck/{login}".format(trade_platform=quote(str(trade_platform), safe=""),login=quote(str(login), safe=""),),
     }
 
-    if isinstance(body, str):
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, str):
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, str):
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -88,7 +77,7 @@ def sync_detailed(
     login: int,
     *,
     client: AuthenticatedClient | Client,
-    body:    str  |     str  |     str  | Unset = UNSET,
+    body: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -124,8 +113,6 @@ def sync_detailed(
         trade_platform (UUID):
         login (int):
         x_request_timeout (float | Unset):
-        body (str | Unset):
-        body (str | Unset):
         body (str | Unset):
 
     Raises:
@@ -156,7 +143,7 @@ def sync(
     login: int,
     *,
     client: AuthenticatedClient | Client,
-    body:    str  |     str  |     str  | Unset = UNSET,
+    body: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -193,8 +180,6 @@ def sync(
         login (int):
         x_request_timeout (float | Unset):
         body (str | Unset):
-        body (str | Unset):
-        body (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -219,7 +204,7 @@ async def asyncio_detailed(
     login: int,
     *,
     client: AuthenticatedClient | Client,
-    body:    str  |     str  |     str  | Unset = UNSET,
+    body: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -256,8 +241,6 @@ async def asyncio_detailed(
         login (int):
         x_request_timeout (float | Unset):
         body (str | Unset):
-        body (str | Unset):
-        body (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -287,7 +270,7 @@ async def asyncio(
     login: int,
     *,
     client: AuthenticatedClient | Client,
-    body:    str  |     str  |     str  | Unset = UNSET,
+    body: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -323,8 +306,6 @@ async def asyncio(
         trade_platform (UUID):
         login (int):
         x_request_timeout (float | Unset):
-        body (str | Unset):
-        body (str | Unset):
         body (str | Unset):
 
     Raises:

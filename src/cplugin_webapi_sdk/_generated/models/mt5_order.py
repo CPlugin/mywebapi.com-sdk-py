@@ -17,6 +17,8 @@ from ..types import UNSET, Unset
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.mt5_api_data_entry import MT5ApiDataEntry
 
 
 
@@ -28,12 +30,16 @@ T = TypeVar("T", bound="MT5Order")
 
 @_attrs_define
 class MT5Order:
-    """ 
+    """ Order, v2 read record: the whole v1 order record plus the per-application ApiData store.
+
         Attributes:
             activation_flags (None | str | Unset):
             activation_mode (int | None | Unset): order activation state, time and price
             activation_price (float | None | Unset): Gets the price, at which the order was activated
             activation_time (datetime.datetime | None | Unset):
+            api_data (list[MT5ApiDataEntry] | None | Unset): Parameters the applications stored on the order, in table
+                order; `null` when the
+                store is empty. The platform provides at most eight slots for an order.
             comment (None | str | Unset): order comment
             contract_size (float | None | Unset): contract size
             dealer (int | None | Unset): processed dealer login (0-means auto)
@@ -80,6 +86,7 @@ class MT5Order:
     activation_mode: int | None | Unset = UNSET
     activation_price: float | None | Unset = UNSET
     activation_time: datetime.datetime | None | Unset = UNSET
+    api_data: list[MT5ApiDataEntry] | None | Unset = UNSET
     comment: None | str | Unset = UNSET
     contract_size: float | None | Unset = UNSET
     dealer: int | None | Unset = UNSET
@@ -120,6 +127,7 @@ class MT5Order:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.mt5_api_data_entry import MT5ApiDataEntry
         activation_flags: None | str | Unset
         if isinstance(self.activation_flags, Unset):
             activation_flags = UNSET
@@ -145,6 +153,19 @@ class MT5Order:
             activation_time = self.activation_time.isoformat()
         else:
             activation_time = self.activation_time
+
+        api_data: list[dict[str, Any]] | None | Unset
+        if isinstance(self.api_data, Unset):
+            api_data = UNSET
+        elif isinstance(self.api_data, list):
+            api_data = []
+            for api_data_type_0_item_data in self.api_data:
+                api_data_type_0_item = api_data_type_0_item_data.to_dict()
+                api_data.append(api_data_type_0_item)
+
+
+        else:
+            api_data = self.api_data
 
         comment: None | str | Unset
         if isinstance(self.comment, Unset):
@@ -383,6 +404,8 @@ class MT5Order:
             field_dict["activationPrice"] = activation_price
         if activation_time is not UNSET:
             field_dict["activationTime"] = activation_time
+        if api_data is not UNSET:
+            field_dict["apiData"] = api_data
         if comment is not UNSET:
             field_dict["comment"] = comment
         if contract_size is not UNSET:
@@ -458,6 +481,7 @@ class MT5Order:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.mt5_api_data_entry import MT5ApiDataEntry
         d = dict(src_dict)
         def _parse_activation_flags(data: object) -> None | str | Unset:
             if data is None:
@@ -507,6 +531,31 @@ class MT5Order:
             return cast(datetime.datetime | None | Unset, data)
 
         activation_time = _parse_activation_time(d.pop("activationTime", UNSET))
+
+
+        def _parse_api_data(data: object) -> list[MT5ApiDataEntry] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                api_data_type_0 = []
+                _api_data_type_0 = data
+                for api_data_type_0_item_data in (_api_data_type_0):
+                    api_data_type_0_item = MT5ApiDataEntry.from_dict(api_data_type_0_item_data)
+
+
+
+                    api_data_type_0.append(api_data_type_0_item)
+
+                return api_data_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MT5ApiDataEntry] | None | Unset, data)
+
+        api_data = _parse_api_data(d.pop("apiData", UNSET))
 
 
         def _parse_comment(data: object) -> None | str | Unset:
@@ -954,6 +1003,7 @@ class MT5Order:
             activation_mode=activation_mode,
             activation_price=activation_price,
             activation_time=activation_time,
+            api_data=api_data,
             comment=comment,
             contract_size=contract_size,
             dealer=dealer,

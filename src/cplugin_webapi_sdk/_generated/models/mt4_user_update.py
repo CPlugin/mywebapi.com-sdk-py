@@ -33,7 +33,9 @@ class MT4UserUpdate:
             country (None | str | Unset): Country
             credit (float | None | Unset): Credit on the account
             email (None | str | Unset): Contact email
-            enable_flags (int | None | Unset): Account flag bitfield — see MT4User.EnableFlags for bit semantics
+            enable_flags (int | None | Unset): Account flag bitfield, written to the platform as supplied. The per-purpose
+                access
+                switches are separate platform fields, not bits of this value.
             external_id (None | str | Unset): External customer identifier (CRM/KYC link)
             group (None | str | Unset): Group name the account belongs to
             interest_rate (float | None | Unset): Interest rate

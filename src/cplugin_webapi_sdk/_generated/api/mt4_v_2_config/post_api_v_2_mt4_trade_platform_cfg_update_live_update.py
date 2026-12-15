@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4LiveUpdate  |     MT4LiveUpdate  |     MT4LiveUpdate  | Unset = UNSET,
+    body: MT4LiveUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/CfgUpdateLiveUpdate".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT4LiveUpdate):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4LiveUpdate):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4LiveUpdate):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4LiveUpdate  |     MT4LiveUpdate  |     MT4LiveUpdate  | Unset = UNSET,
+    body: MT4LiveUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4LiveUpdateApiResponse]:
@@ -107,39 +94,20 @@ def sync_detailed(
     server-side.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
-            Curated
-            subset of the platform's ConLiveUpdate — exposes the metadata
-            (Company, Path, Version/Build, connection limits and counters,
-            Type, Enable, TotalFiles). The platform's `Files` array
-            (128-element LiveInfoFile descriptor table) is intentionally
-            deferred to a future endpoint to keep this payload tractable; v2
-            callers needing per-file detail will get a separate
-            `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
-            Curated
-            subset of the platform's ConLiveUpdate — exposes the metadata
-            (Company, Path, Version/Build, connection limits and counters,
-            Type, Enable, TotalFiles). The platform's `Files` array
-            (128-element LiveInfoFile descriptor table) is intentionally
-            deferred to a future endpoint to keep this payload tractable; v2
-            callers needing per-file detail will get a separate
-            `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
-            Curated
-            subset of the platform's ConLiveUpdate — exposes the metadata
-            (Company, Path, Version/Build, connection limits and counters,
-            Type, Enable, TotalFiles). The platform's `Files` array
-            (128-element LiveInfoFile descriptor table) is intentionally
-            deferred to a future endpoint to keep this payload tractable; v2
-            callers needing per-file detail will get a separate
-            `CfgRequestLiveUpdateFiles` in a later slice.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry:
+            the metadata
+            (Company, Path, Version/Build, connection limits and counters, Type, Enable,
+            TotalFiles), the full 128-slot MT4LiveUpdate.Files descriptor table and the
+            reserved block.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -167,7 +135,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4LiveUpdate  |     MT4LiveUpdate  |     MT4LiveUpdate  | Unset = UNSET,
+    body: MT4LiveUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4LiveUpdateApiResponse | None:
@@ -184,39 +152,20 @@ def sync(
     server-side.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
-            Curated
-            subset of the platform's ConLiveUpdate — exposes the metadata
-            (Company, Path, Version/Build, connection limits and counters,
-            Type, Enable, TotalFiles). The platform's `Files` array
-            (128-element LiveInfoFile descriptor table) is intentionally
-            deferred to a future endpoint to keep this payload tractable; v2
-            callers needing per-file detail will get a separate
-            `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
-            Curated
-            subset of the platform's ConLiveUpdate — exposes the metadata
-            (Company, Path, Version/Build, connection limits and counters,
-            Type, Enable, TotalFiles). The platform's `Files` array
-            (128-element LiveInfoFile descriptor table) is intentionally
-            deferred to a future endpoint to keep this payload tractable; v2
-            callers needing per-file detail will get a separate
-            `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
-            Curated
-            subset of the platform's ConLiveUpdate — exposes the metadata
-            (Company, Path, Version/Build, connection limits and counters,
-            Type, Enable, TotalFiles). The platform's `Files` array
-            (128-element LiveInfoFile descriptor table) is intentionally
-            deferred to a future endpoint to keep this payload tractable; v2
-            callers needing per-file detail will get a separate
-            `CfgRequestLiveUpdateFiles` in a later slice.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry:
+            the metadata
+            (Company, Path, Version/Build, connection limits and counters, Type, Enable,
+            TotalFiles), the full 128-slot MT4LiveUpdate.Files descriptor table and the
+            reserved block.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -239,7 +188,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4LiveUpdate  |     MT4LiveUpdate  |     MT4LiveUpdate  | Unset = UNSET,
+    body: MT4LiveUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4LiveUpdateApiResponse]:
@@ -256,39 +205,20 @@ async def asyncio_detailed(
     server-side.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
-            Curated
-            subset of the platform's ConLiveUpdate — exposes the metadata
-            (Company, Path, Version/Build, connection limits and counters,
-            Type, Enable, TotalFiles). The platform's `Files` array
-            (128-element LiveInfoFile descriptor table) is intentionally
-            deferred to a future endpoint to keep this payload tractable; v2
-            callers needing per-file detail will get a separate
-            `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
-            Curated
-            subset of the platform's ConLiveUpdate — exposes the metadata
-            (Company, Path, Version/Build, connection limits and counters,
-            Type, Enable, TotalFiles). The platform's `Files` array
-            (128-element LiveInfoFile descriptor table) is intentionally
-            deferred to a future endpoint to keep this payload tractable; v2
-            callers needing per-file detail will get a separate
-            `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
-            Curated
-            subset of the platform's ConLiveUpdate — exposes the metadata
-            (Company, Path, Version/Build, connection limits and counters,
-            Type, Enable, TotalFiles). The platform's `Files` array
-            (128-element LiveInfoFile descriptor table) is intentionally
-            deferred to a future endpoint to keep this payload tractable; v2
-            callers needing per-file detail will get a separate
-            `CfgRequestLiveUpdateFiles` in a later slice.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry:
+            the metadata
+            (Company, Path, Version/Build, connection limits and counters, Type, Enable,
+            TotalFiles), the full 128-slot MT4LiveUpdate.Files descriptor table and the
+            reserved block.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -316,7 +246,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4LiveUpdate  |     MT4LiveUpdate  |     MT4LiveUpdate  | Unset = UNSET,
+    body: MT4LiveUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4LiveUpdateApiResponse | None:
@@ -333,39 +263,20 @@ async def asyncio(
     server-side.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
-            Curated
-            subset of the platform's ConLiveUpdate — exposes the metadata
-            (Company, Path, Version/Build, connection limits and counters,
-            Type, Enable, TotalFiles). The platform's `Files` array
-            (128-element LiveInfoFile descriptor table) is intentionally
-            deferred to a future endpoint to keep this payload tractable; v2
-            callers needing per-file detail will get a separate
-            `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
-            Curated
-            subset of the platform's ConLiveUpdate — exposes the metadata
-            (Company, Path, Version/Build, connection limits and counters,
-            Type, Enable, TotalFiles). The platform's `Files` array
-            (128-element LiveInfoFile descriptor table) is intentionally
-            deferred to a future endpoint to keep this payload tractable; v2
-            callers needing per-file detail will get a separate
-            `CfgRequestLiveUpdateFiles` in a later slice.
-        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry.
-            Curated
-            subset of the platform's ConLiveUpdate — exposes the metadata
-            (Company, Path, Version/Build, connection limits and counters,
-            Type, Enable, TotalFiles). The platform's `Files` array
-            (128-element LiveInfoFile descriptor table) is intentionally
-            deferred to a future endpoint to keep this payload tractable; v2
-            callers needing per-file detail will get a separate
-            `CfgRequestLiveUpdateFiles` in a later slice.
+        body (MT4LiveUpdate | Unset): v2 record for a single MT4 LiveUpdate configuration entry:
+            the metadata
+            (Company, Path, Version/Build, connection limits and counters, Type, Enable,
+            TotalFiles), the full 128-slot MT4LiveUpdate.Files descriptor table and the
+            reserved block.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

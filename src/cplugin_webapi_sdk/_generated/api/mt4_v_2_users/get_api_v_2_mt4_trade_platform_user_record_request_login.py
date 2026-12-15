@@ -81,8 +81,9 @@ def sync_detailed(
 
     Asks the trade server directly instead of answering from the live connection's cache,
     with a single-login array. Slower than `UserRecordGet` but always fresh (just
-    changed group, balance fix, etc). Same curated record, same security
-    guarantees — passwords/OTP/API blob never cross the boundary.
+    changed group, balance fix, etc). Same complete record as `UserRecordGet`, including the
+    stored credential fields, so the same caution applies: the answer can contain account
+    credentials and must be handled as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -128,8 +129,9 @@ def sync(
 
     Asks the trade server directly instead of answering from the live connection's cache,
     with a single-login array. Slower than `UserRecordGet` but always fresh (just
-    changed group, balance fix, etc). Same curated record, same security
-    guarantees — passwords/OTP/API blob never cross the boundary.
+    changed group, balance fix, etc). Same complete record as `UserRecordGet`, including the
+    stored credential fields, so the same caution applies: the answer can contain account
+    credentials and must be handled as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -170,8 +172,9 @@ async def asyncio_detailed(
 
     Asks the trade server directly instead of answering from the live connection's cache,
     with a single-login array. Slower than `UserRecordGet` but always fresh (just
-    changed group, balance fix, etc). Same curated record, same security
-    guarantees — passwords/OTP/API blob never cross the boundary.
+    changed group, balance fix, etc). Same complete record as `UserRecordGet`, including the
+    stored credential fields, so the same caution applies: the answer can contain account
+    credentials and must be handled as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -217,8 +220,9 @@ async def asyncio(
 
     Asks the trade server directly instead of answering from the live connection's cache,
     with a single-login array. Slower than `UserRecordGet` but always fresh (just
-    changed group, balance fix, etc). Same curated record, same security
-    guarantees — passwords/OTP/API blob never cross the boundary.
+    changed group, balance fix, etc). Same complete record as `UserRecordGet`, including the
+    stored credential fields, so the same caution applies: the answer can contain account
+    credentials and must be handled as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

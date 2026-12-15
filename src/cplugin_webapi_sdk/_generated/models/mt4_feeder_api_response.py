@@ -32,9 +32,9 @@ class MT4FeederApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4Feeder | None | Unset): v2 record for a single MT4 quote/news feeder configuration. Curated
-                subset of the platform's ConFeeder — drops the platform's Unused
-                reserved blob AND the `Password` field (datafeed credentials).
+            data (MT4Feeder | None | Unset): v2 record for a single MT4 quote/news feeder configuration: every member of
+                the platform's `ConFeeder`, including the datafeed password and the
+                reserved blob.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
                 Code is the
                 stable error category. ManagerCode is the raw result code of the trade server on MT4

@@ -90,7 +90,8 @@ def sync_detailed(
 
      Asks the trade server and returns a paged list of all configured groups on the platform. Sort key is
     the group name (string, ordinal compare) ascending. Cursor is the last returned group name encoded
-    as opaque base64.
+    as opaque base64. Each record is the complete group, mail-server credentials included, so treat the
+    answer as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -137,7 +138,8 @@ def sync(
 
      Asks the trade server and returns a paged list of all configured groups on the platform. Sort key is
     the group name (string, ordinal compare) ascending. Cursor is the last returned group name encoded
-    as opaque base64.
+    as opaque base64. Each record is the complete group, mail-server credentials included, so treat the
+    answer as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -179,7 +181,8 @@ async def asyncio_detailed(
 
      Asks the trade server and returns a paged list of all configured groups on the platform. Sort key is
     the group name (string, ordinal compare) ascending. Cursor is the last returned group name encoded
-    as opaque base64.
+    as opaque base64. Each record is the complete group, mail-server credentials included, so treat the
+    answer as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -226,7 +229,8 @@ async def asyncio(
 
      Asks the trade server and returns a paged list of all configured groups on the platform. Sort key is
     the group name (string, ordinal compare) ascending. Cursor is the last returned group name encoded
-    as opaque base64.
+    as opaque base64. Each record is the complete group, mail-server credentials included, so treat the
+    answer as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

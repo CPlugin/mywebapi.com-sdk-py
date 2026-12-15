@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4TradeCalcProfitRequest  |     MT4TradeCalcProfitRequest  |     MT4TradeCalcProfitRequest  | Unset = UNSET,
+    body: MT4TradeCalcProfitRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/TradeCalcProfit".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT4TradeCalcProfitRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4TradeCalcProfitRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4TradeCalcProfitRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4TradeCalcProfitRequest  |     MT4TradeCalcProfitRequest  |     MT4TradeCalcProfitRequest  | Unset = UNSET,
+    body: MT4TradeCalcProfitRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[DoubleApiResponse]:
@@ -111,22 +98,6 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4TradeCalcProfitRequest | Unset): Input of the profit calculation: the trade
-            fields the calculation reads.
-            Only these fields take part in the result — stops, magic number, comment
-            and timestamps do not change it.
-            <br>
-            Nothing is written anywhere: the trade record is assembled in memory,
-            priced against the symbol's current conversion rates, and only the
-            resulting profit is returned.
-        body (MT4TradeCalcProfitRequest | Unset): Input of the profit calculation: the trade
-            fields the calculation reads.
-            Only these fields take part in the result — stops, magic number, comment
-            and timestamps do not change it.
-            <br>
-            Nothing is written anywhere: the trade record is assembled in memory,
-            priced against the symbol's current conversion rates, and only the
-            resulting profit is returned.
         body (MT4TradeCalcProfitRequest | Unset): Input of the profit calculation: the trade
             fields the calculation reads.
             Only these fields take part in the result — stops, magic number, comment
@@ -162,7 +133,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4TradeCalcProfitRequest  |     MT4TradeCalcProfitRequest  |     MT4TradeCalcProfitRequest  | Unset = UNSET,
+    body: MT4TradeCalcProfitRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> DoubleApiResponse | None:
@@ -183,22 +154,6 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4TradeCalcProfitRequest | Unset): Input of the profit calculation: the trade
-            fields the calculation reads.
-            Only these fields take part in the result — stops, magic number, comment
-            and timestamps do not change it.
-            <br>
-            Nothing is written anywhere: the trade record is assembled in memory,
-            priced against the symbol's current conversion rates, and only the
-            resulting profit is returned.
-        body (MT4TradeCalcProfitRequest | Unset): Input of the profit calculation: the trade
-            fields the calculation reads.
-            Only these fields take part in the result — stops, magic number, comment
-            and timestamps do not change it.
-            <br>
-            Nothing is written anywhere: the trade record is assembled in memory,
-            priced against the symbol's current conversion rates, and only the
-            resulting profit is returned.
         body (MT4TradeCalcProfitRequest | Unset): Input of the profit calculation: the trade
             fields the calculation reads.
             Only these fields take part in the result — stops, magic number, comment
@@ -229,7 +184,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4TradeCalcProfitRequest  |     MT4TradeCalcProfitRequest  |     MT4TradeCalcProfitRequest  | Unset = UNSET,
+    body: MT4TradeCalcProfitRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[DoubleApiResponse]:
@@ -250,22 +205,6 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4TradeCalcProfitRequest | Unset): Input of the profit calculation: the trade
-            fields the calculation reads.
-            Only these fields take part in the result — stops, magic number, comment
-            and timestamps do not change it.
-            <br>
-            Nothing is written anywhere: the trade record is assembled in memory,
-            priced against the symbol's current conversion rates, and only the
-            resulting profit is returned.
-        body (MT4TradeCalcProfitRequest | Unset): Input of the profit calculation: the trade
-            fields the calculation reads.
-            Only these fields take part in the result — stops, magic number, comment
-            and timestamps do not change it.
-            <br>
-            Nothing is written anywhere: the trade record is assembled in memory,
-            priced against the symbol's current conversion rates, and only the
-            resulting profit is returned.
         body (MT4TradeCalcProfitRequest | Unset): Input of the profit calculation: the trade
             fields the calculation reads.
             Only these fields take part in the result — stops, magic number, comment
@@ -301,7 +240,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4TradeCalcProfitRequest  |     MT4TradeCalcProfitRequest  |     MT4TradeCalcProfitRequest  | Unset = UNSET,
+    body: MT4TradeCalcProfitRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> DoubleApiResponse | None:
@@ -322,22 +261,6 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4TradeCalcProfitRequest | Unset): Input of the profit calculation: the trade
-            fields the calculation reads.
-            Only these fields take part in the result — stops, magic number, comment
-            and timestamps do not change it.
-            <br>
-            Nothing is written anywhere: the trade record is assembled in memory,
-            priced against the symbol's current conversion rates, and only the
-            resulting profit is returned.
-        body (MT4TradeCalcProfitRequest | Unset): Input of the profit calculation: the trade
-            fields the calculation reads.
-            Only these fields take part in the result — stops, magic number, comment
-            and timestamps do not change it.
-            <br>
-            Nothing is written anywhere: the trade record is assembled in memory,
-            priced against the symbol's current conversion rates, and only the
-            resulting profit is returned.
         body (MT4TradeCalcProfitRequest | Unset): Input of the profit calculation: the trade
             fields the calculation reads.
             Only these fields take part in the result — stops, magic number, comment

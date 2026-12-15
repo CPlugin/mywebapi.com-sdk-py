@@ -84,6 +84,42 @@ def _write_timeouts_module(defaults: dict[tuple[str, str], float]) -> int:
     return len(table)
 
 
+# * Media types ASP.NET lists for the same JSON body of a normal (non-PATCH) action.
+# *   openapi-python-client turns their identical schemas into a union of identical
+# *   types, which then emits ``isinstance(body, list[Model])`` — a TypeError at
+# *   call time. Merge-patch media types are deliberately absent: they are not
+# *   interchangeable with ``application/json``.
+_JSON_ALIASES = {
+    "application/*+json",
+    "application/json",
+    "application/json-patch+json",
+    "text/json",
+}
+
+
+def _collapse_json_alias_content(spec: dict) -> int:
+    """Keep one media type when an action lists only ASP.NET's JSON aliases.
+
+    The schemas must be identical; ``application/json`` wins when present. The
+    vendored document keeps every entry — only the generation copy is reduced.
+    Returns how many operations were reduced.
+    """
+    reduced = 0
+    for item in spec.get("paths", {}).values():
+        for op in item.values():
+            if not isinstance(op, dict):
+                continue
+            content = (op.get("requestBody") or {}).get("content") or {}
+            if len(content) < 2 or not set(content) <= _JSON_ALIASES:
+                continue
+            schemas = {json.dumps(entry.get("schema"), sort_keys=True) for entry in content.values()}
+            if len(schemas) != 1 or "application/json" not in content:
+                continue
+            op["requestBody"]["content"] = {"application/json": content["application/json"]}
+            reduced += 1
+    return reduced
+
+
 def _prepare_spec(spec: dict) -> dict:
     """Adjust the vendored spec for code generation; the vendored file itself stays verbatim.
 
@@ -94,7 +130,10 @@ def _prepare_spec(spec: dict) -> dict:
       default leaves the header out unless the caller sets it (the SDK sets it
       from ``request_timeout=``); the per-operation default stays in the docstring
       and in ``_generated/operation_timeouts.py``.
+    - An action that lists ASP.NET's JSON media-type aliases for one identical
+      schema is reduced to ``application/json``; see ``_collapse_json_alias_content``.
     """
+    _collapse_json_alias_content(spec)
     for item in spec.get("paths", {}).values():
         for op in item.values():
             if not isinstance(op, dict):

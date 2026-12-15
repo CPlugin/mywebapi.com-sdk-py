@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT5UserUpdate  |     MT5UserUpdate  |     MT5UserUpdate  | Unset = UNSET,
+    body: MT5UserUpdate | Unset = UNSET,
     login: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -47,24 +47,11 @@ def _get_kwargs(
         "params": params,
     }
 
-    if isinstance(body, MT5UserUpdate):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT5UserUpdate):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT5UserUpdate):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -98,7 +85,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5UserUpdate  |     MT5UserUpdate  |     MT5UserUpdate  | Unset = UNSET,
+    body: MT5UserUpdate | Unset = UNSET,
     login: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -122,17 +109,16 @@ def sync_detailed(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         login (int | Unset):
         x_request_timeout (float | Unset):
-        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
-            account, every field optional.
-        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
-            account, every field optional.
         body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
             account, every field optional.
 
@@ -163,7 +149,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5UserUpdate  |     MT5UserUpdate  |     MT5UserUpdate  | Unset = UNSET,
+    body: MT5UserUpdate | Unset = UNSET,
     login: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -187,17 +173,16 @@ def sync(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         login (int | Unset):
         x_request_timeout (float | Unset):
-        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
-            account, every field optional.
-        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
-            account, every field optional.
         body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
             account, every field optional.
 
@@ -223,7 +208,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5UserUpdate  |     MT5UserUpdate  |     MT5UserUpdate  | Unset = UNSET,
+    body: MT5UserUpdate | Unset = UNSET,
     login: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -247,17 +232,16 @@ async def asyncio_detailed(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         login (int | Unset):
         x_request_timeout (float | Unset):
-        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
-            account, every field optional.
-        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
-            account, every field optional.
         body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
             account, every field optional.
 
@@ -288,7 +272,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5UserUpdate  |     MT5UserUpdate  |     MT5UserUpdate  | Unset = UNSET,
+    body: MT5UserUpdate | Unset = UNSET,
     login: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -312,17 +296,16 @@ async def asyncio(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         login (int | Unset):
         x_request_timeout (float | Unset):
-        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
-            account, every field optional.
-        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
-            account, every field optional.
         body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
             account, every field optional.
 

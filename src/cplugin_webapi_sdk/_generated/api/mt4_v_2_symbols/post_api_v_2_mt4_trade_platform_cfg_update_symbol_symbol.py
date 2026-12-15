@@ -20,7 +20,7 @@ def _get_kwargs(
     trade_platform: UUID,
     symbol: str,
     *,
-    body:    MT4SymbolConfigUpdate  |     MT4SymbolConfigUpdate  |     MT4SymbolConfigUpdate  | Unset = UNSET,
+    body: MT4SymbolConfigUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -40,24 +40,11 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/CfgUpdateSymbol/{symbol}".format(trade_platform=quote(str(trade_platform), safe=""),symbol=quote(str(symbol), safe=""),),
     }
 
-    if isinstance(body, MT4SymbolConfigUpdate):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4SymbolConfigUpdate):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4SymbolConfigUpdate):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -92,7 +79,7 @@ def sync_detailed(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4SymbolConfigUpdate  |     MT4SymbolConfigUpdate  |     MT4SymbolConfigUpdate  | Unset = UNSET,
+    body: MT4SymbolConfigUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4SymbolConfigApiResponse]:
@@ -112,67 +99,16 @@ def sync_detailed(
     Idempotency-Key strongly recommended.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         symbol (str):
         x_request_timeout (float | Unset):
-        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
-            read
-            record MT4SymbolConfig minus:
-              * `Symbol` (path parameter, immutable identity);
-              * `Count`, `CountOriginal`, `FilterCounter` — server-side
-                counters, derived;
-              * Enum fields are submitted as their names.
-
-            <br>
-            Every member is optional: a member left out of the body is not written, so the value
-            read from the trade server survives. Only the members that are present are applied
-            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
-            member
-            must be present, an empty body is refused. An undeclared enum value is refused instead of
-            being written, and a string that does not fit the platform's fixed buffer is refused with
-            its field name instead of being cut.
-
-
-            Fields preserved by the server-side read step (NOT on this record):
-              * `Symbol` identity.
-              * `Sessions` nested array (own endpoint planned).
-              * `Unused`, `ExternalUnused`, `ProfitReserved`,
-                `FilterReserved` reserved arrays.
-              * `Count`, `CountOriginal`, `FilterCounter`,
-                `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
-                — server-derived from other fields, writing them is a no-op or
-                overwrite-with-stale.
-        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
-            read
-            record MT4SymbolConfig minus:
-              * `Symbol` (path parameter, immutable identity);
-              * `Count`, `CountOriginal`, `FilterCounter` — server-side
-                counters, derived;
-              * Enum fields are submitted as their names.
-
-            <br>
-            Every member is optional: a member left out of the body is not written, so the value
-            read from the trade server survives. Only the members that are present are applied
-            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
-            member
-            must be present, an empty body is refused. An undeclared enum value is refused instead of
-            being written, and a string that does not fit the platform's fixed buffer is refused with
-            its field name instead of being cut.
-
-
-            Fields preserved by the server-side read step (NOT on this record):
-              * `Symbol` identity.
-              * `Sessions` nested array (own endpoint planned).
-              * `Unused`, `ExternalUnused`, `ProfitReserved`,
-                `FilterReserved` reserved arrays.
-              * `Count`, `CountOriginal`, `FilterCounter`,
-                `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
-                — server-derived from other fields, writing them is a no-op or
-                overwrite-with-stale.
         body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
             read
             record MT4SymbolConfig minus:
@@ -229,7 +165,7 @@ def sync(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4SymbolConfigUpdate  |     MT4SymbolConfigUpdate  |     MT4SymbolConfigUpdate  | Unset = UNSET,
+    body: MT4SymbolConfigUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4SymbolConfigApiResponse | None:
@@ -249,67 +185,16 @@ def sync(
     Idempotency-Key strongly recommended.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         symbol (str):
         x_request_timeout (float | Unset):
-        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
-            read
-            record MT4SymbolConfig minus:
-              * `Symbol` (path parameter, immutable identity);
-              * `Count`, `CountOriginal`, `FilterCounter` — server-side
-                counters, derived;
-              * Enum fields are submitted as their names.
-
-            <br>
-            Every member is optional: a member left out of the body is not written, so the value
-            read from the trade server survives. Only the members that are present are applied
-            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
-            member
-            must be present, an empty body is refused. An undeclared enum value is refused instead of
-            being written, and a string that does not fit the platform's fixed buffer is refused with
-            its field name instead of being cut.
-
-
-            Fields preserved by the server-side read step (NOT on this record):
-              * `Symbol` identity.
-              * `Sessions` nested array (own endpoint planned).
-              * `Unused`, `ExternalUnused`, `ProfitReserved`,
-                `FilterReserved` reserved arrays.
-              * `Count`, `CountOriginal`, `FilterCounter`,
-                `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
-                — server-derived from other fields, writing them is a no-op or
-                overwrite-with-stale.
-        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
-            read
-            record MT4SymbolConfig minus:
-              * `Symbol` (path parameter, immutable identity);
-              * `Count`, `CountOriginal`, `FilterCounter` — server-side
-                counters, derived;
-              * Enum fields are submitted as their names.
-
-            <br>
-            Every member is optional: a member left out of the body is not written, so the value
-            read from the trade server survives. Only the members that are present are applied
-            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
-            member
-            must be present, an empty body is refused. An undeclared enum value is refused instead of
-            being written, and a string that does not fit the platform's fixed buffer is refused with
-            its field name instead of being cut.
-
-
-            Fields preserved by the server-side read step (NOT on this record):
-              * `Symbol` identity.
-              * `Sessions` nested array (own endpoint planned).
-              * `Unused`, `ExternalUnused`, `ProfitReserved`,
-                `FilterReserved` reserved arrays.
-              * `Count`, `CountOriginal`, `FilterCounter`,
-                `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
-                — server-derived from other fields, writing them is a no-op or
-                overwrite-with-stale.
         body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
             read
             record MT4SymbolConfig minus:
@@ -361,7 +246,7 @@ async def asyncio_detailed(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4SymbolConfigUpdate  |     MT4SymbolConfigUpdate  |     MT4SymbolConfigUpdate  | Unset = UNSET,
+    body: MT4SymbolConfigUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4SymbolConfigApiResponse]:
@@ -381,67 +266,16 @@ async def asyncio_detailed(
     Idempotency-Key strongly recommended.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         symbol (str):
         x_request_timeout (float | Unset):
-        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
-            read
-            record MT4SymbolConfig minus:
-              * `Symbol` (path parameter, immutable identity);
-              * `Count`, `CountOriginal`, `FilterCounter` — server-side
-                counters, derived;
-              * Enum fields are submitted as their names.
-
-            <br>
-            Every member is optional: a member left out of the body is not written, so the value
-            read from the trade server survives. Only the members that are present are applied
-            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
-            member
-            must be present, an empty body is refused. An undeclared enum value is refused instead of
-            being written, and a string that does not fit the platform's fixed buffer is refused with
-            its field name instead of being cut.
-
-
-            Fields preserved by the server-side read step (NOT on this record):
-              * `Symbol` identity.
-              * `Sessions` nested array (own endpoint planned).
-              * `Unused`, `ExternalUnused`, `ProfitReserved`,
-                `FilterReserved` reserved arrays.
-              * `Count`, `CountOriginal`, `FilterCounter`,
-                `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
-                — server-derived from other fields, writing them is a no-op or
-                overwrite-with-stale.
-        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
-            read
-            record MT4SymbolConfig minus:
-              * `Symbol` (path parameter, immutable identity);
-              * `Count`, `CountOriginal`, `FilterCounter` — server-side
-                counters, derived;
-              * Enum fields are submitted as their names.
-
-            <br>
-            Every member is optional: a member left out of the body is not written, so the value
-            read from the trade server survives. Only the members that are present are applied
-            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
-            member
-            must be present, an empty body is refused. An undeclared enum value is refused instead of
-            being written, and a string that does not fit the platform's fixed buffer is refused with
-            its field name instead of being cut.
-
-
-            Fields preserved by the server-side read step (NOT on this record):
-              * `Symbol` identity.
-              * `Sessions` nested array (own endpoint planned).
-              * `Unused`, `ExternalUnused`, `ProfitReserved`,
-                `FilterReserved` reserved arrays.
-              * `Count`, `CountOriginal`, `FilterCounter`,
-                `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
-                — server-derived from other fields, writing them is a no-op or
-                overwrite-with-stale.
         body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
             read
             record MT4SymbolConfig minus:
@@ -498,7 +332,7 @@ async def asyncio(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4SymbolConfigUpdate  |     MT4SymbolConfigUpdate  |     MT4SymbolConfigUpdate  | Unset = UNSET,
+    body: MT4SymbolConfigUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4SymbolConfigApiResponse | None:
@@ -518,67 +352,16 @@ async def asyncio(
     Idempotency-Key strongly recommended.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         symbol (str):
         x_request_timeout (float | Unset):
-        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
-            read
-            record MT4SymbolConfig minus:
-              * `Symbol` (path parameter, immutable identity);
-              * `Count`, `CountOriginal`, `FilterCounter` — server-side
-                counters, derived;
-              * Enum fields are submitted as their names.
-
-            <br>
-            Every member is optional: a member left out of the body is not written, so the value
-            read from the trade server survives. Only the members that are present are applied
-            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
-            member
-            must be present, an empty body is refused. An undeclared enum value is refused instead of
-            being written, and a string that does not fit the platform's fixed buffer is refused with
-            its field name instead of being cut.
-
-
-            Fields preserved by the server-side read step (NOT on this record):
-              * `Symbol` identity.
-              * `Sessions` nested array (own endpoint planned).
-              * `Unused`, `ExternalUnused`, `ProfitReserved`,
-                `FilterReserved` reserved arrays.
-              * `Count`, `CountOriginal`, `FilterCounter`,
-                `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
-                — server-derived from other fields, writing them is a no-op or
-                overwrite-with-stale.
-        body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
-            read
-            record MT4SymbolConfig minus:
-              * `Symbol` (path parameter, immutable identity);
-              * `Count`, `CountOriginal`, `FilterCounter` — server-side
-                counters, derived;
-              * Enum fields are submitted as their names.
-
-            <br>
-            Every member is optional: a member left out of the body is not written, so the value
-            read from the trade server survives. Only the members that are present are applied
-            (see M:MT4SymbolConfigUpdateMapper.ApplyTo(MT4SymbolConfigUpdate,ConSymbol)). At least one
-            member
-            must be present, an empty body is refused. An undeclared enum value is refused instead of
-            being written, and a string that does not fit the platform's fixed buffer is refused with
-            its field name instead of being cut.
-
-
-            Fields preserved by the server-side read step (NOT on this record):
-              * `Symbol` identity.
-              * `Sessions` nested array (own endpoint planned).
-              * `Unused`, `ExternalUnused`, `ProfitReserved`,
-                `FilterReserved` reserved arrays.
-              * `Count`, `CountOriginal`, `FilterCounter`,
-                `BidTickValue`, `AskTickValue`, `Point`, `Multiply`
-                — server-derived from other fields, writing them is a no-op or
-                overwrite-with-stale.
         body (MT4SymbolConfigUpdate | Unset): input for `CfgUpdateSymbol`. Same field set as the
             read
             record MT4SymbolConfig minus:

@@ -13,6 +13,7 @@ from .chart_period import ChartPeriod
 from .client_origins import ClientOrigins
 from .client_statuses import ClientStatuses
 from .client_types import ClientTypes
+from .commission_type import CommissionType
 from .data_feed_mode import DataFeedMode
 from .date_time_api_response import DateTimeApiResponse
 from .deal_action import DealAction
@@ -48,6 +49,7 @@ from .en_mail_mode import EnMailMode
 from .en_manager_limit import EnManagerLimit
 from .en_manager_rights import EnManagerRights
 from .en_margin_mode import EnMarginMode
+from .en_market_permissions import EnMarketPermissions
 from .en_news_mode import EnNewsMode
 from .en_option_mode import EnOptionMode
 from .en_reports_mode import EnReportsMode
@@ -128,6 +130,7 @@ from .mt4_group_update import MT4GroupUpdate
 from .mt4_holiday import MT4Holiday
 from .mt4_holiday_api_response import MT4HolidayApiResponse
 from .mt4_holiday_list_api_response import MT4HolidayListApiResponse
+from .mt4_live_info_file import MT4LiveInfoFile
 from .mt4_live_update import MT4LiveUpdate
 from .mt4_live_update_api_response import MT4LiveUpdateApiResponse
 from .mt4_live_update_list_api_response import MT4LiveUpdateListApiResponse
@@ -139,6 +142,7 @@ from .mt4_mail_send_request import MT4MailSendRequest
 from .mt4_manager_rights import MT4ManagerRights
 from .mt4_manager_rights_api_response import MT4ManagerRightsApiResponse
 from .mt4_manager_rights_list_api_response import MT4ManagerRightsListApiResponse
+from .mt4_manager_sec import MT4ManagerSec
 from .mt4_margin_level import MT4MarginLevel
 from .mt4_margin_level_api_response import MT4MarginLevelApiResponse
 from .mt4_margin_level_list_api_response import MT4MarginLevelListApiResponse
@@ -208,6 +212,7 @@ from .mt4_users_group_op import MT4UsersGroupOp
 from .mt5_account import MT5Account
 from .mt5_account_api_response import MT5AccountApiResponse
 from .mt5_account_list_api_response import MT5AccountListApiResponse
+from .mt5_api_data_entry import MT5ApiDataEntry
 from .mt5_attachment import MT5Attachment
 from .mt5_attachment_api_response import MT5AttachmentApiResponse
 from .mt5_attachment_info import MT5AttachmentInfo
@@ -264,12 +269,17 @@ from .mt5_email_send_request import MT5EmailSendRequest
 from .mt5_exposure import MT5Exposure
 from .mt5_exposure_api_response import MT5ExposureApiResponse
 from .mt5_exposure_list_api_response import MT5ExposureListApiResponse
+from .mt5_external_account import MT5ExternalAccount
 from .mt5_external_sync_request import MT5ExternalSyncRequest
 from .mt5_geo_record import MT5GeoRecord
 from .mt5_geo_record_api_response import MT5GeoRecordApiResponse
 from .mt5_geo_resolve_result import MT5GeoResolveResult
 from .mt5_geo_resolve_result_list_api_response import MT5GeoResolveResultListApiResponse
 from .mt5_group_batch_update_item import MT5GroupBatchUpdateItem
+from .mt5_group_symbol import MT5GroupSymbol
+from .mt5_group_symbol_list_api_response import MT5GroupSymbolListApiResponse
+from .mt5_group_symbol_margin_rate_initial_type_0 import MT5GroupSymbolMarginRateInitialType0
+from .mt5_group_symbol_margin_rate_maintenance_type_0 import MT5GroupSymbolMarginRateMaintenanceType0
 from .mt5_group_update_request import MT5GroupUpdateRequest
 from .mt5_leverage import MT5Leverage
 from .mt5_leverage_api_response import MT5LeverageApiResponse
@@ -287,7 +297,10 @@ from .mt5_mail import MT5Mail
 from .mt5_mail_api_response import MT5MailApiResponse
 from .mt5_mail_attachment import MT5MailAttachment
 from .mt5_mail_list_api_response import MT5MailListApiResponse
+from .mt5_mail_range import MT5MailRange
 from .mt5_mail_send_request import MT5MailSendRequest
+from .mt5_manager_access import MT5ManagerAccess
+from .mt5_manager_report import MT5ManagerReport
 from .mt5_market_chart_bar import MT5MarketChartBar
 from .mt5_market_chart_delete_request import MT5MarketChartDeleteRequest
 from .mt5_market_chart_write_request import MT5MarketChartWriteRequest
@@ -454,6 +467,7 @@ __all__ = (
     "ClientOrigins",
     "ClientStatuses",
     "ClientTypes",
+    "CommissionType",
     "DataFeedMode",
     "DateTimeApiResponse",
     "DealAction",
@@ -489,6 +503,7 @@ __all__ = (
     "EnManagerLimit",
     "EnManagerRights",
     "EnMarginMode",
+    "EnMarketPermissions",
     "EnNewsMode",
     "EnOptionMode",
     "EnReportsMode",
@@ -570,6 +585,7 @@ __all__ = (
     "MT4Holiday",
     "MT4HolidayApiResponse",
     "MT4HolidayListApiResponse",
+    "MT4LiveInfoFile",
     "MT4LiveUpdate",
     "MT4LiveUpdateApiResponse",
     "MT4LiveUpdateListApiResponse",
@@ -581,6 +597,7 @@ __all__ = (
     "MT4ManagerRights",
     "MT4ManagerRightsApiResponse",
     "MT4ManagerRightsListApiResponse",
+    "MT4ManagerSec",
     "MT4MarginLevel",
     "MT4MarginLevelApiResponse",
     "MT4MarginLevelListApiResponse",
@@ -650,6 +667,7 @@ __all__ = (
     "MT5Account",
     "MT5AccountApiResponse",
     "MT5AccountListApiResponse",
+    "MT5ApiDataEntry",
     "MT5Attachment",
     "MT5AttachmentApiResponse",
     "MT5AttachmentInfo",
@@ -706,12 +724,17 @@ __all__ = (
     "MT5Exposure",
     "MT5ExposureApiResponse",
     "MT5ExposureListApiResponse",
+    "MT5ExternalAccount",
     "MT5ExternalSyncRequest",
     "MT5GeoRecord",
     "MT5GeoRecordApiResponse",
     "MT5GeoResolveResult",
     "MT5GeoResolveResultListApiResponse",
     "MT5GroupBatchUpdateItem",
+    "MT5GroupSymbol",
+    "MT5GroupSymbolListApiResponse",
+    "MT5GroupSymbolMarginRateInitialType0",
+    "MT5GroupSymbolMarginRateMaintenanceType0",
     "MT5GroupUpdateRequest",
     "MT5Leverage",
     "MT5LeverageApiResponse",
@@ -729,7 +752,10 @@ __all__ = (
     "MT5MailApiResponse",
     "MT5MailAttachment",
     "MT5MailListApiResponse",
+    "MT5MailRange",
     "MT5MailSendRequest",
+    "MT5ManagerAccess",
+    "MT5ManagerReport",
     "MT5MarketChartBar",
     "MT5MarketChartDeleteRequest",
     "MT5MarketChartWriteRequest",

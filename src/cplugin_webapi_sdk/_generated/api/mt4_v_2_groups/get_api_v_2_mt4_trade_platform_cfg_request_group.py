@@ -79,10 +79,10 @@ def sync_detailed(
     the MT4 server — the same data the platform persists for
     `CfgUpdateGroup`, unlike the cached `GroupsGet`.
 
-    Curated record: SMTP credentials and template paths are dropped, and the
-    nested security/margin arrays are served by their own endpoints. Order
-    follows the server response. Typical group counts are small, so no
-    pagination is needed.
+    The complete group record is returned, including the SMTP credentials, the template path,
+    the reserved blocks and the nested security and margin arrays. The answer can therefore
+    contain the broker's SMTP credential: treat it as sensitive. Order follows the server
+    response. Typical group counts are small, so no pagination is needed.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -125,10 +125,10 @@ def sync(
     the MT4 server — the same data the platform persists for
     `CfgUpdateGroup`, unlike the cached `GroupsGet`.
 
-    Curated record: SMTP credentials and template paths are dropped, and the
-    nested security/margin arrays are served by their own endpoints. Order
-    follows the server response. Typical group counts are small, so no
-    pagination is needed.
+    The complete group record is returned, including the SMTP credentials, the template path,
+    the reserved blocks and the nested security and margin arrays. The answer can therefore
+    contain the broker's SMTP credential: treat it as sensitive. Order follows the server
+    response. Typical group counts are small, so no pagination is needed.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -166,10 +166,10 @@ async def asyncio_detailed(
     the MT4 server — the same data the platform persists for
     `CfgUpdateGroup`, unlike the cached `GroupsGet`.
 
-    Curated record: SMTP credentials and template paths are dropped, and the
-    nested security/margin arrays are served by their own endpoints. Order
-    follows the server response. Typical group counts are small, so no
-    pagination is needed.
+    The complete group record is returned, including the SMTP credentials, the template path,
+    the reserved blocks and the nested security and margin arrays. The answer can therefore
+    contain the broker's SMTP credential: treat it as sensitive. Order follows the server
+    response. Typical group counts are small, so no pagination is needed.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -212,10 +212,10 @@ async def asyncio(
     the MT4 server — the same data the platform persists for
     `CfgUpdateGroup`, unlike the cached `GroupsGet`.
 
-    Curated record: SMTP credentials and template paths are dropped, and the
-    nested security/margin arrays are served by their own endpoints. Order
-    follows the server response. Typical group counts are small, so no
-    pagination is needed.
+    The complete group record is returned, including the SMTP credentials, the template path,
+    the reserved blocks and the nested security and margin arrays. The answer can therefore
+    contain the broker's SMTP credential: treat it as sensitive. Order follows the server
+    response. Typical group counts are small, so no pagination is needed.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

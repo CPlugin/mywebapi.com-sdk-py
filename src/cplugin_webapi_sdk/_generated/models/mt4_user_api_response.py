@@ -32,10 +32,10 @@ class MT4UserApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4User | None | Unset): Trading account: identity, contact, financial and flag fields. Credentials and
-                secrets are
-                never returned. Account flags come as one bitfield in MT4User.EnableFlags, with the bits
-                documented on that property.
+            data (MT4User | None | Unset): Trading account: the complete record the trade platform holds for the login —
+                identity,
+                contact, financial, credential, access and bookkeeping fields. Every field of the platform's
+                account record is returned as the platform stores it; none is withheld or derived.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
                 Code is the
                 stable error category. ManagerCode is the raw result code of the trade server on MT4

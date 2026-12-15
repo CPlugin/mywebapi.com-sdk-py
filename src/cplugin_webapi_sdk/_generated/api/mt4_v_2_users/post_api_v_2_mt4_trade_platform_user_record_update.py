@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4UserUpdate  |     MT4UserUpdate  |     MT4UserUpdate  | Unset = UNSET,
+    body: MT4UserUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/UserRecordUpdate".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT4UserUpdate):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4UserUpdate):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4UserUpdate):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4UserUpdate  |     MT4UserUpdate  |     MT4UserUpdate  | Unset = UNSET,
+    body: MT4UserUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -112,16 +99,15 @@ def sync_detailed(
     trading immediately, and a blind retry can overwrite concurrent edits.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4UserUpdate | Unset): Input shape for `UserRecordUpdate`: the editable part of an
-            MT4 account record.
-        body (MT4UserUpdate | Unset): Input shape for `UserRecordUpdate`: the editable part of an
-            MT4 account record.
         body (MT4UserUpdate | Unset): Input shape for `UserRecordUpdate`: the editable part of an
             MT4 account record.
 
@@ -151,7 +137,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4UserUpdate  |     MT4UserUpdate  |     MT4UserUpdate  | Unset = UNSET,
+    body: MT4UserUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -173,16 +159,15 @@ def sync(
     trading immediately, and a blind retry can overwrite concurrent edits.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4UserUpdate | Unset): Input shape for `UserRecordUpdate`: the editable part of an
-            MT4 account record.
-        body (MT4UserUpdate | Unset): Input shape for `UserRecordUpdate`: the editable part of an
-            MT4 account record.
         body (MT4UserUpdate | Unset): Input shape for `UserRecordUpdate`: the editable part of an
             MT4 account record.
 
@@ -207,7 +192,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4UserUpdate  |     MT4UserUpdate  |     MT4UserUpdate  | Unset = UNSET,
+    body: MT4UserUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -229,16 +214,15 @@ async def asyncio_detailed(
     trading immediately, and a blind retry can overwrite concurrent edits.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4UserUpdate | Unset): Input shape for `UserRecordUpdate`: the editable part of an
-            MT4 account record.
-        body (MT4UserUpdate | Unset): Input shape for `UserRecordUpdate`: the editable part of an
-            MT4 account record.
         body (MT4UserUpdate | Unset): Input shape for `UserRecordUpdate`: the editable part of an
             MT4 account record.
 
@@ -268,7 +252,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4UserUpdate  |     MT4UserUpdate  |     MT4UserUpdate  | Unset = UNSET,
+    body: MT4UserUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -290,16 +274,15 @@ async def asyncio(
     trading immediately, and a blind retry can overwrite concurrent edits.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4UserUpdate | Unset): Input shape for `UserRecordUpdate`: the editable part of an
-            MT4 account record.
-        body (MT4UserUpdate | Unset): Input shape for `UserRecordUpdate`: the editable part of an
-            MT4 account record.
         body (MT4UserUpdate | Unset): Input shape for `UserRecordUpdate`: the editable part of an
             MT4 account record.
 

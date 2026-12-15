@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4PluginParam  |     MT4PluginParam  |     MT4PluginParam  | Unset = UNSET,
+    body: MT4PluginParam | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/PluginUpdate".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT4PluginParam):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4PluginParam):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4PluginParam):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,30 +77,33 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4PluginParam  |     MT4PluginParam  |     MT4PluginParam  | Unset = UNSET,
+    body: MT4PluginParam | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
     """ Update plugin parameter
 
-     Apply a plugin parameter update via the live connection. Requires admin rights.
+     Apply a plugin parameter update via the live connection. The trade server applies its own
+    access check to the plugin table.
 
     Asks the trade server directly: `PluginUpdate(ConPluginParam cpp)`.
     Body is `MT4PluginParam` (the same shape `PluginParamGet` returns).
+    `Plugin.Reserved` and `Plugin.InfoReserved` may be omitted or null only when the
+    manager account may read the plugin configuration: then the trade server's current values
+    are kept. Otherwise the update is refused with a validation error and the request must send
+    both blocks. Any array must carry exactly 62 and 32 integers respectively (an empty array is
+    rejected), and those values are written unchanged.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
-            (sidecar-only).
-            Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
-            (sidecar-only).
-            Mirrors the platform's `ConPluginParam`.
         body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
@@ -144,30 +134,33 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4PluginParam  |     MT4PluginParam  |     MT4PluginParam  | Unset = UNSET,
+    body: MT4PluginParam | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
     """ Update plugin parameter
 
-     Apply a plugin parameter update via the live connection. Requires admin rights.
+     Apply a plugin parameter update via the live connection. The trade server applies its own
+    access check to the plugin table.
 
     Asks the trade server directly: `PluginUpdate(ConPluginParam cpp)`.
     Body is `MT4PluginParam` (the same shape `PluginParamGet` returns).
+    `Plugin.Reserved` and `Plugin.InfoReserved` may be omitted or null only when the
+    manager account may read the plugin configuration: then the trade server's current values
+    are kept. Otherwise the update is refused with a validation error and the request must send
+    both blocks. Any array must carry exactly 62 and 32 integers respectively (an empty array is
+    rejected), and those values are written unchanged.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
-            (sidecar-only).
-            Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
-            (sidecar-only).
-            Mirrors the platform's `ConPluginParam`.
         body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
@@ -193,30 +186,33 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4PluginParam  |     MT4PluginParam  |     MT4PluginParam  | Unset = UNSET,
+    body: MT4PluginParam | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
     """ Update plugin parameter
 
-     Apply a plugin parameter update via the live connection. Requires admin rights.
+     Apply a plugin parameter update via the live connection. The trade server applies its own
+    access check to the plugin table.
 
     Asks the trade server directly: `PluginUpdate(ConPluginParam cpp)`.
     Body is `MT4PluginParam` (the same shape `PluginParamGet` returns).
+    `Plugin.Reserved` and `Plugin.InfoReserved` may be omitted or null only when the
+    manager account may read the plugin configuration: then the trade server's current values
+    are kept. Otherwise the update is refused with a validation error and the request must send
+    both blocks. Any array must carry exactly 62 and 32 integers respectively (an empty array is
+    rejected), and those values are written unchanged.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
-            (sidecar-only).
-            Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
-            (sidecar-only).
-            Mirrors the platform's `ConPluginParam`.
         body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.
@@ -247,30 +243,33 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4PluginParam  |     MT4PluginParam  |     MT4PluginParam  | Unset = UNSET,
+    body: MT4PluginParam | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
     """ Update plugin parameter
 
-     Apply a plugin parameter update via the live connection. Requires admin rights.
+     Apply a plugin parameter update via the live connection. The trade server applies its own
+    access check to the plugin table.
 
     Asks the trade server directly: `PluginUpdate(ConPluginParam cpp)`.
     Body is `MT4PluginParam` (the same shape `PluginParamGet` returns).
+    `Plugin.Reserved` and `Plugin.InfoReserved` may be omitted or null only when the
+    manager account may read the plugin configuration: then the trade server's current values
+    are kept. Otherwise the update is refused with a validation error and the request must send
+    both blocks. Any array must carry exactly 62 and 32 integers respectively (an empty array is
+    rejected), and those values are written unchanged.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
-            (sidecar-only).
-            Mirrors the platform's `ConPluginParam`.
-        body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
-            (sidecar-only).
-            Mirrors the platform's `ConPluginParam`.
         body (MT4PluginParam | Unset): v2 record for an MT4 plugin together with its parameter set
             (sidecar-only).
             Mirrors the platform's `ConPluginParam`.

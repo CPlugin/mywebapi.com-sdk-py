@@ -79,8 +79,9 @@ def sync_detailed(
 
      Returns the cached records of all accounts that match the group mask. The mask accepts
     one group, several groups separated by commas, and the `*` (any value) and `!`
-    (exception) characters, for example `demo*,!demoforex`. The call only reads and
-    changes nothing. It requires the live connection of users.
+    (exception) characters, for example `demo*,!demoforex`. Each record is the complete
+    platform record, readable credential fields included, so treat the answer as sensitive. The
+    call only reads and changes nothing. It requires the live connection of users.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -124,8 +125,9 @@ def sync(
 
      Returns the cached records of all accounts that match the group mask. The mask accepts
     one group, several groups separated by commas, and the `*` (any value) and `!`
-    (exception) characters, for example `demo*,!demoforex`. The call only reads and
-    changes nothing. It requires the live connection of users.
+    (exception) characters, for example `demo*,!demoforex`. Each record is the complete
+    platform record, readable credential fields included, so treat the answer as sensitive. The
+    call only reads and changes nothing. It requires the live connection of users.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -164,8 +166,9 @@ async def asyncio_detailed(
 
      Returns the cached records of all accounts that match the group mask. The mask accepts
     one group, several groups separated by commas, and the `*` (any value) and `!`
-    (exception) characters, for example `demo*,!demoforex`. The call only reads and
-    changes nothing. It requires the live connection of users.
+    (exception) characters, for example `demo*,!demoforex`. Each record is the complete
+    platform record, readable credential fields included, so treat the answer as sensitive. The
+    call only reads and changes nothing. It requires the live connection of users.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -209,8 +212,9 @@ async def asyncio(
 
      Returns the cached records of all accounts that match the group mask. The mask accepts
     one group, several groups separated by commas, and the `*` (any value) and `!`
-    (exception) characters, for example `demo*,!demoforex`. The call only reads and
-    changes nothing. It requires the live connection of users.
+    (exception) characters, for example `demo*,!demoforex`. Each record is the complete
+    platform record, readable credential fields included, so treat the answer as sensitive. The
+    call only reads and changes nothing. It requires the live connection of users.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

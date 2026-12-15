@@ -79,8 +79,15 @@ def sync_detailed(
 
      Body text of a cached news item by its key.
 
-    Cached read — pair with `NewsTotal` and `NewsGet` (later)
-    to enumerate cached news. The key is the news item id known to MT4.
+    Cached read — pair with `NewsTotal` and `NewsGet` to enumerate
+    cached news. The key is the news item id known to MT4. A news item whose
+    record did not carry the text (`bodyState``NotIncluded` on
+    `NewsGet`) is populated by asking the live connection with
+    `NewsBodyRequest(key)` first.
+
+    An empty string is a body that was read and is empty. When the trade
+    server reports no cached body for the key, the call answers `NotFound`
+    instead of an empty body.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -124,8 +131,15 @@ def sync(
 
      Body text of a cached news item by its key.
 
-    Cached read — pair with `NewsTotal` and `NewsGet` (later)
-    to enumerate cached news. The key is the news item id known to MT4.
+    Cached read — pair with `NewsTotal` and `NewsGet` to enumerate
+    cached news. The key is the news item id known to MT4. A news item whose
+    record did not carry the text (`bodyState``NotIncluded` on
+    `NewsGet`) is populated by asking the live connection with
+    `NewsBodyRequest(key)` first.
+
+    An empty string is a body that was read and is empty. When the trade
+    server reports no cached body for the key, the call answers `NotFound`
+    instead of an empty body.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -164,8 +178,15 @@ async def asyncio_detailed(
 
      Body text of a cached news item by its key.
 
-    Cached read — pair with `NewsTotal` and `NewsGet` (later)
-    to enumerate cached news. The key is the news item id known to MT4.
+    Cached read — pair with `NewsTotal` and `NewsGet` to enumerate
+    cached news. The key is the news item id known to MT4. A news item whose
+    record did not carry the text (`bodyState``NotIncluded` on
+    `NewsGet`) is populated by asking the live connection with
+    `NewsBodyRequest(key)` first.
+
+    An empty string is a body that was read and is empty. When the trade
+    server reports no cached body for the key, the call answers `NotFound`
+    instead of an empty body.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -209,8 +230,15 @@ async def asyncio(
 
      Body text of a cached news item by its key.
 
-    Cached read — pair with `NewsTotal` and `NewsGet` (later)
-    to enumerate cached news. The key is the news item id known to MT4.
+    Cached read — pair with `NewsTotal` and `NewsGet` to enumerate
+    cached news. The key is the news item id known to MT4. A news item whose
+    record did not carry the text (`bodyState``NotIncluded` on
+    `NewsGet`) is populated by asking the live connection with
+    `NewsBodyRequest(key)` first.
+
+    An empty string is a body that was read and is empty. When the trade
+    server reports no cached body for the key, the call answers `NotFound`
+    instead of an empty body.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

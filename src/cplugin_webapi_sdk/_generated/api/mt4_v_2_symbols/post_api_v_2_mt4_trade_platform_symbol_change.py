@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4SymbolChangeRequest  |     MT4SymbolChangeRequest  |     MT4SymbolChangeRequest  | Unset = UNSET,
+    body: MT4SymbolChangeRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/SymbolChange".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT4SymbolChangeRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4SymbolChangeRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4SymbolChangeRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4SymbolChangeRequest  |     MT4SymbolChangeRequest  |     MT4SymbolChangeRequest  | Unset = UNSET,
+    body: MT4SymbolChangeRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -116,42 +103,15 @@ def sync_detailed(
      and broker-side coordination.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
-            asks the trade server directly. Maps 1:1 to the
-            the platform's `SymbolProperties` struct (the public properties, not the
-            underscore-prefixed backing fields). The struct's 8-int `Reserved`
-            padding is dropped from the v2 contract.
-
-            <br>
-            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
-            value the trade server currently holds for the symbol. Only the attributes that are
-            present
-            are applied.
-            <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
-            stops level, smoothing, or quote-color metadata without touching the broader
-            symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol`
-        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
-            asks the trade server directly. Maps 1:1 to the
-            the platform's `SymbolProperties` struct (the public properties, not the
-            underscore-prefixed backing fields). The struct's 8-int `Reserved`
-            padding is dropped from the v2 contract.
-
-            <br>
-            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
-            value the trade server currently holds for the symbol. Only the attributes that are
-            present
-            are applied.
-            <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
-            stops level, smoothing, or quote-color metadata without touching the broader
-            symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol`
         body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
             asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
@@ -194,7 +154,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4SymbolChangeRequest  |     MT4SymbolChangeRequest  |     MT4SymbolChangeRequest  | Unset = UNSET,
+    body: MT4SymbolChangeRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -220,42 +180,15 @@ def sync(
      and broker-side coordination.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
-            asks the trade server directly. Maps 1:1 to the
-            the platform's `SymbolProperties` struct (the public properties, not the
-            underscore-prefixed backing fields). The struct's 8-int `Reserved`
-            padding is dropped from the v2 contract.
-
-            <br>
-            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
-            value the trade server currently holds for the symbol. Only the attributes that are
-            present
-            are applied.
-            <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
-            stops level, smoothing, or quote-color metadata without touching the broader
-            symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol`
-        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
-            asks the trade server directly. Maps 1:1 to the
-            the platform's `SymbolProperties` struct (the public properties, not the
-            underscore-prefixed backing fields). The struct's 8-int `Reserved`
-            padding is dropped from the v2 contract.
-
-            <br>
-            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
-            value the trade server currently holds for the symbol. Only the attributes that are
-            present
-            are applied.
-            <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
-            stops level, smoothing, or quote-color metadata without touching the broader
-            symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol`
         body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
             asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
@@ -293,7 +226,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4SymbolChangeRequest  |     MT4SymbolChangeRequest  |     MT4SymbolChangeRequest  | Unset = UNSET,
+    body: MT4SymbolChangeRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -319,42 +252,15 @@ async def asyncio_detailed(
      and broker-side coordination.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
-            asks the trade server directly. Maps 1:1 to the
-            the platform's `SymbolProperties` struct (the public properties, not the
-            underscore-prefixed backing fields). The struct's 8-int `Reserved`
-            padding is dropped from the v2 contract.
-
-            <br>
-            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
-            value the trade server currently holds for the symbol. Only the attributes that are
-            present
-            are applied.
-            <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
-            stops level, smoothing, or quote-color metadata without touching the broader
-            symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol`
-        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
-            asks the trade server directly. Maps 1:1 to the
-            the platform's `SymbolProperties` struct (the public properties, not the
-            underscore-prefixed backing fields). The struct's 8-int `Reserved`
-            padding is dropped from the v2 contract.
-
-            <br>
-            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
-            value the trade server currently holds for the symbol. Only the attributes that are
-            present
-            are applied.
-            <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
-            stops level, smoothing, or quote-color metadata without touching the broader
-            symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol`
         body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
             asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the
@@ -397,7 +303,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4SymbolChangeRequest  |     MT4SymbolChangeRequest  |     MT4SymbolChangeRequest  | Unset = UNSET,
+    body: MT4SymbolChangeRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -423,42 +329,15 @@ async def asyncio(
      and broker-side coordination.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
-            asks the trade server directly. Maps 1:1 to the
-            the platform's `SymbolProperties` struct (the public properties, not the
-            underscore-prefixed backing fields). The struct's 8-int `Reserved`
-            padding is dropped from the v2 contract.
-
-            <br>
-            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
-            value the trade server currently holds for the symbol. Only the attributes that are
-            present
-            are applied.
-            <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
-            stops level, smoothing, or quote-color metadata without touching the broader
-            symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol`
-        body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
-            asks the trade server directly. Maps 1:1 to the
-            the platform's `SymbolProperties` struct (the public properties, not the
-            underscore-prefixed backing fields). The struct's 8-int `Reserved`
-            padding is dropped from the v2 contract.
-
-            <br>
-            Every attribute except `Symbol` is optional: an attribute left out of the body keeps the
-            value the trade server currently holds for the symbol. Only the attributes that are
-            present
-            are applied.
-            <br>Use cases: dealers and exchange operators adjusting per-symbol spread,
-            stops level, smoothing, or quote-color metadata without touching the broader
-            symbol configuration. Heavier write operations (currency, calc mode,
-            margin, swap) live on the separate `CfgUpdateSymbol`
         body (MT4SymbolChangeRequest | Unset): POST body for the `SymbolChange` endpoint, which
             asks the trade server directly. Maps 1:1 to the
             the platform's `SymbolProperties` struct (the public properties, not the

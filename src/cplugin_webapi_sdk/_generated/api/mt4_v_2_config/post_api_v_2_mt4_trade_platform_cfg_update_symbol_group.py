@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4SymbolGroup  |     MT4SymbolGroup  |     MT4SymbolGroup  | Unset = UNSET,
+    body: MT4SymbolGroup | Unset = UNSET,
     name: str,
     x_request_timeout: float | Unset = UNSET,
 
@@ -47,24 +47,11 @@ def _get_kwargs(
         "params": params,
     }
 
-    if isinstance(body, MT4SymbolGroup):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4SymbolGroup):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4SymbolGroup):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -98,7 +85,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4SymbolGroup  |     MT4SymbolGroup  |     MT4SymbolGroup  | Unset = UNSET,
+    body: MT4SymbolGroup | Unset = UNSET,
     name: str,
     x_request_timeout: float | Unset = UNSET,
 
@@ -114,25 +101,16 @@ def sync_detailed(
     reserved padding or internal pointers, so the overlay is trivial.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         name (str):
         x_request_timeout (float | Unset):
-        body (MT4SymbolGroup | Unset): v2 record describing a single MT4 symbol group (security
-            category).
-            Mirrors the platform's ConSymbolGroup — which only carries Name and
-            Description as fixed-size ANSI fields. There is no ProfitCurrency on
-            the MT4-side group struct (that lives on per-symbol settings, not on
-            the group level), so the record faithfully exposes only what exists.
-        body (MT4SymbolGroup | Unset): v2 record describing a single MT4 symbol group (security
-            category).
-            Mirrors the platform's ConSymbolGroup — which only carries Name and
-            Description as fixed-size ANSI fields. There is no ProfitCurrency on
-            the MT4-side group struct (that lives on per-symbol settings, not on
-            the group level), so the record faithfully exposes only what exists.
         body (MT4SymbolGroup | Unset): v2 record describing a single MT4 symbol group (security
             category).
             Mirrors the platform's ConSymbolGroup — which only carries Name and
@@ -167,7 +145,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4SymbolGroup  |     MT4SymbolGroup  |     MT4SymbolGroup  | Unset = UNSET,
+    body: MT4SymbolGroup | Unset = UNSET,
     name: str,
     x_request_timeout: float | Unset = UNSET,
 
@@ -183,25 +161,16 @@ def sync(
     reserved padding or internal pointers, so the overlay is trivial.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         name (str):
         x_request_timeout (float | Unset):
-        body (MT4SymbolGroup | Unset): v2 record describing a single MT4 symbol group (security
-            category).
-            Mirrors the platform's ConSymbolGroup — which only carries Name and
-            Description as fixed-size ANSI fields. There is no ProfitCurrency on
-            the MT4-side group struct (that lives on per-symbol settings, not on
-            the group level), so the record faithfully exposes only what exists.
-        body (MT4SymbolGroup | Unset): v2 record describing a single MT4 symbol group (security
-            category).
-            Mirrors the platform's ConSymbolGroup — which only carries Name and
-            Description as fixed-size ANSI fields. There is no ProfitCurrency on
-            the MT4-side group struct (that lives on per-symbol settings, not on
-            the group level), so the record faithfully exposes only what exists.
         body (MT4SymbolGroup | Unset): v2 record describing a single MT4 symbol group (security
             category).
             Mirrors the platform's ConSymbolGroup — which only carries Name and
@@ -231,7 +200,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4SymbolGroup  |     MT4SymbolGroup  |     MT4SymbolGroup  | Unset = UNSET,
+    body: MT4SymbolGroup | Unset = UNSET,
     name: str,
     x_request_timeout: float | Unset = UNSET,
 
@@ -247,25 +216,16 @@ async def asyncio_detailed(
     reserved padding or internal pointers, so the overlay is trivial.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         name (str):
         x_request_timeout (float | Unset):
-        body (MT4SymbolGroup | Unset): v2 record describing a single MT4 symbol group (security
-            category).
-            Mirrors the platform's ConSymbolGroup — which only carries Name and
-            Description as fixed-size ANSI fields. There is no ProfitCurrency on
-            the MT4-side group struct (that lives on per-symbol settings, not on
-            the group level), so the record faithfully exposes only what exists.
-        body (MT4SymbolGroup | Unset): v2 record describing a single MT4 symbol group (security
-            category).
-            Mirrors the platform's ConSymbolGroup — which only carries Name and
-            Description as fixed-size ANSI fields. There is no ProfitCurrency on
-            the MT4-side group struct (that lives on per-symbol settings, not on
-            the group level), so the record faithfully exposes only what exists.
         body (MT4SymbolGroup | Unset): v2 record describing a single MT4 symbol group (security
             category).
             Mirrors the platform's ConSymbolGroup — which only carries Name and
@@ -300,7 +260,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4SymbolGroup  |     MT4SymbolGroup  |     MT4SymbolGroup  | Unset = UNSET,
+    body: MT4SymbolGroup | Unset = UNSET,
     name: str,
     x_request_timeout: float | Unset = UNSET,
 
@@ -316,25 +276,16 @@ async def asyncio(
     reserved padding or internal pointers, so the overlay is trivial.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         name (str):
         x_request_timeout (float | Unset):
-        body (MT4SymbolGroup | Unset): v2 record describing a single MT4 symbol group (security
-            category).
-            Mirrors the platform's ConSymbolGroup — which only carries Name and
-            Description as fixed-size ANSI fields. There is no ProfitCurrency on
-            the MT4-side group struct (that lives on per-symbol settings, not on
-            the group level), so the record faithfully exposes only what exists.
-        body (MT4SymbolGroup | Unset): v2 record describing a single MT4 symbol group (security
-            category).
-            Mirrors the platform's ConSymbolGroup — which only carries Name and
-            Description as fixed-size ANSI fields. There is no ProfitCurrency on
-            the MT4-side group struct (that lives on per-symbol settings, not on
-            the group level), so the record faithfully exposes only what exists.
         body (MT4SymbolGroup | Unset): v2 record describing a single MT4 symbol group (security
             category).
             Mirrors the platform's ConSymbolGroup — which only carries Name and

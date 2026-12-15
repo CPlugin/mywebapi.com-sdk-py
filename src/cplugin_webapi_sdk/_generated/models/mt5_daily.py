@@ -72,8 +72,11 @@ class MT5Daily:
             margin_level (float | Unset): Margin level of the account, in percent.
             margin_leverage (int | Unset): Margin leverage of the account.
             name (None | str | Unset): Name of the account holder as stored in the account.
-            orders (list[MT5Order] | None | Unset): Pending orders of the account; `null` in a lightweight report.
-            positions (list[MT5Position] | None | Unset): Open positions of the account; `null` in a lightweight report.
+            orders (list[MT5Order] | None | Unset): Pending orders of the account as the report stores them, each with its
+                            per-application ApiData; `null` in a lightweight report.
+            positions (list[MT5Position] | None | Unset): Open positions of the account as the report stores them, each with
+                its
+                            per-application ApiData; `null` in a lightweight report.
             profit (float | Unset): Current profit of all open positions of the account.
             profit_assets (float | Unset): Current assets of the account.
             profit_equity (float | Unset): Current floating equity of the account.

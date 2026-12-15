@@ -32,11 +32,12 @@ class MT4GroupApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4Group | None | Unset): Trading group configuration: margin, leverage, rights and news settings.
-                Server file paths, mail-server credentials and platform-internal arrays are not returned;
-                the security entries of a group are read with `GroupSecGroupsGet` and
-                `GroupSecMarginsGet`. Enums are returned as their names, and `GroupRights` is a
-                flags string holding the names of the set bits.
+            data (MT4Group | None | Unset): Trading group configuration: margin, leverage, rights, news settings and the
+                full
+                platform record, including the mail-server settings, the path template, the securities
+                hash, the reserved blocks and the nested MT4Group.SecGroups/MT4Group.SecMargins
+                tables. Enums are returned as their names, and `GroupRights` is a flags string
+                holding the names of the set bits.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
                 Code is the
                 stable error category. ManagerCode is the raw result code of the trade server on MT4

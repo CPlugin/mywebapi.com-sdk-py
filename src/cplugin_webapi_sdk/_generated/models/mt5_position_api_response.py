@@ -32,7 +32,8 @@ class MT5PositionApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT5Position | None | Unset):
+            data (MT5Position | None | Unset): Position, v2 read record: the whole v1 position record plus the per-
+                application ApiData store.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
                 Code is the
                 stable error category. ManagerCode is the raw result code of the trade server on MT4
