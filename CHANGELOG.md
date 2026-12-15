@@ -21,6 +21,7 @@ The realtime payloads now describe the whole records the v2 hubs send, credentia
 
 ### Fixed
 
+- The documented contract of the realtime push callbacks now matches `signalrcore`: every callback receives the event's argument list as one positional argument (`args[0]` is the payload), including `on_mt4_connection_status`, whose docstring and type hint had described a bare payload. The list is not unwrapped, so multi-argument events and handlers written for the previous releases keep working; handler exceptions still propagate unchanged.
 - The generated docstrings of `UsersSyncRead` and `TradesSyncRead` describe their timeout correctly: a result that is unknown is reported as `OutcomeUnknown` with `X-Request-Outcome: unknown`, not as a safe-to-repeat `Timeout`. The operations, schemas and parameters are unchanged.
 - A POST action with an array body, such as `BackupRestoreUsers` or `BackupRestoreOrders`, no longer fails in the generated wrapper with a `TypeError` from an `isinstance(..., list[Model])` check. The generator reduces ASP.NET's duplicate JSON media types to one in its private generation copy; the vendored specification stays byte-identical.
 

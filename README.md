@@ -367,6 +367,8 @@ MT4 candles carry `open`, `maximum`, `minimum` and `close` as bid/ask pairs, agg
 
 Push callbacks are registered per platform: `rt.on_mt4_connection_status(handler)` for the MT4 hub (`OnMT4ConnectionStatus` events) and `rt.on_mt5_connection_status(handler)` for the MT5 hub (`OnMT5ConnectionStatus` events); both hubs also have `on_tick` and `on_ticks_batch`; the MT4 hub has the further callbacks listed above. The server sends one connection-status event right after each handshake.
 
+Every push callback receives one positional argument: the event's argument list exactly as `signalrcore` delivers it, so the payload is `args[0]` (for a status event, `{"connected": bool}`). The list is not unwrapped, so a handler that takes `args` works for both single- and multi-argument events. Stream `next` callbacks are different: they receive the item itself, not a list.
+
 ### Reconnect, resubscribe and streams
 
 If the connection drops, the client reconnects by itself, which is on by default (`client.realtime.mt5(tp, reconnect=False)` turns it off):

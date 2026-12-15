@@ -42,6 +42,7 @@ Usage::
             rt.subscribe_to_ticks("EURUSD")
             import time; time.sleep(5)
 """
+
 from __future__ import annotations
 
 import logging
@@ -61,6 +62,7 @@ from .realtime_payloads import (
     MT5SyncPayload,
     MT5UpdateKind,
     MT4_STREAM_ENUM_FIELDS,
+    MT4ConnectionStatusPayload,
     MT4MarginUpdatesPayload,
     MT4OnlineUpdatePayload,
     MT4SymbolUpdatePayload,
@@ -395,8 +397,14 @@ class _BaseRealtimeClient:
             self._handlers.append((event, handler))
             self._link.conn.on(event, handler)
 
-    def _register_connection_status(self, handler: Callable[[Any], None]) -> None:
-        """Bind ``handler`` to this platform's connection-status event."""
+    def _register_connection_status(self, handler: Callable[[list[Any]], None]) -> None:
+        """Bind ``handler`` to this platform's connection-status event.
+
+        ``signalrcore`` invokes an event handler with the argument list of the
+        event — ``[payload]`` for the single-argument status event. The list is
+        passed through as is: it is not unwrapped, so handlers keep one contract
+        for single- and multi-argument events.
+        """
         self._on(self._CONNECTION_STATUS_EVENT, handler)
 
     # * --- notifications ----------------------------------------------------
@@ -495,7 +503,9 @@ class _BaseRealtimeClient:
         except Exception as exc:
             link.discarded = True
             _stop_quietly(link.conn)
-            raise ConnectionError(f"could not connect to {self._PLATFORM} hub: {exc}") from exc
+            raise ConnectionError(
+                f"could not connect to {self._PLATFORM} hub: {exc}"
+            ) from exc
 
         deadline = time.monotonic() + self._connect_timeout
         while not link.opened.wait(0.05):
@@ -509,7 +519,9 @@ class _BaseRealtimeClient:
             if reason:
                 link.discarded = True
                 _stop_quietly(link.conn)
-                raise ConnectionError(f"could not connect to {self._PLATFORM} hub: {reason}")
+                raise ConnectionError(
+                    f"could not connect to {self._PLATFORM} hub: {reason}"
+                )
 
         with self._lock:
             if self._stop_event.is_set():
@@ -527,7 +539,9 @@ class _BaseRealtimeClient:
             except Exception as exc:
                 link.discarded = True
                 _stop_quietly(link.conn)
-                raise ConnectionError(f"could not restore subscriptions: {exc}") from exc
+                raise ConnectionError(
+                    f"could not restore subscriptions: {exc}"
+                ) from exc
             self._link = link
             self._conn = link.conn
             self._state = _CONNECTED
@@ -558,7 +572,9 @@ class _BaseRealtimeClient:
     def _reconnect_loop(self) -> None:
         attempt = 0
         while not self._stop_event.is_set():
-            delay = self._reconnect_delays[min(attempt, len(self._reconnect_delays) - 1)]
+            delay = self._reconnect_delays[
+                min(attempt, len(self._reconnect_delays) - 1)
+            ]
             attempt += 1
             if delay and self._stop_event.wait(delay):
                 return
@@ -568,7 +584,12 @@ class _BaseRealtimeClient:
                 link = self._new_link()
                 self._connect(link)
             except Exception as exc:  # noqa: BLE001 - any failure means "try again later"
-                _log.warning("%s hub reconnect attempt %d failed: %s", self._PLATFORM, attempt, exc)
+                _log.warning(
+                    "%s hub reconnect attempt %d failed: %s",
+                    self._PLATFORM,
+                    attempt,
+                    exc,
+                )
                 continue
             _fire(self._notifications["reconnected"], "reconnected")
             return
@@ -625,7 +646,7 @@ class _BaseRealtimeClient:
 
     # * --- callbacks and invocations shared by both hubs ---------------------
 
-    def on_tick(self, handler: Callable[[Any], None]) -> None:
+    def on_tick(self, handler: Callable[[list[Any]], None]) -> None:
         """Register a callback for ``OnTick`` events broadcast by the hub.
 
         Args:
@@ -634,7 +655,7 @@ class _BaseRealtimeClient:
         """
         self._on("OnTick", handler)
 
-    def on_ticks_batch(self, handler: Callable[[Any], None]) -> None:
+    def on_ticks_batch(self, handler: Callable[[list[Any]], None]) -> None:
         """Register a callback for ``OnTicksBatch`` events broadcast by the hub.
 
         The payload is ``{"symbol": str, "ticks": [tick, ...]}``, where each
@@ -696,7 +717,9 @@ class _BaseRealtimeClient:
         Args:
             symbol: Instrument name (e.g. ``"EURUSD"``).
         """
-        self._unsubscribe(("ticks_batch", symbol), "UnsubscribeFromTicksBatch", [symbol])
+        self._unsubscribe(
+            ("ticks_batch", symbol), "UnsubscribeFromTicksBatch", [symbol]
+        )
 
     def subscribe_to_all_ticks(self) -> None:
         """Start receiving tick events for every symbol of the platform.
@@ -787,12 +810,16 @@ class MT4RealtimeClient(_BaseRealtimeClient):
     _CONNECTION_STATUS_EVENT = "OnMT4ConnectionStatus"
     _STREAM_ENUM_FIELDS = MT4_STREAM_ENUM_FIELDS
 
-    def on_mt4_connection_status(self, handler: Callable[[Any], None]) -> None:
+    def on_mt4_connection_status(
+        self, handler: Callable[[list[MT4ConnectionStatusPayload]], None]
+    ) -> None:
         """Register a callback for ``OnMT4ConnectionStatus`` events from the hub.
 
         Args:
-            handler: Callable invoked with the raw event payload when the hub
-                     broadcasts a connection status change.
+            handler: Callable invoked with the argument list of the event; the
+                     status payload (``{"connected": bool}``) is ``args[0]``.
+                     The list is not unwrapped, matching every other event
+                     callback of the client.
         """
         self._register_connection_status(handler)
 
@@ -806,22 +833,30 @@ class MT4RealtimeClient(_BaseRealtimeClient):
         """
         self._on("OnTicks", handler)
 
-    def on_ticks_ohlc(self, handler: Callable[[list[MT4TicksOhlcPayload]], None]) -> None:
+    def on_ticks_ohlc(
+        self, handler: Callable[[list[MT4TicksOhlcPayload]], None]
+    ) -> None:
         """``OnTicksOHLC``: one candle per symbol that ticked during the period.
 
         Needs :meth:`subscribe_to_ticks_ohlc`.
         """
         self._on("OnTicksOHLC", handler)
 
-    def on_margin_update(self, handler: Callable[[list[MT4MarginUpdatesPayload]], None]) -> None:
+    def on_margin_update(
+        self, handler: Callable[[list[MT4MarginUpdatesPayload]], None]
+    ) -> None:
         """``OnMarginUpdate``: margin-level snapshots of accounts, once per second.
 
         Needs :meth:`subscribe_to_margin_updates`. ``controllingType`` and
         ``levelType`` of every snapshot arrive as enums.
         """
-        self._on("OnMarginUpdate", lambda args: handler(_with_named_margin_levels(args)))
+        self._on(
+            "OnMarginUpdate", lambda args: handler(_with_named_margin_levels(args))
+        )
 
-    def on_online_update(self, handler: Callable[[list[MT4OnlineUpdatePayload]], None]) -> None:
+    def on_online_update(
+        self, handler: Callable[[list[MT4OnlineUpdatePayload]], None]
+    ) -> None:
         """``OnOnlineUpdate``: an account went online or offline.
 
         Needs :meth:`subscribe_to_online_updates`. ``type`` arrives as an
@@ -829,10 +864,14 @@ class MT4RealtimeClient(_BaseRealtimeClient):
         """
         self._on(
             "OnOnlineUpdate",
-            lambda args: handler(_convert_first(args, MT4_STREAM_ENUM_FIELDS["OnOnlineUpdate"])),
+            lambda args: handler(
+                _convert_first(args, MT4_STREAM_ENUM_FIELDS["OnOnlineUpdate"])
+            ),
         )
 
-    def on_symbol_update(self, handler: Callable[[list[MT4SymbolUpdatePayload]], None]) -> None:
+    def on_symbol_update(
+        self, handler: Callable[[list[MT4SymbolUpdatePayload]], None]
+    ) -> None:
         """``OnSymbolUpdate``: a symbol configuration was added, changed or deleted.
 
         Needs :meth:`subscribe_to_symbols`. ``kind`` and ``tradeMode`` arrive as enums.
@@ -859,8 +898,11 @@ class MT4RealtimeClient(_BaseRealtimeClient):
         Raises:
             ValueError: If ``period_seconds`` is outside 1-60 (the server rejects it too).
         """
-        if isinstance(period_seconds, bool) or not isinstance(period_seconds, int) \
-                or not 1 <= period_seconds <= 60:
+        if (
+            isinstance(period_seconds, bool)
+            or not isinstance(period_seconds, int)
+            or not 1 <= period_seconds <= 60
+        ):
             raise ValueError("period_seconds must be an integer from 1 to 60")
         self._subscribe(("ticks_ohlc",), "SubscribeToTicksOHLC", [period_seconds])
 
@@ -990,7 +1032,8 @@ class MT5RealtimeClient(_BaseRealtimeClient):
 
         Args:
             handler: Callable invoked with ``[{"connected": bool}]`` when the hub
-                     broadcasts a connection status change.
+                     broadcasts a connection status change. The list is not
+                     unwrapped, matching every other event callback.
         """
         self._register_connection_status(handler)
 
@@ -1039,7 +1082,9 @@ class MT5RealtimeClient(_BaseRealtimeClient):
         """``OnOrderSync``: the trade server finished pushing the full order snapshot."""
         self._on("OnOrderSync", handler)
 
-    def on_position(self, handler: Callable[[list[MT5PositionUpdatePayload]], None]) -> None:
+    def on_position(
+        self, handler: Callable[[list[MT5PositionUpdatePayload]], None]
+    ) -> None:
         """``OnPosition``: a position was opened, changed or closed.
 
         Needs :meth:`subscribe_to_positions`. A closed position arrives as a
@@ -1047,7 +1092,9 @@ class MT5RealtimeClient(_BaseRealtimeClient):
         """
         self._on_record("OnPosition", handler)
 
-    def on_position_clean(self, handler: Callable[[list[MT5CleanPayload]], None]) -> None:
+    def on_position_clean(
+        self, handler: Callable[[list[MT5CleanPayload]], None]
+    ) -> None:
         """``OnPositionClean``: all cached positions of one account (``login``) were dropped."""
         self._on("OnPositionClean", handler)
 
@@ -1055,7 +1102,9 @@ class MT5RealtimeClient(_BaseRealtimeClient):
         """``OnPositionSync``: the trade server finished pushing the full position snapshot."""
         self._on("OnPositionSync", handler)
 
-    def on_symbol(self, handler: Callable[[list[MT5SymbolUpdatePayload]], None]) -> None:
+    def on_symbol(
+        self, handler: Callable[[list[MT5SymbolUpdatePayload]], None]
+    ) -> None:
         """``OnSymbol``: a symbol configuration was added, changed or deleted.
 
         Needs :meth:`subscribe_to_symbols`. The payload is the full
