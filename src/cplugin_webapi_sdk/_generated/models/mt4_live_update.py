@@ -22,7 +22,7 @@ T = TypeVar("T", bound="MT4LiveUpdate")
 
 @_attrs_define
 class MT4LiveUpdate:
-    """ v2 DTO for a single MT4 LiveUpdate configuration entry. Curated
+    """ v2 record for a single MT4 LiveUpdate configuration entry. Curated
     subset of the platform's ConLiveUpdate — exposes the metadata
     (Company, Path, Version/Build, connection limits and counters,
     Type, Enable, TotalFiles). The platform's `Files` array
@@ -32,37 +32,45 @@ class MT4LiveUpdate:
     `CfgRequestLiveUpdateFiles` in a later slice.
 
         Attributes:
-            company (None | str | Unset): Company name advertised by the LiveUpdate service (used as cursor key)
-            path (None | str | Unset): Filesystem path to the LiveUpdate files
-            version (int | Unset): Service version number
             build (int | Unset): Service build number
-            max_connect (int | Unset): Maximum simultaneous client connections allowed
+            company (None | str | Unset): Company name advertised by the LiveUpdate service (used as cursor key)
             connections (int | Unset): Currently active client connections (read-only counter)
-            type_ (int | Unset): LiveUpdate kind/type (raw platform int — LIVE_UPDATE_* constants)
             enable (int | Unset): Enable flag (0 = disabled, 1 = enabled — raw platform int)
+            max_connect (int | Unset): Maximum simultaneous client connections allowed
+            path (None | str | Unset): Filesystem path to the LiveUpdate files
             total_files (int | Unset): Total files served
+            type_ (int | Unset): LiveUpdate kind/type (raw platform int — LIVE_UPDATE_* constants)
+            version (int | Unset): Service version number
      """
 
-    company: None | str | Unset = UNSET
-    path: None | str | Unset = UNSET
-    version: int | Unset = UNSET
     build: int | Unset = UNSET
-    max_connect: int | Unset = UNSET
+    company: None | str | Unset = UNSET
     connections: int | Unset = UNSET
-    type_: int | Unset = UNSET
     enable: int | Unset = UNSET
+    max_connect: int | Unset = UNSET
+    path: None | str | Unset = UNSET
     total_files: int | Unset = UNSET
+    type_: int | Unset = UNSET
+    version: int | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        build = self.build
+
         company: None | str | Unset
         if isinstance(self.company, Unset):
             company = UNSET
         else:
             company = self.company
+
+        connections = self.connections
+
+        enable = self.enable
+
+        max_connect = self.max_connect
 
         path: None | str | Unset
         if isinstance(self.path, Unset):
@@ -70,43 +78,35 @@ class MT4LiveUpdate:
         else:
             path = self.path
 
-        version = self.version
-
-        build = self.build
-
-        max_connect = self.max_connect
-
-        connections = self.connections
+        total_files = self.total_files
 
         type_ = self.type_
 
-        enable = self.enable
-
-        total_files = self.total_files
+        version = self.version
 
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if company is not UNSET:
-            field_dict["company"] = company
-        if path is not UNSET:
-            field_dict["path"] = path
-        if version is not UNSET:
-            field_dict["version"] = version
         if build is not UNSET:
             field_dict["build"] = build
-        if max_connect is not UNSET:
-            field_dict["maxConnect"] = max_connect
+        if company is not UNSET:
+            field_dict["company"] = company
         if connections is not UNSET:
             field_dict["connections"] = connections
-        if type_ is not UNSET:
-            field_dict["type"] = type_
         if enable is not UNSET:
             field_dict["enable"] = enable
+        if max_connect is not UNSET:
+            field_dict["maxConnect"] = max_connect
+        if path is not UNSET:
+            field_dict["path"] = path
         if total_files is not UNSET:
             field_dict["totalFiles"] = total_files
+        if type_ is not UNSET:
+            field_dict["type"] = type_
+        if version is not UNSET:
+            field_dict["version"] = version
 
         return field_dict
 
@@ -115,6 +115,8 @@ class MT4LiveUpdate:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        build = d.pop("build", UNSET)
+
         def _parse_company(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -124,6 +126,12 @@ class MT4LiveUpdate:
 
         company = _parse_company(d.pop("company", UNSET))
 
+
+        connections = d.pop("connections", UNSET)
+
+        enable = d.pop("enable", UNSET)
+
+        max_connect = d.pop("maxConnect", UNSET)
 
         def _parse_path(data: object) -> None | str | Unset:
             if data is None:
@@ -135,30 +143,22 @@ class MT4LiveUpdate:
         path = _parse_path(d.pop("path", UNSET))
 
 
-        version = d.pop("version", UNSET)
-
-        build = d.pop("build", UNSET)
-
-        max_connect = d.pop("maxConnect", UNSET)
-
-        connections = d.pop("connections", UNSET)
+        total_files = d.pop("totalFiles", UNSET)
 
         type_ = d.pop("type", UNSET)
 
-        enable = d.pop("enable", UNSET)
-
-        total_files = d.pop("totalFiles", UNSET)
+        version = d.pop("version", UNSET)
 
         mt4_live_update = cls(
-            company=company,
-            path=path,
-            version=version,
             build=build,
-            max_connect=max_connect,
+            company=company,
             connections=connections,
-            type_=type_,
             enable=enable,
+            max_connect=max_connect,
+            path=path,
             total_files=total_files,
+            type_=type_,
+            version=version,
         )
 
         return mt4_live_update

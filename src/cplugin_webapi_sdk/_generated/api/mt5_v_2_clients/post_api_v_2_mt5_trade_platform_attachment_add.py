@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5Attachment):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs

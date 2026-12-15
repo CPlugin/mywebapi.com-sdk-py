@@ -22,22 +22,22 @@ T = TypeVar("T", bound="MT5Exposure")
 
 @_attrs_define
 class MT5Exposure:
-    """ Exposure of the company on one asset, v2 read DTO.
+    """ Exposure of the company on one asset, v2 read record.
 
         Attributes:
-            symbol (None | str | Unset): Name of the asset; empty in the net total record.
             digits (int | Unset): Number of decimal places in the price of the asset.
+            price_rate (float | Unset): Rate of conversion of the net total to the summary currency.
+            symbol (None | str | Unset): Name of the asset; empty in the net total record.
             volume_clients (float | Unset): Volume of client positions on the asset.
             volume_coverage (float | Unset): Volume of positions on the hedging account for the asset.
-            price_rate (float | Unset): Rate of conversion of the net total to the summary currency.
             volume_net (float | Unset): Difference between the client volume and the hedged volume.
      """
 
-    symbol: None | str | Unset = UNSET
     digits: int | Unset = UNSET
+    price_rate: float | Unset = UNSET
+    symbol: None | str | Unset = UNSET
     volume_clients: float | Unset = UNSET
     volume_coverage: float | Unset = UNSET
-    price_rate: float | Unset = UNSET
     volume_net: float | Unset = UNSET
 
 
@@ -45,19 +45,19 @@ class MT5Exposure:
 
 
     def to_dict(self) -> dict[str, Any]:
+        digits = self.digits
+
+        price_rate = self.price_rate
+
         symbol: None | str | Unset
         if isinstance(self.symbol, Unset):
             symbol = UNSET
         else:
             symbol = self.symbol
 
-        digits = self.digits
-
         volume_clients = self.volume_clients
 
         volume_coverage = self.volume_coverage
-
-        price_rate = self.price_rate
 
         volume_net = self.volume_net
 
@@ -66,16 +66,16 @@ class MT5Exposure:
 
         field_dict.update({
         })
-        if symbol is not UNSET:
-            field_dict["symbol"] = symbol
         if digits is not UNSET:
             field_dict["digits"] = digits
+        if price_rate is not UNSET:
+            field_dict["priceRate"] = price_rate
+        if symbol is not UNSET:
+            field_dict["symbol"] = symbol
         if volume_clients is not UNSET:
             field_dict["volumeClients"] = volume_clients
         if volume_coverage is not UNSET:
             field_dict["volumeCoverage"] = volume_coverage
-        if price_rate is not UNSET:
-            field_dict["priceRate"] = price_rate
         if volume_net is not UNSET:
             field_dict["volumeNet"] = volume_net
 
@@ -86,6 +86,10 @@ class MT5Exposure:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        digits = d.pop("digits", UNSET)
+
+        price_rate = d.pop("priceRate", UNSET)
+
         def _parse_symbol(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -96,22 +100,18 @@ class MT5Exposure:
         symbol = _parse_symbol(d.pop("symbol", UNSET))
 
 
-        digits = d.pop("digits", UNSET)
-
         volume_clients = d.pop("volumeClients", UNSET)
 
         volume_coverage = d.pop("volumeCoverage", UNSET)
 
-        price_rate = d.pop("priceRate", UNSET)
-
         volume_net = d.pop("volumeNet", UNSET)
 
         mt5_exposure = cls(
-            symbol=symbol,
             digits=digits,
+            price_rate=price_rate,
+            symbol=symbol,
             volume_clients=volume_clients,
             volume_coverage=volume_coverage,
-            price_rate=price_rate,
             volume_net=volume_net,
         )
 

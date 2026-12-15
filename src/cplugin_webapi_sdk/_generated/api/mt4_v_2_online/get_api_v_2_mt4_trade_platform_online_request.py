@@ -88,12 +88,11 @@ def sync_detailed(
 ) -> Response[MT4OnlineListApiResponse]:
     """ List online sessions (live)
 
-     Live snapshot of every currently-online session, fetched from the MT4 server (Manager round-trip —
-    not pump cache).
+     Live snapshot of every currently-online session, read from the trade server on every call.
 
-    Manager (live) counterpart to `OnlineGet`. Useful when the pump
-    cache hasn't warmed yet, when staleness is unacceptable, or as a
-    reconciliation pass against the pump snapshot. Heavier than
+    Server-side counterpart of `OnlineGet`. Useful when the cached copy
+    has not warmed up yet, when staleness is unacceptable, or as a
+    reconciliation pass against the cached snapshot. Heavier than
     `OnlineGet`: every call hits the MT4 server. Paged the same way
     for caller symmetry — cursor is the trailing login (ascending).
 
@@ -140,12 +139,11 @@ def sync(
 ) -> MT4OnlineListApiResponse | None:
     """ List online sessions (live)
 
-     Live snapshot of every currently-online session, fetched from the MT4 server (Manager round-trip —
-    not pump cache).
+     Live snapshot of every currently-online session, read from the trade server on every call.
 
-    Manager (live) counterpart to `OnlineGet`. Useful when the pump
-    cache hasn't warmed yet, when staleness is unacceptable, or as a
-    reconciliation pass against the pump snapshot. Heavier than
+    Server-side counterpart of `OnlineGet`. Useful when the cached copy
+    has not warmed up yet, when staleness is unacceptable, or as a
+    reconciliation pass against the cached snapshot. Heavier than
     `OnlineGet`: every call hits the MT4 server. Paged the same way
     for caller symmetry — cursor is the trailing login (ascending).
 
@@ -187,12 +185,11 @@ async def asyncio_detailed(
 ) -> Response[MT4OnlineListApiResponse]:
     """ List online sessions (live)
 
-     Live snapshot of every currently-online session, fetched from the MT4 server (Manager round-trip —
-    not pump cache).
+     Live snapshot of every currently-online session, read from the trade server on every call.
 
-    Manager (live) counterpart to `OnlineGet`. Useful when the pump
-    cache hasn't warmed yet, when staleness is unacceptable, or as a
-    reconciliation pass against the pump snapshot. Heavier than
+    Server-side counterpart of `OnlineGet`. Useful when the cached copy
+    has not warmed up yet, when staleness is unacceptable, or as a
+    reconciliation pass against the cached snapshot. Heavier than
     `OnlineGet`: every call hits the MT4 server. Paged the same way
     for caller symmetry — cursor is the trailing login (ascending).
 
@@ -239,12 +236,11 @@ async def asyncio(
 ) -> MT4OnlineListApiResponse | None:
     """ List online sessions (live)
 
-     Live snapshot of every currently-online session, fetched from the MT4 server (Manager round-trip —
-    not pump cache).
+     Live snapshot of every currently-online session, read from the trade server on every call.
 
-    Manager (live) counterpart to `OnlineGet`. Useful when the pump
-    cache hasn't warmed yet, when staleness is unacceptable, or as a
-    reconciliation pass against the pump snapshot. Heavier than
+    Server-side counterpart of `OnlineGet`. Useful when the cached copy
+    has not warmed up yet, when staleness is unacceptable, or as a
+    reconciliation pass against the cached snapshot. Heavier than
     `OnlineGet`: every call hits the MT4 server. Paged the same way
     for caller symmetry — cursor is the trailing login (ascending).
 

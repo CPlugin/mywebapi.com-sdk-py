@@ -18,7 +18,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    symbol: str | Unset = UNSET,
+    symbol: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -78,7 +78,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    symbol: str | Unset = UNSET,
+    symbol: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4SymbolInfoApiResponse]:
@@ -86,9 +86,8 @@ def sync_detailed(
 
      Current cached market data for a single symbol.
 
-    Pump-cached read — Bid/Ask/High/Low/Spread/Digits and last-tick time
-    for the requested instrument. Returns NotFound-shaped envelope (the
-    platform-level result code surfaces in ManagerAPICode / ErrorCode)
+    Cached read — Bid/Ask/High/Low/Spread/Digits and last-tick time
+    for the requested instrument. Answers `error.code` = NotFound
     when the symbol is not loaded on the connected server.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -96,7 +95,7 @@ def sync_detailed(
 
     Args:
         trade_platform (UUID):
-        symbol (str | Unset):
+        symbol (str):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -125,7 +124,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    symbol: str | Unset = UNSET,
+    symbol: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4SymbolInfoApiResponse | None:
@@ -133,9 +132,8 @@ def sync(
 
      Current cached market data for a single symbol.
 
-    Pump-cached read — Bid/Ask/High/Low/Spread/Digits and last-tick time
-    for the requested instrument. Returns NotFound-shaped envelope (the
-    platform-level result code surfaces in ManagerAPICode / ErrorCode)
+    Cached read — Bid/Ask/High/Low/Spread/Digits and last-tick time
+    for the requested instrument. Answers `error.code` = NotFound
     when the symbol is not loaded on the connected server.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -143,7 +141,7 @@ def sync(
 
     Args:
         trade_platform (UUID):
-        symbol (str | Unset):
+        symbol (str):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -167,7 +165,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    symbol: str | Unset = UNSET,
+    symbol: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4SymbolInfoApiResponse]:
@@ -175,9 +173,8 @@ async def asyncio_detailed(
 
      Current cached market data for a single symbol.
 
-    Pump-cached read — Bid/Ask/High/Low/Spread/Digits and last-tick time
-    for the requested instrument. Returns NotFound-shaped envelope (the
-    platform-level result code surfaces in ManagerAPICode / ErrorCode)
+    Cached read — Bid/Ask/High/Low/Spread/Digits and last-tick time
+    for the requested instrument. Answers `error.code` = NotFound
     when the symbol is not loaded on the connected server.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -185,7 +182,7 @@ async def asyncio_detailed(
 
     Args:
         trade_platform (UUID):
-        symbol (str | Unset):
+        symbol (str):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -214,7 +211,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    symbol: str | Unset = UNSET,
+    symbol: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4SymbolInfoApiResponse | None:
@@ -222,9 +219,8 @@ async def asyncio(
 
      Current cached market data for a single symbol.
 
-    Pump-cached read — Bid/Ask/High/Low/Spread/Digits and last-tick time
-    for the requested instrument. Returns NotFound-shaped envelope (the
-    platform-level result code surfaces in ManagerAPICode / ErrorCode)
+    Cached read — Bid/Ask/High/Low/Spread/Digits and last-tick time
+    for the requested instrument. Answers `error.code` = NotFound
     when the symbol is not loaded on the connected server.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -232,7 +228,7 @@ async def asyncio(
 
     Args:
         trade_platform (UUID):
-        symbol (str | Unset):
+        symbol (str):
         x_request_timeout (float | Unset):
 
     Raises:

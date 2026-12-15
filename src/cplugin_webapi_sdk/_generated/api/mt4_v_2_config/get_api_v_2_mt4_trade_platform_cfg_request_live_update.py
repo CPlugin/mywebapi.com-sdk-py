@@ -88,9 +88,9 @@ def sync_detailed(
 ) -> Response[MT4LiveUpdateListApiResponse]:
     """ List LiveUpdate configs
 
-     All MT4 LiveUpdate service configurations on the server, paginated by Company name.
+     All MT4 LiveUpdate service configurations on the server, paginated by company name and path.
 
-    Manager-live read (round-trip). Each entry: Company (cursor key),
+    Each entry: Company (cursor key),
     Path, Version/Build, MaxConnect, current Connections (read-only),
     Type, Enable flag, TotalFiles. The platform's 128-element
     per-file Files descriptor table is dropped from this payload
@@ -139,9 +139,9 @@ def sync(
 ) -> MT4LiveUpdateListApiResponse | None:
     """ List LiveUpdate configs
 
-     All MT4 LiveUpdate service configurations on the server, paginated by Company name.
+     All MT4 LiveUpdate service configurations on the server, paginated by company name and path.
 
-    Manager-live read (round-trip). Each entry: Company (cursor key),
+    Each entry: Company (cursor key),
     Path, Version/Build, MaxConnect, current Connections (read-only),
     Type, Enable flag, TotalFiles. The platform's 128-element
     per-file Files descriptor table is dropped from this payload
@@ -185,9 +185,9 @@ async def asyncio_detailed(
 ) -> Response[MT4LiveUpdateListApiResponse]:
     """ List LiveUpdate configs
 
-     All MT4 LiveUpdate service configurations on the server, paginated by Company name.
+     All MT4 LiveUpdate service configurations on the server, paginated by company name and path.
 
-    Manager-live read (round-trip). Each entry: Company (cursor key),
+    Each entry: Company (cursor key),
     Path, Version/Build, MaxConnect, current Connections (read-only),
     Type, Enable flag, TotalFiles. The platform's 128-element
     per-file Files descriptor table is dropped from this payload
@@ -236,9 +236,9 @@ async def asyncio(
 ) -> MT4LiveUpdateListApiResponse | None:
     """ List LiveUpdate configs
 
-     All MT4 LiveUpdate service configurations on the server, paginated by Company name.
+     All MT4 LiveUpdate service configurations on the server, paginated by company name and path.
 
-    Manager-live read (round-trip). Each entry: Company (cursor key),
+    Each entry: Company (cursor key),
     Path, Version/Build, MaxConnect, current Connections (read-only),
     Type, Enable flag, TotalFiles. The platform's 128-element
     per-file Files descriptor table is dropped from this payload

@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4UserUpdate):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -104,7 +104,9 @@ def sync_detailed(
     is left out keeps its server value; for the string fields, omitting the key keeps the
     value while sending `\"\"` clears it. Server-assigned and secret values (passwords, OTP
     secret, registration date, last login, previous-period balances) always keep their server
-    values. A body with the login but no field to change is rejected.
+    values. A body with the login but no field to change is rejected, and a
+    string that does not fit the platform's fixed buffer is refused with
+    the field name instead of being cut.
 
     Idempotency-Key strongly recommended: a change to the account affects
     trading immediately, and a blind retry can overwrite concurrent edits.
@@ -163,7 +165,9 @@ def sync(
     is left out keeps its server value; for the string fields, omitting the key keeps the
     value while sending `\"\"` clears it. Server-assigned and secret values (passwords, OTP
     secret, registration date, last login, previous-period balances) always keep their server
-    values. A body with the login but no field to change is rejected.
+    values. A body with the login but no field to change is rejected, and a
+    string that does not fit the platform's fixed buffer is refused with
+    the field name instead of being cut.
 
     Idempotency-Key strongly recommended: a change to the account affects
     trading immediately, and a blind retry can overwrite concurrent edits.
@@ -217,7 +221,9 @@ async def asyncio_detailed(
     is left out keeps its server value; for the string fields, omitting the key keeps the
     value while sending `\"\"` clears it. Server-assigned and secret values (passwords, OTP
     secret, registration date, last login, previous-period balances) always keep their server
-    values. A body with the login but no field to change is rejected.
+    values. A body with the login but no field to change is rejected, and a
+    string that does not fit the platform's fixed buffer is refused with
+    the field name instead of being cut.
 
     Idempotency-Key strongly recommended: a change to the account affects
     trading immediately, and a blind retry can overwrite concurrent edits.
@@ -276,7 +282,9 @@ async def asyncio(
     is left out keeps its server value; for the string fields, omitting the key keeps the
     value while sending `\"\"` clears it. Server-assigned and secret values (passwords, OTP
     secret, registration date, last login, previous-period balances) always keep their server
-    values. A body with the login but no field to change is rejected.
+    values. A body with the login but no field to change is rejected, and a
+    string that does not fit the platform's fixed buffer is refused with
+    the field name instead of being cut.
 
     Idempotency-Key strongly recommended: a change to the account affects
     trading immediately, and a blind retry can overwrite concurrent edits.

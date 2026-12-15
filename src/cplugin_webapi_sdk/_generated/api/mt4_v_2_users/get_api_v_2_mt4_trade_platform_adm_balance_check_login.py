@@ -79,11 +79,11 @@ def sync_detailed(
 
      Admin balance integrity check for a single account.
 
-    Manager (live) call. Returns the difference between the recorded
+    Asks the trade server directly. Returns the difference between the recorded
     account balance and what the MT4 server recomputes from closed
     orders + balance operations. `diff = 0` → balance is intact;
-    non-zero → admin tooling can run `AdmBalanceFix` to recompute
-    (forthcoming Wave 3 endpoint).
+    non-zero → admin tooling can run `AdmBalanceFix` to recompute it
+    (see MT4 v2 :: Users).
 
     Read-only operation despite the platform's \"Adm\" prefix (the prefix
     signals the elevated authorization requirement, not a write side
@@ -131,11 +131,11 @@ def sync(
 
      Admin balance integrity check for a single account.
 
-    Manager (live) call. Returns the difference between the recorded
+    Asks the trade server directly. Returns the difference between the recorded
     account balance and what the MT4 server recomputes from closed
     orders + balance operations. `diff = 0` → balance is intact;
-    non-zero → admin tooling can run `AdmBalanceFix` to recompute
-    (forthcoming Wave 3 endpoint).
+    non-zero → admin tooling can run `AdmBalanceFix` to recompute it
+    (see MT4 v2 :: Users).
 
     Read-only operation despite the platform's \"Adm\" prefix (the prefix
     signals the elevated authorization requirement, not a write side
@@ -178,11 +178,11 @@ async def asyncio_detailed(
 
      Admin balance integrity check for a single account.
 
-    Manager (live) call. Returns the difference between the recorded
+    Asks the trade server directly. Returns the difference between the recorded
     account balance and what the MT4 server recomputes from closed
     orders + balance operations. `diff = 0` → balance is intact;
-    non-zero → admin tooling can run `AdmBalanceFix` to recompute
-    (forthcoming Wave 3 endpoint).
+    non-zero → admin tooling can run `AdmBalanceFix` to recompute it
+    (see MT4 v2 :: Users).
 
     Read-only operation despite the platform's \"Adm\" prefix (the prefix
     signals the elevated authorization requirement, not a write side
@@ -230,11 +230,11 @@ async def asyncio(
 
      Admin balance integrity check for a single account.
 
-    Manager (live) call. Returns the difference between the recorded
+    Asks the trade server directly. Returns the difference between the recorded
     account balance and what the MT4 server recomputes from closed
     orders + balance operations. `diff = 0` → balance is intact;
-    non-zero → admin tooling can run `AdmBalanceFix` to recompute
-    (forthcoming Wave 3 endpoint).
+    non-zero → admin tooling can run `AdmBalanceFix` to recompute it
+    (see MT4 v2 :: Users).
 
     Read-only operation despite the platform's \"Adm\" prefix (the prefix
     signals the elevated authorization requirement, not a write side

@@ -77,13 +77,15 @@ def sync_detailed(
 ) -> Response[MT4TickInfoApiResponse]:
     """ Get last tick (cached)
 
-     Last known bid/ask tick for a single symbol from the pump cache.
+     Last known bid/ask tick for a single symbol, from the platform's cached copy of the quotes it has
+    received.
 
-    Pump-cached read of the last tick. For sub-second updates prefer the
-    SignalR tick stream over polling. Returns NotFound envelope when the
-    pump cache has no tick for the requested symbol (symbol not in the
-    active subscription set, or the platform has never received a tick
-    since startup).
+    Served from that cache — no trade-server round-trip, and a repeated read of a live symbol
+    returns the same last quote instead of alternating with an unknown answer. For sub-second
+    updates prefer the SignalR tick stream over polling. The cache is filled as quotes arrive,
+    so until a quote of the symbol has been received the call answers NotFound (the symbol may
+    also be unknown or not quoting on the server); a name the platform cannot hold answers
+    Validation.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -125,13 +127,15 @@ def sync(
 ) -> MT4TickInfoApiResponse | None:
     """ Get last tick (cached)
 
-     Last known bid/ask tick for a single symbol from the pump cache.
+     Last known bid/ask tick for a single symbol, from the platform's cached copy of the quotes it has
+    received.
 
-    Pump-cached read of the last tick. For sub-second updates prefer the
-    SignalR tick stream over polling. Returns NotFound envelope when the
-    pump cache has no tick for the requested symbol (symbol not in the
-    active subscription set, or the platform has never received a tick
-    since startup).
+    Served from that cache — no trade-server round-trip, and a repeated read of a live symbol
+    returns the same last quote instead of alternating with an unknown answer. For sub-second
+    updates prefer the SignalR tick stream over polling. The cache is filled as quotes arrive,
+    so until a quote of the symbol has been received the call answers NotFound (the symbol may
+    also be unknown or not quoting on the server); a name the platform cannot hold answers
+    Validation.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -168,13 +172,15 @@ async def asyncio_detailed(
 ) -> Response[MT4TickInfoApiResponse]:
     """ Get last tick (cached)
 
-     Last known bid/ask tick for a single symbol from the pump cache.
+     Last known bid/ask tick for a single symbol, from the platform's cached copy of the quotes it has
+    received.
 
-    Pump-cached read of the last tick. For sub-second updates prefer the
-    SignalR tick stream over polling. Returns NotFound envelope when the
-    pump cache has no tick for the requested symbol (symbol not in the
-    active subscription set, or the platform has never received a tick
-    since startup).
+    Served from that cache — no trade-server round-trip, and a repeated read of a live symbol
+    returns the same last quote instead of alternating with an unknown answer. For sub-second
+    updates prefer the SignalR tick stream over polling. The cache is filled as quotes arrive,
+    so until a quote of the symbol has been received the call answers NotFound (the symbol may
+    also be unknown or not quoting on the server); a name the platform cannot hold answers
+    Validation.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -216,13 +222,15 @@ async def asyncio(
 ) -> MT4TickInfoApiResponse | None:
     """ Get last tick (cached)
 
-     Last known bid/ask tick for a single symbol from the pump cache.
+     Last known bid/ask tick for a single symbol, from the platform's cached copy of the quotes it has
+    received.
 
-    Pump-cached read of the last tick. For sub-second updates prefer the
-    SignalR tick stream over polling. Returns NotFound envelope when the
-    pump cache has no tick for the requested symbol (symbol not in the
-    active subscription set, or the platform has never received a tick
-    since startup).
+    Served from that cache — no trade-server round-trip, and a repeated read of a live symbol
+    returns the same last quote instead of alternating with an unknown answer. For sub-second
+    updates prefer the SignalR tick stream over polling. The cache is filled as quotes arrive,
+    so until a quote of the symbol has been received the call answers NotFound (the symbol may
+    also be unknown or not quoting on the server); a name the platform cannot hold answers
+    Validation.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

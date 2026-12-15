@@ -45,7 +45,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, list[int]):
         
         if not isinstance(body, Unset):
@@ -61,7 +61,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -107,9 +107,9 @@ def sync_detailed(
                 mode of the configuration.
 
     <br>
-                The response carries one result code per identifier, in request order. `Ok` in the
-                top-level envelope means every record was removed, `ErrPartial` means only some
-                were — inspect the array.
+                The response carries one result code per identifier, in request order. A batch the
+                server processed carries no `error` in the top-level envelope even when only part
+                of it was applied, so read the code of every record.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -161,9 +161,9 @@ def sync(
                 mode of the configuration.
 
     <br>
-                The response carries one result code per identifier, in request order. `Ok` in the
-                top-level envelope means every record was removed, `ErrPartial` means only some
-                were — inspect the array.
+                The response carries one result code per identifier, in request order. A batch the
+                server processed carries no `error` in the top-level envelope even when only part
+                of it was applied, so read the code of every record.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -210,9 +210,9 @@ async def asyncio_detailed(
                 mode of the configuration.
 
     <br>
-                The response carries one result code per identifier, in request order. `Ok` in the
-                top-level envelope means every record was removed, `ErrPartial` means only some
-                were — inspect the array.
+                The response carries one result code per identifier, in request order. A batch the
+                server processed carries no `error` in the top-level envelope even when only part
+                of it was applied, so read the code of every record.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -264,9 +264,9 @@ async def asyncio(
                 mode of the configuration.
 
     <br>
-                The response carries one result code per identifier, in request order. `Ok` in the
-                top-level envelope means every record was removed, `ErrPartial` means only some
-                were — inspect the array.
+                The response carries one result code per identifier, in request order. A batch the
+                server processed carries no `error` in the top-level envelope even when only part
+                of it was applied, so read the code of every record.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the

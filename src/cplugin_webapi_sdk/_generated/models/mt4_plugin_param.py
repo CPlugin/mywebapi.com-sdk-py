@@ -25,16 +25,16 @@ T = TypeVar("T", bound="MT4PluginParam")
 
 @_attrs_define
 class MT4PluginParam:
-    """ v2 DTO for an MT4 plugin together with its parameter set (sidecar-only).
+    """ v2 record for an MT4 plugin together with its parameter set (sidecar-only).
     Mirrors the platform's `ConPluginParam`.
 
         Attributes:
-            plugin (MT4Plugin | None | Unset): Plugin metadata
             params (list[MT4PluginConfig] | None | Unset): Plugin parameter array (name/value pairs)
+            plugin (MT4Plugin | None | Unset): Plugin metadata
      """
 
-    plugin: MT4Plugin | None | Unset = UNSET
     params: list[MT4PluginConfig] | None | Unset = UNSET
+    plugin: MT4Plugin | None | Unset = UNSET
 
 
 
@@ -43,14 +43,6 @@ class MT4PluginParam:
     def to_dict(self) -> dict[str, Any]:
         from ..models.mt4_plugin import MT4Plugin
         from ..models.mt4_plugin_config import MT4PluginConfig
-        plugin: dict[str, Any] | None | Unset
-        if isinstance(self.plugin, Unset):
-            plugin = UNSET
-        elif isinstance(self.plugin, MT4Plugin):
-            plugin = self.plugin.to_dict()
-        else:
-            plugin = self.plugin
-
         params: list[dict[str, Any]] | None | Unset
         if isinstance(self.params, Unset):
             params = UNSET
@@ -64,15 +56,23 @@ class MT4PluginParam:
         else:
             params = self.params
 
+        plugin: dict[str, Any] | None | Unset
+        if isinstance(self.plugin, Unset):
+            plugin = UNSET
+        elif isinstance(self.plugin, MT4Plugin):
+            plugin = self.plugin.to_dict()
+        else:
+            plugin = self.plugin
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if plugin is not UNSET:
-            field_dict["plugin"] = plugin
         if params is not UNSET:
             field_dict["params"] = params
+        if plugin is not UNSET:
+            field_dict["plugin"] = plugin
 
         return field_dict
 
@@ -83,26 +83,6 @@ class MT4PluginParam:
         from ..models.mt4_plugin import MT4Plugin
         from ..models.mt4_plugin_config import MT4PluginConfig
         d = dict(src_dict)
-        def _parse_plugin(data: object) -> MT4Plugin | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                plugin_type_1 = MT4Plugin.from_dict(data)
-
-
-
-                return plugin_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(MT4Plugin | None | Unset, data)
-
-        plugin = _parse_plugin(d.pop("plugin", UNSET))
-
-
         def _parse_params(data: object) -> list[MT4PluginConfig] | None | Unset:
             if data is None:
                 return data
@@ -128,9 +108,29 @@ class MT4PluginParam:
         params = _parse_params(d.pop("params", UNSET))
 
 
+        def _parse_plugin(data: object) -> MT4Plugin | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                plugin_type_1 = MT4Plugin.from_dict(data)
+
+
+
+                return plugin_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MT4Plugin | None | Unset, data)
+
+        plugin = _parse_plugin(d.pop("plugin", UNSET))
+
+
         mt4_plugin_param = cls(
-            plugin=plugin,
             params=params,
+            plugin=plugin,
         )
 
         return mt4_plugin_param

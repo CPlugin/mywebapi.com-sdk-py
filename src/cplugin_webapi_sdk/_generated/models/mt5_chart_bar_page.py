@@ -24,7 +24,7 @@ T = TypeVar("T", bound="MT5ChartBarPage")
 
 @_attrs_define
 class MT5ChartBarPage:
-    """ Bars of one chart history request, v2 read DTO.
+    """ Bars of one chart history request, v2 read record.
 
         Attributes:
             bars (list[MT5ChartBarV2] | None | Unset): Bars of this page, ordered by time ascending.

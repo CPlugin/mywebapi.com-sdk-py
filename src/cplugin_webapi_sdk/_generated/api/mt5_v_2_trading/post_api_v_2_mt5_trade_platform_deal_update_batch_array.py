@@ -49,7 +49,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, list[MT5Deal]):
         
         if not isinstance(body, Unset):
@@ -71,7 +71,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs

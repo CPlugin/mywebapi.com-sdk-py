@@ -28,14 +28,14 @@ class MT5GroupUpdateRequest:
 
         Attributes:
             margin_call (float | None | Unset): Margin call level, percent of the margin.
-            margin_stop_out (float | None | Unset): Stop out level, percent of the margin.
             margin_so_mode (EnStopOutMode | None | Unset): Mode of checking the margin call and stop out levels.
+            margin_stop_out (float | None | Unset): Stop out level, percent of the margin.
             trade_flags (None | str | Unset): Group trade options.
      """
 
     margin_call: float | None | Unset = UNSET
-    margin_stop_out: float | None | Unset = UNSET
     margin_so_mode: EnStopOutMode | None | Unset = UNSET
+    margin_stop_out: float | None | Unset = UNSET
     trade_flags: None | str | Unset = UNSET
 
 
@@ -49,12 +49,6 @@ class MT5GroupUpdateRequest:
         else:
             margin_call = self.margin_call
 
-        margin_stop_out: float | None | Unset
-        if isinstance(self.margin_stop_out, Unset):
-            margin_stop_out = UNSET
-        else:
-            margin_stop_out = self.margin_stop_out
-
         margin_so_mode: None | str | Unset
         if isinstance(self.margin_so_mode, Unset):
             margin_so_mode = UNSET
@@ -62,6 +56,12 @@ class MT5GroupUpdateRequest:
             margin_so_mode = self.margin_so_mode.value
         else:
             margin_so_mode = self.margin_so_mode
+
+        margin_stop_out: float | None | Unset
+        if isinstance(self.margin_stop_out, Unset):
+            margin_stop_out = UNSET
+        else:
+            margin_stop_out = self.margin_stop_out
 
         trade_flags: None | str | Unset
         if isinstance(self.trade_flags, Unset):
@@ -76,10 +76,10 @@ class MT5GroupUpdateRequest:
         })
         if margin_call is not UNSET:
             field_dict["marginCall"] = margin_call
-        if margin_stop_out is not UNSET:
-            field_dict["marginStopOut"] = margin_stop_out
         if margin_so_mode is not UNSET:
             field_dict["marginSOMode"] = margin_so_mode
+        if margin_stop_out is not UNSET:
+            field_dict["marginStopOut"] = margin_stop_out
         if trade_flags is not UNSET:
             field_dict["tradeFlags"] = trade_flags
 
@@ -98,16 +98,6 @@ class MT5GroupUpdateRequest:
             return cast(float | None | Unset, data)
 
         margin_call = _parse_margin_call(d.pop("marginCall", UNSET))
-
-
-        def _parse_margin_stop_out(data: object) -> float | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(float | None | Unset, data)
-
-        margin_stop_out = _parse_margin_stop_out(d.pop("marginStopOut", UNSET))
 
 
         def _parse_margin_so_mode(data: object) -> EnStopOutMode | None | Unset:
@@ -130,6 +120,16 @@ class MT5GroupUpdateRequest:
         margin_so_mode = _parse_margin_so_mode(d.pop("marginSOMode", UNSET))
 
 
+        def _parse_margin_stop_out(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        margin_stop_out = _parse_margin_stop_out(d.pop("marginStopOut", UNSET))
+
+
         def _parse_trade_flags(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -142,8 +142,8 @@ class MT5GroupUpdateRequest:
 
         mt5_group_update_request = cls(
             margin_call=margin_call,
-            margin_stop_out=margin_stop_out,
             margin_so_mode=margin_so_mode,
+            margin_stop_out=margin_stop_out,
             trade_flags=trade_flags,
         )
 

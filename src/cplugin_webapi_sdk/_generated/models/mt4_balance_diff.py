@@ -21,38 +21,38 @@ T = TypeVar("T", bound="MT4BalanceDiff")
 
 @_attrs_define
 class MT4BalanceDiff:
-    """ v2 DTO returned by `AdmBalanceCheck`. Reports the difference between
+    """ Returned by `AdmBalanceCheck`. Reports the difference between
     the account's recorded balance and what the MT4 server recomputes from
     closed orders + balance operations. `Diff = 0` means the integrity
     check passed; non-zero means the recorded balance has drifted and would
     be set to `recorded + Diff` if `AdmBalanceFix` ran.
 
         Attributes:
-            login (int | Unset): Account login
             diff (float | Unset): Difference (signed). Zero means balance integrity check passed.
+            login (int | Unset): Account login
      """
 
-    login: int | Unset = UNSET
     diff: float | Unset = UNSET
+    login: int | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        login = self.login
-
         diff = self.diff
+
+        login = self.login
 
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if login is not UNSET:
-            field_dict["login"] = login
         if diff is not UNSET:
             field_dict["diff"] = diff
+        if login is not UNSET:
+            field_dict["login"] = login
 
         return field_dict
 
@@ -61,13 +61,13 @@ class MT4BalanceDiff:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        login = d.pop("login", UNSET)
-
         diff = d.pop("diff", UNSET)
 
+        login = d.pop("login", UNSET)
+
         mt4_balance_diff = cls(
-            login=login,
             diff=diff,
+            login=login,
         )
 
         return mt4_balance_diff

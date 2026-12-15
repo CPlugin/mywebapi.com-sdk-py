@@ -18,6 +18,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["confirm"] = confirm
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/api/v2/MT5/{trade_platform}/SelectedDeleteAll".format(trade_platform=quote(str(trade_platform), safe=""),),
+        "params": params,
     }
 
 
@@ -70,6 +78,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -79,12 +88,20 @@ def sync_detailed(
     stay in it while the manager application receives orders or positions, and the call then
     fails with a platform error. Safe to repeat.
 
+    The list is shared by every REST caller and every streaming subscriber of the platform:
+    without it those feeds receive no prices at all. The call therefore requires
+    `confirm=true` and restores the list with every symbol the manager account may see
+    immediately after the removal: a successful call leaves no permanent change to the list.
+    When the list cannot be restored, the call fails with an internal error instead of
+    reporting success.
+
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
     (`X-Request-Outcome: unknown`): check its result before repeating it.
 
     Args:
         trade_platform (UUID):
+        confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
 
     Raises:
@@ -98,6 +115,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         trade_platform=trade_platform,
+confirm=confirm,
 x_request_timeout=x_request_timeout,
 
     )
@@ -112,6 +130,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -121,12 +140,20 @@ def sync(
     stay in it while the manager application receives orders or positions, and the call then
     fails with a platform error. Safe to repeat.
 
+    The list is shared by every REST caller and every streaming subscriber of the platform:
+    without it those feeds receive no prices at all. The call therefore requires
+    `confirm=true` and restores the list with every symbol the manager account may see
+    immediately after the removal: a successful call leaves no permanent change to the list.
+    When the list cannot be restored, the call fails with an internal error instead of
+    reporting success.
+
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
     (`X-Request-Outcome: unknown`): check its result before repeating it.
 
     Args:
         trade_platform (UUID):
+        confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
 
     Raises:
@@ -141,6 +168,7 @@ def sync(
     return sync_detailed(
         trade_platform=trade_platform,
 client=client,
+confirm=confirm,
 x_request_timeout=x_request_timeout,
 
     ).parsed
@@ -149,6 +177,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -158,12 +187,20 @@ async def asyncio_detailed(
     stay in it while the manager application receives orders or positions, and the call then
     fails with a platform error. Safe to repeat.
 
+    The list is shared by every REST caller and every streaming subscriber of the platform:
+    without it those feeds receive no prices at all. The call therefore requires
+    `confirm=true` and restores the list with every symbol the manager account may see
+    immediately after the removal: a successful call leaves no permanent change to the list.
+    When the list cannot be restored, the call fails with an internal error instead of
+    reporting success.
+
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
     (`X-Request-Outcome: unknown`): check its result before repeating it.
 
     Args:
         trade_platform (UUID):
+        confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
 
     Raises:
@@ -177,6 +214,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         trade_platform=trade_platform,
+confirm=confirm,
 x_request_timeout=x_request_timeout,
 
     )
@@ -191,6 +229,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -200,12 +239,20 @@ async def asyncio(
     stay in it while the manager application receives orders or positions, and the call then
     fails with a platform error. Safe to repeat.
 
+    The list is shared by every REST caller and every streaming subscriber of the platform:
+    without it those feeds receive no prices at all. The call therefore requires
+    `confirm=true` and restores the list with every symbol the manager account may see
+    immediately after the removal: a successful call leaves no permanent change to the list.
+    When the list cannot be restored, the call fails with an internal error instead of
+    reporting success.
+
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
     (`X-Request-Outcome: unknown`): check its result before repeating it.
 
     Args:
         trade_platform (UUID):
+        confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
 
     Raises:
@@ -220,6 +267,7 @@ async def asyncio(
     return (await asyncio_detailed(
         trade_platform=trade_platform,
 client=client,
+confirm=confirm,
 x_request_timeout=x_request_timeout,
 
     )).parsed

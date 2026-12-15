@@ -78,14 +78,14 @@ def sync_detailed(
      Drains the daily-report snapshot opened by the most recent `DailySyncStart` call. Returns every
     record reserved by the server in that sync session.
 
-    Manager-live POST (consumes server-side session state — the snapshot
-    is dropped after a successful read). Empty payload (`[]`) is a
-    valid response when the snapshot held no records; this is NOT an
-    error.
+    (consumes server-side session state — the snapshot
+    is dropped after a successful read). An empty read is answered as an
+    OutcomeUnknown error, because the native answer carries no status:
+    an empty snapshot cannot be distinguished from an unreported read.
 
     Call `DailySyncStart` first; calling `DailySyncRead` without
     a prior `DailySyncStart` may return an empty list or a non-Ok
-    `managerAPICode` depending on server build.
+    `error.managerCode` depending on server build.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -127,14 +127,14 @@ def sync(
      Drains the daily-report snapshot opened by the most recent `DailySyncStart` call. Returns every
     record reserved by the server in that sync session.
 
-    Manager-live POST (consumes server-side session state — the snapshot
-    is dropped after a successful read). Empty payload (`[]`) is a
-    valid response when the snapshot held no records; this is NOT an
-    error.
+    (consumes server-side session state — the snapshot
+    is dropped after a successful read). An empty read is answered as an
+    OutcomeUnknown error, because the native answer carries no status:
+    an empty snapshot cannot be distinguished from an unreported read.
 
     Call `DailySyncStart` first; calling `DailySyncRead` without
     a prior `DailySyncStart` may return an empty list or a non-Ok
-    `managerAPICode` depending on server build.
+    `error.managerCode` depending on server build.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -171,14 +171,14 @@ async def asyncio_detailed(
      Drains the daily-report snapshot opened by the most recent `DailySyncStart` call. Returns every
     record reserved by the server in that sync session.
 
-    Manager-live POST (consumes server-side session state — the snapshot
-    is dropped after a successful read). Empty payload (`[]`) is a
-    valid response when the snapshot held no records; this is NOT an
-    error.
+    (consumes server-side session state — the snapshot
+    is dropped after a successful read). An empty read is answered as an
+    OutcomeUnknown error, because the native answer carries no status:
+    an empty snapshot cannot be distinguished from an unreported read.
 
     Call `DailySyncStart` first; calling `DailySyncRead` without
     a prior `DailySyncStart` may return an empty list or a non-Ok
-    `managerAPICode` depending on server build.
+    `error.managerCode` depending on server build.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -220,14 +220,14 @@ async def asyncio(
      Drains the daily-report snapshot opened by the most recent `DailySyncStart` call. Returns every
     record reserved by the server in that sync session.
 
-    Manager-live POST (consumes server-side session state — the snapshot
-    is dropped after a successful read). Empty payload (`[]`) is a
-    valid response when the snapshot held no records; this is NOT an
-    error.
+    (consumes server-side session state — the snapshot
+    is dropped after a successful read). An empty read is answered as an
+    OutcomeUnknown error, because the native answer carries no status:
+    an empty snapshot cannot be distinguished from an unreported read.
 
     Call `DailySyncStart` first; calling `DailySyncRead` without
     a prior `DailySyncStart` may return an empty list or a non-Ok
-    `managerAPICode` depending on server build.
+    `error.managerCode` depending on server build.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

@@ -29,36 +29,36 @@ class PagingMeta:
     can avoid string-null checks.
 
         Attributes:
+            has_more (bool | Unset): True if more items are available; explicit boolean form of NextCursor != null.
             next_cursor (None | str | Unset): Opaque token for the next page; pass it back as ?cursor=. Null when there are
                 no more items.
-            has_more (bool | Unset): True if more items are available; explicit boolean form of NextCursor != null.
      """
 
-    next_cursor: None | str | Unset = UNSET
     has_more: bool | Unset = UNSET
+    next_cursor: None | str | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        has_more = self.has_more
+
         next_cursor: None | str | Unset
         if isinstance(self.next_cursor, Unset):
             next_cursor = UNSET
         else:
             next_cursor = self.next_cursor
 
-        has_more = self.has_more
-
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if next_cursor is not UNSET:
-            field_dict["nextCursor"] = next_cursor
         if has_more is not UNSET:
             field_dict["hasMore"] = has_more
+        if next_cursor is not UNSET:
+            field_dict["nextCursor"] = next_cursor
 
         return field_dict
 
@@ -67,6 +67,8 @@ class PagingMeta:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        has_more = d.pop("hasMore", UNSET)
+
         def _parse_next_cursor(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -77,11 +79,9 @@ class PagingMeta:
         next_cursor = _parse_next_cursor(d.pop("nextCursor", UNSET))
 
 
-        has_more = d.pop("hasMore", UNSET)
-
         paging_meta = cls(
-            next_cursor=next_cursor,
             has_more=has_more,
+            next_cursor=next_cursor,
         )
 
         return paging_meta

@@ -79,7 +79,7 @@ def sync_detailed(
 
      Single cached news topic header by zero-based index.
 
-    Pump-cached read — useful for paginating news without re-marshalling
+    Cached read — useful for paginating news without re-marshalling
     the whole array. Pair with `NewsTotal` to bound the index.
     Returns a platform-failure envelope when pos is
     out of range.
@@ -126,7 +126,7 @@ def sync(
 
      Single cached news topic header by zero-based index.
 
-    Pump-cached read — useful for paginating news without re-marshalling
+    Cached read — useful for paginating news without re-marshalling
     the whole array. Pair with `NewsTotal` to bound the index.
     Returns a platform-failure envelope when pos is
     out of range.
@@ -168,7 +168,7 @@ async def asyncio_detailed(
 
      Single cached news topic header by zero-based index.
 
-    Pump-cached read — useful for paginating news without re-marshalling
+    Cached read — useful for paginating news without re-marshalling
     the whole array. Pair with `NewsTotal` to bound the index.
     Returns a platform-failure envelope when pos is
     out of range.
@@ -215,7 +215,7 @@ async def asyncio(
 
      Single cached news topic header by zero-based index.
 
-    Pump-cached read — useful for paginating news without re-marshalling
+    Cached read — useful for paginating news without re-marshalling
     the whole array. Pair with `NewsTotal` to bound the index.
     Returns a platform-failure envelope when pos is
     out of range.

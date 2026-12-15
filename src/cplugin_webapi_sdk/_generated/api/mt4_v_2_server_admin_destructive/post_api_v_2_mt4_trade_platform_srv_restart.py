@@ -86,7 +86,7 @@ def sync_detailed(
 
      Soft-restart of the MT4 server process. Destructive — requires `?confirm=true`.
 
-    Manager (live) call to the platform's `SrvRestart()`. The current
+    Asks the trade server directly. The current
     manager connection is dropped during the restart cycle — clients
     should expect the next request to surface a fresh login. Audit lines
     are emitted on both sides of the platform call (independently of the
@@ -140,7 +140,7 @@ def sync(
 
      Soft-restart of the MT4 server process. Destructive — requires `?confirm=true`.
 
-    Manager (live) call to the platform's `SrvRestart()`. The current
+    Asks the trade server directly. The current
     manager connection is dropped during the restart cycle — clients
     should expect the next request to surface a fresh login. Audit lines
     are emitted on both sides of the platform call (independently of the
@@ -189,7 +189,7 @@ async def asyncio_detailed(
 
      Soft-restart of the MT4 server process. Destructive — requires `?confirm=true`.
 
-    Manager (live) call to the platform's `SrvRestart()`. The current
+    Asks the trade server directly. The current
     manager connection is dropped during the restart cycle — clients
     should expect the next request to surface a fresh login. Audit lines
     are emitted on both sides of the platform call (independently of the
@@ -243,7 +243,7 @@ async def asyncio(
 
      Soft-restart of the MT4 server process. Destructive — requires `?confirm=true`.
 
-    Manager (live) call to the platform's `SrvRestart()`. The current
+    Asks the trade server directly. The current
     manager connection is dropped during the restart cycle — clients
     should expect the next request to surface a fresh login. Audit lines
     are emitted on both sides of the platform call (independently of the

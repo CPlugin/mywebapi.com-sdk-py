@@ -18,15 +18,15 @@ import pytest
 import respx
 
 from cplugin_webapi_sdk import (
-    CPluginWebApiClient,
-    CPluginWebApiAsyncClient,
     ApiError,
+    CPluginWebApiAsyncClient,
+    CPluginWebApiClient,
 )
 from tests.conftest import (
     API,
     AUTH,
-    envelope_ok,
     envelope_err,
+    envelope_ok,
     token_body,
 )
 
@@ -291,19 +291,11 @@ def test_get_symbol_info_sends_symbol_query_param():
     c.close()
 
 
-@respx.mock
-def test_get_symbol_info_omits_symbol_when_not_given():
-    """Without symbol=, the query param must be absent (returns the whole list)."""
-    respx.get(DISCOVERY).mock(return_value=httpx.Response(200, json=_oidc_doc()))
-    respx.post(TOKEN_EP).mock(return_value=httpx.Response(200, json=token_body()))
-    route = respx.get(f"{API}/api/v2/MT4/{TP}/SymbolInfoGet").mock(
-        return_value=httpx.Response(200, json=envelope_ok([{"symbol": "EURUSD"}, {"symbol": "GBPUSD"}]))
-    )
+def test_get_symbol_info_requires_symbol():
+    """The server requires symbol=, so the facade asks for it before sending."""
     c = _mock_client()
-    result = c.mt4.get_symbol_info(TP)
-    assert isinstance(result, list)
-    sent_url = str(route.calls.last.request.url)
-    assert "symbol" not in sent_url, f"symbol param must not be present when omitted, got: {sent_url}"
+    with pytest.raises(TypeError):
+        c.mt4.get_symbol_info(TP)
     c.close()
 
 

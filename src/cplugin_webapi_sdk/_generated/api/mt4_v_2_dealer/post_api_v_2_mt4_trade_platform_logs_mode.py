@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4LogsModeRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -104,6 +104,10 @@ def sync_detailed(
     call, it is not persisted, and it returns to the enabled default when
     that connection is re-established. Other connections of the same trade
     platform, and other trade platforms, are not affected.
+
+    The platform has no status channel for this call: the answer is a bare
+    `true` when the SDK call returned, not a confirmation that the
+    server applied the mode.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -156,6 +160,10 @@ def sync(
     that connection is re-established. Other connections of the same trade
     platform, and other trade platforms, are not affected.
 
+    The platform has no status channel for this call: the answer is a bare
+    `true` when the SDK call returned, not a confirmation that the
+    server applied the mode.
+
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
@@ -201,6 +209,10 @@ async def asyncio_detailed(
     call, it is not persisted, and it returns to the enabled default when
     that connection is re-established. Other connections of the same trade
     platform, and other trade platforms, are not affected.
+
+    The platform has no status channel for this call: the answer is a bare
+    `true` when the SDK call returned, not a confirmation that the
+    server applied the mode.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -252,6 +264,10 @@ async def asyncio(
     call, it is not persisted, and it returns to the enabled default when
     that connection is re-established. Other connections of the same trade
     platform, and other trade platforms, are not affected.
+
+    The platform has no status channel for this call: the answer is a bare
+    `true` when the SDK call returned, not a confirmation that the
+    server applied the mode.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

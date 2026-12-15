@@ -19,7 +19,7 @@ import datetime
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    from_: datetime.datetime | Unset = UNSET,
+    from_: datetime.datetime,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -34,9 +34,7 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_from_: str | Unset = UNSET
-    if not isinstance(from_, Unset):
-        json_from_ = from_.isoformat()
+    json_from_ = from_.isoformat()
     params["from"] = json_from_
 
 
@@ -82,7 +80,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
+    from_: datetime.datetime,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4PerformanceListApiResponse]:
@@ -91,22 +89,23 @@ def sync_detailed(
      Time series of MT4 server resource snapshots — CPU, memory, network, sockets, connected-users —
     captured at server-defined cadence.
 
-    Manager-live read (round-trip to MT4 server). The MT4 server records
+    (round-trip to MT4 server). The MT4 server records
     these snapshots periodically (typically every five minutes, broker-
     configurable). Pass from as the earliest timestamp
     to include; the server returns every snapshot at or after that point
     up to the present, in ascending `Ctm` order. Useful for capacity
-    dashboards, oncall incident timelines, and load investigations. Pump
+    dashboards, oncall incident timelines, and load investigations. The live connection
     cache is NOT consulted — data reflects the authoritative server log.
-    Returns an empty list (Ok envelope, not an error) when the window
-    contains no snapshots.
+    An empty snapshot set is answered as an OutcomeUnknown error with a
+    diagnostic: the native read carries no status, so an empty window
+    cannot be distinguished from an unreported read.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
+        from_ (datetime.datetime):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -135,7 +134,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
+    from_: datetime.datetime,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4PerformanceListApiResponse | None:
@@ -144,22 +143,23 @@ def sync(
      Time series of MT4 server resource snapshots — CPU, memory, network, sockets, connected-users —
     captured at server-defined cadence.
 
-    Manager-live read (round-trip to MT4 server). The MT4 server records
+    (round-trip to MT4 server). The MT4 server records
     these snapshots periodically (typically every five minutes, broker-
     configurable). Pass from as the earliest timestamp
     to include; the server returns every snapshot at or after that point
     up to the present, in ascending `Ctm` order. Useful for capacity
-    dashboards, oncall incident timelines, and load investigations. Pump
+    dashboards, oncall incident timelines, and load investigations. The live connection
     cache is NOT consulted — data reflects the authoritative server log.
-    Returns an empty list (Ok envelope, not an error) when the window
-    contains no snapshots.
+    An empty snapshot set is answered as an OutcomeUnknown error with a
+    diagnostic: the native read carries no status, so an empty window
+    cannot be distinguished from an unreported read.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
+        from_ (datetime.datetime):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -183,7 +183,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
+    from_: datetime.datetime,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4PerformanceListApiResponse]:
@@ -192,22 +192,23 @@ async def asyncio_detailed(
      Time series of MT4 server resource snapshots — CPU, memory, network, sockets, connected-users —
     captured at server-defined cadence.
 
-    Manager-live read (round-trip to MT4 server). The MT4 server records
+    (round-trip to MT4 server). The MT4 server records
     these snapshots periodically (typically every five minutes, broker-
     configurable). Pass from as the earliest timestamp
     to include; the server returns every snapshot at or after that point
     up to the present, in ascending `Ctm` order. Useful for capacity
-    dashboards, oncall incident timelines, and load investigations. Pump
+    dashboards, oncall incident timelines, and load investigations. The live connection
     cache is NOT consulted — data reflects the authoritative server log.
-    Returns an empty list (Ok envelope, not an error) when the window
-    contains no snapshots.
+    An empty snapshot set is answered as an OutcomeUnknown error with a
+    diagnostic: the native read carries no status, so an empty window
+    cannot be distinguished from an unreported read.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
+        from_ (datetime.datetime):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -236,7 +237,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
+    from_: datetime.datetime,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4PerformanceListApiResponse | None:
@@ -245,22 +246,23 @@ async def asyncio(
      Time series of MT4 server resource snapshots — CPU, memory, network, sockets, connected-users —
     captured at server-defined cadence.
 
-    Manager-live read (round-trip to MT4 server). The MT4 server records
+    (round-trip to MT4 server). The MT4 server records
     these snapshots periodically (typically every five minutes, broker-
     configurable). Pass from as the earliest timestamp
     to include; the server returns every snapshot at or after that point
     up to the present, in ascending `Ctm` order. Useful for capacity
-    dashboards, oncall incident timelines, and load investigations. Pump
+    dashboards, oncall incident timelines, and load investigations. The live connection
     cache is NOT consulted — data reflects the authoritative server log.
-    Returns an empty list (Ok envelope, not an error) when the window
-    contains no snapshots.
+    An empty snapshot set is answered as an OutcomeUnknown error with a
+    diagnostic: the native read carries no status, so an empty window
+    cannot be distinguished from an unreported read.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
+        from_ (datetime.datetime):
         x_request_timeout (float | Unset):
 
     Raises:

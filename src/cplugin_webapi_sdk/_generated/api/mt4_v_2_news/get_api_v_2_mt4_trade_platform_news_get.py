@@ -77,10 +77,10 @@ def sync_detailed(
 
      All cached news topic headers (no body — fetch separately).
 
-    Pump-cached read — returns the full news topic table held by the
-    pumping connection. Each entry is a header (Key, Time, Topic,
+    Cached read — returns the full news topic table held by the
+    live connection. Each entry is a header (Key, Time, Topic,
     Category, Keywords, Priority, LangId). Body text is fetched via
-    `NewsBodyGet(key)` after asking the pump to populate it via
+    `NewsBodyGet(key)` after asking the live connection to populate it via
     `NewsBodyRequest(key)`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -122,10 +122,10 @@ def sync(
 
      All cached news topic headers (no body — fetch separately).
 
-    Pump-cached read — returns the full news topic table held by the
-    pumping connection. Each entry is a header (Key, Time, Topic,
+    Cached read — returns the full news topic table held by the
+    live connection. Each entry is a header (Key, Time, Topic,
     Category, Keywords, Priority, LangId). Body text is fetched via
-    `NewsBodyGet(key)` after asking the pump to populate it via
+    `NewsBodyGet(key)` after asking the live connection to populate it via
     `NewsBodyRequest(key)`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -162,10 +162,10 @@ async def asyncio_detailed(
 
      All cached news topic headers (no body — fetch separately).
 
-    Pump-cached read — returns the full news topic table held by the
-    pumping connection. Each entry is a header (Key, Time, Topic,
+    Cached read — returns the full news topic table held by the
+    live connection. Each entry is a header (Key, Time, Topic,
     Category, Keywords, Priority, LangId). Body text is fetched via
-    `NewsBodyGet(key)` after asking the pump to populate it via
+    `NewsBodyGet(key)` after asking the live connection to populate it via
     `NewsBodyRequest(key)`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -207,10 +207,10 @@ async def asyncio(
 
      All cached news topic headers (no body — fetch separately).
 
-    Pump-cached read — returns the full news topic table held by the
-    pumping connection. Each entry is a header (Key, Time, Topic,
+    Cached read — returns the full news topic table held by the
+    live connection. Each entry is a header (Key, Time, Topic,
     Category, Keywords, Priority, LangId). Body text is fetched via
-    `NewsBodyGet(key)` after asking the pump to populate it via
+    `NewsBodyGet(key)` after asking the live connection to populate it via
     `NewsBodyRequest(key)`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

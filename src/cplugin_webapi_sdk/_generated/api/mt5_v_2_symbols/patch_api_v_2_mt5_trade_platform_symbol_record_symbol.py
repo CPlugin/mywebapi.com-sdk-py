@@ -83,8 +83,10 @@ def sync_detailed(
 ) -> Response[MT5SymbolApiResponse]:
     """ Partially update a symbol
 
-     Send only the fields you want to change (JSON Merge Patch, RFC 7386);
-    omitted fields keep their current values. Returns the updated record.
+     Send only the fields you want to change; omitted fields keep their current values and are
+    not written back. An object with no fields, a field that is not part of the update record,
+    an explicit `null` and a value of the wrong type are refused as validation errors —
+    a mistyped key never becomes a silent no-op. Returns the updated record.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -131,8 +133,10 @@ def sync(
 ) -> MT5SymbolApiResponse | None:
     """ Partially update a symbol
 
-     Send only the fields you want to change (JSON Merge Patch, RFC 7386);
-    omitted fields keep their current values. Returns the updated record.
+     Send only the fields you want to change; omitted fields keep their current values and are
+    not written back. An object with no fields, a field that is not part of the update record,
+    an explicit `null` and a value of the wrong type are refused as validation errors —
+    a mistyped key never becomes a silent no-op. Returns the updated record.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -174,8 +178,10 @@ async def asyncio_detailed(
 ) -> Response[MT5SymbolApiResponse]:
     """ Partially update a symbol
 
-     Send only the fields you want to change (JSON Merge Patch, RFC 7386);
-    omitted fields keep their current values. Returns the updated record.
+     Send only the fields you want to change; omitted fields keep their current values and are
+    not written back. An object with no fields, a field that is not part of the update record,
+    an explicit `null` and a value of the wrong type are refused as validation errors —
+    a mistyped key never becomes a silent no-op. Returns the updated record.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -222,8 +228,10 @@ async def asyncio(
 ) -> MT5SymbolApiResponse | None:
     """ Partially update a symbol
 
-     Send only the fields you want to change (JSON Merge Patch, RFC 7386);
-    omitted fields keep their current values. Returns the updated record.
+     Send only the fields you want to change; omitted fields keep their current values and are
+    not written back. An object with no fields, a field that is not part of the update record,
+    an explicit `null` and a value of the wrong type are refused as validation errors —
+    a mistyped key never becomes a silent no-op. Returns the updated record.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server

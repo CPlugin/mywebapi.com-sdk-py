@@ -57,7 +57,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, list[MT4TradeRestoreInput]):
         
         if not isinstance(body, Unset):
@@ -79,7 +79,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -122,8 +122,8 @@ def sync_detailed(
 
      Restore order records into the live MT4 database. Destructive — requires `?confirm=true`.
 
-    Manager (live) call to the platform's
-    `BackupRestoreOrders(TradeRecord[] trades)`. Returns
+    Server-side call to the platform's
+    `BackupRestoreOrders(TradeRecordUnsafe[] trades)`. Returns
     `MT4TradeRestoreResult[]` — one entry per input trade, with
     `Order` (ticket) and `Res` (0 = error, 1 = restored).
     Position in the response array matches position in the request.
@@ -180,8 +180,8 @@ def sync(
 
      Restore order records into the live MT4 database. Destructive — requires `?confirm=true`.
 
-    Manager (live) call to the platform's
-    `BackupRestoreOrders(TradeRecord[] trades)`. Returns
+    Server-side call to the platform's
+    `BackupRestoreOrders(TradeRecordUnsafe[] trades)`. Returns
     `MT4TradeRestoreResult[]` — one entry per input trade, with
     `Order` (ticket) and `Res` (0 = error, 1 = restored).
     Position in the response array matches position in the request.
@@ -233,8 +233,8 @@ async def asyncio_detailed(
 
      Restore order records into the live MT4 database. Destructive — requires `?confirm=true`.
 
-    Manager (live) call to the platform's
-    `BackupRestoreOrders(TradeRecord[] trades)`. Returns
+    Server-side call to the platform's
+    `BackupRestoreOrders(TradeRecordUnsafe[] trades)`. Returns
     `MT4TradeRestoreResult[]` — one entry per input trade, with
     `Order` (ticket) and `Res` (0 = error, 1 = restored).
     Position in the response array matches position in the request.
@@ -291,8 +291,8 @@ async def asyncio(
 
      Restore order records into the live MT4 database. Destructive — requires `?confirm=true`.
 
-    Manager (live) call to the platform's
-    `BackupRestoreOrders(TradeRecord[] trades)`. Returns
+    Server-side call to the platform's
+    `BackupRestoreOrders(TradeRecordUnsafe[] trades)`. Returns
     `MT4TradeRestoreResult[]` — one entry per input trade, with
     `Order` (ticket) and `Res` (0 = error, 1 = restored).
     Position in the response array matches position in the request.

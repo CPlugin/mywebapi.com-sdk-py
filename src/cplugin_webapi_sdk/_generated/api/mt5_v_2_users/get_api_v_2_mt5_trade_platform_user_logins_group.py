@@ -79,7 +79,7 @@ def sync_detailed(
 
      Returns the logins of every account that belongs to the group, without their records. The
     group name is given in full, including the path. The call only reads and changes nothing,
-    and requires the pumping connection of users.
+    and requires the live connection of users.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -123,7 +123,7 @@ def sync(
 
      Returns the logins of every account that belongs to the group, without their records. The
     group name is given in full, including the path. The call only reads and changes nothing,
-    and requires the pumping connection of users.
+    and requires the live connection of users.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -162,7 +162,7 @@ async def asyncio_detailed(
 
      Returns the logins of every account that belongs to the group, without their records. The
     group name is given in full, including the path. The call only reads and changes nothing,
-    and requires the pumping connection of users.
+    and requires the live connection of users.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -206,7 +206,7 @@ async def asyncio(
 
      Returns the logins of every account that belongs to the group, without their records. The
     group name is given in full, including the path. The call only reads and changes nothing,
-    and requires the pumping connection of users.
+    and requires the live connection of users.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

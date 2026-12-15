@@ -22,7 +22,7 @@ T = TypeVar("T", bound="MT4ServerTime")
 
 @_attrs_define
 class MT4ServerTime:
-    """ v2 DTO for the MT4 server's per-hour access matrix (the platform's
+    """ v2 record for the MT4 server's per-hour access matrix (the platform's
     `ConTime.Days` field). 168-element flat array; each element
     is `0` (denied) or `1` (allowed) for one hour of the
     week. Layout: `index = day * 24 + hour`, day-of-week 0..6

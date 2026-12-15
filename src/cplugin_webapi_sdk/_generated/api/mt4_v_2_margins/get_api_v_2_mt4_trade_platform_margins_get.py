@@ -75,9 +75,9 @@ def sync_detailed(
 ) -> Response[MT4MarginLevelListApiResponse]:
     """ List account margins (cached)
 
-     Margin levels for all accounts from the pump cache.
+     Margin levels for all accounts from the cached copy.
 
-    Pump-cached snapshot of margin/equity/free margin per login. Use this
+    Cached snapshot of margin/equity/free margin per login. Use this
     for bulk monitoring of account health (margin calls / stop-out
     proximity). For a single account, prefer the existing
     MarginLevelGet/MarginLevelRequest endpoints.
@@ -119,9 +119,9 @@ def sync(
 ) -> MT4MarginLevelListApiResponse | None:
     """ List account margins (cached)
 
-     Margin levels for all accounts from the pump cache.
+     Margin levels for all accounts from the cached copy.
 
-    Pump-cached snapshot of margin/equity/free margin per login. Use this
+    Cached snapshot of margin/equity/free margin per login. Use this
     for bulk monitoring of account health (margin calls / stop-out
     proximity). For a single account, prefer the existing
     MarginLevelGet/MarginLevelRequest endpoints.
@@ -158,9 +158,9 @@ async def asyncio_detailed(
 ) -> Response[MT4MarginLevelListApiResponse]:
     """ List account margins (cached)
 
-     Margin levels for all accounts from the pump cache.
+     Margin levels for all accounts from the cached copy.
 
-    Pump-cached snapshot of margin/equity/free margin per login. Use this
+    Cached snapshot of margin/equity/free margin per login. Use this
     for bulk monitoring of account health (margin calls / stop-out
     proximity). For a single account, prefer the existing
     MarginLevelGet/MarginLevelRequest endpoints.
@@ -202,9 +202,9 @@ async def asyncio(
 ) -> MT4MarginLevelListApiResponse | None:
     """ List account margins (cached)
 
-     Margin levels for all accounts from the pump cache.
+     Margin levels for all accounts from the cached copy.
 
-    Pump-cached snapshot of margin/equity/free margin per login. Use this
+    Cached snapshot of margin/equity/free margin per login. Use this
     for bulk monitoring of account health (margin calls / stop-out
     proximity). For a single account, prefer the existing
     MarginLevelGet/MarginLevelRequest endpoints.

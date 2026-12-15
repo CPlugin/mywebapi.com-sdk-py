@@ -28,16 +28,16 @@ class MT4UsersGroupOp:
         Attributes:
             command (None | str | Unset): Bulk operation.<br/>One of: Delete, Enable, Disable, Leverage, SetGroup. Case-
                 insensitive; the numeric value is accepted too. Any other value is refused with error code Validation.
-            new_group (None | str | Unset): Target group name (max 15 chars + NUL). Only used by `SetGroup`.
             leverage (int | Unset): New leverage value (e.g. 100, 200, 500). Only used by `Leverage`.
             logins (list[int] | None | Unset): List of account logins (account numbers) to apply the operation to. Must be
                 non-empty.
+            new_group (None | str | Unset): Target group name (max 15 chars + NUL). Only used by `SetGroup`.
      """
 
     command: None | str | Unset = UNSET
-    new_group: None | str | Unset = UNSET
     leverage: int | Unset = UNSET
     logins: list[int] | None | Unset = UNSET
+    new_group: None | str | Unset = UNSET
 
 
 
@@ -49,12 +49,6 @@ class MT4UsersGroupOp:
             command = UNSET
         else:
             command = self.command
-
-        new_group: None | str | Unset
-        if isinstance(self.new_group, Unset):
-            new_group = UNSET
-        else:
-            new_group = self.new_group
 
         leverage = self.leverage
 
@@ -68,6 +62,12 @@ class MT4UsersGroupOp:
         else:
             logins = self.logins
 
+        new_group: None | str | Unset
+        if isinstance(self.new_group, Unset):
+            new_group = UNSET
+        else:
+            new_group = self.new_group
+
 
         field_dict: dict[str, Any] = {}
 
@@ -75,12 +75,12 @@ class MT4UsersGroupOp:
         })
         if command is not UNSET:
             field_dict["command"] = command
-        if new_group is not UNSET:
-            field_dict["newGroup"] = new_group
         if leverage is not UNSET:
             field_dict["leverage"] = leverage
         if logins is not UNSET:
             field_dict["logins"] = logins
+        if new_group is not UNSET:
+            field_dict["newGroup"] = new_group
 
         return field_dict
 
@@ -97,16 +97,6 @@ class MT4UsersGroupOp:
             return cast(None | str | Unset, data)
 
         command = _parse_command(d.pop("command", UNSET))
-
-
-        def _parse_new_group(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        new_group = _parse_new_group(d.pop("newGroup", UNSET))
 
 
         leverage = d.pop("leverage", UNSET)
@@ -129,11 +119,21 @@ class MT4UsersGroupOp:
         logins = _parse_logins(d.pop("logins", UNSET))
 
 
+        def _parse_new_group(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        new_group = _parse_new_group(d.pop("newGroup", UNSET))
+
+
         mt4_users_group_op = cls(
             command=command,
-            new_group=new_group,
             leverage=leverage,
             logins=logins,
+            new_group=new_group,
         )
 
         return mt4_users_group_op

@@ -22,22 +22,22 @@ T = TypeVar("T", bound="TradeRateRequest")
 
 @_attrs_define
 class TradeRateRequest:
-    """ Conditions of a conversion rate calculation, v2 request DTO.
+    """ Conditions of a conversion rate calculation, v2 request record.
 
         Attributes:
             base (None | str | Unset): Currency bought or sold, a three-letter code such as `EUR`.
             currency (None | str | Unset): Currency the base currency is paid with, a three-letter code such as `USD`.
             group (None | str | Unset): Group whose spread adjustment is applied; omitted means market prices.
-            symbol (None | str | Unset): Symbol to use in place of the market one.
             price (float | None | Unset): Price of the symbol above; ignored for the symbols always converted at the market
                 price.
+            symbol (None | str | Unset): Symbol to use in place of the market one.
      """
 
     base: None | str | Unset = UNSET
     currency: None | str | Unset = UNSET
     group: None | str | Unset = UNSET
-    symbol: None | str | Unset = UNSET
     price: float | None | Unset = UNSET
+    symbol: None | str | Unset = UNSET
 
 
 
@@ -62,17 +62,17 @@ class TradeRateRequest:
         else:
             group = self.group
 
-        symbol: None | str | Unset
-        if isinstance(self.symbol, Unset):
-            symbol = UNSET
-        else:
-            symbol = self.symbol
-
         price: float | None | Unset
         if isinstance(self.price, Unset):
             price = UNSET
         else:
             price = self.price
+
+        symbol: None | str | Unset
+        if isinstance(self.symbol, Unset):
+            symbol = UNSET
+        else:
+            symbol = self.symbol
 
 
         field_dict: dict[str, Any] = {}
@@ -85,10 +85,10 @@ class TradeRateRequest:
             field_dict["currency"] = currency
         if group is not UNSET:
             field_dict["group"] = group
-        if symbol is not UNSET:
-            field_dict["symbol"] = symbol
         if price is not UNSET:
             field_dict["price"] = price
+        if symbol is not UNSET:
+            field_dict["symbol"] = symbol
 
         return field_dict
 
@@ -127,16 +127,6 @@ class TradeRateRequest:
         group = _parse_group(d.pop("group", UNSET))
 
 
-        def _parse_symbol(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        symbol = _parse_symbol(d.pop("symbol", UNSET))
-
-
         def _parse_price(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -147,12 +137,22 @@ class TradeRateRequest:
         price = _parse_price(d.pop("price", UNSET))
 
 
+        def _parse_symbol(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        symbol = _parse_symbol(d.pop("symbol", UNSET))
+
+
         trade_rate_request = cls(
             base=base,
             currency=currency,
             group=group,
-            symbol=symbol,
             price=price,
+            symbol=symbol,
         )
 
         return trade_rate_request

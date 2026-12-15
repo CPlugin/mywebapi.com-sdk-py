@@ -75,11 +75,11 @@ def sync_detailed(
 ) -> Response[MT4GroupListApiResponse]:
     """ List trading groups (live configuration)
 
-     Manager (live) call returning the group configuration set as stored on
+     Asks the trade server and returns the group configuration set as stored on
     the MT4 server — the same data the platform persists for
-    `CfgUpdateGroup`, unlike the pump-cached `GroupsGet`.
+    `CfgUpdateGroup`, unlike the cached `GroupsGet`.
 
-    Curated DTO: SMTP credentials and template paths are dropped, and the
+    Curated record: SMTP credentials and template paths are dropped, and the
     nested security/margin arrays are served by their own endpoints. Order
     follows the server response. Typical group counts are small, so no
     pagination is needed.
@@ -121,11 +121,11 @@ def sync(
 ) -> MT4GroupListApiResponse | None:
     """ List trading groups (live configuration)
 
-     Manager (live) call returning the group configuration set as stored on
+     Asks the trade server and returns the group configuration set as stored on
     the MT4 server — the same data the platform persists for
-    `CfgUpdateGroup`, unlike the pump-cached `GroupsGet`.
+    `CfgUpdateGroup`, unlike the cached `GroupsGet`.
 
-    Curated DTO: SMTP credentials and template paths are dropped, and the
+    Curated record: SMTP credentials and template paths are dropped, and the
     nested security/margin arrays are served by their own endpoints. Order
     follows the server response. Typical group counts are small, so no
     pagination is needed.
@@ -162,11 +162,11 @@ async def asyncio_detailed(
 ) -> Response[MT4GroupListApiResponse]:
     """ List trading groups (live configuration)
 
-     Manager (live) call returning the group configuration set as stored on
+     Asks the trade server and returns the group configuration set as stored on
     the MT4 server — the same data the platform persists for
-    `CfgUpdateGroup`, unlike the pump-cached `GroupsGet`.
+    `CfgUpdateGroup`, unlike the cached `GroupsGet`.
 
-    Curated DTO: SMTP credentials and template paths are dropped, and the
+    Curated record: SMTP credentials and template paths are dropped, and the
     nested security/margin arrays are served by their own endpoints. Order
     follows the server response. Typical group counts are small, so no
     pagination is needed.
@@ -208,11 +208,11 @@ async def asyncio(
 ) -> MT4GroupListApiResponse | None:
     """ List trading groups (live configuration)
 
-     Manager (live) call returning the group configuration set as stored on
+     Asks the trade server and returns the group configuration set as stored on
     the MT4 server — the same data the platform persists for
-    `CfgUpdateGroup`, unlike the pump-cached `GroupsGet`.
+    `CfgUpdateGroup`, unlike the cached `GroupsGet`.
 
-    Curated DTO: SMTP credentials and template paths are dropped, and the
+    Curated record: SMTP credentials and template paths are dropped, and the
     nested security/margin arrays are served by their own endpoints. Order
     follows the server response. Typical group counts are small, so no
     pagination is needed.

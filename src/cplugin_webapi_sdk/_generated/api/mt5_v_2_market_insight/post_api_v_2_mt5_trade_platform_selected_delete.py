@@ -20,6 +20,7 @@ def _get_kwargs(
     trade_platform: UUID,
     *,
     body:    MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  | Unset = UNSET,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -32,11 +33,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["confirm"] = confirm
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/api/v2/MT5/{trade_platform}/SelectedDelete".format(trade_platform=quote(str(trade_platform), safe=""),),
+        "params": params,
     }
 
     if isinstance(body, MT5SelectedDeleteRequest):
@@ -44,7 +52,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5SelectedDeleteRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +64,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -91,6 +99,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body:    MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  | Unset = UNSET,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -106,6 +115,15 @@ def sync_detailed(
                 application receives orders or positions — such symbols stay in the list and the call
                 fails with a platform error.
 
+    <br>
+                The list belongs to the connection of the whole platform, not to the caller: every REST
+                caller and every streaming subscriber of the platform reads the prices of these symbols,
+                so a removal empties their feeds until the list is rebuilt. The call therefore requires
+                `confirm=true` and, immediately after the removal, restores the list with every symbol
+                the manager account may see — the same state a reconnect builds, so a successful call
+                leaves no permanent change to the list. When the list cannot be restored, the call fails
+                with an internal error instead of reporting success.
+
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -113,13 +131,14 @@ def sync_detailed(
 
     Args:
         trade_platform (UUID):
+        confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write DTO.
+            selected list, v2 write record.
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write DTO.
+            selected list, v2 write record.
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write DTO.
+            selected list, v2 write record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -133,6 +152,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         trade_platform=trade_platform,
 body=body,
+confirm=confirm,
 x_request_timeout=x_request_timeout,
 
     )
@@ -148,6 +168,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body:    MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  | Unset = UNSET,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -163,6 +184,15 @@ def sync(
                 application receives orders or positions — such symbols stay in the list and the call
                 fails with a platform error.
 
+    <br>
+                The list belongs to the connection of the whole platform, not to the caller: every REST
+                caller and every streaming subscriber of the platform reads the prices of these symbols,
+                so a removal empties their feeds until the list is rebuilt. The call therefore requires
+                `confirm=true` and, immediately after the removal, restores the list with every symbol
+                the manager account may see — the same state a reconnect builds, so a successful call
+                leaves no permanent change to the list. When the list cannot be restored, the call fails
+                with an internal error instead of reporting success.
+
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -170,13 +200,14 @@ def sync(
 
     Args:
         trade_platform (UUID):
+        confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write DTO.
+            selected list, v2 write record.
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write DTO.
+            selected list, v2 write record.
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write DTO.
+            selected list, v2 write record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -191,6 +222,7 @@ def sync(
         trade_platform=trade_platform,
 client=client,
 body=body,
+confirm=confirm,
 x_request_timeout=x_request_timeout,
 
     ).parsed
@@ -200,6 +232,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body:    MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  | Unset = UNSET,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -215,6 +248,15 @@ async def asyncio_detailed(
                 application receives orders or positions — such symbols stay in the list and the call
                 fails with a platform error.
 
+    <br>
+                The list belongs to the connection of the whole platform, not to the caller: every REST
+                caller and every streaming subscriber of the platform reads the prices of these symbols,
+                so a removal empties their feeds until the list is rebuilt. The call therefore requires
+                `confirm=true` and, immediately after the removal, restores the list with every symbol
+                the manager account may see — the same state a reconnect builds, so a successful call
+                leaves no permanent change to the list. When the list cannot be restored, the call fails
+                with an internal error instead of reporting success.
+
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -222,13 +264,14 @@ async def asyncio_detailed(
 
     Args:
         trade_platform (UUID):
+        confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write DTO.
+            selected list, v2 write record.
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write DTO.
+            selected list, v2 write record.
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write DTO.
+            selected list, v2 write record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -242,6 +285,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         trade_platform=trade_platform,
 body=body,
+confirm=confirm,
 x_request_timeout=x_request_timeout,
 
     )
@@ -257,6 +301,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body:    MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  | Unset = UNSET,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -272,6 +317,15 @@ async def asyncio(
                 application receives orders or positions — such symbols stay in the list and the call
                 fails with a platform error.
 
+    <br>
+                The list belongs to the connection of the whole platform, not to the caller: every REST
+                caller and every streaming subscriber of the platform reads the prices of these symbols,
+                so a removal empties their feeds until the list is rebuilt. The call therefore requires
+                `confirm=true` and, immediately after the removal, restores the list with every symbol
+                the manager account may see — the same state a reconnect builds, so a successful call
+                leaves no permanent change to the list. When the list cannot be restored, the call fails
+                with an internal error instead of reporting success.
+
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -279,13 +333,14 @@ async def asyncio(
 
     Args:
         trade_platform (UUID):
+        confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write DTO.
+            selected list, v2 write record.
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write DTO.
+            selected list, v2 write record.
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write DTO.
+            selected list, v2 write record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -300,6 +355,7 @@ async def asyncio(
         trade_platform=trade_platform,
 client=client,
 body=body,
+confirm=confirm,
 x_request_timeout=x_request_timeout,
 
     )).parsed

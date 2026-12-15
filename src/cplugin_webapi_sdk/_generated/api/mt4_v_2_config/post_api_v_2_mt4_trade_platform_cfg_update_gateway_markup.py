@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4GatewayMarkup):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,9 +96,9 @@ def sync_detailed(
 ) -> Response[MT4GatewayMarkupApiResponse]:
     """ Update gateway markup
 
-     Update a gateway markup rule — Type 1 mutator.
+     Update a gateway markup rule.
 
-    Manager (live) call. Markup rules are paged on the read side (see
+    Asks the trade server directly. Markup rules are paged on the read side (see
     `CfgRequestGatewayMarkup`); the v2 contract identifies a rule
     by the composite key `(Source, Symbol)` (same cursor key the
     read endpoint uses). Same read-modify-write flow as
@@ -112,19 +112,19 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayMarkup | Unset): v2 DTO for a single MT4 gateway markup rule. Curated
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
             subset of the
             the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
             Source describes the external symbol (or a wildcard/group mask)
             being mapped onto Symbol on this server, with per-side spread
             adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 DTO for a single MT4 gateway markup rule. Curated
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
             subset of the
             the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
             Source describes the external symbol (or a wildcard/group mask)
             being mapped onto Symbol on this server, with per-side spread
             adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 DTO for a single MT4 gateway markup rule. Curated
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
             subset of the
             the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
             Source describes the external symbol (or a wildcard/group mask)
@@ -163,9 +163,9 @@ def sync(
 ) -> MT4GatewayMarkupApiResponse | None:
     """ Update gateway markup
 
-     Update a gateway markup rule — Type 1 mutator.
+     Update a gateway markup rule.
 
-    Manager (live) call. Markup rules are paged on the read side (see
+    Asks the trade server directly. Markup rules are paged on the read side (see
     `CfgRequestGatewayMarkup`); the v2 contract identifies a rule
     by the composite key `(Source, Symbol)` (same cursor key the
     read endpoint uses). Same read-modify-write flow as
@@ -179,19 +179,19 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayMarkup | Unset): v2 DTO for a single MT4 gateway markup rule. Curated
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
             subset of the
             the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
             Source describes the external symbol (or a wildcard/group mask)
             being mapped onto Symbol on this server, with per-side spread
             adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 DTO for a single MT4 gateway markup rule. Curated
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
             subset of the
             the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
             Source describes the external symbol (or a wildcard/group mask)
             being mapped onto Symbol on this server, with per-side spread
             adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 DTO for a single MT4 gateway markup rule. Curated
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
             subset of the
             the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
             Source describes the external symbol (or a wildcard/group mask)
@@ -225,9 +225,9 @@ async def asyncio_detailed(
 ) -> Response[MT4GatewayMarkupApiResponse]:
     """ Update gateway markup
 
-     Update a gateway markup rule — Type 1 mutator.
+     Update a gateway markup rule.
 
-    Manager (live) call. Markup rules are paged on the read side (see
+    Asks the trade server directly. Markup rules are paged on the read side (see
     `CfgRequestGatewayMarkup`); the v2 contract identifies a rule
     by the composite key `(Source, Symbol)` (same cursor key the
     read endpoint uses). Same read-modify-write flow as
@@ -241,19 +241,19 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayMarkup | Unset): v2 DTO for a single MT4 gateway markup rule. Curated
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
             subset of the
             the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
             Source describes the external symbol (or a wildcard/group mask)
             being mapped onto Symbol on this server, with per-side spread
             adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 DTO for a single MT4 gateway markup rule. Curated
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
             subset of the
             the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
             Source describes the external symbol (or a wildcard/group mask)
             being mapped onto Symbol on this server, with per-side spread
             adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 DTO for a single MT4 gateway markup rule. Curated
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
             subset of the
             the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
             Source describes the external symbol (or a wildcard/group mask)
@@ -292,9 +292,9 @@ async def asyncio(
 ) -> MT4GatewayMarkupApiResponse | None:
     """ Update gateway markup
 
-     Update a gateway markup rule — Type 1 mutator.
+     Update a gateway markup rule.
 
-    Manager (live) call. Markup rules are paged on the read side (see
+    Asks the trade server directly. Markup rules are paged on the read side (see
     `CfgRequestGatewayMarkup`); the v2 contract identifies a rule
     by the composite key `(Source, Symbol)` (same cursor key the
     read endpoint uses). Same read-modify-write flow as
@@ -308,19 +308,19 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayMarkup | Unset): v2 DTO for a single MT4 gateway markup rule. Curated
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
             subset of the
             the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
             Source describes the external symbol (or a wildcard/group mask)
             being mapped onto Symbol on this server, with per-side spread
             adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 DTO for a single MT4 gateway markup rule. Curated
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
             subset of the
             the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
             Source describes the external symbol (or a wildcard/group mask)
             being mapped onto Symbol on this server, with per-side spread
             adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 DTO for a single MT4 gateway markup rule. Curated
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
             subset of the
             the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
             Source describes the external symbol (or a wildcard/group mask)

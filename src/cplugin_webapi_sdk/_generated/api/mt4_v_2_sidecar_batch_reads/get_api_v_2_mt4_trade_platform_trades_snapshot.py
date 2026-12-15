@@ -18,7 +18,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -78,7 +78,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4TradeListApiResponse]:
@@ -86,15 +86,15 @@ def sync_detailed(
 
      Atomic snapshot of all open/pending trades on the MT4 server.
 
-    Manager (live) call to the platform's `TradesSnapshot()`.
-    Same UnpackObject-loop hazard as the user batch reads. Sidecar-only.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        limit (int | Unset):  Default: 100000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -123,7 +123,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4TradeListApiResponse | None:
@@ -131,15 +131,15 @@ def sync(
 
      Atomic snapshot of all open/pending trades on the MT4 server.
 
-    Manager (live) call to the platform's `TradesSnapshot()`.
-    Same UnpackObject-loop hazard as the user batch reads. Sidecar-only.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        limit (int | Unset):  Default: 100000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -163,7 +163,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4TradeListApiResponse]:
@@ -171,15 +171,15 @@ async def asyncio_detailed(
 
      Atomic snapshot of all open/pending trades on the MT4 server.
 
-    Manager (live) call to the platform's `TradesSnapshot()`.
-    Same UnpackObject-loop hazard as the user batch reads. Sidecar-only.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        limit (int | Unset):  Default: 100000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -208,7 +208,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 100000,
+    limit: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4TradeListApiResponse | None:
@@ -216,15 +216,15 @@ async def asyncio(
 
      Atomic snapshot of all open/pending trades on the MT4 server.
 
-    Manager (live) call to the platform's `TradesSnapshot()`.
-    Same UnpackObject-loop hazard as the user batch reads. Sidecar-only.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        limit (int | Unset):  Default: 100000.
+        limit (int | Unset):
         x_request_timeout (float | Unset):
 
     Raises:

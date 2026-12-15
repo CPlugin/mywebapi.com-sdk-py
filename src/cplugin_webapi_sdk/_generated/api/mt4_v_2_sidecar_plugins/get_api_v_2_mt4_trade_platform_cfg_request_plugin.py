@@ -75,9 +75,9 @@ def sync_detailed(
 ) -> Response[MT4PluginParamListApiResponse]:
     """ Get plugin config (live)
 
-     Read the plugin configuration (Manager-live).
+     Read the plugin configuration from the trade server.
 
-    Manager (live) call to the platform's `CfgRequestPlugin()`.
+    Asks the trade server directly.
     Returns the full plugin set with their parameter arrays — the
     Manager-side equivalent of `PluginsGet` + per-plugin
     `PluginParamGet` in one round-trip.
@@ -119,9 +119,9 @@ def sync(
 ) -> MT4PluginParamListApiResponse | None:
     """ Get plugin config (live)
 
-     Read the plugin configuration (Manager-live).
+     Read the plugin configuration from the trade server.
 
-    Manager (live) call to the platform's `CfgRequestPlugin()`.
+    Asks the trade server directly.
     Returns the full plugin set with their parameter arrays — the
     Manager-side equivalent of `PluginsGet` + per-plugin
     `PluginParamGet` in one round-trip.
@@ -158,9 +158,9 @@ async def asyncio_detailed(
 ) -> Response[MT4PluginParamListApiResponse]:
     """ Get plugin config (live)
 
-     Read the plugin configuration (Manager-live).
+     Read the plugin configuration from the trade server.
 
-    Manager (live) call to the platform's `CfgRequestPlugin()`.
+    Asks the trade server directly.
     Returns the full plugin set with their parameter arrays — the
     Manager-side equivalent of `PluginsGet` + per-plugin
     `PluginParamGet` in one round-trip.
@@ -202,9 +202,9 @@ async def asyncio(
 ) -> MT4PluginParamListApiResponse | None:
     """ Get plugin config (live)
 
-     Read the plugin configuration (Manager-live).
+     Read the plugin configuration from the trade server.
 
-    Manager (live) call to the platform's `CfgRequestPlugin()`.
+    Asks the trade server directly.
     Returns the full plugin set with their parameter arrays — the
     Manager-side equivalent of `PluginsGet` + per-plugin
     `PluginParamGet` in one round-trip.

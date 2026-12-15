@@ -157,6 +157,8 @@ from .mt4_plugin_list_api_response import MT4PluginListApiResponse
 from .mt4_plugin_param import MT4PluginParam
 from .mt4_plugin_param_api_response import MT4PluginParamApiResponse
 from .mt4_plugin_param_list_api_response import MT4PluginParamListApiResponse
+from .mt4_server_feed import MT4ServerFeed
+from .mt4_server_feed_list_api_response import MT4ServerFeedListApiResponse
 from .mt4_server_log import MT4ServerLog
 from .mt4_server_log_list_api_response import MT4ServerLogListApiResponse
 from .mt4_server_time import MT4ServerTime
@@ -331,7 +333,6 @@ from .mt5_result_list_api_response import MT5ResultListApiResponse
 from .mt5_selected_delete_request import MT5SelectedDeleteRequest
 from .mt5_selected_page import MT5SelectedPage
 from .mt5_selected_page_api_response import MT5SelectedPageApiResponse
-from .mt5_selected_shift_request import MT5SelectedShiftRequest
 from .mt5_setting_file import MT5SettingFile
 from .mt5_setting_file_api_response import MT5SettingFileApiResponse
 from .mt5_subscription import MT5Subscription
@@ -370,7 +371,6 @@ from .mt5_symbol_update import MT5SymbolUpdate
 from .mt5_symbols_request import MT5SymbolsRequest
 from .mt5_tick_page import MT5TickPage
 from .mt5_tick_page_api_response import MT5TickPageApiResponse
-from .mt5_tick_v2 import MT5TickV2
 from .mt5_time import MT5Time
 from .mt5_time_api_response import MT5TimeApiResponse
 from .mt5_user import MT5User
@@ -385,6 +385,7 @@ from .mt5_user_list_api_response import MT5UserListApiResponse
 from .mt5_user_update import MT5UserUpdate
 from .mt5_user_update_batch_item import MT5UserUpdateBatchItem
 from .mt5_user_update_batch_request import MT5UserUpdateBatchRequest
+from .mt_4_body_state import Mt4BodyState
 from .news_mode import NewsMode
 from .order_filling import OrderFilling
 from .order_reason import OrderReason
@@ -526,6 +527,7 @@ __all__ = (
     "MT4BalanceDiff",
     "MT4BalanceDiffApiResponse",
     "MT4BalanceDiffListApiResponse",
+    "Mt4BodyState",
     "MT4ChartBar",
     "MT4ChartBarListApiResponse",
     "MT4ChartWriteRequest",
@@ -597,6 +599,8 @@ __all__ = (
     "MT4PluginParam",
     "MT4PluginParamApiResponse",
     "MT4PluginParamListApiResponse",
+    "MT4ServerFeed",
+    "MT4ServerFeedListApiResponse",
     "MT4ServerLog",
     "MT4ServerLogListApiResponse",
     "MT4ServerTime",
@@ -771,7 +775,6 @@ __all__ = (
     "MT5SelectedDeleteRequest",
     "MT5SelectedPage",
     "MT5SelectedPageApiResponse",
-    "MT5SelectedShiftRequest",
     "MT5SettingFile",
     "MT5SettingFileApiResponse",
     "MT5Subscription",
@@ -810,7 +813,6 @@ __all__ = (
     "MT5SymbolUpdate",
     "MT5TickPage",
     "MT5TickPageApiResponse",
-    "MT5TickV2",
     "MT5Time",
     "MT5TimeApiResponse",
     "MT5User",

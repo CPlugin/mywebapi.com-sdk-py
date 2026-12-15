@@ -26,45 +26,27 @@ T = TypeVar("T", bound="MT5ConManager")
 class MT5ConManager:
     """ 
         Attributes:
-            login (int | None | Unset): Get and set the login of a manager
-            mailbox (None | str | Unset): Get and set the name of a manager's mailbox in the internal mail system.
-            server (int | None | Unset): Get and set the ID of the trade server, to which the manager belongs.
             limit_logs (EnManagerLimit | None | Unset): Get and set the time period of system logs available to a manager.
             limit_reports (EnManagerLimit | None | Unset): Get and set the time period of reports available to a manager.
+            login (int | None | Unset): Get and set the login of a manager
+            mailbox (None | str | Unset): Get and set the name of a manager's mailbox in the internal mail system.
             right (list[EnManagerRights] | None | Unset): What is granted to manager.<br />
                 Features not enlisted here means that such features is not permitted.<br />
+            server (int | None | Unset): Get and set the ID of the trade server, to which the manager belongs.
      """
 
-    login: int | None | Unset = UNSET
-    mailbox: None | str | Unset = UNSET
-    server: int | None | Unset = UNSET
     limit_logs: EnManagerLimit | None | Unset = UNSET
     limit_reports: EnManagerLimit | None | Unset = UNSET
+    login: int | None | Unset = UNSET
+    mailbox: None | str | Unset = UNSET
     right: list[EnManagerRights] | None | Unset = UNSET
+    server: int | None | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        login: int | None | Unset
-        if isinstance(self.login, Unset):
-            login = UNSET
-        else:
-            login = self.login
-
-        mailbox: None | str | Unset
-        if isinstance(self.mailbox, Unset):
-            mailbox = UNSET
-        else:
-            mailbox = self.mailbox
-
-        server: int | None | Unset
-        if isinstance(self.server, Unset):
-            server = UNSET
-        else:
-            server = self.server
-
         limit_logs: None | str | Unset
         if isinstance(self.limit_logs, Unset):
             limit_logs = UNSET
@@ -81,6 +63,18 @@ class MT5ConManager:
         else:
             limit_reports = self.limit_reports
 
+        login: int | None | Unset
+        if isinstance(self.login, Unset):
+            login = UNSET
+        else:
+            login = self.login
+
+        mailbox: None | str | Unset
+        if isinstance(self.mailbox, Unset):
+            mailbox = UNSET
+        else:
+            mailbox = self.mailbox
+
         right: list[str] | None | Unset
         if isinstance(self.right, Unset):
             right = UNSET
@@ -94,23 +88,29 @@ class MT5ConManager:
         else:
             right = self.right
 
+        server: int | None | Unset
+        if isinstance(self.server, Unset):
+            server = UNSET
+        else:
+            server = self.server
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if login is not UNSET:
-            field_dict["login"] = login
-        if mailbox is not UNSET:
-            field_dict["mailbox"] = mailbox
-        if server is not UNSET:
-            field_dict["server"] = server
         if limit_logs is not UNSET:
             field_dict["limitLogs"] = limit_logs
         if limit_reports is not UNSET:
             field_dict["limitReports"] = limit_reports
+        if login is not UNSET:
+            field_dict["login"] = login
+        if mailbox is not UNSET:
+            field_dict["mailbox"] = mailbox
         if right is not UNSET:
             field_dict["right"] = right
+        if server is not UNSET:
+            field_dict["server"] = server
 
         return field_dict
 
@@ -119,36 +119,6 @@ class MT5ConManager:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_login(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        login = _parse_login(d.pop("login", UNSET))
-
-
-        def _parse_mailbox(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        mailbox = _parse_mailbox(d.pop("mailbox", UNSET))
-
-
-        def _parse_server(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        server = _parse_server(d.pop("server", UNSET))
-
-
         def _parse_limit_logs(data: object) -> EnManagerLimit | None | Unset:
             if data is None:
                 return data
@@ -189,6 +159,26 @@ class MT5ConManager:
         limit_reports = _parse_limit_reports(d.pop("limitReports", UNSET))
 
 
+        def _parse_login(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        login = _parse_login(d.pop("login", UNSET))
+
+
+        def _parse_mailbox(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        mailbox = _parse_mailbox(d.pop("mailbox", UNSET))
+
+
         def _parse_right(data: object) -> list[EnManagerRights] | None | Unset:
             if data is None:
                 return data
@@ -214,13 +204,23 @@ class MT5ConManager:
         right = _parse_right(d.pop("right", UNSET))
 
 
+        def _parse_server(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        server = _parse_server(d.pop("server", UNSET))
+
+
         mt5_con_manager = cls(
-            login=login,
-            mailbox=mailbox,
-            server=server,
             limit_logs=limit_logs,
             limit_reports=limit_reports,
+            login=login,
+            mailbox=mailbox,
             right=right,
+            server=server,
         )
 
         return mt5_con_manager

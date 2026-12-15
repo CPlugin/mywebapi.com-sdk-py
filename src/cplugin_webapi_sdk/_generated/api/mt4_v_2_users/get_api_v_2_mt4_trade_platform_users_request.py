@@ -88,7 +88,7 @@ def sync_detailed(
 ) -> Response[MT4UserListApiResponse]:
     """ List accounts (live)
 
-     Manager (live) call returning a paged list of every account on the platform. When `?limit=` is
+     Asks the trade server and returns a paged list of every account on the platform. When `?limit=` is
     omitted the response contains all users in one page (back-compat). Set `?limit=N` to bound page
     size; the response's `paging.nextCursor` drives the next call.
 
@@ -140,7 +140,7 @@ def sync(
 ) -> MT4UserListApiResponse | None:
     """ List accounts (live)
 
-     Manager (live) call returning a paged list of every account on the platform. When `?limit=` is
+     Asks the trade server and returns a paged list of every account on the platform. When `?limit=` is
     omitted the response contains all users in one page (back-compat). Set `?limit=N` to bound page
     size; the response's `paging.nextCursor` drives the next call.
 
@@ -187,7 +187,7 @@ async def asyncio_detailed(
 ) -> Response[MT4UserListApiResponse]:
     """ List accounts (live)
 
-     Manager (live) call returning a paged list of every account on the platform. When `?limit=` is
+     Asks the trade server and returns a paged list of every account on the platform. When `?limit=` is
     omitted the response contains all users in one page (back-compat). Set `?limit=N` to bound page
     size; the response's `paging.nextCursor` drives the next call.
 
@@ -239,7 +239,7 @@ async def asyncio(
 ) -> MT4UserListApiResponse | None:
     """ List accounts (live)
 
-     Manager (live) call returning a paged list of every account on the platform. When `?limit=` is
+     Asks the trade server and returns a paged list of every account on the platform. When `?limit=` is
     omitted the response contains all users in one page (back-compat). Set `?limit=N` to bound page
     size; the response's `paging.nextCursor` drives the next call.
 

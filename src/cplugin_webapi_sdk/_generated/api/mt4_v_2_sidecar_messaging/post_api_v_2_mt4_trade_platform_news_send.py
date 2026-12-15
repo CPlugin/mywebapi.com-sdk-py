@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4NewsSendRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -98,9 +98,8 @@ def sync_detailed(
 
      Push a news item to all connected client terminals. Requires 'Send news' admin right.
 
-    Manager (live) call to the platform's `NewsSend(NewsTopic news)`.
-    Sidecar-only because `mtmanapi64.dll` throws
-    `PlatformNotSupportedException` on the body setter.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -109,15 +108,15 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4NewsSendRequest | Unset): v2 request DTO for `POST NewsSend` — pushes a single
+        body (MT4NewsSendRequest | Unset): v2 request record for `POST NewsSend` — pushes a single
             news item
             to the MT4 server, which fans it out to all connected client
             terminals. Platform signature: `ResultCode NewsSend(NewsTopic news)`.
-        body (MT4NewsSendRequest | Unset): v2 request DTO for `POST NewsSend` — pushes a single
+        body (MT4NewsSendRequest | Unset): v2 request record for `POST NewsSend` — pushes a single
             news item
             to the MT4 server, which fans it out to all connected client
             terminals. Platform signature: `ResultCode NewsSend(NewsTopic news)`.
-        body (MT4NewsSendRequest | Unset): v2 request DTO for `POST NewsSend` — pushes a single
+        body (MT4NewsSendRequest | Unset): v2 request record for `POST NewsSend` — pushes a single
             news item
             to the MT4 server, which fans it out to all connected client
             terminals. Platform signature: `ResultCode NewsSend(NewsTopic news)`.
@@ -156,9 +155,8 @@ def sync(
 
      Push a news item to all connected client terminals. Requires 'Send news' admin right.
 
-    Manager (live) call to the platform's `NewsSend(NewsTopic news)`.
-    Sidecar-only because `mtmanapi64.dll` throws
-    `PlatformNotSupportedException` on the body setter.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -167,15 +165,15 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4NewsSendRequest | Unset): v2 request DTO for `POST NewsSend` — pushes a single
+        body (MT4NewsSendRequest | Unset): v2 request record for `POST NewsSend` — pushes a single
             news item
             to the MT4 server, which fans it out to all connected client
             terminals. Platform signature: `ResultCode NewsSend(NewsTopic news)`.
-        body (MT4NewsSendRequest | Unset): v2 request DTO for `POST NewsSend` — pushes a single
+        body (MT4NewsSendRequest | Unset): v2 request record for `POST NewsSend` — pushes a single
             news item
             to the MT4 server, which fans it out to all connected client
             terminals. Platform signature: `ResultCode NewsSend(NewsTopic news)`.
-        body (MT4NewsSendRequest | Unset): v2 request DTO for `POST NewsSend` — pushes a single
+        body (MT4NewsSendRequest | Unset): v2 request record for `POST NewsSend` — pushes a single
             news item
             to the MT4 server, which fans it out to all connected client
             terminals. Platform signature: `ResultCode NewsSend(NewsTopic news)`.
@@ -209,9 +207,8 @@ async def asyncio_detailed(
 
      Push a news item to all connected client terminals. Requires 'Send news' admin right.
 
-    Manager (live) call to the platform's `NewsSend(NewsTopic news)`.
-    Sidecar-only because `mtmanapi64.dll` throws
-    `PlatformNotSupportedException` on the body setter.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -220,15 +217,15 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4NewsSendRequest | Unset): v2 request DTO for `POST NewsSend` — pushes a single
+        body (MT4NewsSendRequest | Unset): v2 request record for `POST NewsSend` — pushes a single
             news item
             to the MT4 server, which fans it out to all connected client
             terminals. Platform signature: `ResultCode NewsSend(NewsTopic news)`.
-        body (MT4NewsSendRequest | Unset): v2 request DTO for `POST NewsSend` — pushes a single
+        body (MT4NewsSendRequest | Unset): v2 request record for `POST NewsSend` — pushes a single
             news item
             to the MT4 server, which fans it out to all connected client
             terminals. Platform signature: `ResultCode NewsSend(NewsTopic news)`.
-        body (MT4NewsSendRequest | Unset): v2 request DTO for `POST NewsSend` — pushes a single
+        body (MT4NewsSendRequest | Unset): v2 request record for `POST NewsSend` — pushes a single
             news item
             to the MT4 server, which fans it out to all connected client
             terminals. Platform signature: `ResultCode NewsSend(NewsTopic news)`.
@@ -267,9 +264,8 @@ async def asyncio(
 
      Push a news item to all connected client terminals. Requires 'Send news' admin right.
 
-    Manager (live) call to the platform's `NewsSend(NewsTopic news)`.
-    Sidecar-only because `mtmanapi64.dll` throws
-    `PlatformNotSupportedException` on the body setter.
+    Served only by the 32-bit companion host (its address is on the home page); the main API
+    answers 404 for it.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -278,15 +274,15 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4NewsSendRequest | Unset): v2 request DTO for `POST NewsSend` — pushes a single
+        body (MT4NewsSendRequest | Unset): v2 request record for `POST NewsSend` — pushes a single
             news item
             to the MT4 server, which fans it out to all connected client
             terminals. Platform signature: `ResultCode NewsSend(NewsTopic news)`.
-        body (MT4NewsSendRequest | Unset): v2 request DTO for `POST NewsSend` — pushes a single
+        body (MT4NewsSendRequest | Unset): v2 request record for `POST NewsSend` — pushes a single
             news item
             to the MT4 server, which fans it out to all connected client
             terminals. Platform signature: `ResultCode NewsSend(NewsTopic news)`.
-        body (MT4NewsSendRequest | Unset): v2 request DTO for `POST NewsSend` — pushes a single
+        body (MT4NewsSendRequest | Unset): v2 request record for `POST NewsSend` — pushes a single
             news item
             to the MT4 server, which fans it out to all connected client
             terminals. Platform signature: `ResultCode NewsSend(NewsTopic news)`.

@@ -26,23 +26,24 @@ class MT5MarketChartBar:
     """ One minute bar of a symbol, as sent for a history change.
 
         Attributes:
-            time (datetime.datetime | None | Unset): Bar opening time as a trading time of the trade server. Mandatory.
-            open_ (float | Unset): Open price. A value of zero deletes the stored bar with the same time.
+            close (float | Unset): Close price of the minute.
             high (float | Unset): Highest price of the minute.
             low (float | Unset): Lowest price of the minute.
-            close (float | Unset): Close price of the minute.
-            tick_volume (int | Unset): Tick volume — the number of incoming ticks that moved the quote during the minute.
+            open_ (float | Unset): Open price. Must be greater than zero and within the low-high range; a zero or missing
+                value is refused.
             spread (int | Unset): Lowest spread, in points, recorded while the minute was forming.
+            tick_volume (int | Unset): Tick volume — the number of incoming ticks that moved the quote during the minute.
+            time (datetime.datetime | None | Unset): Bar opening time as a trading time of the trade server. Mandatory.
             volume (int | Unset): Real traded volume executed during the minute.
      """
 
-    time: datetime.datetime | None | Unset = UNSET
-    open_: float | Unset = UNSET
+    close: float | Unset = UNSET
     high: float | Unset = UNSET
     low: float | Unset = UNSET
-    close: float | Unset = UNSET
-    tick_volume: int | Unset = UNSET
+    open_: float | Unset = UNSET
     spread: int | Unset = UNSET
+    tick_volume: int | Unset = UNSET
+    time: datetime.datetime | None | Unset = UNSET
     volume: int | Unset = UNSET
 
 
@@ -50,6 +51,18 @@ class MT5MarketChartBar:
 
 
     def to_dict(self) -> dict[str, Any]:
+        close = self.close
+
+        high = self.high
+
+        low = self.low
+
+        open_ = self.open_
+
+        spread = self.spread
+
+        tick_volume = self.tick_volume
+
         time: None | str | Unset
         if isinstance(self.time, Unset):
             time = UNSET
@@ -58,18 +71,6 @@ class MT5MarketChartBar:
         else:
             time = self.time
 
-        open_ = self.open_
-
-        high = self.high
-
-        low = self.low
-
-        close = self.close
-
-        tick_volume = self.tick_volume
-
-        spread = self.spread
-
         volume = self.volume
 
 
@@ -77,20 +78,20 @@ class MT5MarketChartBar:
 
         field_dict.update({
         })
-        if time is not UNSET:
-            field_dict["time"] = time
-        if open_ is not UNSET:
-            field_dict["open"] = open_
+        if close is not UNSET:
+            field_dict["close"] = close
         if high is not UNSET:
             field_dict["high"] = high
         if low is not UNSET:
             field_dict["low"] = low
-        if close is not UNSET:
-            field_dict["close"] = close
-        if tick_volume is not UNSET:
-            field_dict["tickVolume"] = tick_volume
+        if open_ is not UNSET:
+            field_dict["open"] = open_
         if spread is not UNSET:
             field_dict["spread"] = spread
+        if tick_volume is not UNSET:
+            field_dict["tickVolume"] = tick_volume
+        if time is not UNSET:
+            field_dict["time"] = time
         if volume is not UNSET:
             field_dict["volume"] = volume
 
@@ -101,6 +102,18 @@ class MT5MarketChartBar:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        close = d.pop("close", UNSET)
+
+        high = d.pop("high", UNSET)
+
+        low = d.pop("low", UNSET)
+
+        open_ = d.pop("open", UNSET)
+
+        spread = d.pop("spread", UNSET)
+
+        tick_volume = d.pop("tickVolume", UNSET)
+
         def _parse_time(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
@@ -121,28 +134,16 @@ class MT5MarketChartBar:
         time = _parse_time(d.pop("time", UNSET))
 
 
-        open_ = d.pop("open", UNSET)
-
-        high = d.pop("high", UNSET)
-
-        low = d.pop("low", UNSET)
-
-        close = d.pop("close", UNSET)
-
-        tick_volume = d.pop("tickVolume", UNSET)
-
-        spread = d.pop("spread", UNSET)
-
         volume = d.pop("volume", UNSET)
 
         mt5_market_chart_bar = cls(
-            time=time,
-            open_=open_,
+            close=close,
             high=high,
             low=low,
-            close=close,
-            tick_volume=tick_volume,
+            open_=open_,
             spread=spread,
+            tick_volume=tick_volume,
+            time=time,
             volume=volume,
         )
 

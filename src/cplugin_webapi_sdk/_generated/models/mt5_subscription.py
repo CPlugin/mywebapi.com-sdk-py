@@ -26,31 +26,37 @@ class MT5Subscription:
     """ A subscription of a trading account, as stored by the trade server.
 
         Attributes:
+            flags (None | str | Unset): Additional subscription property flags.
             id (int | None | Unset): Identifier of the subscription record. Required when an existing record is updated.
             login (int | None | Unset): Login of the account the subscription belongs to.
-            subscription (int | None | Unset): Identifier of the subscription configuration the account is subscribed to.
             status (MT5SubscriptionStatus | None | Unset): Subscription state.<br/>One of: Active, Suspended, Canceled.
                 Case-insensitive; the numeric value is accepted too. Any other value is refused with error code Validation.
-            flags (None | str | Unset): Additional subscription property flags.
-            time_subscribe (int | None | Unset): Start of the subscription, in seconds since 1970-01-01.
-            time_renewal (int | None | Unset): Time of the last subscription renewal, in seconds since 1970-01-01.
+            subscription (int | None | Unset): Identifier of the subscription configuration the account is subscribed to.
             time_expire (int | None | Unset): End of the subscription, in seconds since 1970-01-01.
+            time_renewal (int | None | Unset): Time of the last subscription renewal, in seconds since 1970-01-01.
+            time_subscribe (int | None | Unset): Start of the subscription, in seconds since 1970-01-01.
      """
 
+    flags: None | str | Unset = UNSET
     id: int | None | Unset = UNSET
     login: int | None | Unset = UNSET
-    subscription: int | None | Unset = UNSET
     status: MT5SubscriptionStatus | None | Unset = UNSET
-    flags: None | str | Unset = UNSET
-    time_subscribe: int | None | Unset = UNSET
-    time_renewal: int | None | Unset = UNSET
+    subscription: int | None | Unset = UNSET
     time_expire: int | None | Unset = UNSET
+    time_renewal: int | None | Unset = UNSET
+    time_subscribe: int | None | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        flags: None | str | Unset
+        if isinstance(self.flags, Unset):
+            flags = UNSET
+        else:
+            flags = self.flags
+
         id: int | None | Unset
         if isinstance(self.id, Unset):
             id = UNSET
@@ -63,12 +69,6 @@ class MT5Subscription:
         else:
             login = self.login
 
-        subscription: int | None | Unset
-        if isinstance(self.subscription, Unset):
-            subscription = UNSET
-        else:
-            subscription = self.subscription
-
         status: None | str | Unset
         if isinstance(self.status, Unset):
             status = UNSET
@@ -77,23 +77,11 @@ class MT5Subscription:
         else:
             status = self.status
 
-        flags: None | str | Unset
-        if isinstance(self.flags, Unset):
-            flags = UNSET
+        subscription: int | None | Unset
+        if isinstance(self.subscription, Unset):
+            subscription = UNSET
         else:
-            flags = self.flags
-
-        time_subscribe: int | None | Unset
-        if isinstance(self.time_subscribe, Unset):
-            time_subscribe = UNSET
-        else:
-            time_subscribe = self.time_subscribe
-
-        time_renewal: int | None | Unset
-        if isinstance(self.time_renewal, Unset):
-            time_renewal = UNSET
-        else:
-            time_renewal = self.time_renewal
+            subscription = self.subscription
 
         time_expire: int | None | Unset
         if isinstance(self.time_expire, Unset):
@@ -101,27 +89,39 @@ class MT5Subscription:
         else:
             time_expire = self.time_expire
 
+        time_renewal: int | None | Unset
+        if isinstance(self.time_renewal, Unset):
+            time_renewal = UNSET
+        else:
+            time_renewal = self.time_renewal
+
+        time_subscribe: int | None | Unset
+        if isinstance(self.time_subscribe, Unset):
+            time_subscribe = UNSET
+        else:
+            time_subscribe = self.time_subscribe
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
+        if flags is not UNSET:
+            field_dict["flags"] = flags
         if id is not UNSET:
             field_dict["id"] = id
         if login is not UNSET:
             field_dict["login"] = login
-        if subscription is not UNSET:
-            field_dict["subscription"] = subscription
         if status is not UNSET:
             field_dict["status"] = status
-        if flags is not UNSET:
-            field_dict["flags"] = flags
-        if time_subscribe is not UNSET:
-            field_dict["timeSubscribe"] = time_subscribe
-        if time_renewal is not UNSET:
-            field_dict["timeRenewal"] = time_renewal
+        if subscription is not UNSET:
+            field_dict["subscription"] = subscription
         if time_expire is not UNSET:
             field_dict["timeExpire"] = time_expire
+        if time_renewal is not UNSET:
+            field_dict["timeRenewal"] = time_renewal
+        if time_subscribe is not UNSET:
+            field_dict["timeSubscribe"] = time_subscribe
 
         return field_dict
 
@@ -130,6 +130,16 @@ class MT5Subscription:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        def _parse_flags(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        flags = _parse_flags(d.pop("flags", UNSET))
+
+
         def _parse_id(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -148,16 +158,6 @@ class MT5Subscription:
             return cast(int | None | Unset, data)
 
         login = _parse_login(d.pop("login", UNSET))
-
-
-        def _parse_subscription(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        subscription = _parse_subscription(d.pop("subscription", UNSET))
 
 
         def _parse_status(data: object) -> MT5SubscriptionStatus | None | Unset:
@@ -180,34 +180,14 @@ class MT5Subscription:
         status = _parse_status(d.pop("status", UNSET))
 
 
-        def _parse_flags(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        flags = _parse_flags(d.pop("flags", UNSET))
-
-
-        def _parse_time_subscribe(data: object) -> int | None | Unset:
+        def _parse_subscription(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(int | None | Unset, data)
 
-        time_subscribe = _parse_time_subscribe(d.pop("timeSubscribe", UNSET))
-
-
-        def _parse_time_renewal(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        time_renewal = _parse_time_renewal(d.pop("timeRenewal", UNSET))
+        subscription = _parse_subscription(d.pop("subscription", UNSET))
 
 
         def _parse_time_expire(data: object) -> int | None | Unset:
@@ -220,15 +200,35 @@ class MT5Subscription:
         time_expire = _parse_time_expire(d.pop("timeExpire", UNSET))
 
 
+        def _parse_time_renewal(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        time_renewal = _parse_time_renewal(d.pop("timeRenewal", UNSET))
+
+
+        def _parse_time_subscribe(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        time_subscribe = _parse_time_subscribe(d.pop("timeSubscribe", UNSET))
+
+
         mt5_subscription = cls(
+            flags=flags,
             id=id,
             login=login,
-            subscription=subscription,
             status=status,
-            flags=flags,
-            time_subscribe=time_subscribe,
-            time_renewal=time_renewal,
+            subscription=subscription,
             time_expire=time_expire,
+            time_renewal=time_renewal,
+            time_subscribe=time_subscribe,
         )
 
         return mt5_subscription

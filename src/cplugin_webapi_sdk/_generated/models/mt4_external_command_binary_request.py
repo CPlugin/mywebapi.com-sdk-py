@@ -22,7 +22,7 @@ T = TypeVar("T", bound="MT4ExternalCommandBinaryRequest")
 
 @_attrs_define
 class MT4ExternalCommandBinaryRequest:
-    """ v2 DTO for binary `ExternalCommand` roundtrips (sidecar-only).
+    """ v2 record for binary `ExternalCommand` roundtrips (sidecar-only).
     The MT4 server's plugin API has no enforced wire-format — clients
     agree with their plugin on the binary layout and pass arbitrary
     bytes through this endpoint.

@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4UserCreate):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,9 +96,9 @@ def sync_detailed(
 ) -> Response[MT4UserApiResponse]:
     """ Create account
 
-     Create a new account — Type 1 mutator.
+     Create a new account.
 
-    POST mutator. Pass the full `MT4UserCreate` DTO. Set
+    Pass the full `MT4UserCreate` record. Set
     `Login = 0` to let MT4 server assign the next free id, or
     request a specific id by setting `Login > 0` (the server
     rejects collisions with an MT4 error envelope).
@@ -106,6 +106,13 @@ def sync_detailed(
     The platform accepts the account with empty password bytes; clients
     MUST follow up with `POST UserPasswordSet/{login}` before the
     account is usable.
+
+    The record is validated before it reaches the server: `Group` is
+    required and, like every string field, must fit its fixed platform
+    buffer and contain only ASCII characters; `Leverage` must be
+    positive; `Login` is 0 (server-assigned) or positive; `MQID`
+    is in the unsigned 32-bit range. A value that does not fit is refused
+    with the field name instead of being cut.
 
     Idempotency-Key strongly recommended — a retried create without it
     can land twice when the original response was lost on the wire,
@@ -118,41 +125,38 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4UserCreate | Unset): Type 1 mutator input — full create shape for
-            `UserRecordNew`.
+        body (MT4UserCreate | Unset): input — full create shape for `UserRecordNew`.
             Same writable fields as MT4UserUpdate minus the explicit
             `Balance`/`Credit` (those should come through dedicated balance
             operations after the account exists). The platform allocates the next free
             login id when `Login = 0`; clients may also request a specific id by
             setting `Login > 0` (the server rejects collisions).
 
-            Password / OTP / API-data fields are NOT on this DTO. After successful
+            Password / OTP / API-data fields are NOT on this record. After successful
             creation, set the initial password via a separate
             `POST UserPasswordSet/{login}` call. The platform accepts the new
             account with empty password bytes; the password endpoint lifts it to
             usable credentials.
-        body (MT4UserCreate | Unset): Type 1 mutator input — full create shape for
-            `UserRecordNew`.
+        body (MT4UserCreate | Unset): input — full create shape for `UserRecordNew`.
             Same writable fields as MT4UserUpdate minus the explicit
             `Balance`/`Credit` (those should come through dedicated balance
             operations after the account exists). The platform allocates the next free
             login id when `Login = 0`; clients may also request a specific id by
             setting `Login > 0` (the server rejects collisions).
 
-            Password / OTP / API-data fields are NOT on this DTO. After successful
+            Password / OTP / API-data fields are NOT on this record. After successful
             creation, set the initial password via a separate
             `POST UserPasswordSet/{login}` call. The platform accepts the new
             account with empty password bytes; the password endpoint lifts it to
             usable credentials.
-        body (MT4UserCreate | Unset): Type 1 mutator input — full create shape for
-            `UserRecordNew`.
+        body (MT4UserCreate | Unset): input — full create shape for `UserRecordNew`.
             Same writable fields as MT4UserUpdate minus the explicit
             `Balance`/`Credit` (those should come through dedicated balance
             operations after the account exists). The platform allocates the next free
             login id when `Login = 0`; clients may also request a specific id by
             setting `Login > 0` (the server rejects collisions).
 
-            Password / OTP / API-data fields are NOT on this DTO. After successful
+            Password / OTP / API-data fields are NOT on this record. After successful
             creation, set the initial password via a separate
             `POST UserPasswordSet/{login}` call. The platform accepts the new
             account with empty password bytes; the password endpoint lifts it to
@@ -190,9 +194,9 @@ def sync(
 ) -> MT4UserApiResponse | None:
     """ Create account
 
-     Create a new account — Type 1 mutator.
+     Create a new account.
 
-    POST mutator. Pass the full `MT4UserCreate` DTO. Set
+    Pass the full `MT4UserCreate` record. Set
     `Login = 0` to let MT4 server assign the next free id, or
     request a specific id by setting `Login > 0` (the server
     rejects collisions with an MT4 error envelope).
@@ -200,6 +204,13 @@ def sync(
     The platform accepts the account with empty password bytes; clients
     MUST follow up with `POST UserPasswordSet/{login}` before the
     account is usable.
+
+    The record is validated before it reaches the server: `Group` is
+    required and, like every string field, must fit its fixed platform
+    buffer and contain only ASCII characters; `Leverage` must be
+    positive; `Login` is 0 (server-assigned) or positive; `MQID`
+    is in the unsigned 32-bit range. A value that does not fit is refused
+    with the field name instead of being cut.
 
     Idempotency-Key strongly recommended — a retried create without it
     can land twice when the original response was lost on the wire,
@@ -212,41 +223,38 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4UserCreate | Unset): Type 1 mutator input — full create shape for
-            `UserRecordNew`.
+        body (MT4UserCreate | Unset): input — full create shape for `UserRecordNew`.
             Same writable fields as MT4UserUpdate minus the explicit
             `Balance`/`Credit` (those should come through dedicated balance
             operations after the account exists). The platform allocates the next free
             login id when `Login = 0`; clients may also request a specific id by
             setting `Login > 0` (the server rejects collisions).
 
-            Password / OTP / API-data fields are NOT on this DTO. After successful
+            Password / OTP / API-data fields are NOT on this record. After successful
             creation, set the initial password via a separate
             `POST UserPasswordSet/{login}` call. The platform accepts the new
             account with empty password bytes; the password endpoint lifts it to
             usable credentials.
-        body (MT4UserCreate | Unset): Type 1 mutator input — full create shape for
-            `UserRecordNew`.
+        body (MT4UserCreate | Unset): input — full create shape for `UserRecordNew`.
             Same writable fields as MT4UserUpdate minus the explicit
             `Balance`/`Credit` (those should come through dedicated balance
             operations after the account exists). The platform allocates the next free
             login id when `Login = 0`; clients may also request a specific id by
             setting `Login > 0` (the server rejects collisions).
 
-            Password / OTP / API-data fields are NOT on this DTO. After successful
+            Password / OTP / API-data fields are NOT on this record. After successful
             creation, set the initial password via a separate
             `POST UserPasswordSet/{login}` call. The platform accepts the new
             account with empty password bytes; the password endpoint lifts it to
             usable credentials.
-        body (MT4UserCreate | Unset): Type 1 mutator input — full create shape for
-            `UserRecordNew`.
+        body (MT4UserCreate | Unset): input — full create shape for `UserRecordNew`.
             Same writable fields as MT4UserUpdate minus the explicit
             `Balance`/`Credit` (those should come through dedicated balance
             operations after the account exists). The platform allocates the next free
             login id when `Login = 0`; clients may also request a specific id by
             setting `Login > 0` (the server rejects collisions).
 
-            Password / OTP / API-data fields are NOT on this DTO. After successful
+            Password / OTP / API-data fields are NOT on this record. After successful
             creation, set the initial password via a separate
             `POST UserPasswordSet/{login}` call. The platform accepts the new
             account with empty password bytes; the password endpoint lifts it to
@@ -279,9 +287,9 @@ async def asyncio_detailed(
 ) -> Response[MT4UserApiResponse]:
     """ Create account
 
-     Create a new account — Type 1 mutator.
+     Create a new account.
 
-    POST mutator. Pass the full `MT4UserCreate` DTO. Set
+    Pass the full `MT4UserCreate` record. Set
     `Login = 0` to let MT4 server assign the next free id, or
     request a specific id by setting `Login > 0` (the server
     rejects collisions with an MT4 error envelope).
@@ -289,6 +297,13 @@ async def asyncio_detailed(
     The platform accepts the account with empty password bytes; clients
     MUST follow up with `POST UserPasswordSet/{login}` before the
     account is usable.
+
+    The record is validated before it reaches the server: `Group` is
+    required and, like every string field, must fit its fixed platform
+    buffer and contain only ASCII characters; `Leverage` must be
+    positive; `Login` is 0 (server-assigned) or positive; `MQID`
+    is in the unsigned 32-bit range. A value that does not fit is refused
+    with the field name instead of being cut.
 
     Idempotency-Key strongly recommended — a retried create without it
     can land twice when the original response was lost on the wire,
@@ -301,41 +316,38 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4UserCreate | Unset): Type 1 mutator input — full create shape for
-            `UserRecordNew`.
+        body (MT4UserCreate | Unset): input — full create shape for `UserRecordNew`.
             Same writable fields as MT4UserUpdate minus the explicit
             `Balance`/`Credit` (those should come through dedicated balance
             operations after the account exists). The platform allocates the next free
             login id when `Login = 0`; clients may also request a specific id by
             setting `Login > 0` (the server rejects collisions).
 
-            Password / OTP / API-data fields are NOT on this DTO. After successful
+            Password / OTP / API-data fields are NOT on this record. After successful
             creation, set the initial password via a separate
             `POST UserPasswordSet/{login}` call. The platform accepts the new
             account with empty password bytes; the password endpoint lifts it to
             usable credentials.
-        body (MT4UserCreate | Unset): Type 1 mutator input — full create shape for
-            `UserRecordNew`.
+        body (MT4UserCreate | Unset): input — full create shape for `UserRecordNew`.
             Same writable fields as MT4UserUpdate minus the explicit
             `Balance`/`Credit` (those should come through dedicated balance
             operations after the account exists). The platform allocates the next free
             login id when `Login = 0`; clients may also request a specific id by
             setting `Login > 0` (the server rejects collisions).
 
-            Password / OTP / API-data fields are NOT on this DTO. After successful
+            Password / OTP / API-data fields are NOT on this record. After successful
             creation, set the initial password via a separate
             `POST UserPasswordSet/{login}` call. The platform accepts the new
             account with empty password bytes; the password endpoint lifts it to
             usable credentials.
-        body (MT4UserCreate | Unset): Type 1 mutator input — full create shape for
-            `UserRecordNew`.
+        body (MT4UserCreate | Unset): input — full create shape for `UserRecordNew`.
             Same writable fields as MT4UserUpdate minus the explicit
             `Balance`/`Credit` (those should come through dedicated balance
             operations after the account exists). The platform allocates the next free
             login id when `Login = 0`; clients may also request a specific id by
             setting `Login > 0` (the server rejects collisions).
 
-            Password / OTP / API-data fields are NOT on this DTO. After successful
+            Password / OTP / API-data fields are NOT on this record. After successful
             creation, set the initial password via a separate
             `POST UserPasswordSet/{login}` call. The platform accepts the new
             account with empty password bytes; the password endpoint lifts it to
@@ -373,9 +385,9 @@ async def asyncio(
 ) -> MT4UserApiResponse | None:
     """ Create account
 
-     Create a new account — Type 1 mutator.
+     Create a new account.
 
-    POST mutator. Pass the full `MT4UserCreate` DTO. Set
+    Pass the full `MT4UserCreate` record. Set
     `Login = 0` to let MT4 server assign the next free id, or
     request a specific id by setting `Login > 0` (the server
     rejects collisions with an MT4 error envelope).
@@ -383,6 +395,13 @@ async def asyncio(
     The platform accepts the account with empty password bytes; clients
     MUST follow up with `POST UserPasswordSet/{login}` before the
     account is usable.
+
+    The record is validated before it reaches the server: `Group` is
+    required and, like every string field, must fit its fixed platform
+    buffer and contain only ASCII characters; `Leverage` must be
+    positive; `Login` is 0 (server-assigned) or positive; `MQID`
+    is in the unsigned 32-bit range. A value that does not fit is refused
+    with the field name instead of being cut.
 
     Idempotency-Key strongly recommended — a retried create without it
     can land twice when the original response was lost on the wire,
@@ -395,41 +414,38 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4UserCreate | Unset): Type 1 mutator input — full create shape for
-            `UserRecordNew`.
+        body (MT4UserCreate | Unset): input — full create shape for `UserRecordNew`.
             Same writable fields as MT4UserUpdate minus the explicit
             `Balance`/`Credit` (those should come through dedicated balance
             operations after the account exists). The platform allocates the next free
             login id when `Login = 0`; clients may also request a specific id by
             setting `Login > 0` (the server rejects collisions).
 
-            Password / OTP / API-data fields are NOT on this DTO. After successful
+            Password / OTP / API-data fields are NOT on this record. After successful
             creation, set the initial password via a separate
             `POST UserPasswordSet/{login}` call. The platform accepts the new
             account with empty password bytes; the password endpoint lifts it to
             usable credentials.
-        body (MT4UserCreate | Unset): Type 1 mutator input — full create shape for
-            `UserRecordNew`.
+        body (MT4UserCreate | Unset): input — full create shape for `UserRecordNew`.
             Same writable fields as MT4UserUpdate minus the explicit
             `Balance`/`Credit` (those should come through dedicated balance
             operations after the account exists). The platform allocates the next free
             login id when `Login = 0`; clients may also request a specific id by
             setting `Login > 0` (the server rejects collisions).
 
-            Password / OTP / API-data fields are NOT on this DTO. After successful
+            Password / OTP / API-data fields are NOT on this record. After successful
             creation, set the initial password via a separate
             `POST UserPasswordSet/{login}` call. The platform accepts the new
             account with empty password bytes; the password endpoint lifts it to
             usable credentials.
-        body (MT4UserCreate | Unset): Type 1 mutator input — full create shape for
-            `UserRecordNew`.
+        body (MT4UserCreate | Unset): input — full create shape for `UserRecordNew`.
             Same writable fields as MT4UserUpdate minus the explicit
             `Balance`/`Credit` (those should come through dedicated balance
             operations after the account exists). The platform allocates the next free
             login id when `Login = 0`; clients may also request a specific id by
             setting `Login > 0` (the server rejects collisions).
 
-            Password / OTP / API-data fields are NOT on this DTO. After successful
+            Password / OTP / API-data fields are NOT on this record. After successful
             creation, set the initial password via a separate
             `POST UserPasswordSet/{login}` call. The platform accepts the new
             account with empty password bytes; the password endpoint lifts it to

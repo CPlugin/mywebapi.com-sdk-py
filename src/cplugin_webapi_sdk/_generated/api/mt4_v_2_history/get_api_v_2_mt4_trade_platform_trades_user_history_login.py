@@ -99,10 +99,10 @@ def sync_detailed(
 
      Closed trades history for a single account in a time range.
 
-    Manager (live) call — round-trips to MT4 server. Default time range
+    Round-trips to the trade server. Default time range
     is \"everything\" (epoch → MaxValue) when query params are omitted.
     Returns an empty list if the account has no closed trades in the
-    window. Trades are mapped to the curated `MT4Trade` DTO; same
+    window. Trades are mapped to the curated `MT4Trade` record; same
     shape as live `TradesGetByMarket` / `TradesGetBySymbol`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -153,10 +153,10 @@ def sync(
 
      Closed trades history for a single account in a time range.
 
-    Manager (live) call — round-trips to MT4 server. Default time range
+    Round-trips to the trade server. Default time range
     is \"everything\" (epoch → MaxValue) when query params are omitted.
     Returns an empty list if the account has no closed trades in the
-    window. Trades are mapped to the curated `MT4Trade` DTO; same
+    window. Trades are mapped to the curated `MT4Trade` record; same
     shape as live `TradesGetByMarket` / `TradesGetBySymbol`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -202,10 +202,10 @@ async def asyncio_detailed(
 
      Closed trades history for a single account in a time range.
 
-    Manager (live) call — round-trips to MT4 server. Default time range
+    Round-trips to the trade server. Default time range
     is \"everything\" (epoch → MaxValue) when query params are omitted.
     Returns an empty list if the account has no closed trades in the
-    window. Trades are mapped to the curated `MT4Trade` DTO; same
+    window. Trades are mapped to the curated `MT4Trade` record; same
     shape as live `TradesGetByMarket` / `TradesGetBySymbol`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -256,10 +256,10 @@ async def asyncio(
 
      Closed trades history for a single account in a time range.
 
-    Manager (live) call — round-trips to MT4 server. Default time range
+    Round-trips to the trade server. Default time range
     is \"everything\" (epoch → MaxValue) when query params are omitted.
     Returns an empty list if the account has no closed trades in the
-    window. Trades are mapped to the curated `MT4Trade` DTO; same
+    window. Trades are mapped to the curated `MT4Trade` record; same
     shape as live `TradesGetByMarket` / `TradesGetBySymbol`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the

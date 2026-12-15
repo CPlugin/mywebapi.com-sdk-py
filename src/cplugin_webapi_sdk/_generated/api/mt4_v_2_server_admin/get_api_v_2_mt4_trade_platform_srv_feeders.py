@@ -8,7 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.mt4_feeder_list_api_response import MT4FeederListApiResponse
+from ...models.mt4_server_feed_list_api_response import MT4ServerFeedListApiResponse
 from ...types import UNSET, Unset
 from typing import cast
 from uuid import UUID
@@ -54,9 +54,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT4FeederListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT4ServerFeedListApiResponse | None:
     if response.status_code == 200:
-        response_200 = MT4FeederListApiResponse.from_dict(response.json())
+        response_200 = MT4ServerFeedListApiResponse.from_dict(response.json())
 
 
 
@@ -68,7 +68,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT4FeederListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT4ServerFeedListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -85,19 +85,23 @@ def sync_detailed(
     cursor: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT4FeederListApiResponse]:
-    """ List data feeders
+) -> Response[MT4ServerFeedListApiResponse]:
+    """ List server datafeeds
 
-     List of running data feeders on the MT4 server (admin-only read).
+     The datafeeds the MT4 trade server has loaded (admin-only read).
 
-    Manager (live) call to the platform's `SrvFeeders`. Returns the
-    current set of running feeder configurations as opposed to
-    `CfgRequestFeeder` which returns the static configuration. The
-    data shape is the same as `CfgRequestFeeder` — `MT4Feeder`
-    — and the credential (`Password`) is intentionally excluded.
+    Asks the trade server directly with `SrvFeeders`. Each record is the native
+    `ServerFeed`: the feed DLL file name plus the feed's own description record —
+    protocol version, name, copyright, web, email, server, default feeder name, raw
+    `FeederModes` value, description text and licence module.
+
+    This is NOT the configuration catalogue of `CfgRequestFeeder`: it lists the feeds
+    the server actually has loaded, several entries may share one DLL file, and the record
+    has no per-feeder enable flag, timeouts or configuration name. The datafeed password
+    (`Userpass`) and the reserved block are never returned.
     <br>
-    Sorted by `Name` ascending. Paged with the same cursor codec as
-    the rest of the v2 paged endpoints (`Name` is the cursor key).
+    Sorted by feed name, then file and module. Paged with the same cursor codec as the rest
+    of the v2 paged endpoints; the page key is that same name/file/module identity.
 
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -114,7 +118,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4FeederListApiResponse]
+        Response[MT4ServerFeedListApiResponse]
      """
 
 
@@ -140,19 +144,23 @@ def sync(
     cursor: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT4FeederListApiResponse | None:
-    """ List data feeders
+) -> MT4ServerFeedListApiResponse | None:
+    """ List server datafeeds
 
-     List of running data feeders on the MT4 server (admin-only read).
+     The datafeeds the MT4 trade server has loaded (admin-only read).
 
-    Manager (live) call to the platform's `SrvFeeders`. Returns the
-    current set of running feeder configurations as opposed to
-    `CfgRequestFeeder` which returns the static configuration. The
-    data shape is the same as `CfgRequestFeeder` — `MT4Feeder`
-    — and the credential (`Password`) is intentionally excluded.
+    Asks the trade server directly with `SrvFeeders`. Each record is the native
+    `ServerFeed`: the feed DLL file name plus the feed's own description record —
+    protocol version, name, copyright, web, email, server, default feeder name, raw
+    `FeederModes` value, description text and licence module.
+
+    This is NOT the configuration catalogue of `CfgRequestFeeder`: it lists the feeds
+    the server actually has loaded, several entries may share one DLL file, and the record
+    has no per-feeder enable flag, timeouts or configuration name. The datafeed password
+    (`Userpass`) and the reserved block are never returned.
     <br>
-    Sorted by `Name` ascending. Paged with the same cursor codec as
-    the rest of the v2 paged endpoints (`Name` is the cursor key).
+    Sorted by feed name, then file and module. Paged with the same cursor codec as the rest
+    of the v2 paged endpoints; the page key is that same name/file/module identity.
 
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -169,7 +177,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4FeederListApiResponse
+        MT4ServerFeedListApiResponse
      """
 
 
@@ -190,19 +198,23 @@ async def asyncio_detailed(
     cursor: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT4FeederListApiResponse]:
-    """ List data feeders
+) -> Response[MT4ServerFeedListApiResponse]:
+    """ List server datafeeds
 
-     List of running data feeders on the MT4 server (admin-only read).
+     The datafeeds the MT4 trade server has loaded (admin-only read).
 
-    Manager (live) call to the platform's `SrvFeeders`. Returns the
-    current set of running feeder configurations as opposed to
-    `CfgRequestFeeder` which returns the static configuration. The
-    data shape is the same as `CfgRequestFeeder` — `MT4Feeder`
-    — and the credential (`Password`) is intentionally excluded.
+    Asks the trade server directly with `SrvFeeders`. Each record is the native
+    `ServerFeed`: the feed DLL file name plus the feed's own description record —
+    protocol version, name, copyright, web, email, server, default feeder name, raw
+    `FeederModes` value, description text and licence module.
+
+    This is NOT the configuration catalogue of `CfgRequestFeeder`: it lists the feeds
+    the server actually has loaded, several entries may share one DLL file, and the record
+    has no per-feeder enable flag, timeouts or configuration name. The datafeed password
+    (`Userpass`) and the reserved block are never returned.
     <br>
-    Sorted by `Name` ascending. Paged with the same cursor codec as
-    the rest of the v2 paged endpoints (`Name` is the cursor key).
+    Sorted by feed name, then file and module. Paged with the same cursor codec as the rest
+    of the v2 paged endpoints; the page key is that same name/file/module identity.
 
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -219,7 +231,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4FeederListApiResponse]
+        Response[MT4ServerFeedListApiResponse]
      """
 
 
@@ -245,19 +257,23 @@ async def asyncio(
     cursor: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT4FeederListApiResponse | None:
-    """ List data feeders
+) -> MT4ServerFeedListApiResponse | None:
+    """ List server datafeeds
 
-     List of running data feeders on the MT4 server (admin-only read).
+     The datafeeds the MT4 trade server has loaded (admin-only read).
 
-    Manager (live) call to the platform's `SrvFeeders`. Returns the
-    current set of running feeder configurations as opposed to
-    `CfgRequestFeeder` which returns the static configuration. The
-    data shape is the same as `CfgRequestFeeder` — `MT4Feeder`
-    — and the credential (`Password`) is intentionally excluded.
+    Asks the trade server directly with `SrvFeeders`. Each record is the native
+    `ServerFeed`: the feed DLL file name plus the feed's own description record —
+    protocol version, name, copyright, web, email, server, default feeder name, raw
+    `FeederModes` value, description text and licence module.
+
+    This is NOT the configuration catalogue of `CfgRequestFeeder`: it lists the feeds
+    the server actually has loaded, several entries may share one DLL file, and the record
+    has no per-feeder enable flag, timeouts or configuration name. The datafeed password
+    (`Userpass`) and the reserved block are never returned.
     <br>
-    Sorted by `Name` ascending. Paged with the same cursor codec as
-    the rest of the v2 paged endpoints (`Name` is the cursor key).
+    Sorted by feed name, then file and module. Paged with the same cursor codec as the rest
+    of the v2 paged endpoints; the page key is that same name/file/module identity.
 
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -274,7 +290,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4FeederListApiResponse
+        MT4ServerFeedListApiResponse
      """
 
 

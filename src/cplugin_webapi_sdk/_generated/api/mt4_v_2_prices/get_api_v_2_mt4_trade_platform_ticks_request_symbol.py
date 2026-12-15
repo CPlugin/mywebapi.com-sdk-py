@@ -103,7 +103,7 @@ def sync_detailed(
 
      Historical ticks for a symbol over a date range.
 
-    Manager (live) call returning a list of `MT4TickRecord` DTOs.
+    Asks the trade server and returns a list of `MT4TickRecord` records.
     `flags` controls whether raw and/or normalised ticks are
     included (defaults to `All`). Heavy endpoint — pair with
     `Idempotency-Key` for retry safety.
@@ -161,7 +161,7 @@ def sync(
 
      Historical ticks for a symbol over a date range.
 
-    Manager (live) call returning a list of `MT4TickRecord` DTOs.
+    Asks the trade server and returns a list of `MT4TickRecord` records.
     `flags` controls whether raw and/or normalised ticks are
     included (defaults to `All`). Heavy endpoint — pair with
     `Idempotency-Key` for retry safety.
@@ -214,7 +214,7 @@ async def asyncio_detailed(
 
      Historical ticks for a symbol over a date range.
 
-    Manager (live) call returning a list of `MT4TickRecord` DTOs.
+    Asks the trade server and returns a list of `MT4TickRecord` records.
     `flags` controls whether raw and/or normalised ticks are
     included (defaults to `All`). Heavy endpoint — pair with
     `Idempotency-Key` for retry safety.
@@ -272,7 +272,7 @@ async def asyncio(
 
      Historical ticks for a symbol over a date range.
 
-    Manager (live) call returning a list of `MT4TickRecord` DTOs.
+    Asks the trade server and returns a list of `MT4TickRecord` records.
     `flags` controls whether raw and/or normalised ticks are
     included (defaults to `All`). Heavy endpoint — pair with
     `Idempotency-Key` for retry safety.

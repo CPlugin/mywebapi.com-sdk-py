@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4MailSendRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -98,7 +98,7 @@ def sync_detailed(
 
      Send an email to one or more client logins. Requires 'Email' admin right.
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `MailSend(MailBox mail, ICollection<int> logins)`.
     The call is not available in the 64-bit build,
     so this endpoint exists only in the sidecar build.
@@ -110,15 +110,15 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4MailSendRequest | Unset): v2 request DTO for `POST MailSend` (sidecar-only).
+        body (MT4MailSendRequest | Unset): v2 request record for `POST MailSend` (sidecar-only).
             Sends an
             email to one or more client logins. Platform signature:
             `ResultCode MailSend(MailBox mail, ICollection<int> logins)`.
-        body (MT4MailSendRequest | Unset): v2 request DTO for `POST MailSend` (sidecar-only).
+        body (MT4MailSendRequest | Unset): v2 request record for `POST MailSend` (sidecar-only).
             Sends an
             email to one or more client logins. Platform signature:
             `ResultCode MailSend(MailBox mail, ICollection<int> logins)`.
-        body (MT4MailSendRequest | Unset): v2 request DTO for `POST MailSend` (sidecar-only).
+        body (MT4MailSendRequest | Unset): v2 request record for `POST MailSend` (sidecar-only).
             Sends an
             email to one or more client logins. Platform signature:
             `ResultCode MailSend(MailBox mail, ICollection<int> logins)`.
@@ -157,7 +157,7 @@ def sync(
 
      Send an email to one or more client logins. Requires 'Email' admin right.
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `MailSend(MailBox mail, ICollection<int> logins)`.
     The call is not available in the 64-bit build,
     so this endpoint exists only in the sidecar build.
@@ -169,15 +169,15 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4MailSendRequest | Unset): v2 request DTO for `POST MailSend` (sidecar-only).
+        body (MT4MailSendRequest | Unset): v2 request record for `POST MailSend` (sidecar-only).
             Sends an
             email to one or more client logins. Platform signature:
             `ResultCode MailSend(MailBox mail, ICollection<int> logins)`.
-        body (MT4MailSendRequest | Unset): v2 request DTO for `POST MailSend` (sidecar-only).
+        body (MT4MailSendRequest | Unset): v2 request record for `POST MailSend` (sidecar-only).
             Sends an
             email to one or more client logins. Platform signature:
             `ResultCode MailSend(MailBox mail, ICollection<int> logins)`.
-        body (MT4MailSendRequest | Unset): v2 request DTO for `POST MailSend` (sidecar-only).
+        body (MT4MailSendRequest | Unset): v2 request record for `POST MailSend` (sidecar-only).
             Sends an
             email to one or more client logins. Platform signature:
             `ResultCode MailSend(MailBox mail, ICollection<int> logins)`.
@@ -211,7 +211,7 @@ async def asyncio_detailed(
 
      Send an email to one or more client logins. Requires 'Email' admin right.
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `MailSend(MailBox mail, ICollection<int> logins)`.
     The call is not available in the 64-bit build,
     so this endpoint exists only in the sidecar build.
@@ -223,15 +223,15 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4MailSendRequest | Unset): v2 request DTO for `POST MailSend` (sidecar-only).
+        body (MT4MailSendRequest | Unset): v2 request record for `POST MailSend` (sidecar-only).
             Sends an
             email to one or more client logins. Platform signature:
             `ResultCode MailSend(MailBox mail, ICollection<int> logins)`.
-        body (MT4MailSendRequest | Unset): v2 request DTO for `POST MailSend` (sidecar-only).
+        body (MT4MailSendRequest | Unset): v2 request record for `POST MailSend` (sidecar-only).
             Sends an
             email to one or more client logins. Platform signature:
             `ResultCode MailSend(MailBox mail, ICollection<int> logins)`.
-        body (MT4MailSendRequest | Unset): v2 request DTO for `POST MailSend` (sidecar-only).
+        body (MT4MailSendRequest | Unset): v2 request record for `POST MailSend` (sidecar-only).
             Sends an
             email to one or more client logins. Platform signature:
             `ResultCode MailSend(MailBox mail, ICollection<int> logins)`.
@@ -270,7 +270,7 @@ async def asyncio(
 
      Send an email to one or more client logins. Requires 'Email' admin right.
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `MailSend(MailBox mail, ICollection<int> logins)`.
     The call is not available in the 64-bit build,
     so this endpoint exists only in the sidecar build.
@@ -282,15 +282,15 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4MailSendRequest | Unset): v2 request DTO for `POST MailSend` (sidecar-only).
+        body (MT4MailSendRequest | Unset): v2 request record for `POST MailSend` (sidecar-only).
             Sends an
             email to one or more client logins. Platform signature:
             `ResultCode MailSend(MailBox mail, ICollection<int> logins)`.
-        body (MT4MailSendRequest | Unset): v2 request DTO for `POST MailSend` (sidecar-only).
+        body (MT4MailSendRequest | Unset): v2 request record for `POST MailSend` (sidecar-only).
             Sends an
             email to one or more client logins. Platform signature:
             `ResultCode MailSend(MailBox mail, ICollection<int> logins)`.
-        body (MT4MailSendRequest | Unset): v2 request DTO for `POST MailSend` (sidecar-only).
+        body (MT4MailSendRequest | Unset): v2 request record for `POST MailSend` (sidecar-only).
             Sends an
             email to one or more client logins. Platform signature:
             `ResultCode MailSend(MailBox mail, ICollection<int> logins)`.

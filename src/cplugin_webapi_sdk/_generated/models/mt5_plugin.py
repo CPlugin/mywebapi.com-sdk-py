@@ -29,22 +29,22 @@ class MT5Plugin:
     start.
 
         Attributes:
-            name (None | str | Unset): Configuration name; it identifies the record on the trade server.
-            server (int | None | Unset): Identifier of the trade server the module runs on.
-            module (None | str | Unset): Module the configuration belongs to, as the plugin file names it.
+            flags (None | str | Unset): Behaviour flags of the module.
             mode (MT5PluginMode | None | Unset): Whether the platform keeps the configuration loaded.<br/>One of: Disabled,
                 Enabled. Case-insensitive; the numeric value is accepted too. Any other value is refused with error code
                 Validation.
-            flags (None | str | Unset): Behaviour flags of the module.
+            module (None | str | Unset): Module the configuration belongs to, as the plugin file names it.
+            name (None | str | Unset): Configuration name; it identifies the record on the trade server.
             parameters (list[MT5PluginParameter] | None | Unset): Parameters of the module, in storage order.
+            server (int | None | Unset): Identifier of the trade server the module runs on.
      """
 
-    name: None | str | Unset = UNSET
-    server: int | None | Unset = UNSET
-    module: None | str | Unset = UNSET
-    mode: MT5PluginMode | None | Unset = UNSET
     flags: None | str | Unset = UNSET
+    mode: MT5PluginMode | None | Unset = UNSET
+    module: None | str | Unset = UNSET
+    name: None | str | Unset = UNSET
     parameters: list[MT5PluginParameter] | None | Unset = UNSET
+    server: int | None | Unset = UNSET
 
 
 
@@ -52,23 +52,11 @@ class MT5Plugin:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.mt5_plugin_parameter import MT5PluginParameter
-        name: None | str | Unset
-        if isinstance(self.name, Unset):
-            name = UNSET
+        flags: None | str | Unset
+        if isinstance(self.flags, Unset):
+            flags = UNSET
         else:
-            name = self.name
-
-        server: int | None | Unset
-        if isinstance(self.server, Unset):
-            server = UNSET
-        else:
-            server = self.server
-
-        module: None | str | Unset
-        if isinstance(self.module, Unset):
-            module = UNSET
-        else:
-            module = self.module
+            flags = self.flags
 
         mode: None | str | Unset
         if isinstance(self.mode, Unset):
@@ -78,11 +66,17 @@ class MT5Plugin:
         else:
             mode = self.mode
 
-        flags: None | str | Unset
-        if isinstance(self.flags, Unset):
-            flags = UNSET
+        module: None | str | Unset
+        if isinstance(self.module, Unset):
+            module = UNSET
         else:
-            flags = self.flags
+            module = self.module
+
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
         parameters: list[dict[str, Any]] | None | Unset
         if isinstance(self.parameters, Unset):
@@ -97,23 +91,29 @@ class MT5Plugin:
         else:
             parameters = self.parameters
 
+        server: int | None | Unset
+        if isinstance(self.server, Unset):
+            server = UNSET
+        else:
+            server = self.server
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if name is not UNSET:
-            field_dict["name"] = name
-        if server is not UNSET:
-            field_dict["server"] = server
-        if module is not UNSET:
-            field_dict["module"] = module
-        if mode is not UNSET:
-            field_dict["mode"] = mode
         if flags is not UNSET:
             field_dict["flags"] = flags
+        if mode is not UNSET:
+            field_dict["mode"] = mode
+        if module is not UNSET:
+            field_dict["module"] = module
+        if name is not UNSET:
+            field_dict["name"] = name
         if parameters is not UNSET:
             field_dict["parameters"] = parameters
+        if server is not UNSET:
+            field_dict["server"] = server
 
         return field_dict
 
@@ -123,34 +123,14 @@ class MT5Plugin:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.mt5_plugin_parameter import MT5PluginParameter
         d = dict(src_dict)
-        def _parse_name(data: object) -> None | str | Unset:
+        def _parse_flags(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        name = _parse_name(d.pop("name", UNSET))
-
-
-        def _parse_server(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        server = _parse_server(d.pop("server", UNSET))
-
-
-        def _parse_module(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        module = _parse_module(d.pop("module", UNSET))
+        flags = _parse_flags(d.pop("flags", UNSET))
 
 
         def _parse_mode(data: object) -> MT5PluginMode | None | Unset:
@@ -173,14 +153,24 @@ class MT5Plugin:
         mode = _parse_mode(d.pop("mode", UNSET))
 
 
-        def _parse_flags(data: object) -> None | str | Unset:
+        def _parse_module(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        flags = _parse_flags(d.pop("flags", UNSET))
+        module = _parse_module(d.pop("module", UNSET))
+
+
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
 
 
         def _parse_parameters(data: object) -> list[MT5PluginParameter] | None | Unset:
@@ -208,13 +198,23 @@ class MT5Plugin:
         parameters = _parse_parameters(d.pop("parameters", UNSET))
 
 
+        def _parse_server(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        server = _parse_server(d.pop("server", UNSET))
+
+
         mt5_plugin = cls(
-            name=name,
-            server=server,
-            module=module,
-            mode=mode,
             flags=flags,
+            mode=mode,
+            module=module,
+            name=name,
             parameters=parameters,
+            server=server,
         )
 
         return mt5_plugin

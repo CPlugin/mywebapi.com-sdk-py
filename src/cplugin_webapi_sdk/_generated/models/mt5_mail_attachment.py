@@ -25,20 +25,26 @@ class MT5MailAttachment:
     """ File attached to a message of the internal mail system.
 
         Attributes:
+            content (None | str | Unset): Content of the file. Transferred whole, without interpretation.
             name (None | str | Unset): File name as it is shown to the recipient.
             size (int | Unset): Size of the file in bytes.
-            content (None | str | Unset): Content of the file. Transferred whole, without interpretation.
      """
 
+    content: None | str | Unset = UNSET
     name: None | str | Unset = UNSET
     size: int | Unset = UNSET
-    content: None | str | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        content: None | str | Unset
+        if isinstance(self.content, Unset):
+            content = UNSET
+        else:
+            content = self.content
+
         name: None | str | Unset
         if isinstance(self.name, Unset):
             name = UNSET
@@ -47,23 +53,17 @@ class MT5MailAttachment:
 
         size = self.size
 
-        content: None | str | Unset
-        if isinstance(self.content, Unset):
-            content = UNSET
-        else:
-            content = self.content
-
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
+        if content is not UNSET:
+            field_dict["content"] = content
         if name is not UNSET:
             field_dict["name"] = name
         if size is not UNSET:
             field_dict["size"] = size
-        if content is not UNSET:
-            field_dict["content"] = content
 
         return field_dict
 
@@ -72,6 +72,16 @@ class MT5MailAttachment:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        def _parse_content(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        content = _parse_content(d.pop("content", UNSET))
+
+
         def _parse_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -84,20 +94,10 @@ class MT5MailAttachment:
 
         size = d.pop("size", UNSET)
 
-        def _parse_content(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        content = _parse_content(d.pop("content", UNSET))
-
-
         mt5_mail_attachment = cls(
+            content=content,
             name=name,
             size=size,
-            content=content,
         )
 
         return mt5_mail_attachment

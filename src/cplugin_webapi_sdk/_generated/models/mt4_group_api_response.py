@@ -28,36 +28,20 @@ T = TypeVar("T", bound="MT4GroupApiResponse")
 class MT4GroupApiResponse:
     """ Unified v2 response envelope: data is the payload (null on error); error is the
     error object (null on success, always serialised); meta contains response metadata
-    (activityId and optional paging). HTTP status is always 200.
+    (activityId and optional paging). A call that reaches an operation answers HTTP 200 —
+    only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4Group | None | Unset): v2 DTO describing a trading group configuration. Curated subset of the
-                the platform's `ConGroup` — exposes the configuration fields that callers
-                need to inspect margin/leverage/rights settings.
-
-                Deliberately omitted from v2 (vs v1's full ConGroup shape):
-                  * `SmtpServer`, `SmtpLogin`, `SmtpPassword` — SMTP
-                    credentials must never cross the v2 boundary regardless of access
-                    level. `SmtpServer` alone is dropped too because a server name
-                    is rarely useful without its credentials and exposes infra topology.
-                  * `Templates` — server-side filesystem path, irrelevant to API
-                    consumers and a minor information-disclosure risk.
-                  * `SecuritiesHash` — opaque byte[], platform bookkeeping.
-                  * `Reserved`, `UnusedRights`, `SecGroups[32]`,
-                    `SecMargins[128]` — reserved/internal arrays. The two nested
-                    arrays (SecGroups, SecMargins) deserve their own dedicated v2
-                    endpoints (`GroupSecGroupsGet/{group}`, `GroupSecMarginsGet/{group}`)
-                    planned for Wave 3 — including them here would balloon the DTO.
-                  * `NewsLanguages` (uint[]) and `NewsLanguagesTotal` —
-                    rarely consumed; can be added later once the use case is clear.
-
-                Enums (`OTPMode`, `MarginMode`, `NewsMode`,
-                `MarginControllingType`) are returned as their names;
-                `GroupRights` is a flags string, the names of the set bits.
-            error (ApiError | None | Unset): v2 error body. Code is the stable transport error code; ManagerCode is the raw
-                MT4
-                ResultCode (serialized as a string for a known enum member, or as a number for an
-                unrecognised value returned by MT4); Message is a human-readable description.
+            data (MT4Group | None | Unset): Trading group configuration: margin, leverage, rights and news settings.
+                Server file paths, mail-server credentials and platform-internal arrays are not returned;
+                the security entries of a group are read with `GroupSecGroupsGet` and
+                `GroupSecMarginsGet`. Enums are returned as their names, and `GroupRights` is a
+                flags string holding the names of the set bits.
+            error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
+                Code is the
+                stable error category. ManagerCode is the raw result code of the trade server on MT4
+                (null otherwise: on MT5 the result name is in Message). Message is a human-readable
+                description.
             meta (ApiMeta | None | Unset): Response metadata. ActivityId identifies the request — quote it when you contact
                 support.
                 Paging is present only on paginated list responses; otherwise it is omitted.

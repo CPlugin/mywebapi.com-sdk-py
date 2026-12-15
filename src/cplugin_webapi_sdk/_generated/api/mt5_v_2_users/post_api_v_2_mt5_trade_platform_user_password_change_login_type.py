@@ -45,7 +45,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, str):
         if not isinstance(body, Unset):
             _kwargs["json"] = body
@@ -55,7 +55,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -97,9 +97,11 @@ def sync_detailed(
 ) -> Response[BooleanApiResponse]:
     """ Change a user password
 
-     Replaces the stored password of the given type — `Main`, `Investor`,
-    `API` or `Trader` — with the submitted value. The new password must satisfy the
-    group policy, otherwise the platform rejects the change with an error. A successful
+     Replaces the stored password of the given slot — `Main`, `Investor` or
+    `API` — with the submitted value. The new password must have at least 8
+    characters and a lower case letter, an upper case letter, a digit and a special character
+    (build 5661 of the platform), and satisfy the group policy; otherwise the platform rejects the
+    change with `MT_RET_USR_INVALID_PASSWORD`. A successful
     change answers `true`; the other password types are left untouched.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -109,7 +111,10 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         login (int):
-        type_ (UsersPasswords):
+        type_ (UsersPasswords): Password slot of an account. The trade server has these three
+            slots only: the master
+            (`Main`), the investor and the API password. `Trader` is not a slot of the
+            platform and is not accepted by the API.
         x_request_timeout (float | Unset):
         body (str | Unset):
         body (str | Unset):
@@ -151,9 +156,11 @@ def sync(
 ) -> BooleanApiResponse | None:
     """ Change a user password
 
-     Replaces the stored password of the given type — `Main`, `Investor`,
-    `API` or `Trader` — with the submitted value. The new password must satisfy the
-    group policy, otherwise the platform rejects the change with an error. A successful
+     Replaces the stored password of the given slot — `Main`, `Investor` or
+    `API` — with the submitted value. The new password must have at least 8
+    characters and a lower case letter, an upper case letter, a digit and a special character
+    (build 5661 of the platform), and satisfy the group policy; otherwise the platform rejects the
+    change with `MT_RET_USR_INVALID_PASSWORD`. A successful
     change answers `true`; the other password types are left untouched.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -163,7 +170,10 @@ def sync(
     Args:
         trade_platform (UUID):
         login (int):
-        type_ (UsersPasswords):
+        type_ (UsersPasswords): Password slot of an account. The trade server has these three
+            slots only: the master
+            (`Main`), the investor and the API password. `Trader` is not a slot of the
+            platform and is not accepted by the API.
         x_request_timeout (float | Unset):
         body (str | Unset):
         body (str | Unset):
@@ -200,9 +210,11 @@ async def asyncio_detailed(
 ) -> Response[BooleanApiResponse]:
     """ Change a user password
 
-     Replaces the stored password of the given type — `Main`, `Investor`,
-    `API` or `Trader` — with the submitted value. The new password must satisfy the
-    group policy, otherwise the platform rejects the change with an error. A successful
+     Replaces the stored password of the given slot — `Main`, `Investor` or
+    `API` — with the submitted value. The new password must have at least 8
+    characters and a lower case letter, an upper case letter, a digit and a special character
+    (build 5661 of the platform), and satisfy the group policy; otherwise the platform rejects the
+    change with `MT_RET_USR_INVALID_PASSWORD`. A successful
     change answers `true`; the other password types are left untouched.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -212,7 +224,10 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         login (int):
-        type_ (UsersPasswords):
+        type_ (UsersPasswords): Password slot of an account. The trade server has these three
+            slots only: the master
+            (`Main`), the investor and the API password. `Trader` is not a slot of the
+            platform and is not accepted by the API.
         x_request_timeout (float | Unset):
         body (str | Unset):
         body (str | Unset):
@@ -254,9 +269,11 @@ async def asyncio(
 ) -> BooleanApiResponse | None:
     """ Change a user password
 
-     Replaces the stored password of the given type — `Main`, `Investor`,
-    `API` or `Trader` — with the submitted value. The new password must satisfy the
-    group policy, otherwise the platform rejects the change with an error. A successful
+     Replaces the stored password of the given slot — `Main`, `Investor` or
+    `API` — with the submitted value. The new password must have at least 8
+    characters and a lower case letter, an upper case letter, a digit and a special character
+    (build 5661 of the platform), and satisfy the group policy; otherwise the platform rejects the
+    change with `MT_RET_USR_INVALID_PASSWORD`. A successful
     change answers `true`; the other password types are left untouched.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -266,7 +283,10 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         login (int):
-        type_ (UsersPasswords):
+        type_ (UsersPasswords): Password slot of an account. The trade server has these three
+            slots only: the master
+            (`Main`), the investor and the API password. `Trader` is not a slot of the
+            platform and is not accepted by the API.
         x_request_timeout (float | Unset):
         body (str | Unset):
         body (str | Unset):

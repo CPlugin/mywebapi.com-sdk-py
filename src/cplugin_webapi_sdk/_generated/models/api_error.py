@@ -24,17 +24,18 @@ T = TypeVar("T", bound="ApiError")
 
 @_attrs_define
 class ApiError:
-    """ v2 error body. Code is the stable transport error code; ManagerCode is the raw MT4
-    ResultCode (serialized as a string for a known enum member, or as a number for an
-    unrecognised value returned by MT4); Message is a human-readable description.
+    """ v2 error body, present when a call failed even though it answered HTTP 200. Code is the
+    stable error category. ManagerCode is the raw result code of the trade server on MT4
+    (null otherwise: on MT5 the result name is in Message). Message is a human-readable
+    description.
 
         Attributes:
             code (WebApiErrorCode | Unset): Transport-level error classification for v2 responses. Stable across MT4
                 platform versions — clients can branch on this without knowing MT-specific
                 codes. When ErrorCode == MT4Error, see ManagerCode for the underlying
                 MT4 ResultCode value.
-            manager_code (None | ResultCode | Unset): Raw MT4/MT5 manager result code, when the error came from the trading
-                platform; otherwise null.
+            manager_code (None | ResultCode | Unset): Raw MT4 result code when ApiError.Code is MT4Error; null otherwise. On
+                MT5 the result name is in ApiError.Message.
             message (None | str | Unset): Human-readable error description.
      """
 

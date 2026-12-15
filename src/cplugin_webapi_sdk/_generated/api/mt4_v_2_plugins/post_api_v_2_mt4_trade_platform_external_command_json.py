@@ -82,7 +82,7 @@ def sync_detailed(
 
      Plugin custom-command channel with JSON payload in both directions.
 
-    Manager (live) call wrapping `ExternalCommandJSON`. The MT4
+    Server-side call wrapping `ExternalCommandJSON`. The MT4
     server forwards the body to whichever installed plugin claims the
     command first; the first plugin returning `RET_OK` wins and its
     response becomes the v2 payload. The request body is sent verbatim
@@ -144,7 +144,7 @@ def sync(
 
      Plugin custom-command channel with JSON payload in both directions.
 
-    Manager (live) call wrapping `ExternalCommandJSON`. The MT4
+    Server-side call wrapping `ExternalCommandJSON`. The MT4
     server forwards the body to whichever installed plugin claims the
     command first; the first plugin returning `RET_OK` wins and its
     response becomes the v2 payload. The request body is sent verbatim
@@ -201,7 +201,7 @@ async def asyncio_detailed(
 
      Plugin custom-command channel with JSON payload in both directions.
 
-    Manager (live) call wrapping `ExternalCommandJSON`. The MT4
+    Server-side call wrapping `ExternalCommandJSON`. The MT4
     server forwards the body to whichever installed plugin claims the
     command first; the first plugin returning `RET_OK` wins and its
     response becomes the v2 payload. The request body is sent verbatim
@@ -263,7 +263,7 @@ async def asyncio(
 
      Plugin custom-command channel with JSON payload in both directions.
 
-    Manager (live) call wrapping `ExternalCommandJSON`. The MT4
+    Server-side call wrapping `ExternalCommandJSON`. The MT4
     server forwards the body to whichever installed plugin claims the
     command first; the first plugin returning `RET_OK` wins and its
     response becomes the v2 payload. The request body is sent verbatim

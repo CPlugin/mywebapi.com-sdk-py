@@ -59,7 +59,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5MarketChartWriteRequest):
         
         if not isinstance(body, Unset):
@@ -71,7 +71,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -128,6 +128,12 @@ def sync_detailed(
                 Both bounds and at least one bar are required: without a window the call would erase the
                 whole chart history of the symbol, and an empty list would only erase the period. Use
                 `ChartDelete` to remove bars without sending replacements.
+
+    <br>
+                Every sent bar must carry its opening time and all four prices as finite numbers greater
+                than zero, with low at or below open and close and high at or above them; an incomplete
+    or
+                impossible bar is refused before the trade server is called.
 
     <br>
                 The call changes the history of the trade server and is not reversible: removed bars are
@@ -208,6 +214,12 @@ def sync(
                 `ChartDelete` to remove bars without sending replacements.
 
     <br>
+                Every sent bar must carry its opening time and all four prices as finite numbers greater
+                than zero, with low at or below open and close and high at or above them; an incomplete
+    or
+                impossible bar is refused before the trade server is called.
+
+    <br>
                 The call changes the history of the trade server and is not reversible: removed bars are
                 not kept anywhere, so keep a backup of the trade server before writing. The response
                 confirms the trade server accepted the call, not that terminals have already reloaded
@@ -279,6 +291,12 @@ async def asyncio_detailed(
                 Both bounds and at least one bar are required: without a window the call would erase the
                 whole chart history of the symbol, and an empty list would only erase the period. Use
                 `ChartDelete` to remove bars without sending replacements.
+
+    <br>
+                Every sent bar must carry its opening time and all four prices as finite numbers greater
+                than zero, with low at or below open and close and high at or above them; an incomplete
+    or
+                impossible bar is refused before the trade server is called.
 
     <br>
                 The call changes the history of the trade server and is not reversible: removed bars are
@@ -357,6 +375,12 @@ async def asyncio(
                 Both bounds and at least one bar are required: without a window the call would erase the
                 whole chart history of the symbol, and an empty list would only erase the period. Use
                 `ChartDelete` to remove bars without sending replacements.
+
+    <br>
+                Every sent bar must carry its opening time and all four prices as finite numbers greater
+                than zero, with low at or below open and close and high at or above them; an incomplete
+    or
+                impossible bar is refused before the trade server is called.
 
     <br>
                 The call changes the history of the trade server and is not reversible: removed bars are

@@ -41,6 +41,8 @@ MT5_REQUEST_ALL = f"{API}/api/v2/MT5/{TP}/RequestGetAll"
 MT5_ORDER_ADD = f"{API}/api/v2/MT5/{TP}/OrderAdd"
 MT5_MAIL_SEND = f"{API}/api/v2/MT5/{TP}/MailSend"
 MT5_TICK_LAST = f"{API}/api/v2/MT5/{TP}/TickLast/EURUSD"
+MT5_SETTING_GET = f"{API}/api/v2/MT5/{TP}/SettingGet"
+MT5_GEO_RESOLVE = f"{API}/api/v2/MT5/{TP}/GeoResolve"
 
 
 # ---------------------------------------------------------------------------
@@ -93,6 +95,7 @@ NEW_MT5_METHODS = [
     "mail_request",
     "news_request",
     "setting_get",
+    "geo_resolve",
     "mail_send",
     "client_user_request",
     "document_request",
@@ -214,6 +217,92 @@ def test_mt5_mail_send_sends_camel_case():
 # ---------------------------------------------------------------------------
 # Async mirror
 # ---------------------------------------------------------------------------
+
+MT5_SYMBOL_EXIST = f"{API}/api/v2/MT5/{TP}/SymbolExist/EURUSD"
+
+
+@respx.mock
+def test_mt5_symbol_exist_requires_group():
+    """The server requires group=; the facade asks for it before sending."""
+    with _client() as c, pytest.raises(TypeError):
+        c.mt5.symbol_exist(TP, "EURUSD")
+
+
+@respx.mock
+def test_mt5_symbol_exist_sends_group():
+    route = respx.get(MT5_SYMBOL_EXIST).mock(
+        return_value=httpx.Response(200, json=envelope_ok(True))
+    )
+    with _client() as c:
+        assert c.mt5.symbol_exist(TP, "EURUSD", group="real\\forex") is True
+    url = route.calls.last.request.url
+    assert url.params["group"] == "real\\forex"
+
+
+@respx.mock
+def test_mt5_setting_get_requires_section_and_key():
+    """Both are required by the server, so the facade asks for both before sending."""
+    with _client() as c:
+        with pytest.raises(TypeError):
+            c.mt5.setting_get(TP)
+        with pytest.raises(TypeError):
+            c.mt5.setting_get(TP, section="config")
+
+
+@respx.mock
+def test_mt5_setting_get_sends_section_and_key():
+    route = respx.get(MT5_SETTING_GET).mock(
+        return_value=httpx.Response(200, json=envelope_ok({"data": "x"}))
+    )
+    with _client() as c:
+        assert c.mt5.setting_get(TP, section="config", key="server.cfg") == {"data": "x"}
+    url = route.calls.last.request.url
+    assert url.params["section"] == "config"
+    assert url.params["key"] == "server.cfg"
+
+
+@respx.mock
+def test_mt5_geo_resolve_sends_address_and_flags():
+    route = respx.get(MT5_GEO_RESOLVE).mock(
+        return_value=httpx.Response(200, json=envelope_ok({"address": "8.8.8.8"}))
+    )
+    with _client() as c:
+        assert c.mt5.geo_resolve(TP, "8.8.8.8", flags=3) == {"address": "8.8.8.8"}
+    url = route.calls.last.request.url
+    assert url.params["address"] == "8.8.8.8"
+    assert url.params["flags"] == "3"
+
+
+@respx.mock
+def test_mt5_http_400_problem_details_raises_apierror():
+    """A framework 400 is not a v2 envelope and must not unwrap to ``None``."""
+    from cplugin_webapi_sdk import ApiError
+
+    respx.get(MT5_SETTING_GET).mock(
+        return_value=httpx.Response(
+            400,
+            json={"title": "One or more validation errors occurred.",
+                  "status": 400,
+                  "errors": {"section": ["The section field is required."]}},
+        )
+    )
+    with _client() as c, pytest.raises(ApiError) as exc_info:
+        c.mt5.setting_get(TP, section="config", key="server.cfg")
+    assert exc_info.value.code == "Validation"
+    assert exc_info.value.status == 400
+    assert "section" in (exc_info.value.description or "")
+
+
+@respx.mock
+def test_mt5_http_500_empty_body_raises_apierror():
+    from cplugin_webapi_sdk import ApiError
+
+    respx.get(MT5_SETTING_GET).mock(return_value=httpx.Response(500, content=b""))
+    with _client() as c, pytest.raises(ApiError) as exc_info:
+        c.mt5.setting_get(TP, section="config", key="server.cfg")
+    assert exc_info.value.code == "Internal"
+    assert exc_info.value.status == 500
+
 
 @respx.mock
 @pytest.mark.asyncio

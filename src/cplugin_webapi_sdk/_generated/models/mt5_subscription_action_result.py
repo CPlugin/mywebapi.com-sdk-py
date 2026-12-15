@@ -28,12 +28,12 @@ class MT5SubscriptionActionResult:
     """ The subscription record and the action record produced by one subscription change.
 
         Attributes:
-            record (MT5Subscription | None | Unset): The subscription record as the trade server stored it.
             history (MT5SubscriptionHistory | None | Unset): The action record the change was written as.
+            record (MT5Subscription | None | Unset): The subscription record as the trade server stored it.
      """
 
-    record: MT5Subscription | None | Unset = UNSET
     history: MT5SubscriptionHistory | None | Unset = UNSET
+    record: MT5Subscription | None | Unset = UNSET
 
 
 
@@ -42,14 +42,6 @@ class MT5SubscriptionActionResult:
     def to_dict(self) -> dict[str, Any]:
         from ..models.mt5_subscription import MT5Subscription
         from ..models.mt5_subscription_history import MT5SubscriptionHistory
-        record: dict[str, Any] | None | Unset
-        if isinstance(self.record, Unset):
-            record = UNSET
-        elif isinstance(self.record, MT5Subscription):
-            record = self.record.to_dict()
-        else:
-            record = self.record
-
         history: dict[str, Any] | None | Unset
         if isinstance(self.history, Unset):
             history = UNSET
@@ -58,15 +50,23 @@ class MT5SubscriptionActionResult:
         else:
             history = self.history
 
+        record: dict[str, Any] | None | Unset
+        if isinstance(self.record, Unset):
+            record = UNSET
+        elif isinstance(self.record, MT5Subscription):
+            record = self.record.to_dict()
+        else:
+            record = self.record
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if record is not UNSET:
-            field_dict["record"] = record
         if history is not UNSET:
             field_dict["history"] = history
+        if record is not UNSET:
+            field_dict["record"] = record
 
         return field_dict
 
@@ -77,26 +77,6 @@ class MT5SubscriptionActionResult:
         from ..models.mt5_subscription import MT5Subscription
         from ..models.mt5_subscription_history import MT5SubscriptionHistory
         d = dict(src_dict)
-        def _parse_record(data: object) -> MT5Subscription | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                record_type_1 = MT5Subscription.from_dict(data)
-
-
-
-                return record_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(MT5Subscription | None | Unset, data)
-
-        record = _parse_record(d.pop("record", UNSET))
-
-
         def _parse_history(data: object) -> MT5SubscriptionHistory | None | Unset:
             if data is None:
                 return data
@@ -117,9 +97,29 @@ class MT5SubscriptionActionResult:
         history = _parse_history(d.pop("history", UNSET))
 
 
+        def _parse_record(data: object) -> MT5Subscription | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                record_type_1 = MT5Subscription.from_dict(data)
+
+
+
+                return record_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MT5Subscription | None | Unset, data)
+
+        record = _parse_record(d.pop("record", UNSET))
+
+
         mt5_subscription_action_result = cls(
-            record=record,
             history=history,
+            record=record,
         )
 
         return mt5_subscription_action_result

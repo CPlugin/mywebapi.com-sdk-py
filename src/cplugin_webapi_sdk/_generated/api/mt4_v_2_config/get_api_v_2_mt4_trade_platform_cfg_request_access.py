@@ -86,17 +86,17 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4AccessListApiResponse]:
-    r""" List IP firewall rules
+    """ List IP firewall rules
 
      All firewall (IP access) rules configured on the MT4 server, paginated.
 
-    Manager-live read (round-trip). Each entry describes an IP range
+    Each entry describes an IP range
     (IpFrom..IpTo, widened uint→long for JSON safety) with an Action
-    flag and a free-form Comment. Ordering: by (IpFrom, IpTo) ascending.
-    Cursor is an opaque base64 string holding the composite key
-    \"{IpFrom:D10}|{IpTo:D10}\" — D10 width matches uint range (max
-    4_294_967_295 = 10 digits) so lexicographic compare matches
-    numeric compare, and the '|' delimiter cannot appear in IP values.
+    flag and a free-form Comment. Ordering: by the whole row — range, action
+    and comment — ascending. The table allows several rules with the same
+    range and a different action or comment, so the range alone is not a
+    unique page key; the cursor is an opaque token over the full row and a
+    page boundary between two equal-range rules does not drop the second.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -139,17 +139,17 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4AccessListApiResponse | None:
-    r""" List IP firewall rules
+    """ List IP firewall rules
 
      All firewall (IP access) rules configured on the MT4 server, paginated.
 
-    Manager-live read (round-trip). Each entry describes an IP range
+    Each entry describes an IP range
     (IpFrom..IpTo, widened uint→long for JSON safety) with an Action
-    flag and a free-form Comment. Ordering: by (IpFrom, IpTo) ascending.
-    Cursor is an opaque base64 string holding the composite key
-    \"{IpFrom:D10}|{IpTo:D10}\" — D10 width matches uint range (max
-    4_294_967_295 = 10 digits) so lexicographic compare matches
-    numeric compare, and the '|' delimiter cannot appear in IP values.
+    flag and a free-form Comment. Ordering: by the whole row — range, action
+    and comment — ascending. The table allows several rules with the same
+    range and a different action or comment, so the range alone is not a
+    unique page key; the cursor is an opaque token over the full row and a
+    page boundary between two equal-range rules does not drop the second.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -187,17 +187,17 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4AccessListApiResponse]:
-    r""" List IP firewall rules
+    """ List IP firewall rules
 
      All firewall (IP access) rules configured on the MT4 server, paginated.
 
-    Manager-live read (round-trip). Each entry describes an IP range
+    Each entry describes an IP range
     (IpFrom..IpTo, widened uint→long for JSON safety) with an Action
-    flag and a free-form Comment. Ordering: by (IpFrom, IpTo) ascending.
-    Cursor is an opaque base64 string holding the composite key
-    \"{IpFrom:D10}|{IpTo:D10}\" — D10 width matches uint range (max
-    4_294_967_295 = 10 digits) so lexicographic compare matches
-    numeric compare, and the '|' delimiter cannot appear in IP values.
+    flag and a free-form Comment. Ordering: by the whole row — range, action
+    and comment — ascending. The table allows several rules with the same
+    range and a different action or comment, so the range alone is not a
+    unique page key; the cursor is an opaque token over the full row and a
+    page boundary between two equal-range rules does not drop the second.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -240,17 +240,17 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4AccessListApiResponse | None:
-    r""" List IP firewall rules
+    """ List IP firewall rules
 
      All firewall (IP access) rules configured on the MT4 server, paginated.
 
-    Manager-live read (round-trip). Each entry describes an IP range
+    Each entry describes an IP range
     (IpFrom..IpTo, widened uint→long for JSON safety) with an Action
-    flag and a free-form Comment. Ordering: by (IpFrom, IpTo) ascending.
-    Cursor is an opaque base64 string holding the composite key
-    \"{IpFrom:D10}|{IpTo:D10}\" — D10 width matches uint range (max
-    4_294_967_295 = 10 digits) so lexicographic compare matches
-    numeric compare, and the '|' delimiter cannot appear in IP values.
+    flag and a free-form Comment. Ordering: by the whole row — range, action
+    and comment — ascending. The table allows several rules with the same
+    range and a different action or comment, so the range alone is not a
+    unique page key; the cursor is an opaque token over the full row and a
+    page boundary between two equal-range rules does not drop the second.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

@@ -88,7 +88,7 @@ def sync_detailed(
 
      All trades belonging to accounts in a given group (admin scope).
 
-    Manager (live) call. Returns trades for every account assigned to
+    Asks the trade server directly. Returns trades for every account assigned to
     the given group. `openOnly=true` filters out closed trades on
     the server side. Pair with `Idempotency-Key` on retry — large
     groups can return substantial payloads.
@@ -138,7 +138,7 @@ def sync(
 
      All trades belonging to accounts in a given group (admin scope).
 
-    Manager (live) call. Returns trades for every account assigned to
+    Asks the trade server directly. Returns trades for every account assigned to
     the given group. `openOnly=true` filters out closed trades on
     the server side. Pair with `Idempotency-Key` on retry — large
     groups can return substantial payloads.
@@ -183,7 +183,7 @@ async def asyncio_detailed(
 
      All trades belonging to accounts in a given group (admin scope).
 
-    Manager (live) call. Returns trades for every account assigned to
+    Asks the trade server directly. Returns trades for every account assigned to
     the given group. `openOnly=true` filters out closed trades on
     the server side. Pair with `Idempotency-Key` on retry — large
     groups can return substantial payloads.
@@ -233,7 +233,7 @@ async def asyncio(
 
      All trades belonging to accounts in a given group (admin scope).
 
-    Manager (live) call. Returns trades for every account assigned to
+    Asks the trade server directly. Returns trades for every account assigned to
     the given group. `openOnly=true` filters out closed trades on
     the server side. Pair with `Idempotency-Key` on retry — large
     groups can return substantial payloads.

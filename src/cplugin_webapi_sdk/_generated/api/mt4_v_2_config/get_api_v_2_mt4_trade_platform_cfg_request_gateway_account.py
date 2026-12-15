@@ -90,7 +90,7 @@ def sync_detailed(
 
      All STP gateway-account configuration entries on the MT4 server, paginated by stable internal Id.
 
-    Manager-live read (round-trip). Each entry describes an external
+    Each entry describes an external
     MT4 server connection used for STP order routing: public Name, an
     internal Id (stable identifier — used as the cursor key), the
     external server Login + Address, a NotifyLogins fixed-size array
@@ -143,7 +143,7 @@ def sync(
 
      All STP gateway-account configuration entries on the MT4 server, paginated by stable internal Id.
 
-    Manager-live read (round-trip). Each entry describes an external
+    Each entry describes an external
     MT4 server connection used for STP order routing: public Name, an
     internal Id (stable identifier — used as the cursor key), the
     external server Login + Address, a NotifyLogins fixed-size array
@@ -191,7 +191,7 @@ async def asyncio_detailed(
 
      All STP gateway-account configuration entries on the MT4 server, paginated by stable internal Id.
 
-    Manager-live read (round-trip). Each entry describes an external
+    Each entry describes an external
     MT4 server connection used for STP order routing: public Name, an
     internal Id (stable identifier — used as the cursor key), the
     external server Login + Address, a NotifyLogins fixed-size array
@@ -244,7 +244,7 @@ async def asyncio(
 
      All STP gateway-account configuration entries on the MT4 server, paginated by stable internal Id.
 
-    Manager-live read (round-trip). Each entry describes an external
+    Each entry describes an external
     MT4 server connection used for STP order routing: public Name, an
     internal Id (stable identifier — used as the cursor key), the
     external server Login + Address, a NotifyLogins fixed-size array

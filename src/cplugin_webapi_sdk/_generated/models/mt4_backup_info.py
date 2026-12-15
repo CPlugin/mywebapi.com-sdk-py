@@ -23,7 +23,7 @@ T = TypeVar("T", bound="MT4BackupInfo")
 
 @_attrs_define
 class MT4BackupInfo:
-    """ v2 DTO for a single MT4 backup file descriptor. Curated subset of
+    """ v2 record for a single MT4 backup file descriptor. Curated subset of
     the platform's `BackupInfo` — drops the 6-int reserved blob and
     keeps only the three consumer-facing fields.
 

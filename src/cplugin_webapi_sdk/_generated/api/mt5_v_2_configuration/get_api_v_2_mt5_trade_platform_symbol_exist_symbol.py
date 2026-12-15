@@ -19,7 +19,7 @@ def _get_kwargs(
     trade_platform: UUID,
     symbol: str,
     *,
-    group: str | Unset = UNSET,
+    group: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -80,7 +80,7 @@ def sync_detailed(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
-    group: str | Unset = UNSET,
+    group: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5SymbolExistResultApiResponse]:
@@ -106,7 +106,7 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         symbol (str):
-        group (str | Unset):
+        group (str):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -137,7 +137,7 @@ def sync(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
-    group: str | Unset = UNSET,
+    group: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5SymbolExistResultApiResponse | None:
@@ -163,7 +163,7 @@ def sync(
     Args:
         trade_platform (UUID):
         symbol (str):
-        group (str | Unset):
+        group (str):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -189,7 +189,7 @@ async def asyncio_detailed(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
-    group: str | Unset = UNSET,
+    group: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5SymbolExistResultApiResponse]:
@@ -215,7 +215,7 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         symbol (str):
-        group (str | Unset):
+        group (str):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -246,7 +246,7 @@ async def asyncio(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
-    group: str | Unset = UNSET,
+    group: str,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5SymbolExistResultApiResponse | None:
@@ -272,7 +272,7 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         symbol (str):
-        group (str | Unset):
+        group (str):
         x_request_timeout (float | Unset):
 
     Raises:

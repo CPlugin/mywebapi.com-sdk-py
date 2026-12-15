@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4Backup):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,15 +96,15 @@ def sync_detailed(
 ) -> Response[MT4BackupApiResponse]:
     r""" Update backup config
 
-     Update server backup configuration — Type 1 mutator.
+     Update server backup configuration.
 
-    Manager (live) call. Reads the current `ConBackup`, overlays
+    Asks the trade server directly. Reads the current `ConBackup`, overlays
     the fields in `MT4Backup` onto it, and writes back via
     `CfgUpdateBackup`. Two classes of preserved fields:
     <list type=\"bullet\"><item><b>Slave-server credential</b> — `WatchPassword` stays
             whatever the platform read live. It is unreachable from the
-            v2 request body (DTO does not expose it).</item><item><b>Last-completion timestamps</b> —
-    `FullBackupLastTime`,
+            v2 request body (the request does not carry it).</item><item><b>Last-completion
+    timestamps</b> — `FullBackupLastTime`,
             `ArchiveLastTime`, `ExportLastTime`, `WatchTimestamp`.
             Server-derived runtime state that clients must not overwrite.</item></list>
     Echoes the merged `MT4Backup` in the response.
@@ -158,15 +158,15 @@ def sync(
 ) -> MT4BackupApiResponse | None:
     r""" Update backup config
 
-     Update server backup configuration — Type 1 mutator.
+     Update server backup configuration.
 
-    Manager (live) call. Reads the current `ConBackup`, overlays
+    Asks the trade server directly. Reads the current `ConBackup`, overlays
     the fields in `MT4Backup` onto it, and writes back via
     `CfgUpdateBackup`. Two classes of preserved fields:
     <list type=\"bullet\"><item><b>Slave-server credential</b> — `WatchPassword` stays
             whatever the platform read live. It is unreachable from the
-            v2 request body (DTO does not expose it).</item><item><b>Last-completion timestamps</b> —
-    `FullBackupLastTime`,
+            v2 request body (the request does not carry it).</item><item><b>Last-completion
+    timestamps</b> — `FullBackupLastTime`,
             `ArchiveLastTime`, `ExportLastTime`, `WatchTimestamp`.
             Server-derived runtime state that clients must not overwrite.</item></list>
     Echoes the merged `MT4Backup` in the response.
@@ -215,15 +215,15 @@ async def asyncio_detailed(
 ) -> Response[MT4BackupApiResponse]:
     r""" Update backup config
 
-     Update server backup configuration — Type 1 mutator.
+     Update server backup configuration.
 
-    Manager (live) call. Reads the current `ConBackup`, overlays
+    Asks the trade server directly. Reads the current `ConBackup`, overlays
     the fields in `MT4Backup` onto it, and writes back via
     `CfgUpdateBackup`. Two classes of preserved fields:
     <list type=\"bullet\"><item><b>Slave-server credential</b> — `WatchPassword` stays
             whatever the platform read live. It is unreachable from the
-            v2 request body (DTO does not expose it).</item><item><b>Last-completion timestamps</b> —
-    `FullBackupLastTime`,
+            v2 request body (the request does not carry it).</item><item><b>Last-completion
+    timestamps</b> — `FullBackupLastTime`,
             `ArchiveLastTime`, `ExportLastTime`, `WatchTimestamp`.
             Server-derived runtime state that clients must not overwrite.</item></list>
     Echoes the merged `MT4Backup` in the response.
@@ -277,15 +277,15 @@ async def asyncio(
 ) -> MT4BackupApiResponse | None:
     r""" Update backup config
 
-     Update server backup configuration — Type 1 mutator.
+     Update server backup configuration.
 
-    Manager (live) call. Reads the current `ConBackup`, overlays
+    Asks the trade server directly. Reads the current `ConBackup`, overlays
     the fields in `MT4Backup` onto it, and writes back via
     `CfgUpdateBackup`. Two classes of preserved fields:
     <list type=\"bullet\"><item><b>Slave-server credential</b> — `WatchPassword` stays
             whatever the platform read live. It is unreachable from the
-            v2 request body (DTO does not expose it).</item><item><b>Last-completion timestamps</b> —
-    `FullBackupLastTime`,
+            v2 request body (the request does not carry it).</item><item><b>Last-completion
+    timestamps</b> — `FullBackupLastTime`,
             `ArchiveLastTime`, `ExportLastTime`, `WatchTimestamp`.
             Server-derived runtime state that clients must not overwrite.</item></list>
     Echoes the merged `MT4Backup` in the response.

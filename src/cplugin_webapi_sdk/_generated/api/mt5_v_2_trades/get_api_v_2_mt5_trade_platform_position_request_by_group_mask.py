@@ -91,7 +91,9 @@ def sync_detailed(
     """ List positions by group
 
      Returns open positions for all logins in groups matching the mask,
-    ordered by Position ID ascending. Use the cursor for the next page.
+    ordered by Position ID ascending. Use the cursor for the next page; a cursor
+    that was not issued by this call is answered as a `Validation` error.
+    `limit` is optional and must be between 1 and 5000.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -140,7 +142,9 @@ def sync(
     """ List positions by group
 
      Returns open positions for all logins in groups matching the mask,
-    ordered by Position ID ascending. Use the cursor for the next page.
+    ordered by Position ID ascending. Use the cursor for the next page; a cursor
+    that was not issued by this call is answered as a `Validation` error.
+    `limit` is optional and must be between 1 and 5000.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -184,7 +188,9 @@ async def asyncio_detailed(
     """ List positions by group
 
      Returns open positions for all logins in groups matching the mask,
-    ordered by Position ID ascending. Use the cursor for the next page.
+    ordered by Position ID ascending. Use the cursor for the next page; a cursor
+    that was not issued by this call is answered as a `Validation` error.
+    `limit` is optional and must be between 1 and 5000.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -233,7 +239,9 @@ async def asyncio(
     """ List positions by group
 
      Returns open positions for all logins in groups matching the mask,
-    ordered by Position ID ascending. Use the cursor for the next page.
+    ordered by Position ID ascending. Use the cursor for the next page; a cursor
+    that was not issued by this call is answered as a `Validation` error.
+    `limit` is optional and must be between 1 and 5000.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

@@ -21,7 +21,7 @@ T = TypeVar("T", bound="TradeProfitResult")
 
 @_attrs_define
 class TradeProfitResult:
-    """ Result of a profit calculation, v2 response DTO.
+    """ Result of a profit calculation, v2 response record.
 
         Attributes:
             profit (float | Unset): Profit of the hypothetical position in the deposit currency of the group.

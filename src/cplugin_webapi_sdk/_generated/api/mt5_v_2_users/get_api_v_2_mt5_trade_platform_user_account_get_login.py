@@ -75,12 +75,12 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5AccountApiResponse]:
-    """ Read the account state from the pump cache
+    """ Read the account state from the cached copy
 
      Returns the trading state of the account — balance, credit, margin, equity and
-    stop-out values — as held by the local pump cache. The data is as fresh as the last
+    stop-out values — as held by the local cached copy. The data is as fresh as the last
     update delivered by the server, so it can lag behind a direct server request. The call
-    only reads and changes nothing. It requires the pumping connection of users, orders
+    only reads and changes nothing. It requires the live connection of users, orders
     and positions; without it the platform answers with an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -121,12 +121,12 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5AccountApiResponse | None:
-    """ Read the account state from the pump cache
+    """ Read the account state from the cached copy
 
      Returns the trading state of the account — balance, credit, margin, equity and
-    stop-out values — as held by the local pump cache. The data is as fresh as the last
+    stop-out values — as held by the local cached copy. The data is as fresh as the last
     update delivered by the server, so it can lag behind a direct server request. The call
-    only reads and changes nothing. It requires the pumping connection of users, orders
+    only reads and changes nothing. It requires the live connection of users, orders
     and positions; without it the platform answers with an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -162,12 +162,12 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5AccountApiResponse]:
-    """ Read the account state from the pump cache
+    """ Read the account state from the cached copy
 
      Returns the trading state of the account — balance, credit, margin, equity and
-    stop-out values — as held by the local pump cache. The data is as fresh as the last
+    stop-out values — as held by the local cached copy. The data is as fresh as the last
     update delivered by the server, so it can lag behind a direct server request. The call
-    only reads and changes nothing. It requires the pumping connection of users, orders
+    only reads and changes nothing. It requires the live connection of users, orders
     and positions; without it the platform answers with an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -208,12 +208,12 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5AccountApiResponse | None:
-    """ Read the account state from the pump cache
+    """ Read the account state from the cached copy
 
      Returns the trading state of the account — balance, credit, margin, equity and
-    stop-out values — as held by the local pump cache. The data is as fresh as the last
+    stop-out values — as held by the local cached copy. The data is as fresh as the last
     update delivered by the server, so it can lag behind a direct server request. The call
-    only reads and changes nothing. It requires the pumping connection of users, orders
+    only reads and changes nothing. It requires the live connection of users, orders
     and positions; without it the platform answers with an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

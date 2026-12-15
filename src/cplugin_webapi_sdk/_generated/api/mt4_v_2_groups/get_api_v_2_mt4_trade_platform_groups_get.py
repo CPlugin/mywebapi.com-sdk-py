@@ -75,12 +75,12 @@ def sync_detailed(
 ) -> Response[MT4GroupListApiResponse]:
     """ List trading groups (cached)
 
-     All trading groups configured on the MT4 server from the pump cache.
+     All trading groups configured on the MT4 server from the cached copy.
 
-    Pump-cached read. Curated DTO drops SMTP credentials, template paths,
-    and nested SecGroups/SecMargins arrays (those get dedicated v2
-    endpoints in a later wave). Typical group counts are small (dozens),
-    so no pagination is needed.
+    Cached read. Curated record drops SMTP credentials, template paths,
+    and nested SecGroups/SecMargins arrays (those are read with
+    `GroupSecGroupsGet` and `GroupSecMarginsGet`). Typical group
+    counts are small (dozens), so no pagination is needed.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -119,12 +119,12 @@ def sync(
 ) -> MT4GroupListApiResponse | None:
     """ List trading groups (cached)
 
-     All trading groups configured on the MT4 server from the pump cache.
+     All trading groups configured on the MT4 server from the cached copy.
 
-    Pump-cached read. Curated DTO drops SMTP credentials, template paths,
-    and nested SecGroups/SecMargins arrays (those get dedicated v2
-    endpoints in a later wave). Typical group counts are small (dozens),
-    so no pagination is needed.
+    Cached read. Curated record drops SMTP credentials, template paths,
+    and nested SecGroups/SecMargins arrays (those are read with
+    `GroupSecGroupsGet` and `GroupSecMarginsGet`). Typical group
+    counts are small (dozens), so no pagination is needed.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -158,12 +158,12 @@ async def asyncio_detailed(
 ) -> Response[MT4GroupListApiResponse]:
     """ List trading groups (cached)
 
-     All trading groups configured on the MT4 server from the pump cache.
+     All trading groups configured on the MT4 server from the cached copy.
 
-    Pump-cached read. Curated DTO drops SMTP credentials, template paths,
-    and nested SecGroups/SecMargins arrays (those get dedicated v2
-    endpoints in a later wave). Typical group counts are small (dozens),
-    so no pagination is needed.
+    Cached read. Curated record drops SMTP credentials, template paths,
+    and nested SecGroups/SecMargins arrays (those are read with
+    `GroupSecGroupsGet` and `GroupSecMarginsGet`). Typical group
+    counts are small (dozens), so no pagination is needed.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -202,12 +202,12 @@ async def asyncio(
 ) -> MT4GroupListApiResponse | None:
     """ List trading groups (cached)
 
-     All trading groups configured on the MT4 server from the pump cache.
+     All trading groups configured on the MT4 server from the cached copy.
 
-    Pump-cached read. Curated DTO drops SMTP credentials, template paths,
-    and nested SecGroups/SecMargins arrays (those get dedicated v2
-    endpoints in a later wave). Typical group counts are small (dozens),
-    so no pagination is needed.
+    Cached read. Curated record drops SMTP credentials, template paths,
+    and nested SecGroups/SecMargins arrays (those are read with
+    `GroupSecGroupsGet` and `GroupSecMarginsGet`). Typical group
+    counts are small (dozens), so no pagination is needed.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

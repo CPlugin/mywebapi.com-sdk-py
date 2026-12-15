@@ -20,6 +20,7 @@ def _get_kwargs(
     trade_platform: UUID,
     *,
     body:    MT5SymbolsRequest  |     MT5SymbolsRequest  |     MT5SymbolsRequest  | Unset = UNSET,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -32,11 +33,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["confirm"] = confirm
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/api/v2/MT5/{trade_platform}/SelectedDeleteBatch".format(trade_platform=quote(str(trade_platform), safe=""),),
+        "params": params,
     }
 
     if isinstance(body, MT5SymbolsRequest):
@@ -44,7 +52,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5SymbolsRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +64,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -91,6 +99,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body:    MT5SymbolsRequest  |     MT5SymbolsRequest  |     MT5SymbolsRequest  | Unset = UNSET,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -100,16 +109,23 @@ def sync_detailed(
     stay in the list and make the platform reject the batch while the manager application
     receives orders or positions. Names that are not in the list are ignored.
 
+    The list is shared by every REST caller and every streaming subscriber of the platform,
+    so the call requires `confirm=true` and restores the list with every symbol the
+    manager account may see immediately after the removal: a successful call leaves no
+    permanent change to the list. When the list cannot be restored, the call fails with an
+    internal error instead of reporting success.
+
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
     (`X-Request-Outcome: unknown`): check its result before repeating it.
 
     Args:
         trade_platform (UUID):
+        confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -123,6 +139,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         trade_platform=trade_platform,
 body=body,
+confirm=confirm,
 x_request_timeout=x_request_timeout,
 
     )
@@ -138,6 +155,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body:    MT5SymbolsRequest  |     MT5SymbolsRequest  |     MT5SymbolsRequest  | Unset = UNSET,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -147,16 +165,23 @@ def sync(
     stay in the list and make the platform reject the batch while the manager application
     receives orders or positions. Names that are not in the list are ignored.
 
+    The list is shared by every REST caller and every streaming subscriber of the platform,
+    so the call requires `confirm=true` and restores the list with every symbol the
+    manager account may see immediately after the removal: a successful call leaves no
+    permanent change to the list. When the list cannot be restored, the call fails with an
+    internal error instead of reporting success.
+
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
     (`X-Request-Outcome: unknown`): check its result before repeating it.
 
     Args:
         trade_platform (UUID):
+        confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -171,6 +196,7 @@ def sync(
         trade_platform=trade_platform,
 client=client,
 body=body,
+confirm=confirm,
 x_request_timeout=x_request_timeout,
 
     ).parsed
@@ -180,6 +206,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body:    MT5SymbolsRequest  |     MT5SymbolsRequest  |     MT5SymbolsRequest  | Unset = UNSET,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -189,16 +216,23 @@ async def asyncio_detailed(
     stay in the list and make the platform reject the batch while the manager application
     receives orders or positions. Names that are not in the list are ignored.
 
+    The list is shared by every REST caller and every streaming subscriber of the platform,
+    so the call requires `confirm=true` and restores the list with every symbol the
+    manager account may see immediately after the removal: a successful call leaves no
+    permanent change to the list. When the list cannot be restored, the call fails with an
+    internal error instead of reporting success.
+
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
     (`X-Request-Outcome: unknown`): check its result before repeating it.
 
     Args:
         trade_platform (UUID):
+        confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -212,6 +246,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         trade_platform=trade_platform,
 body=body,
+confirm=confirm,
 x_request_timeout=x_request_timeout,
 
     )
@@ -227,6 +262,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body:    MT5SymbolsRequest  |     MT5SymbolsRequest  |     MT5SymbolsRequest  | Unset = UNSET,
+    confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -236,16 +272,23 @@ async def asyncio(
     stay in the list and make the platform reject the batch while the manager application
     receives orders or positions. Names that are not in the list are ignored.
 
+    The list is shared by every REST caller and every streaming subscriber of the platform,
+    so the call requires `confirm=true` and restores the list with every symbol the
+    manager account may see immediately after the removal: a successful call leaves no
+    permanent change to the list. When the list cannot be restored, the call fails with an
+    internal error instead of reporting success.
+
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
     (`X-Request-Outcome: unknown`): check its result before repeating it.
 
     Args:
         trade_platform (UUID):
+        confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -260,6 +303,7 @@ async def asyncio(
         trade_platform=trade_platform,
 client=client,
 body=body,
+confirm=confirm,
 x_request_timeout=x_request_timeout,
 
     )).parsed

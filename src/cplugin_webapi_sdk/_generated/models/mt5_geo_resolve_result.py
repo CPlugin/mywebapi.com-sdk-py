@@ -29,13 +29,13 @@ class MT5GeoResolveResult:
 
         Attributes:
             address (None | str | Unset): The address as it was submitted.
-            result (MT5Result | Unset):
             record (MT5GeoRecord | None | Unset): Description of the address; absent when the address was not resolved.
+            result (MT5Result | Unset):
      """
 
     address: None | str | Unset = UNSET
-    result: MT5Result | Unset = UNSET
     record: MT5GeoRecord | None | Unset = UNSET
+    result: MT5Result | Unset = UNSET
 
 
 
@@ -49,11 +49,6 @@ class MT5GeoResolveResult:
         else:
             address = self.address
 
-        result: str | Unset = UNSET
-        if not isinstance(self.result, Unset):
-            result = self.result.value
-
-
         record: dict[str, Any] | None | Unset
         if isinstance(self.record, Unset):
             record = UNSET
@@ -62,6 +57,11 @@ class MT5GeoResolveResult:
         else:
             record = self.record
 
+        result: str | Unset = UNSET
+        if not isinstance(self.result, Unset):
+            result = self.result.value
+
+
 
         field_dict: dict[str, Any] = {}
 
@@ -69,10 +69,10 @@ class MT5GeoResolveResult:
         })
         if address is not UNSET:
             field_dict["address"] = address
-        if result is not UNSET:
-            field_dict["result"] = result
         if record is not UNSET:
             field_dict["record"] = record
+        if result is not UNSET:
+            field_dict["result"] = result
 
         return field_dict
 
@@ -90,16 +90,6 @@ class MT5GeoResolveResult:
             return cast(None | str | Unset, data)
 
         address = _parse_address(d.pop("address", UNSET))
-
-
-        _result = d.pop("result", UNSET)
-        result: MT5Result | Unset
-        if isinstance(_result,  Unset):
-            result = UNSET
-        else:
-            result = MT5Result(_result)
-
-
 
 
         def _parse_record(data: object) -> MT5GeoRecord | None | Unset:
@@ -122,10 +112,20 @@ class MT5GeoResolveResult:
         record = _parse_record(d.pop("record", UNSET))
 
 
+        _result = d.pop("result", UNSET)
+        result: MT5Result | Unset
+        if isinstance(_result,  Unset):
+            result = UNSET
+        else:
+            result = MT5Result(_result)
+
+
+
+
         mt5_geo_resolve_result = cls(
             address=address,
-            result=result,
             record=record,
+            result=result,
         )
 
         return mt5_geo_resolve_result

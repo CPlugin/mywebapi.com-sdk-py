@@ -87,13 +87,13 @@ def sync_detailed(
      Opens a server-side incremental sync session for daily reports modified at or after timestamp.
     Follow up with `DailySyncRead` to retrieve the snapshot.
 
-    Manager-live POST (modifies server-side session state). The two-call
+    (modifies server-side session state). The two-call
     cycle `DailySyncStart → DailySyncRead` is the broker pattern for
     pulling only-changed-since-last-poll daily reports; pass
     `timestamp=0` to request all records.
 
     `timestamp` is a Unix epoch second (int32) in MT4 server-local
-    time, not UTC. Platform marshals it directly to `__time32_t` —
+    time, not UTC. It is a 32-bit value —
     pre-1970 / post-2038 values are out of range.
 
     Returns a bare success envelope (no payload); the actual data comes
@@ -143,13 +143,13 @@ def sync(
      Opens a server-side incremental sync session for daily reports modified at or after timestamp.
     Follow up with `DailySyncRead` to retrieve the snapshot.
 
-    Manager-live POST (modifies server-side session state). The two-call
+    (modifies server-side session state). The two-call
     cycle `DailySyncStart → DailySyncRead` is the broker pattern for
     pulling only-changed-since-last-poll daily reports; pass
     `timestamp=0` to request all records.
 
     `timestamp` is a Unix epoch second (int32) in MT4 server-local
-    time, not UTC. Platform marshals it directly to `__time32_t` —
+    time, not UTC. It is a 32-bit value —
     pre-1970 / post-2038 values are out of range.
 
     Returns a bare success envelope (no payload); the actual data comes
@@ -194,13 +194,13 @@ async def asyncio_detailed(
      Opens a server-side incremental sync session for daily reports modified at or after timestamp.
     Follow up with `DailySyncRead` to retrieve the snapshot.
 
-    Manager-live POST (modifies server-side session state). The two-call
+    (modifies server-side session state). The two-call
     cycle `DailySyncStart → DailySyncRead` is the broker pattern for
     pulling only-changed-since-last-poll daily reports; pass
     `timestamp=0` to request all records.
 
     `timestamp` is a Unix epoch second (int32) in MT4 server-local
-    time, not UTC. Platform marshals it directly to `__time32_t` —
+    time, not UTC. It is a 32-bit value —
     pre-1970 / post-2038 values are out of range.
 
     Returns a bare success envelope (no payload); the actual data comes
@@ -250,13 +250,13 @@ async def asyncio(
      Opens a server-side incremental sync session for daily reports modified at or after timestamp.
     Follow up with `DailySyncRead` to retrieve the snapshot.
 
-    Manager-live POST (modifies server-side session state). The two-call
+    (modifies server-side session state). The two-call
     cycle `DailySyncStart → DailySyncRead` is the broker pattern for
     pulling only-changed-since-last-poll daily reports; pass
     `timestamp=0` to request all records.
 
     `timestamp` is a Unix epoch second (int32) in MT4 server-local
-    time, not UTC. Platform marshals it directly to `__time32_t` —
+    time, not UTC. It is a 32-bit value —
     pre-1970 / post-2038 values are out of range.
 
     Returns a bare success envelope (no payload); the actual data comes

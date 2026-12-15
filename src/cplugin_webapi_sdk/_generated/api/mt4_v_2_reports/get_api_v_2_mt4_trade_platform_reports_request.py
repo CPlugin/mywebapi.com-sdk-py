@@ -19,9 +19,9 @@ import datetime
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -37,19 +37,13 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_from_: str | Unset = UNSET
-    if not isinstance(from_, Unset):
-        json_from_ = from_.isoformat()
+    json_from_ = from_.isoformat()
     params["from"] = json_from_
 
-    json_to: str | Unset = UNSET
-    if not isinstance(to, Unset):
-        json_to = to.isoformat()
+    json_to = to.isoformat()
     params["to"] = json_to
 
-    json_logins: list[int] | Unset = UNSET
-    if not isinstance(logins, Unset):
-        json_logins = logins
+    json_logins = logins
 
 
     params["logins"] = json_logins
@@ -99,9 +93,9 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -111,7 +105,7 @@ def sync_detailed(
      Closed-trade reports for a batch of account logins within a time window — the data set that drives
     broker financial reporting (PnL, commissions, taxes) and customer trade-history exports.
 
-    Manager-live read (round-trip to MT4 server). Pass logins as repeated
+    (round-trip to MT4 server). Pass logins as repeated
     query parameters: `?logins=1001&logins=1002&logins=1003`.
     Server-side billing counts this as one Manager request regardless of
     batch size — prefer one batched call over a per-login loop.
@@ -122,7 +116,7 @@ def sync_detailed(
     server-defined report template — leave it null/empty to use the
     default `\"RTL_report\"` template (closed trades within the window).
 
-    Pump cache is NOT consulted — data reflects authoritative server
+    The cached copy is not consulted — data reflects authoritative server
     history. Note: the platform comment warns that asking for a window
     where the manager account lacks the `Reports` permission may
     cause MT4 to drop the manager connection; this endpoint guards that
@@ -135,9 +129,9 @@ def sync_detailed(
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
-        logins (list[int] | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
+        logins (list[int]):
         name (str | Unset):
         x_request_timeout (float | Unset):
 
@@ -170,9 +164,9 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -182,7 +176,7 @@ def sync(
      Closed-trade reports for a batch of account logins within a time window — the data set that drives
     broker financial reporting (PnL, commissions, taxes) and customer trade-history exports.
 
-    Manager-live read (round-trip to MT4 server). Pass logins as repeated
+    (round-trip to MT4 server). Pass logins as repeated
     query parameters: `?logins=1001&logins=1002&logins=1003`.
     Server-side billing counts this as one Manager request regardless of
     batch size — prefer one batched call over a per-login loop.
@@ -193,7 +187,7 @@ def sync(
     server-defined report template — leave it null/empty to use the
     default `\"RTL_report\"` template (closed trades within the window).
 
-    Pump cache is NOT consulted — data reflects authoritative server
+    The cached copy is not consulted — data reflects authoritative server
     history. Note: the platform comment warns that asking for a window
     where the manager account lacks the `Reports` permission may
     cause MT4 to drop the manager connection; this endpoint guards that
@@ -206,9 +200,9 @@ def sync(
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
-        logins (list[int] | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
+        logins (list[int]):
         name (str | Unset):
         x_request_timeout (float | Unset):
 
@@ -236,9 +230,9 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -248,7 +242,7 @@ async def asyncio_detailed(
      Closed-trade reports for a batch of account logins within a time window — the data set that drives
     broker financial reporting (PnL, commissions, taxes) and customer trade-history exports.
 
-    Manager-live read (round-trip to MT4 server). Pass logins as repeated
+    (round-trip to MT4 server). Pass logins as repeated
     query parameters: `?logins=1001&logins=1002&logins=1003`.
     Server-side billing counts this as one Manager request regardless of
     batch size — prefer one batched call over a per-login loop.
@@ -259,7 +253,7 @@ async def asyncio_detailed(
     server-defined report template — leave it null/empty to use the
     default `\"RTL_report\"` template (closed trades within the window).
 
-    Pump cache is NOT consulted — data reflects authoritative server
+    The cached copy is not consulted — data reflects authoritative server
     history. Note: the platform comment warns that asking for a window
     where the manager account lacks the `Reports` permission may
     cause MT4 to drop the manager connection; this endpoint guards that
@@ -272,9 +266,9 @@ async def asyncio_detailed(
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
-        logins (list[int] | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
+        logins (list[int]):
         name (str | Unset):
         x_request_timeout (float | Unset):
 
@@ -307,9 +301,9 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -319,7 +313,7 @@ async def asyncio(
      Closed-trade reports for a batch of account logins within a time window — the data set that drives
     broker financial reporting (PnL, commissions, taxes) and customer trade-history exports.
 
-    Manager-live read (round-trip to MT4 server). Pass logins as repeated
+    (round-trip to MT4 server). Pass logins as repeated
     query parameters: `?logins=1001&logins=1002&logins=1003`.
     Server-side billing counts this as one Manager request regardless of
     batch size — prefer one batched call over a per-login loop.
@@ -330,7 +324,7 @@ async def asyncio(
     server-defined report template — leave it null/empty to use the
     default `\"RTL_report\"` template (closed trades within the window).
 
-    Pump cache is NOT consulted — data reflects authoritative server
+    The cached copy is not consulted — data reflects authoritative server
     history. Note: the platform comment warns that asking for a window
     where the manager account lacks the `Reports` permission may
     cause MT4 to drop the manager connection; this endpoint guards that
@@ -343,9 +337,9 @@ async def asyncio(
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
-        logins (list[int] | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
+        logins (list[int]):
         name (str | Unset):
         x_request_timeout (float | Unset):
 

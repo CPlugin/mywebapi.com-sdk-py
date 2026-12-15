@@ -75,12 +75,13 @@ def sync_detailed(
 ) -> Response[MT4TickInfoListApiResponse]:
     """ Get last ticks, all symbols (cached)
 
-     Last known bid/ask tick for ALL symbols in the pump cache.
+     Last known bid/ask tick for every symbol the platform has received a quote for.
 
-    Snapshot of every symbol the pump has received quotes for. Empty list
-    when no quotes have been received yet. For sub-second updates use the
-    SignalR tick stream — this endpoint is intended for one-shot snapshots
-    (warm-up, monitoring dashboards, idempotent cache scenarios).
+    One entry per symbol, sorted by symbol name — never a duplicate of a symbol. Served from the
+    platform's cached copy, so repeated reads are stable and no trade-server round-trip is made.
+    For sub-second updates use the SignalR tick stream — this endpoint is intended for one-shot
+    snapshots (warm-up, monitoring dashboards, idempotent cache scenarios). An empty list means
+    no quote has been received yet; it is not an error and not a failed read.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -119,12 +120,13 @@ def sync(
 ) -> MT4TickInfoListApiResponse | None:
     """ Get last ticks, all symbols (cached)
 
-     Last known bid/ask tick for ALL symbols in the pump cache.
+     Last known bid/ask tick for every symbol the platform has received a quote for.
 
-    Snapshot of every symbol the pump has received quotes for. Empty list
-    when no quotes have been received yet. For sub-second updates use the
-    SignalR tick stream — this endpoint is intended for one-shot snapshots
-    (warm-up, monitoring dashboards, idempotent cache scenarios).
+    One entry per symbol, sorted by symbol name — never a duplicate of a symbol. Served from the
+    platform's cached copy, so repeated reads are stable and no trade-server round-trip is made.
+    For sub-second updates use the SignalR tick stream — this endpoint is intended for one-shot
+    snapshots (warm-up, monitoring dashboards, idempotent cache scenarios). An empty list means
+    no quote has been received yet; it is not an error and not a failed read.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -158,12 +160,13 @@ async def asyncio_detailed(
 ) -> Response[MT4TickInfoListApiResponse]:
     """ Get last ticks, all symbols (cached)
 
-     Last known bid/ask tick for ALL symbols in the pump cache.
+     Last known bid/ask tick for every symbol the platform has received a quote for.
 
-    Snapshot of every symbol the pump has received quotes for. Empty list
-    when no quotes have been received yet. For sub-second updates use the
-    SignalR tick stream — this endpoint is intended for one-shot snapshots
-    (warm-up, monitoring dashboards, idempotent cache scenarios).
+    One entry per symbol, sorted by symbol name — never a duplicate of a symbol. Served from the
+    platform's cached copy, so repeated reads are stable and no trade-server round-trip is made.
+    For sub-second updates use the SignalR tick stream — this endpoint is intended for one-shot
+    snapshots (warm-up, monitoring dashboards, idempotent cache scenarios). An empty list means
+    no quote has been received yet; it is not an error and not a failed read.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -202,12 +205,13 @@ async def asyncio(
 ) -> MT4TickInfoListApiResponse | None:
     """ Get last ticks, all symbols (cached)
 
-     Last known bid/ask tick for ALL symbols in the pump cache.
+     Last known bid/ask tick for every symbol the platform has received a quote for.
 
-    Snapshot of every symbol the pump has received quotes for. Empty list
-    when no quotes have been received yet. For sub-second updates use the
-    SignalR tick stream — this endpoint is intended for one-shot snapshots
-    (warm-up, monitoring dashboards, idempotent cache scenarios).
+    One entry per symbol, sorted by symbol name — never a duplicate of a symbol. Served from the
+    platform's cached copy, so repeated reads are stable and no trade-server round-trip is made.
+    For sub-second updates use the SignalR tick stream — this endpoint is intended for one-shot
+    snapshots (warm-up, monitoring dashboards, idempotent cache scenarios). An empty list means
+    no quote has been received yet; it is not an error and not a failed read.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

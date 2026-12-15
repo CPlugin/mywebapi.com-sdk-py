@@ -18,7 +18,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    addresses: list[str] | Unset = UNSET,
+    addresses: list[str],
     flags: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -34,9 +34,7 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_addresses: list[str] | Unset = UNSET
-    if not isinstance(addresses, Unset):
-        json_addresses = addresses
+    json_addresses = addresses
 
 
     params["addresses"] = json_addresses
@@ -86,7 +84,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    addresses: list[str] | Unset = UNSET,
+    addresses: list[str],
     flags: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -106,7 +104,7 @@ def sync_detailed(
 
     Args:
         trade_platform (UUID):
-        addresses (list[str] | Unset):
+        addresses (list[str]):
         flags (int | Unset):
         x_request_timeout (float | Unset):
 
@@ -137,7 +135,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    addresses: list[str] | Unset = UNSET,
+    addresses: list[str],
     flags: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -157,7 +155,7 @@ def sync(
 
     Args:
         trade_platform (UUID):
-        addresses (list[str] | Unset):
+        addresses (list[str]):
         flags (int | Unset):
         x_request_timeout (float | Unset):
 
@@ -183,7 +181,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    addresses: list[str] | Unset = UNSET,
+    addresses: list[str],
     flags: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -203,7 +201,7 @@ async def asyncio_detailed(
 
     Args:
         trade_platform (UUID):
-        addresses (list[str] | Unset):
+        addresses (list[str]):
         flags (int | Unset):
         x_request_timeout (float | Unset):
 
@@ -234,7 +232,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    addresses: list[str] | Unset = UNSET,
+    addresses: list[str],
     flags: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -254,7 +252,7 @@ async def asyncio(
 
     Args:
         trade_platform (UUID):
-        addresses (list[str] | Unset):
+        addresses (list[str]):
         flags (int | Unset):
         x_request_timeout (float | Unset):
 

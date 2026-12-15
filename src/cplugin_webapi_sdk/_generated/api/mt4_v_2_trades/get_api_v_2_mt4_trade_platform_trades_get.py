@@ -88,8 +88,8 @@ def sync_detailed(
 ) -> Response[MT4TradeListApiResponse]:
     """ List open trades (cached)
 
-     Pump-cached snapshot of all open trades on the platform, returned paginated. Sort key is the order
-    ticket ascending. `?limit=` caps page size; without it all open trades come back in one page.
+     Cached snapshot of all open trades on the platform, returned paginated. Sort key is the order ticket
+    ascending. `?limit=` caps page size; without it all open trades come back in one page.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -134,8 +134,8 @@ def sync(
 ) -> MT4TradeListApiResponse | None:
     """ List open trades (cached)
 
-     Pump-cached snapshot of all open trades on the platform, returned paginated. Sort key is the order
-    ticket ascending. `?limit=` caps page size; without it all open trades come back in one page.
+     Cached snapshot of all open trades on the platform, returned paginated. Sort key is the order ticket
+    ascending. `?limit=` caps page size; without it all open trades come back in one page.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -175,8 +175,8 @@ async def asyncio_detailed(
 ) -> Response[MT4TradeListApiResponse]:
     """ List open trades (cached)
 
-     Pump-cached snapshot of all open trades on the platform, returned paginated. Sort key is the order
-    ticket ascending. `?limit=` caps page size; without it all open trades come back in one page.
+     Cached snapshot of all open trades on the platform, returned paginated. Sort key is the order ticket
+    ascending. `?limit=` caps page size; without it all open trades come back in one page.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -221,8 +221,8 @@ async def asyncio(
 ) -> MT4TradeListApiResponse | None:
     """ List open trades (cached)
 
-     Pump-cached snapshot of all open trades on the platform, returned paginated. Sort key is the order
-    ticket ascending. `?limit=` caps page size; without it all open trades come back in one page.
+     Cached snapshot of all open trades on the platform, returned paginated. Sort key is the order ticket
+    ascending. `?limit=` caps page size; without it all open trades come back in one page.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

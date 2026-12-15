@@ -77,9 +77,9 @@ def sync_detailed(
 ) -> Response[MT4MarginLevelApiResponse]:
     """ Get account margin (cached)
 
-     Margin level for a single account from the pump cache.
+     Margin level for a single account from the cached copy.
 
-    Pump variant — two-step lookup: `UserRecordGet` to resolve the
+    Cached variant — two-step lookup: `UserRecordGet` to resolve the
     account's group, then `MarginLevelGet(login, group)`. Returns
     NotFound envelope if the account is unknown or has no open trades.
     For a live round-trip use MarginLevelRequest.
@@ -124,9 +124,9 @@ def sync(
 ) -> MT4MarginLevelApiResponse | None:
     """ Get account margin (cached)
 
-     Margin level for a single account from the pump cache.
+     Margin level for a single account from the cached copy.
 
-    Pump variant — two-step lookup: `UserRecordGet` to resolve the
+    Cached variant — two-step lookup: `UserRecordGet` to resolve the
     account's group, then `MarginLevelGet(login, group)`. Returns
     NotFound envelope if the account is unknown or has no open trades.
     For a live round-trip use MarginLevelRequest.
@@ -166,9 +166,9 @@ async def asyncio_detailed(
 ) -> Response[MT4MarginLevelApiResponse]:
     """ Get account margin (cached)
 
-     Margin level for a single account from the pump cache.
+     Margin level for a single account from the cached copy.
 
-    Pump variant — two-step lookup: `UserRecordGet` to resolve the
+    Cached variant — two-step lookup: `UserRecordGet` to resolve the
     account's group, then `MarginLevelGet(login, group)`. Returns
     NotFound envelope if the account is unknown or has no open trades.
     For a live round-trip use MarginLevelRequest.
@@ -213,9 +213,9 @@ async def asyncio(
 ) -> MT4MarginLevelApiResponse | None:
     """ Get account margin (cached)
 
-     Margin level for a single account from the pump cache.
+     Margin level for a single account from the cached copy.
 
-    Pump variant — two-step lookup: `UserRecordGet` to resolve the
+    Cached variant — two-step lookup: `UserRecordGet` to resolve the
     account's group, then `MarginLevelGet(login, group)`. Returns
     NotFound envelope if the account is unknown or has no open trades.
     For a live round-trip use MarginLevelRequest.

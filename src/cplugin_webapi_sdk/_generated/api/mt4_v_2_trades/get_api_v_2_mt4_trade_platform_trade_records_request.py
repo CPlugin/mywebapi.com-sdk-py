@@ -91,7 +91,7 @@ def sync_detailed(
 
      Trade records for a batch of order tickets — live round-trip.
 
-    Manager (live) call. Pass tickets as repeated query parameters:
+    Asks the trade server directly. Pass tickets as repeated query parameters:
     `?orders=12345&orders=67890`. Server-side billing counts this
     as one Manager request regardless of array length — prefer this over
     looping single `TradeRecordGet` calls.
@@ -143,7 +143,7 @@ def sync(
 
      Trade records for a batch of order tickets — live round-trip.
 
-    Manager (live) call. Pass tickets as repeated query parameters:
+    Asks the trade server directly. Pass tickets as repeated query parameters:
     `?orders=12345&orders=67890`. Server-side billing counts this
     as one Manager request regardless of array length — prefer this over
     looping single `TradeRecordGet` calls.
@@ -190,7 +190,7 @@ async def asyncio_detailed(
 
      Trade records for a batch of order tickets — live round-trip.
 
-    Manager (live) call. Pass tickets as repeated query parameters:
+    Asks the trade server directly. Pass tickets as repeated query parameters:
     `?orders=12345&orders=67890`. Server-side billing counts this
     as one Manager request regardless of array length — prefer this over
     looping single `TradeRecordGet` calls.
@@ -242,7 +242,7 @@ async def asyncio(
 
      Trade records for a batch of order tickets — live round-trip.
 
-    Manager (live) call. Pass tickets as repeated query parameters:
+    Asks the trade server directly. Pass tickets as repeated query parameters:
     `?orders=12345&orders=67890`. Server-side billing counts this
     as one Manager request regardless of array length — prefer this over
     looping single `TradeRecordGet` calls.

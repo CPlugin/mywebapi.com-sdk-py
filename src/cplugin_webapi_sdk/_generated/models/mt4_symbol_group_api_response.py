@@ -28,18 +28,20 @@ T = TypeVar("T", bound="MT4SymbolGroupApiResponse")
 class MT4SymbolGroupApiResponse:
     """ Unified v2 response envelope: data is the payload (null on error); error is the
     error object (null on success, always serialised); meta contains response metadata
-    (activityId and optional paging). HTTP status is always 200.
+    (activityId and optional paging). A call that reaches an operation answers HTTP 200 —
+    only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4SymbolGroup | None | Unset): v2 DTO describing a single MT4 symbol group (security category).
+            data (MT4SymbolGroup | None | Unset): v2 record describing a single MT4 symbol group (security category).
                 Mirrors the platform's ConSymbolGroup — which only carries Name and
                 Description as fixed-size ANSI fields. There is no ProfitCurrency on
                 the MT4-side group struct (that lives on per-symbol settings, not on
-                the group level), so the DTO faithfully exposes only what exists.
-            error (ApiError | None | Unset): v2 error body. Code is the stable transport error code; ManagerCode is the raw
-                MT4
-                ResultCode (serialized as a string for a known enum member, or as a number for an
-                unrecognised value returned by MT4); Message is a human-readable description.
+                the group level), so the record faithfully exposes only what exists.
+            error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
+                Code is the
+                stable error category. ManagerCode is the raw result code of the trade server on MT4
+                (null otherwise: on MT5 the result name is in Message). Message is a human-readable
+                description.
             meta (ApiMeta | None | Unset): Response metadata. ActivityId identifies the request — quote it when you contact
                 support.
                 Paging is present only on paginated list responses; otherwise it is omitted.

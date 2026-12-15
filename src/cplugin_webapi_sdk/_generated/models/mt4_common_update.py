@@ -22,59 +22,47 @@ T = TypeVar("T", bound="MT4CommonUpdate")
 
 @_attrs_define
 class MT4CommonUpdate:
-    """ v2 mutator DTO for MT4 server-wide common settings: a partial record over the platform's
+    """ Request record for MT4 server-wide common settings: a partial record over the platform's
     `ConCommon` struct.
 
         Attributes:
-            name (None | str | Unset): Trade server display name.
-            owner (None | str | Unset): Broker / company display name.
-            time_zone (int | None | Unset): Server time zone offset from UTC, in hours.
+            anti_flood (int | None | Unset): Anti-flood threshold (requests per second).
             daylight_correction (int | None | Unset): DST correction setting (server-specific integer).
-            time_zone_real (int | None | Unset): Real time-zone (no DST) offset from UTC, in hours.
-            time_sync (None | str | Unset): NTP server hostname for clock sync.
-            min_client (int | None | Unset): Minimum acceptable client build number.
-            min_api (int | None | Unset): Minimum client API build the trade server accepts.
+            flood_control (int | None | Unset): Flood-control behaviour mode.
             keep_emails (int | None | Unset): How long (days) to keep mailbox messages.
             keep_ticks (int | None | Unset): How long (days) to keep tick history.
-            anti_flood (int | None | Unset): Anti-flood threshold (requests per second).
-            flood_control (int | None | Unset): Flood-control behaviour mode.
+            min_api (int | None | Unset): Minimum client API build the trade server accepts.
+            min_client (int | None | Unset): Minimum acceptable client build number.
+            name (None | str | Unset): Trade server display name.
+            owner (None | str | Unset): Broker / company display name.
+            time_sync (None | str | Unset): NTP server hostname for clock sync.
+            time_zone (int | None | Unset): Server time zone offset from UTC, in hours.
+            time_zone_real (int | None | Unset): Real time-zone (no DST) offset from UTC, in hours.
      """
 
-    name: None | str | Unset = UNSET
-    owner: None | str | Unset = UNSET
-    time_zone: int | None | Unset = UNSET
+    anti_flood: int | None | Unset = UNSET
     daylight_correction: int | None | Unset = UNSET
-    time_zone_real: int | None | Unset = UNSET
-    time_sync: None | str | Unset = UNSET
-    min_client: int | None | Unset = UNSET
-    min_api: int | None | Unset = UNSET
+    flood_control: int | None | Unset = UNSET
     keep_emails: int | None | Unset = UNSET
     keep_ticks: int | None | Unset = UNSET
-    anti_flood: int | None | Unset = UNSET
-    flood_control: int | None | Unset = UNSET
+    min_api: int | None | Unset = UNSET
+    min_client: int | None | Unset = UNSET
+    name: None | str | Unset = UNSET
+    owner: None | str | Unset = UNSET
+    time_sync: None | str | Unset = UNSET
+    time_zone: int | None | Unset = UNSET
+    time_zone_real: int | None | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        name: None | str | Unset
-        if isinstance(self.name, Unset):
-            name = UNSET
+        anti_flood: int | None | Unset
+        if isinstance(self.anti_flood, Unset):
+            anti_flood = UNSET
         else:
-            name = self.name
-
-        owner: None | str | Unset
-        if isinstance(self.owner, Unset):
-            owner = UNSET
-        else:
-            owner = self.owner
-
-        time_zone: int | None | Unset
-        if isinstance(self.time_zone, Unset):
-            time_zone = UNSET
-        else:
-            time_zone = self.time_zone
+            anti_flood = self.anti_flood
 
         daylight_correction: int | None | Unset
         if isinstance(self.daylight_correction, Unset):
@@ -82,29 +70,11 @@ class MT4CommonUpdate:
         else:
             daylight_correction = self.daylight_correction
 
-        time_zone_real: int | None | Unset
-        if isinstance(self.time_zone_real, Unset):
-            time_zone_real = UNSET
+        flood_control: int | None | Unset
+        if isinstance(self.flood_control, Unset):
+            flood_control = UNSET
         else:
-            time_zone_real = self.time_zone_real
-
-        time_sync: None | str | Unset
-        if isinstance(self.time_sync, Unset):
-            time_sync = UNSET
-        else:
-            time_sync = self.time_sync
-
-        min_client: int | None | Unset
-        if isinstance(self.min_client, Unset):
-            min_client = UNSET
-        else:
-            min_client = self.min_client
-
-        min_api: int | None | Unset
-        if isinstance(self.min_api, Unset):
-            min_api = UNSET
-        else:
-            min_api = self.min_api
+            flood_control = self.flood_control
 
         keep_emails: int | None | Unset
         if isinstance(self.keep_emails, Unset):
@@ -118,47 +88,77 @@ class MT4CommonUpdate:
         else:
             keep_ticks = self.keep_ticks
 
-        anti_flood: int | None | Unset
-        if isinstance(self.anti_flood, Unset):
-            anti_flood = UNSET
+        min_api: int | None | Unset
+        if isinstance(self.min_api, Unset):
+            min_api = UNSET
         else:
-            anti_flood = self.anti_flood
+            min_api = self.min_api
 
-        flood_control: int | None | Unset
-        if isinstance(self.flood_control, Unset):
-            flood_control = UNSET
+        min_client: int | None | Unset
+        if isinstance(self.min_client, Unset):
+            min_client = UNSET
         else:
-            flood_control = self.flood_control
+            min_client = self.min_client
+
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
+
+        owner: None | str | Unset
+        if isinstance(self.owner, Unset):
+            owner = UNSET
+        else:
+            owner = self.owner
+
+        time_sync: None | str | Unset
+        if isinstance(self.time_sync, Unset):
+            time_sync = UNSET
+        else:
+            time_sync = self.time_sync
+
+        time_zone: int | None | Unset
+        if isinstance(self.time_zone, Unset):
+            time_zone = UNSET
+        else:
+            time_zone = self.time_zone
+
+        time_zone_real: int | None | Unset
+        if isinstance(self.time_zone_real, Unset):
+            time_zone_real = UNSET
+        else:
+            time_zone_real = self.time_zone_real
 
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if name is not UNSET:
-            field_dict["name"] = name
-        if owner is not UNSET:
-            field_dict["owner"] = owner
-        if time_zone is not UNSET:
-            field_dict["timeZone"] = time_zone
+        if anti_flood is not UNSET:
+            field_dict["antiFlood"] = anti_flood
         if daylight_correction is not UNSET:
             field_dict["daylightCorrection"] = daylight_correction
-        if time_zone_real is not UNSET:
-            field_dict["timeZoneReal"] = time_zone_real
-        if time_sync is not UNSET:
-            field_dict["timeSync"] = time_sync
-        if min_client is not UNSET:
-            field_dict["minClient"] = min_client
-        if min_api is not UNSET:
-            field_dict["minApi"] = min_api
+        if flood_control is not UNSET:
+            field_dict["floodControl"] = flood_control
         if keep_emails is not UNSET:
             field_dict["keepEmails"] = keep_emails
         if keep_ticks is not UNSET:
             field_dict["keepTicks"] = keep_ticks
-        if anti_flood is not UNSET:
-            field_dict["antiFlood"] = anti_flood
-        if flood_control is not UNSET:
-            field_dict["floodControl"] = flood_control
+        if min_api is not UNSET:
+            field_dict["minApi"] = min_api
+        if min_client is not UNSET:
+            field_dict["minClient"] = min_client
+        if name is not UNSET:
+            field_dict["name"] = name
+        if owner is not UNSET:
+            field_dict["owner"] = owner
+        if time_sync is not UNSET:
+            field_dict["timeSync"] = time_sync
+        if time_zone is not UNSET:
+            field_dict["timeZone"] = time_zone
+        if time_zone_real is not UNSET:
+            field_dict["timeZoneReal"] = time_zone_real
 
         return field_dict
 
@@ -167,34 +167,14 @@ class MT4CommonUpdate:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_name(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        name = _parse_name(d.pop("name", UNSET))
-
-
-        def _parse_owner(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        owner = _parse_owner(d.pop("owner", UNSET))
-
-
-        def _parse_time_zone(data: object) -> int | None | Unset:
+        def _parse_anti_flood(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(int | None | Unset, data)
 
-        time_zone = _parse_time_zone(d.pop("timeZone", UNSET))
+        anti_flood = _parse_anti_flood(d.pop("antiFlood", UNSET))
 
 
         def _parse_daylight_correction(data: object) -> int | None | Unset:
@@ -207,44 +187,14 @@ class MT4CommonUpdate:
         daylight_correction = _parse_daylight_correction(d.pop("daylightCorrection", UNSET))
 
 
-        def _parse_time_zone_real(data: object) -> int | None | Unset:
+        def _parse_flood_control(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(int | None | Unset, data)
 
-        time_zone_real = _parse_time_zone_real(d.pop("timeZoneReal", UNSET))
-
-
-        def _parse_time_sync(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        time_sync = _parse_time_sync(d.pop("timeSync", UNSET))
-
-
-        def _parse_min_client(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        min_client = _parse_min_client(d.pop("minClient", UNSET))
-
-
-        def _parse_min_api(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        min_api = _parse_min_api(d.pop("minApi", UNSET))
+        flood_control = _parse_flood_control(d.pop("floodControl", UNSET))
 
 
         def _parse_keep_emails(data: object) -> int | None | Unset:
@@ -267,39 +217,89 @@ class MT4CommonUpdate:
         keep_ticks = _parse_keep_ticks(d.pop("keepTicks", UNSET))
 
 
-        def _parse_anti_flood(data: object) -> int | None | Unset:
+        def _parse_min_api(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(int | None | Unset, data)
 
-        anti_flood = _parse_anti_flood(d.pop("antiFlood", UNSET))
+        min_api = _parse_min_api(d.pop("minApi", UNSET))
 
 
-        def _parse_flood_control(data: object) -> int | None | Unset:
+        def _parse_min_client(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(int | None | Unset, data)
 
-        flood_control = _parse_flood_control(d.pop("floodControl", UNSET))
+        min_client = _parse_min_client(d.pop("minClient", UNSET))
+
+
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
+
+
+        def _parse_owner(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        owner = _parse_owner(d.pop("owner", UNSET))
+
+
+        def _parse_time_sync(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        time_sync = _parse_time_sync(d.pop("timeSync", UNSET))
+
+
+        def _parse_time_zone(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        time_zone = _parse_time_zone(d.pop("timeZone", UNSET))
+
+
+        def _parse_time_zone_real(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        time_zone_real = _parse_time_zone_real(d.pop("timeZoneReal", UNSET))
 
 
         mt4_common_update = cls(
-            name=name,
-            owner=owner,
-            time_zone=time_zone,
+            anti_flood=anti_flood,
             daylight_correction=daylight_correction,
-            time_zone_real=time_zone_real,
-            time_sync=time_sync,
-            min_client=min_client,
-            min_api=min_api,
+            flood_control=flood_control,
             keep_emails=keep_emails,
             keep_ticks=keep_ticks,
-            anti_flood=anti_flood,
-            flood_control=flood_control,
+            min_api=min_api,
+            min_client=min_client,
+            name=name,
+            owner=owner,
+            time_sync=time_sync,
+            time_zone=time_zone,
+            time_zone_real=time_zone_real,
         )
 
         return mt4_common_update

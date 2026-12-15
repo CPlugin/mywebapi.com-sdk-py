@@ -86,12 +86,15 @@ def sync_detailed(
 
      Opens a server-side incremental sync session for user records modified at or after timestamp.
 
-    Manager-live POST (modifies server-side session state). The API does
-    not offer the follow-up read of the session yet. Pass
+    Read the session with `UsersSyncRead` on the companion host. Pass
     `timestamp=0` to request all user records.
 
     `timestamp` is Unix epoch seconds (int32) in MT4 server-local
     time, not UTC. Returns a bare success envelope.
+
+    There is one sync session per trade platform, shared by every caller of
+    that platform: a second start replaces the first, and a read by one
+    caller drains what another started. Serialize imports per trade platform.
 
     **Timeout:** 60 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -136,12 +139,15 @@ def sync(
 
      Opens a server-side incremental sync session for user records modified at or after timestamp.
 
-    Manager-live POST (modifies server-side session state). The API does
-    not offer the follow-up read of the session yet. Pass
+    Read the session with `UsersSyncRead` on the companion host. Pass
     `timestamp=0` to request all user records.
 
     `timestamp` is Unix epoch seconds (int32) in MT4 server-local
     time, not UTC. Returns a bare success envelope.
+
+    There is one sync session per trade platform, shared by every caller of
+    that platform: a second start replaces the first, and a read by one
+    caller drains what another started. Serialize imports per trade platform.
 
     **Timeout:** 60 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -181,12 +187,15 @@ async def asyncio_detailed(
 
      Opens a server-side incremental sync session for user records modified at or after timestamp.
 
-    Manager-live POST (modifies server-side session state). The API does
-    not offer the follow-up read of the session yet. Pass
+    Read the session with `UsersSyncRead` on the companion host. Pass
     `timestamp=0` to request all user records.
 
     `timestamp` is Unix epoch seconds (int32) in MT4 server-local
     time, not UTC. Returns a bare success envelope.
+
+    There is one sync session per trade platform, shared by every caller of
+    that platform: a second start replaces the first, and a read by one
+    caller drains what another started. Serialize imports per trade platform.
 
     **Timeout:** 60 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -231,12 +240,15 @@ async def asyncio(
 
      Opens a server-side incremental sync session for user records modified at or after timestamp.
 
-    Manager-live POST (modifies server-side session state). The API does
-    not offer the follow-up read of the session yet. Pass
+    Read the session with `UsersSyncRead` on the companion host. Pass
     `timestamp=0` to request all user records.
 
     `timestamp` is Unix epoch seconds (int32) in MT4 server-local
     time, not UTC. Returns a bare success envelope.
+
+    There is one sync session per trade platform, shared by every caller of
+    that platform: a second start replaces the first, and a read by one
+    caller drains what another started. Serialize imports per trade platform.
 
     **Timeout:** 60 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server

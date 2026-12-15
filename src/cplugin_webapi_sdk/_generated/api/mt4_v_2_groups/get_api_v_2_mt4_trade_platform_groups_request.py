@@ -88,9 +88,9 @@ def sync_detailed(
 ) -> Response[MT4GroupListApiResponse]:
     """ List trading groups (live)
 
-     Manager (live) call returning a paged list of all configured groups on the platform. Sort key is the
-    group name (string, ordinal compare) ascending. Cursor is the last returned group name encoded as
-    opaque base64.
+     Asks the trade server and returns a paged list of all configured groups on the platform. Sort key is
+    the group name (string, ordinal compare) ascending. Cursor is the last returned group name encoded
+    as opaque base64.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -135,9 +135,9 @@ def sync(
 ) -> MT4GroupListApiResponse | None:
     """ List trading groups (live)
 
-     Manager (live) call returning a paged list of all configured groups on the platform. Sort key is the
-    group name (string, ordinal compare) ascending. Cursor is the last returned group name encoded as
-    opaque base64.
+     Asks the trade server and returns a paged list of all configured groups on the platform. Sort key is
+    the group name (string, ordinal compare) ascending. Cursor is the last returned group name encoded
+    as opaque base64.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -177,9 +177,9 @@ async def asyncio_detailed(
 ) -> Response[MT4GroupListApiResponse]:
     """ List trading groups (live)
 
-     Manager (live) call returning a paged list of all configured groups on the platform. Sort key is the
-    group name (string, ordinal compare) ascending. Cursor is the last returned group name encoded as
-    opaque base64.
+     Asks the trade server and returns a paged list of all configured groups on the platform. Sort key is
+    the group name (string, ordinal compare) ascending. Cursor is the last returned group name encoded
+    as opaque base64.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -224,9 +224,9 @@ async def asyncio(
 ) -> MT4GroupListApiResponse | None:
     """ List trading groups (live)
 
-     Manager (live) call returning a paged list of all configured groups on the platform. Sort key is the
-    group name (string, ordinal compare) ascending. Cursor is the last returned group name encoded as
-    opaque base64.
+     Asks the trade server and returns a paged list of all configured groups on the platform. Sort key is
+    the group name (string, ordinal compare) ascending. Cursor is the last returned group name encoded
+    as opaque base64.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

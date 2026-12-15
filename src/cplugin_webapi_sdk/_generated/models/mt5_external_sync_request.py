@@ -25,15 +25,15 @@ class MT5ExternalSyncRequest:
     """ Request to synchronize an account with an external trading system through a gateway.
 
         Attributes:
-            gateway_id (int | Unset): Identifier of the gateway configuration.
             account (None | str | Unset): Account number in the external trading system.
+            gateway_id (int | Unset): Identifier of the gateway configuration.
             sync_mode (None | str | Unset): Part of the trading state to synchronize.<br/>One of: All, Balance, Positions,
                 Orders. Case-insensitive; the numeric value is accepted too. Any other value is refused with error code
                 Validation.
      """
 
-    gateway_id: int | Unset = UNSET
     account: None | str | Unset = UNSET
+    gateway_id: int | Unset = UNSET
     sync_mode: None | str | Unset = UNSET
 
 
@@ -41,13 +41,13 @@ class MT5ExternalSyncRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        gateway_id = self.gateway_id
-
         account: None | str | Unset
         if isinstance(self.account, Unset):
             account = UNSET
         else:
             account = self.account
+
+        gateway_id = self.gateway_id
 
         sync_mode: None | str | Unset
         if isinstance(self.sync_mode, Unset):
@@ -60,10 +60,10 @@ class MT5ExternalSyncRequest:
 
         field_dict.update({
         })
-        if gateway_id is not UNSET:
-            field_dict["gatewayId"] = gateway_id
         if account is not UNSET:
             field_dict["account"] = account
+        if gateway_id is not UNSET:
+            field_dict["gatewayId"] = gateway_id
         if sync_mode is not UNSET:
             field_dict["syncMode"] = sync_mode
 
@@ -74,8 +74,6 @@ class MT5ExternalSyncRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        gateway_id = d.pop("gatewayId", UNSET)
-
         def _parse_account(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -85,6 +83,8 @@ class MT5ExternalSyncRequest:
 
         account = _parse_account(d.pop("account", UNSET))
 
+
+        gateway_id = d.pop("gatewayId", UNSET)
 
         def _parse_sync_mode(data: object) -> None | str | Unset:
             if data is None:
@@ -97,8 +97,8 @@ class MT5ExternalSyncRequest:
 
 
         mt5_external_sync_request = cls(
-            gateway_id=gateway_id,
             account=account,
+            gateway_id=gateway_id,
             sync_mode=sync_mode,
         )
 

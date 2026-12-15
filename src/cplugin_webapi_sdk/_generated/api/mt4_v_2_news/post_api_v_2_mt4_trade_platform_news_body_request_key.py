@@ -77,12 +77,12 @@ def sync_detailed(
 ) -> Response[BooleanApiResponse]:
     r""" Request news body fetch
 
-     Ask the pump to fetch the body for the given news key (fire-and-forget).
+     Ask the live connection to fetch the body for the given news key (fire-and-forget).
 
-    POST because this is a side-effect on the pump (it queues a fetch).
+    POST because this is a side effect on the live connection (it queues a fetch).
     The platform method returns `void` — there is no synchronous
     success/failure to surface. A subsequent `NewsBodyGet(key)` will
-    see the body once the pump has retrieved it. The payload is a sentinel
+    see the body once the live connection has retrieved it. The payload is a sentinel
     `true` meaning \"request dispatched\".
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -125,12 +125,12 @@ def sync(
 ) -> BooleanApiResponse | None:
     r""" Request news body fetch
 
-     Ask the pump to fetch the body for the given news key (fire-and-forget).
+     Ask the live connection to fetch the body for the given news key (fire-and-forget).
 
-    POST because this is a side-effect on the pump (it queues a fetch).
+    POST because this is a side effect on the live connection (it queues a fetch).
     The platform method returns `void` — there is no synchronous
     success/failure to surface. A subsequent `NewsBodyGet(key)` will
-    see the body once the pump has retrieved it. The payload is a sentinel
+    see the body once the live connection has retrieved it. The payload is a sentinel
     `true` meaning \"request dispatched\".
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -168,12 +168,12 @@ async def asyncio_detailed(
 ) -> Response[BooleanApiResponse]:
     r""" Request news body fetch
 
-     Ask the pump to fetch the body for the given news key (fire-and-forget).
+     Ask the live connection to fetch the body for the given news key (fire-and-forget).
 
-    POST because this is a side-effect on the pump (it queues a fetch).
+    POST because this is a side effect on the live connection (it queues a fetch).
     The platform method returns `void` — there is no synchronous
     success/failure to surface. A subsequent `NewsBodyGet(key)` will
-    see the body once the pump has retrieved it. The payload is a sentinel
+    see the body once the live connection has retrieved it. The payload is a sentinel
     `true` meaning \"request dispatched\".
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -216,12 +216,12 @@ async def asyncio(
 ) -> BooleanApiResponse | None:
     r""" Request news body fetch
 
-     Ask the pump to fetch the body for the given news key (fire-and-forget).
+     Ask the live connection to fetch the body for the given news key (fire-and-forget).
 
-    POST because this is a side-effect on the pump (it queues a fetch).
+    POST because this is a side effect on the live connection (it queues a fetch).
     The platform method returns `void` — there is no synchronous
     success/failure to surface. A subsequent `NewsBodyGet(key)` will
-    see the body once the pump has retrieved it. The payload is a sentinel
+    see the body once the live connection has retrieved it. The payload is a sentinel
     `true` meaning \"request dispatched\".
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

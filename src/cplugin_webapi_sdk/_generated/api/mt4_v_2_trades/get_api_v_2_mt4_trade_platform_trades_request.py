@@ -92,15 +92,15 @@ def sync_detailed(
 ) -> Response[MT4TradeListApiResponse]:
     r""" Query trades (live)
 
-     Broad Manager-live trade query. Returns every trade visible to the authenticated manager, paged by
-    ticket ascending.
+     Broad Trade query that asks the trade server directly. Returns every trade visible to the
+    authenticated manager, paged by ticket ascending.
 
-    Manager (live) — each call hits the MT4 server. Designed as the
-    \"scan from scratch\" counterpart to the pump variants
-    (`TradesGetByMarket`, `TradesGetBySymbol`): pump reads are
-    instant but limited to currently-open trades visible to the pump;
+    Each call asks the trade server directly. Designed as the
+    \"scan from scratch\" counterpart to the cached variants
+    (`TradesGetByMarket`, `TradesGetBySymbol`): cached reads are
+    instant but limited to currently-open trades visible to the live connection;
     this endpoint returns the full server-side set the manager can see.
-    Heavy — paginate aggressively, prefer pump variants when freshness
+    Heavy — paginate aggressively, prefer the cached variants when freshness
     is not critical.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -149,15 +149,15 @@ def sync(
 ) -> MT4TradeListApiResponse | None:
     r""" Query trades (live)
 
-     Broad Manager-live trade query. Returns every trade visible to the authenticated manager, paged by
-    ticket ascending.
+     Broad Trade query that asks the trade server directly. Returns every trade visible to the
+    authenticated manager, paged by ticket ascending.
 
-    Manager (live) — each call hits the MT4 server. Designed as the
-    \"scan from scratch\" counterpart to the pump variants
-    (`TradesGetByMarket`, `TradesGetBySymbol`): pump reads are
-    instant but limited to currently-open trades visible to the pump;
+    Each call asks the trade server directly. Designed as the
+    \"scan from scratch\" counterpart to the cached variants
+    (`TradesGetByMarket`, `TradesGetBySymbol`): cached reads are
+    instant but limited to currently-open trades visible to the live connection;
     this endpoint returns the full server-side set the manager can see.
-    Heavy — paginate aggressively, prefer pump variants when freshness
+    Heavy — paginate aggressively, prefer the cached variants when freshness
     is not critical.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -201,15 +201,15 @@ async def asyncio_detailed(
 ) -> Response[MT4TradeListApiResponse]:
     r""" Query trades (live)
 
-     Broad Manager-live trade query. Returns every trade visible to the authenticated manager, paged by
-    ticket ascending.
+     Broad Trade query that asks the trade server directly. Returns every trade visible to the
+    authenticated manager, paged by ticket ascending.
 
-    Manager (live) — each call hits the MT4 server. Designed as the
-    \"scan from scratch\" counterpart to the pump variants
-    (`TradesGetByMarket`, `TradesGetBySymbol`): pump reads are
-    instant but limited to currently-open trades visible to the pump;
+    Each call asks the trade server directly. Designed as the
+    \"scan from scratch\" counterpart to the cached variants
+    (`TradesGetByMarket`, `TradesGetBySymbol`): cached reads are
+    instant but limited to currently-open trades visible to the live connection;
     this endpoint returns the full server-side set the manager can see.
-    Heavy — paginate aggressively, prefer pump variants when freshness
+    Heavy — paginate aggressively, prefer the cached variants when freshness
     is not critical.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -258,15 +258,15 @@ async def asyncio(
 ) -> MT4TradeListApiResponse | None:
     r""" Query trades (live)
 
-     Broad Manager-live trade query. Returns every trade visible to the authenticated manager, paged by
-    ticket ascending.
+     Broad Trade query that asks the trade server directly. Returns every trade visible to the
+    authenticated manager, paged by ticket ascending.
 
-    Manager (live) — each call hits the MT4 server. Designed as the
-    \"scan from scratch\" counterpart to the pump variants
-    (`TradesGetByMarket`, `TradesGetBySymbol`): pump reads are
-    instant but limited to currently-open trades visible to the pump;
+    Each call asks the trade server directly. Designed as the
+    \"scan from scratch\" counterpart to the cached variants
+    (`TradesGetByMarket`, `TradesGetBySymbol`): cached reads are
+    instant but limited to currently-open trades visible to the live connection;
     this endpoint returns the full server-side set the manager can see.
-    Heavy — paginate aggressively, prefer pump variants when freshness
+    Heavy — paginate aggressively, prefer the cached variants when freshness
     is not critical.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

@@ -83,8 +83,11 @@ def sync_detailed(
 ) -> Response[MT4SymbolConfigApiResponse]:
     """ Patch symbol config
 
-     Type 2 mutator — partial update of a symbol configuration. Same flow as `UserRecordPatch`; reads
-    existing config live, overlays the patch, writes back.
+     Partial update of a symbol configuration: only the fields you send change. The current configuration
+    is read from the trade server, the patch is applied, and the result is written back. A patch must
+    carry at least one known field; unknown keys, values of the wrong type and undeclared enum values
+    are `Validation` errors, an explicit `null` clears a string field (and is refused elsewhere), and
+    string values are checked against the platform's fixed buffers.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -131,8 +134,11 @@ def sync(
 ) -> MT4SymbolConfigApiResponse | None:
     """ Patch symbol config
 
-     Type 2 mutator — partial update of a symbol configuration. Same flow as `UserRecordPatch`; reads
-    existing config live, overlays the patch, writes back.
+     Partial update of a symbol configuration: only the fields you send change. The current configuration
+    is read from the trade server, the patch is applied, and the result is written back. A patch must
+    carry at least one known field; unknown keys, values of the wrong type and undeclared enum values
+    are `Validation` errors, an explicit `null` clears a string field (and is refused elsewhere), and
+    string values are checked against the platform's fixed buffers.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -174,8 +180,11 @@ async def asyncio_detailed(
 ) -> Response[MT4SymbolConfigApiResponse]:
     """ Patch symbol config
 
-     Type 2 mutator — partial update of a symbol configuration. Same flow as `UserRecordPatch`; reads
-    existing config live, overlays the patch, writes back.
+     Partial update of a symbol configuration: only the fields you send change. The current configuration
+    is read from the trade server, the patch is applied, and the result is written back. A patch must
+    carry at least one known field; unknown keys, values of the wrong type and undeclared enum values
+    are `Validation` errors, an explicit `null` clears a string field (and is refused elsewhere), and
+    string values are checked against the platform's fixed buffers.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -222,8 +231,11 @@ async def asyncio(
 ) -> MT4SymbolConfigApiResponse | None:
     """ Patch symbol config
 
-     Type 2 mutator — partial update of a symbol configuration. Same flow as `UserRecordPatch`; reads
-    existing config live, overlays the patch, writes back.
+     Partial update of a symbol configuration: only the fields you send change. The current configuration
+    is read from the trade server, the patch is applied, and the result is written back. A patch must
+    carry at least one known field; unknown keys, values of the wrong type and undeclared enum values
+    are `Validation` errors, an explicit `null` clears a string field (and is refused elsewhere), and
+    string values are checked against the platform's fixed buffers.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server

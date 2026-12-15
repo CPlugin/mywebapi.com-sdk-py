@@ -49,7 +49,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, list[MT5Deal]):
         
         if not isinstance(body, Unset):
@@ -71,7 +71,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -114,6 +114,10 @@ def sync_detailed(
      Performs every deal of the body and answers one result code per deal, at the same index as
     in the request. A partial failure answers the array as well; a complete failure answers the
     error code only. An empty body is rejected as invalid input.
+    Every entry is checked like a single deal, and one unsafe entry rejects the whole body
+    before any trade is performed: a defined `action`, a symbol, volume and price for a
+    buy or sell, a finite `profit` for a balance, credit or correction, and finite prices
+    are required. The answer names the entry by its index.
     The operation is not idempotent — a repeat after an unclear outcome performs the trades a
     second time.
 
@@ -163,6 +167,10 @@ def sync(
      Performs every deal of the body and answers one result code per deal, at the same index as
     in the request. A partial failure answers the array as well; a complete failure answers the
     error code only. An empty body is rejected as invalid input.
+    Every entry is checked like a single deal, and one unsafe entry rejects the whole body
+    before any trade is performed: a defined `action`, a symbol, volume and price for a
+    buy or sell, a finite `profit` for a balance, credit or correction, and finite prices
+    are required. The answer names the entry by its index.
     The operation is not idempotent — a repeat after an unclear outcome performs the trades a
     second time.
 
@@ -207,6 +215,10 @@ async def asyncio_detailed(
      Performs every deal of the body and answers one result code per deal, at the same index as
     in the request. A partial failure answers the array as well; a complete failure answers the
     error code only. An empty body is rejected as invalid input.
+    Every entry is checked like a single deal, and one unsafe entry rejects the whole body
+    before any trade is performed: a defined `action`, a symbol, volume and price for a
+    buy or sell, a finite `profit` for a balance, credit or correction, and finite prices
+    are required. The answer names the entry by its index.
     The operation is not idempotent — a repeat after an unclear outcome performs the trades a
     second time.
 
@@ -256,6 +268,10 @@ async def asyncio(
      Performs every deal of the body and answers one result code per deal, at the same index as
     in the request. A partial failure answers the array as well; a complete failure answers the
     error code only. An empty body is rejected as invalid input.
+    Every entry is checked like a single deal, and one unsafe entry rejects the whole body
+    before any trade is performed: a defined `action`, a symbol, volume and price for a
+    buy or sell, a finite `profit` for a balance, credit or correction, and finite prices
+    are required. The answer names the entry by its index.
     The operation is not idempotent — a repeat after an unclear outcome performs the trades a
     second time.
 

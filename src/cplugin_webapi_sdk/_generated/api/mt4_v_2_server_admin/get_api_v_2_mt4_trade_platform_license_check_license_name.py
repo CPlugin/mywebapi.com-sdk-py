@@ -79,11 +79,12 @@ def sync_detailed(
 
      Check a license name against the MT4 server's license registry — admin-only read.
 
-    Manager (live) call to the platform's `LicenseCheck(name)`.
-    Returns a bare `bool` payload: `true` when the platform's
-    result code is `Ok`, indicating the license is recognized;
-    `false` on any non-Ok code (covers both \"license not found\"
-    and \"manager lacks permission to query the license registry\").
+    Asks the trade server directly.
+    Returns a bare `bool` payload: `true` when the license is in
+    the server's registry, `false` when the server says the name is not
+    there. Any other failure of the check (connection, rights, server
+    malfunction) is an error envelope carrying the trade-server code — it is
+    not reported as \"license absent\".
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -127,11 +128,12 @@ def sync(
 
      Check a license name against the MT4 server's license registry — admin-only read.
 
-    Manager (live) call to the platform's `LicenseCheck(name)`.
-    Returns a bare `bool` payload: `true` when the platform's
-    result code is `Ok`, indicating the license is recognized;
-    `false` on any non-Ok code (covers both \"license not found\"
-    and \"manager lacks permission to query the license registry\").
+    Asks the trade server directly.
+    Returns a bare `bool` payload: `true` when the license is in
+    the server's registry, `false` when the server says the name is not
+    there. Any other failure of the check (connection, rights, server
+    malfunction) is an error envelope carrying the trade-server code — it is
+    not reported as \"license absent\".
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -170,11 +172,12 @@ async def asyncio_detailed(
 
      Check a license name against the MT4 server's license registry — admin-only read.
 
-    Manager (live) call to the platform's `LicenseCheck(name)`.
-    Returns a bare `bool` payload: `true` when the platform's
-    result code is `Ok`, indicating the license is recognized;
-    `false` on any non-Ok code (covers both \"license not found\"
-    and \"manager lacks permission to query the license registry\").
+    Asks the trade server directly.
+    Returns a bare `bool` payload: `true` when the license is in
+    the server's registry, `false` when the server says the name is not
+    there. Any other failure of the check (connection, rights, server
+    malfunction) is an error envelope carrying the trade-server code — it is
+    not reported as \"license absent\".
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -218,11 +221,12 @@ async def asyncio(
 
      Check a license name against the MT4 server's license registry — admin-only read.
 
-    Manager (live) call to the platform's `LicenseCheck(name)`.
-    Returns a bare `bool` payload: `true` when the platform's
-    result code is `Ok`, indicating the license is recognized;
-    `false` on any non-Ok code (covers both \"license not found\"
-    and \"manager lacks permission to query the license registry\").
+    Asks the trade server directly.
+    Returns a bare `bool` payload: `true` when the license is in
+    the server's registry, `false` when the server says the name is not
+    there. Any other failure of the check (connection, rights, server
+    malfunction) is an error envelope carrying the trade-server code — it is
+    not reported as \"license absent\".
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

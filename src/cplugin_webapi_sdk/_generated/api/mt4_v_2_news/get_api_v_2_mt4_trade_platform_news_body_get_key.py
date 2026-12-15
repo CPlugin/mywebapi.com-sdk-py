@@ -79,7 +79,7 @@ def sync_detailed(
 
      Body text of a cached news item by its key.
 
-    Pump-cached read — pair with `NewsTotal` and `NewsGet` (later)
+    Cached read — pair with `NewsTotal` and `NewsGet` (later)
     to enumerate cached news. The key is the news item id known to MT4.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -124,7 +124,7 @@ def sync(
 
      Body text of a cached news item by its key.
 
-    Pump-cached read — pair with `NewsTotal` and `NewsGet` (later)
+    Cached read — pair with `NewsTotal` and `NewsGet` (later)
     to enumerate cached news. The key is the news item id known to MT4.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -164,7 +164,7 @@ async def asyncio_detailed(
 
      Body text of a cached news item by its key.
 
-    Pump-cached read — pair with `NewsTotal` and `NewsGet` (later)
+    Cached read — pair with `NewsTotal` and `NewsGet` (later)
     to enumerate cached news. The key is the news item id known to MT4.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -209,7 +209,7 @@ async def asyncio(
 
      Body text of a cached news item by its key.
 
-    Pump-cached read — pair with `NewsTotal` and `NewsGet` (later)
+    Cached read — pair with `NewsTotal` and `NewsGet` (later)
     to enumerate cached news. The key is the news item id known to MT4.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

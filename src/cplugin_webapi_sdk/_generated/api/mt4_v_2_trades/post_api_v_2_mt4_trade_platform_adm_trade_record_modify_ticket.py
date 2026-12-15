@@ -45,7 +45,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4TradeUpdate):
         
         if not isinstance(body, Unset):
@@ -57,7 +57,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -98,7 +98,7 @@ def sync_detailed(
 ) -> Response[MT4TradeApiResponse]:
     """ Modify trade record (admin)
 
-     Admin direct edit of a single trade record — Type 1 with read-first.
+     Admin direct edit of a single trade record: the record is read first, changed, and written back.
 
     <br>
     Low-level back-office override that writes directly to the trade
@@ -109,10 +109,11 @@ def sync_detailed(
     profit, comment, magic) that the standard TradeTransaction path
     does not cover.
     <br>
-    Flow: read existing trade via `TradeRecordsRequest`, patch the
-    allow-listed fields in place, submit via `AdmTradeRecordModify`.
-    Order/Login/Symbol/Volume/OpenPrice/OpenTime/CloseTime and gateway
-    internals are preserved by virtue of not being on the input DTO.
+    Only the fields present in the body are written: `sl`, `tp`, `magic`, `comment`,
+    `commission`, `commissionAgent`, `storage`, `profit` and `taxes`. A field
+    left out keeps the value the record has on the trade server, so a correction of one field does
+    not touch the others. A body with none of them, and a non-finite number, are refused.
+    Order, login, symbol, volume, prices, times and gateway fields are never taken from the body.
     <br>
     Idempotency-Key strongly recommended. A retried edit without it can
     land twice — usually harmless, but generates audit log noise.
@@ -126,34 +127,46 @@ def sync_detailed(
         trade_platform (UUID):
         ticket (int):
         x_request_timeout (float | Unset):
-        body (MT4TradeUpdate | Unset): Type 1 mutator input for the admin direct-edit endpoint
+        body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
             login, symbol, volume, open/close times, gateway internals, conversion
             rates, API data blobs) is preserved from the server-side read.
 
             <br>
+            Every member is optional: only the members present in the body are written, so an
+            accounting correction of one field does not wipe the others. At least one member must be
+            present, an empty body is refused.
+            <br>
             For typical stop-loss / take-profit edits prefer
             `POST TradeTransaction` with `tradeTransactionType=BrModify`
             — that goes through the platform's audited path. This endpoint is the
             low-level admin override for back-office corrections.
-        body (MT4TradeUpdate | Unset): Type 1 mutator input for the admin direct-edit endpoint
+        body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
             login, symbol, volume, open/close times, gateway internals, conversion
             rates, API data blobs) is preserved from the server-side read.
 
             <br>
+            Every member is optional: only the members present in the body are written, so an
+            accounting correction of one field does not wipe the others. At least one member must be
+            present, an empty body is refused.
+            <br>
             For typical stop-loss / take-profit edits prefer
             `POST TradeTransaction` with `tradeTransactionType=BrModify`
             — that goes through the platform's audited path. This endpoint is the
             low-level admin override for back-office corrections.
-        body (MT4TradeUpdate | Unset): Type 1 mutator input for the admin direct-edit endpoint
+        body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
             login, symbol, volume, open/close times, gateway internals, conversion
             rates, API data blobs) is preserved from the server-side read.
 
+            <br>
+            Every member is optional: only the members present in the body are written, so an
+            accounting correction of one field does not wipe the others. At least one member must be
+            present, an empty body is refused.
             <br>
             For typical stop-loss / take-profit edits prefer
             `POST TradeTransaction` with `tradeTransactionType=BrModify`
@@ -194,7 +207,7 @@ def sync(
 ) -> MT4TradeApiResponse | None:
     """ Modify trade record (admin)
 
-     Admin direct edit of a single trade record — Type 1 with read-first.
+     Admin direct edit of a single trade record: the record is read first, changed, and written back.
 
     <br>
     Low-level back-office override that writes directly to the trade
@@ -205,10 +218,11 @@ def sync(
     profit, comment, magic) that the standard TradeTransaction path
     does not cover.
     <br>
-    Flow: read existing trade via `TradeRecordsRequest`, patch the
-    allow-listed fields in place, submit via `AdmTradeRecordModify`.
-    Order/Login/Symbol/Volume/OpenPrice/OpenTime/CloseTime and gateway
-    internals are preserved by virtue of not being on the input DTO.
+    Only the fields present in the body are written: `sl`, `tp`, `magic`, `comment`,
+    `commission`, `commissionAgent`, `storage`, `profit` and `taxes`. A field
+    left out keeps the value the record has on the trade server, so a correction of one field does
+    not touch the others. A body with none of them, and a non-finite number, are refused.
+    Order, login, symbol, volume, prices, times and gateway fields are never taken from the body.
     <br>
     Idempotency-Key strongly recommended. A retried edit without it can
     land twice — usually harmless, but generates audit log noise.
@@ -222,34 +236,46 @@ def sync(
         trade_platform (UUID):
         ticket (int):
         x_request_timeout (float | Unset):
-        body (MT4TradeUpdate | Unset): Type 1 mutator input for the admin direct-edit endpoint
+        body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
             login, symbol, volume, open/close times, gateway internals, conversion
             rates, API data blobs) is preserved from the server-side read.
 
             <br>
+            Every member is optional: only the members present in the body are written, so an
+            accounting correction of one field does not wipe the others. At least one member must be
+            present, an empty body is refused.
+            <br>
             For typical stop-loss / take-profit edits prefer
             `POST TradeTransaction` with `tradeTransactionType=BrModify`
             — that goes through the platform's audited path. This endpoint is the
             low-level admin override for back-office corrections.
-        body (MT4TradeUpdate | Unset): Type 1 mutator input for the admin direct-edit endpoint
+        body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
             login, symbol, volume, open/close times, gateway internals, conversion
             rates, API data blobs) is preserved from the server-side read.
 
             <br>
+            Every member is optional: only the members present in the body are written, so an
+            accounting correction of one field does not wipe the others. At least one member must be
+            present, an empty body is refused.
+            <br>
             For typical stop-loss / take-profit edits prefer
             `POST TradeTransaction` with `tradeTransactionType=BrModify`
             — that goes through the platform's audited path. This endpoint is the
             low-level admin override for back-office corrections.
-        body (MT4TradeUpdate | Unset): Type 1 mutator input for the admin direct-edit endpoint
+        body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
             login, symbol, volume, open/close times, gateway internals, conversion
             rates, API data blobs) is preserved from the server-side read.
 
+            <br>
+            Every member is optional: only the members present in the body are written, so an
+            accounting correction of one field does not wipe the others. At least one member must be
+            present, an empty body is refused.
             <br>
             For typical stop-loss / take-profit edits prefer
             `POST TradeTransaction` with `tradeTransactionType=BrModify`
@@ -285,7 +311,7 @@ async def asyncio_detailed(
 ) -> Response[MT4TradeApiResponse]:
     """ Modify trade record (admin)
 
-     Admin direct edit of a single trade record — Type 1 with read-first.
+     Admin direct edit of a single trade record: the record is read first, changed, and written back.
 
     <br>
     Low-level back-office override that writes directly to the trade
@@ -296,10 +322,11 @@ async def asyncio_detailed(
     profit, comment, magic) that the standard TradeTransaction path
     does not cover.
     <br>
-    Flow: read existing trade via `TradeRecordsRequest`, patch the
-    allow-listed fields in place, submit via `AdmTradeRecordModify`.
-    Order/Login/Symbol/Volume/OpenPrice/OpenTime/CloseTime and gateway
-    internals are preserved by virtue of not being on the input DTO.
+    Only the fields present in the body are written: `sl`, `tp`, `magic`, `comment`,
+    `commission`, `commissionAgent`, `storage`, `profit` and `taxes`. A field
+    left out keeps the value the record has on the trade server, so a correction of one field does
+    not touch the others. A body with none of them, and a non-finite number, are refused.
+    Order, login, symbol, volume, prices, times and gateway fields are never taken from the body.
     <br>
     Idempotency-Key strongly recommended. A retried edit without it can
     land twice — usually harmless, but generates audit log noise.
@@ -313,34 +340,46 @@ async def asyncio_detailed(
         trade_platform (UUID):
         ticket (int):
         x_request_timeout (float | Unset):
-        body (MT4TradeUpdate | Unset): Type 1 mutator input for the admin direct-edit endpoint
+        body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
             login, symbol, volume, open/close times, gateway internals, conversion
             rates, API data blobs) is preserved from the server-side read.
 
             <br>
+            Every member is optional: only the members present in the body are written, so an
+            accounting correction of one field does not wipe the others. At least one member must be
+            present, an empty body is refused.
+            <br>
             For typical stop-loss / take-profit edits prefer
             `POST TradeTransaction` with `tradeTransactionType=BrModify`
             — that goes through the platform's audited path. This endpoint is the
             low-level admin override for back-office corrections.
-        body (MT4TradeUpdate | Unset): Type 1 mutator input for the admin direct-edit endpoint
+        body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
             login, symbol, volume, open/close times, gateway internals, conversion
             rates, API data blobs) is preserved from the server-side read.
 
             <br>
+            Every member is optional: only the members present in the body are written, so an
+            accounting correction of one field does not wipe the others. At least one member must be
+            present, an empty body is refused.
+            <br>
             For typical stop-loss / take-profit edits prefer
             `POST TradeTransaction` with `tradeTransactionType=BrModify`
             — that goes through the platform's audited path. This endpoint is the
             low-level admin override for back-office corrections.
-        body (MT4TradeUpdate | Unset): Type 1 mutator input for the admin direct-edit endpoint
+        body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
             login, symbol, volume, open/close times, gateway internals, conversion
             rates, API data blobs) is preserved from the server-side read.
 
+            <br>
+            Every member is optional: only the members present in the body are written, so an
+            accounting correction of one field does not wipe the others. At least one member must be
+            present, an empty body is refused.
             <br>
             For typical stop-loss / take-profit edits prefer
             `POST TradeTransaction` with `tradeTransactionType=BrModify`
@@ -381,7 +420,7 @@ async def asyncio(
 ) -> MT4TradeApiResponse | None:
     """ Modify trade record (admin)
 
-     Admin direct edit of a single trade record — Type 1 with read-first.
+     Admin direct edit of a single trade record: the record is read first, changed, and written back.
 
     <br>
     Low-level back-office override that writes directly to the trade
@@ -392,10 +431,11 @@ async def asyncio(
     profit, comment, magic) that the standard TradeTransaction path
     does not cover.
     <br>
-    Flow: read existing trade via `TradeRecordsRequest`, patch the
-    allow-listed fields in place, submit via `AdmTradeRecordModify`.
-    Order/Login/Symbol/Volume/OpenPrice/OpenTime/CloseTime and gateway
-    internals are preserved by virtue of not being on the input DTO.
+    Only the fields present in the body are written: `sl`, `tp`, `magic`, `comment`,
+    `commission`, `commissionAgent`, `storage`, `profit` and `taxes`. A field
+    left out keeps the value the record has on the trade server, so a correction of one field does
+    not touch the others. A body with none of them, and a non-finite number, are refused.
+    Order, login, symbol, volume, prices, times and gateway fields are never taken from the body.
     <br>
     Idempotency-Key strongly recommended. A retried edit without it can
     land twice — usually harmless, but generates audit log noise.
@@ -409,34 +449,46 @@ async def asyncio(
         trade_platform (UUID):
         ticket (int):
         x_request_timeout (float | Unset):
-        body (MT4TradeUpdate | Unset): Type 1 mutator input for the admin direct-edit endpoint
+        body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
             login, symbol, volume, open/close times, gateway internals, conversion
             rates, API data blobs) is preserved from the server-side read.
 
             <br>
+            Every member is optional: only the members present in the body are written, so an
+            accounting correction of one field does not wipe the others. At least one member must be
+            present, an empty body is refused.
+            <br>
             For typical stop-loss / take-profit edits prefer
             `POST TradeTransaction` with `tradeTransactionType=BrModify`
             — that goes through the platform's audited path. This endpoint is the
             low-level admin override for back-office corrections.
-        body (MT4TradeUpdate | Unset): Type 1 mutator input for the admin direct-edit endpoint
+        body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
             login, symbol, volume, open/close times, gateway internals, conversion
             rates, API data blobs) is preserved from the server-side read.
 
             <br>
+            Every member is optional: only the members present in the body are written, so an
+            accounting correction of one field does not wipe the others. At least one member must be
+            present, an empty body is refused.
+            <br>
             For typical stop-loss / take-profit edits prefer
             `POST TradeTransaction` with `tradeTransactionType=BrModify`
             — that goes through the platform's audited path. This endpoint is the
             low-level admin override for back-office corrections.
-        body (MT4TradeUpdate | Unset): Type 1 mutator input for the admin direct-edit endpoint
+        body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
             login, symbol, volume, open/close times, gateway internals, conversion
             rates, API data blobs) is preserved from the server-side read.
 
+            <br>
+            Every member is optional: only the members present in the body are written, so an
+            accounting correction of one field does not wipe the others. At least one member must be
+            present, an empty body is refused.
             <br>
             For typical stop-loss / take-profit edits prefer
             `POST TradeTransaction` with `tradeTransactionType=BrModify`

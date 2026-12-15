@@ -88,11 +88,12 @@ def sync_detailed(
 ) -> Response[MT4SyncListApiResponse]:
     """ List sync rules
 
-     All chart-history synchronization rules configured on the MT4 server, paginated by Server name.
+     All chart-history synchronization rules configured on the MT4 server, paginated by server and login.
 
-    Manager-live read (round-trip). Each rule pulls historical bars
-    from an upstream source — Server (cursor key) + Login identify
-    the source, Mode/From/To/Securities define the sync scope, and
+    Each rule pulls historical bars
+    from an upstream source — Server + Login identify
+    the source and together form the page key, so two rules for the same
+    server with different logins are both returned. Mode/From/To/Securities define the sync scope, and
     TimeCorrection (minutes) adjusts incoming bar timestamps. The
     the platform's `Password` (replication credentials) is
     intentionally excluded from the v2 contract.
@@ -140,11 +141,12 @@ def sync(
 ) -> MT4SyncListApiResponse | None:
     """ List sync rules
 
-     All chart-history synchronization rules configured on the MT4 server, paginated by Server name.
+     All chart-history synchronization rules configured on the MT4 server, paginated by server and login.
 
-    Manager-live read (round-trip). Each rule pulls historical bars
-    from an upstream source — Server (cursor key) + Login identify
-    the source, Mode/From/To/Securities define the sync scope, and
+    Each rule pulls historical bars
+    from an upstream source — Server + Login identify
+    the source and together form the page key, so two rules for the same
+    server with different logins are both returned. Mode/From/To/Securities define the sync scope, and
     TimeCorrection (minutes) adjusts incoming bar timestamps. The
     the platform's `Password` (replication credentials) is
     intentionally excluded from the v2 contract.
@@ -187,11 +189,12 @@ async def asyncio_detailed(
 ) -> Response[MT4SyncListApiResponse]:
     """ List sync rules
 
-     All chart-history synchronization rules configured on the MT4 server, paginated by Server name.
+     All chart-history synchronization rules configured on the MT4 server, paginated by server and login.
 
-    Manager-live read (round-trip). Each rule pulls historical bars
-    from an upstream source — Server (cursor key) + Login identify
-    the source, Mode/From/To/Securities define the sync scope, and
+    Each rule pulls historical bars
+    from an upstream source — Server + Login identify
+    the source and together form the page key, so two rules for the same
+    server with different logins are both returned. Mode/From/To/Securities define the sync scope, and
     TimeCorrection (minutes) adjusts incoming bar timestamps. The
     the platform's `Password` (replication credentials) is
     intentionally excluded from the v2 contract.
@@ -239,11 +242,12 @@ async def asyncio(
 ) -> MT4SyncListApiResponse | None:
     """ List sync rules
 
-     All chart-history synchronization rules configured on the MT4 server, paginated by Server name.
+     All chart-history synchronization rules configured on the MT4 server, paginated by server and login.
 
-    Manager-live read (round-trip). Each rule pulls historical bars
-    from an upstream source — Server (cursor key) + Login identify
-    the source, Mode/From/To/Securities define the sync scope, and
+    Each rule pulls historical bars
+    from an upstream source — Server + Login identify
+    the source and together form the page key, so two rules for the same
+    server with different logins are both returned. Mode/From/To/Securities define the sync scope, and
     TimeCorrection (minutes) adjusts incoming bar timestamps. The
     the platform's `Password` (replication credentials) is
     intentionally excluded from the v2 contract.

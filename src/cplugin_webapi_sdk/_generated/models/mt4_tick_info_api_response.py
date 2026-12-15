@@ -28,19 +28,21 @@ T = TypeVar("T", bound="MT4TickInfoApiResponse")
 class MT4TickInfoApiResponse:
     """ Unified v2 response envelope: data is the payload (null on error); error is the
     error object (null on success, always serialised); meta contains response metadata
-    (activityId and optional paging). HTTP status is always 200.
+    (activityId and optional paging). A call that reaches an operation answers HTTP 200 —
+    only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4TickInfo | None | Unset): v2 DTO describing the last known tick for a trading symbol. Pump-cached
+            data (MT4TickInfo | None | Unset): v2 record describing the last known tick for a trading symbol. Cached
                 snapshot of bid/ask quote — for sub-second updates, prefer the SignalR
                 tick stream over polling this endpoint. The platform's `TickInfo`
-                has no additional fields; the curated DTO is 1:1 on field semantics
+                has no additional fields; the curated record is 1:1 on field semantics
                 with the platform, only the timestamp source field is renamed for
                 readability (`Ctm` → `Time`).
-            error (ApiError | None | Unset): v2 error body. Code is the stable transport error code; ManagerCode is the raw
-                MT4
-                ResultCode (serialized as a string for a known enum member, or as a number for an
-                unrecognised value returned by MT4); Message is a human-readable description.
+            error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
+                Code is the
+                stable error category. ManagerCode is the raw result code of the trade server on MT4
+                (null otherwise: on MT5 the result name is in Message). Message is a human-readable
+                description.
             meta (ApiMeta | None | Unset): Response metadata. ActivityId identifies the request — quote it when you contact
                 support.
                 Paging is present only on paginated list responses; otherwise it is omitted.

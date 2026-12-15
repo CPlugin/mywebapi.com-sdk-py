@@ -75,8 +75,8 @@ class ErrorCode:
     #: Too many requests wait for this trade platform; not sent. Safe to retry.
     BUSY = "Busy"
     INTERNAL = "Internal"
-    #: Produced by the SDK, not the server: the body was not a v2 envelope
-    #: (e.g. an HTML 502/504 page from a proxy).
+    #: Produced by the SDK, not the server: a 2xx answer whose body was not a v2
+    #: envelope. A non-2xx answer is named by its status instead (see ``unwrap``).
     INVALID_RESPONSE = "InvalidResponse"
 
 

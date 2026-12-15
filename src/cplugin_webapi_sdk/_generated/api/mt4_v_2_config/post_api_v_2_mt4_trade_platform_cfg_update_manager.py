@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4ManagerRights):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,19 +96,19 @@ def sync_detailed(
 ) -> Response[MT4ManagerRightsApiResponse]:
     """ Update manager config
 
-     Update a manager-account configuration — Type 1 mutator.
+     Update a manager-account configuration.
 
-    Manager (live) call. Manager-account entries are paged on the read
+    Asks the trade server directly. Manager-account entries are paged on the read
     side (see `CfgRequestManager`); the v2 contract identifies an
     entry by `Login`. Flow: read live list → match by Login →
     overlay (19 permission flags + IP filter + MailBox/Groups/InfoDepth)
     → write back. The platform's `Name` (read-only — server sets
     it), `SecGroups` (32-entry permission table), `ExpTime`,
     `Unused`, and `Reserved` are preserved.
-    <br>`IpFrom`/`IpTo` in the body are `long` (DTO widens
+    <br>`IpFrom`/`IpTo` in the body are `long` (the field widens
     the platform's `uint` for safe JSON numerics) — values outside
     `[0, uint.MaxValue]` are rejected with
-    `errorCode=Validation` before anything is written.
+    `error.code` = `Validation` before anything is written.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -118,21 +118,21 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4ManagerRights | Unset): v2 DTO for an MT4 manager-account configuration entry.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
             Curated subset
             of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
             the 19 boolean permission rights, IP-filter fields, and InfoDepth.
             Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
             IPFrom/IPTo are widened from uint to long so the JSON-serialized value
             fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 DTO for an MT4 manager-account configuration entry.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
             Curated subset
             of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
             the 19 boolean permission rights, IP-filter fields, and InfoDepth.
             Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
             IPFrom/IPTo are widened from uint to long so the JSON-serialized value
             fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 DTO for an MT4 manager-account configuration entry.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
             Curated subset
             of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
             the 19 boolean permission rights, IP-filter fields, and InfoDepth.
@@ -172,19 +172,19 @@ def sync(
 ) -> MT4ManagerRightsApiResponse | None:
     """ Update manager config
 
-     Update a manager-account configuration — Type 1 mutator.
+     Update a manager-account configuration.
 
-    Manager (live) call. Manager-account entries are paged on the read
+    Asks the trade server directly. Manager-account entries are paged on the read
     side (see `CfgRequestManager`); the v2 contract identifies an
     entry by `Login`. Flow: read live list → match by Login →
     overlay (19 permission flags + IP filter + MailBox/Groups/InfoDepth)
     → write back. The platform's `Name` (read-only — server sets
     it), `SecGroups` (32-entry permission table), `ExpTime`,
     `Unused`, and `Reserved` are preserved.
-    <br>`IpFrom`/`IpTo` in the body are `long` (DTO widens
+    <br>`IpFrom`/`IpTo` in the body are `long` (the field widens
     the platform's `uint` for safe JSON numerics) — values outside
     `[0, uint.MaxValue]` are rejected with
-    `errorCode=Validation` before anything is written.
+    `error.code` = `Validation` before anything is written.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -194,21 +194,21 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4ManagerRights | Unset): v2 DTO for an MT4 manager-account configuration entry.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
             Curated subset
             of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
             the 19 boolean permission rights, IP-filter fields, and InfoDepth.
             Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
             IPFrom/IPTo are widened from uint to long so the JSON-serialized value
             fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 DTO for an MT4 manager-account configuration entry.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
             Curated subset
             of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
             the 19 boolean permission rights, IP-filter fields, and InfoDepth.
             Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
             IPFrom/IPTo are widened from uint to long so the JSON-serialized value
             fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 DTO for an MT4 manager-account configuration entry.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
             Curated subset
             of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
             the 19 boolean permission rights, IP-filter fields, and InfoDepth.
@@ -243,19 +243,19 @@ async def asyncio_detailed(
 ) -> Response[MT4ManagerRightsApiResponse]:
     """ Update manager config
 
-     Update a manager-account configuration — Type 1 mutator.
+     Update a manager-account configuration.
 
-    Manager (live) call. Manager-account entries are paged on the read
+    Asks the trade server directly. Manager-account entries are paged on the read
     side (see `CfgRequestManager`); the v2 contract identifies an
     entry by `Login`. Flow: read live list → match by Login →
     overlay (19 permission flags + IP filter + MailBox/Groups/InfoDepth)
     → write back. The platform's `Name` (read-only — server sets
     it), `SecGroups` (32-entry permission table), `ExpTime`,
     `Unused`, and `Reserved` are preserved.
-    <br>`IpFrom`/`IpTo` in the body are `long` (DTO widens
+    <br>`IpFrom`/`IpTo` in the body are `long` (the field widens
     the platform's `uint` for safe JSON numerics) — values outside
     `[0, uint.MaxValue]` are rejected with
-    `errorCode=Validation` before anything is written.
+    `error.code` = `Validation` before anything is written.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -265,21 +265,21 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4ManagerRights | Unset): v2 DTO for an MT4 manager-account configuration entry.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
             Curated subset
             of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
             the 19 boolean permission rights, IP-filter fields, and InfoDepth.
             Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
             IPFrom/IPTo are widened from uint to long so the JSON-serialized value
             fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 DTO for an MT4 manager-account configuration entry.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
             Curated subset
             of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
             the 19 boolean permission rights, IP-filter fields, and InfoDepth.
             Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
             IPFrom/IPTo are widened from uint to long so the JSON-serialized value
             fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 DTO for an MT4 manager-account configuration entry.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
             Curated subset
             of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
             the 19 boolean permission rights, IP-filter fields, and InfoDepth.
@@ -319,19 +319,19 @@ async def asyncio(
 ) -> MT4ManagerRightsApiResponse | None:
     """ Update manager config
 
-     Update a manager-account configuration — Type 1 mutator.
+     Update a manager-account configuration.
 
-    Manager (live) call. Manager-account entries are paged on the read
+    Asks the trade server directly. Manager-account entries are paged on the read
     side (see `CfgRequestManager`); the v2 contract identifies an
     entry by `Login`. Flow: read live list → match by Login →
     overlay (19 permission flags + IP filter + MailBox/Groups/InfoDepth)
     → write back. The platform's `Name` (read-only — server sets
     it), `SecGroups` (32-entry permission table), `ExpTime`,
     `Unused`, and `Reserved` are preserved.
-    <br>`IpFrom`/`IpTo` in the body are `long` (DTO widens
+    <br>`IpFrom`/`IpTo` in the body are `long` (the field widens
     the platform's `uint` for safe JSON numerics) — values outside
     `[0, uint.MaxValue]` are rejected with
-    `errorCode=Validation` before anything is written.
+    `error.code` = `Validation` before anything is written.
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -341,21 +341,21 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4ManagerRights | Unset): v2 DTO for an MT4 manager-account configuration entry.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
             Curated subset
             of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
             the 19 boolean permission rights, IP-filter fields, and InfoDepth.
             Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
             IPFrom/IPTo are widened from uint to long so the JSON-serialized value
             fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 DTO for an MT4 manager-account configuration entry.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
             Curated subset
             of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
             the 19 boolean permission rights, IP-filter fields, and InfoDepth.
             Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
             IPFrom/IPTo are widened from uint to long so the JSON-serialized value
             fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 DTO for an MT4 manager-account configuration entry.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
             Curated subset
             of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
             the 19 boolean permission rights, IP-filter fields, and InfoDepth.

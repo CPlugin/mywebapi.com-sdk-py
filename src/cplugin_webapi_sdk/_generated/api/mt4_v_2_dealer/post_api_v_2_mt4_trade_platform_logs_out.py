@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4LogsOutRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -100,10 +100,12 @@ def sync_detailed(
     connection that serves this request: the result code, the source and
     the message supplied in the body.
 
-    The call has no return value of its own — the platform reports
-    success by returning at all — so the answer is a bare `true` once
-    the entry is filed. Logging must be enabled on the connection (see
-    `LogsMode`) for the entry to be kept.
+    The platform has no status channel for this call: the answer is a bare
+    `true` when the SDK call returned, not a confirmation that the
+    server kept the entry. The answer is an error when the call was
+    refused (for example text the connection code page cannot encode) or
+    when no status was reported. Logging must be enabled on the connection
+    (see `LogsMode`) for the entry to be kept.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -160,10 +162,12 @@ def sync(
     connection that serves this request: the result code, the source and
     the message supplied in the body.
 
-    The call has no return value of its own — the platform reports
-    success by returning at all — so the answer is a bare `true` once
-    the entry is filed. Logging must be enabled on the connection (see
-    `LogsMode`) for the entry to be kept.
+    The platform has no status channel for this call: the answer is a bare
+    `true` when the SDK call returned, not a confirmation that the
+    server kept the entry. The answer is an error when the call was
+    refused (for example text the connection code page cannot encode) or
+    when no status was reported. Logging must be enabled on the connection
+    (see `LogsMode`) for the entry to be kept.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -215,10 +219,12 @@ async def asyncio_detailed(
     connection that serves this request: the result code, the source and
     the message supplied in the body.
 
-    The call has no return value of its own — the platform reports
-    success by returning at all — so the answer is a bare `true` once
-    the entry is filed. Logging must be enabled on the connection (see
-    `LogsMode`) for the entry to be kept.
+    The platform has no status channel for this call: the answer is a bare
+    `true` when the SDK call returned, not a confirmation that the
+    server kept the entry. The answer is an error when the call was
+    refused (for example text the connection code page cannot encode) or
+    when no status was reported. Logging must be enabled on the connection
+    (see `LogsMode`) for the entry to be kept.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -275,10 +281,12 @@ async def asyncio(
     connection that serves this request: the result code, the source and
     the message supplied in the body.
 
-    The call has no return value of its own — the platform reports
-    success by returning at all — so the answer is a bare `true` once
-    the entry is filed. Logging must be enabled on the connection (see
-    `LogsMode`) for the entry to be kept.
+    The platform has no status channel for this call: the answer is a bare
+    `true` when the SDK call returned, not a confirmation that the
+    server kept the entry. The answer is an error when the call was
+    refused (for example text the connection code page cannot encode) or
+    when no status was reported. Logging must be enabled on the connection
+    (see `LogsMode`) for the entry to be kept.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

@@ -42,7 +42,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, str):
         if not isinstance(body, Unset):
             _kwargs["json"] = body
@@ -52,7 +52,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs

@@ -23,30 +23,34 @@ T = TypeVar("T", bound="MT4TickInfo")
 
 @_attrs_define
 class MT4TickInfo:
-    """ v2 DTO describing the last known tick for a trading symbol. Pump-cached
+    """ v2 record describing the last known tick for a trading symbol. Cached
     snapshot of bid/ask quote — for sub-second updates, prefer the SignalR
     tick stream over polling this endpoint. The platform's `TickInfo`
-    has no additional fields; the curated DTO is 1:1 on field semantics
+    has no additional fields; the curated record is 1:1 on field semantics
     with the platform, only the timestamp source field is renamed for
     readability (`Ctm` → `Time`).
 
         Attributes:
+            ask (float | Unset): Ask price (best price at which the broker is selling)
+            bid (float | Unset): Bid price (best price at which the broker is buying)
             symbol (None | str | Unset): Symbol the tick applies to (e.g. "EURUSD")
             time (datetime.datetime | Unset): Server-side tick timestamp (UTC)
-            bid (float | Unset): Bid price (best price at which the broker is buying)
-            ask (float | Unset): Ask price (best price at which the broker is selling)
      """
 
+    ask: float | Unset = UNSET
+    bid: float | Unset = UNSET
     symbol: None | str | Unset = UNSET
     time: datetime.datetime | Unset = UNSET
-    bid: float | Unset = UNSET
-    ask: float | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        ask = self.ask
+
+        bid = self.bid
+
         symbol: None | str | Unset
         if isinstance(self.symbol, Unset):
             symbol = UNSET
@@ -57,23 +61,19 @@ class MT4TickInfo:
         if not isinstance(self.time, Unset):
             time = self.time.isoformat()
 
-        bid = self.bid
-
-        ask = self.ask
-
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
+        if ask is not UNSET:
+            field_dict["ask"] = ask
+        if bid is not UNSET:
+            field_dict["bid"] = bid
         if symbol is not UNSET:
             field_dict["symbol"] = symbol
         if time is not UNSET:
             field_dict["time"] = time
-        if bid is not UNSET:
-            field_dict["bid"] = bid
-        if ask is not UNSET:
-            field_dict["ask"] = ask
 
         return field_dict
 
@@ -82,6 +82,10 @@ class MT4TickInfo:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        ask = d.pop("ask", UNSET)
+
+        bid = d.pop("bid", UNSET)
+
         def _parse_symbol(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -102,15 +106,11 @@ class MT4TickInfo:
 
 
 
-        bid = d.pop("bid", UNSET)
-
-        ask = d.pop("ask", UNSET)
-
         mt4_tick_info = cls(
+            ask=ask,
+            bid=bid,
             symbol=symbol,
             time=time,
-            bid=bid,
-            ask=ask,
         )
 
         return mt4_tick_info

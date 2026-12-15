@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, TradeProfitRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -116,9 +116,9 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request DTO.
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request DTO.
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request DTO.
+        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
+        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
+        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -172,9 +172,9 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request DTO.
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request DTO.
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request DTO.
+        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
+        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
+        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -223,9 +223,9 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request DTO.
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request DTO.
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request DTO.
+        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
+        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
+        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -279,9 +279,9 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request DTO.
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request DTO.
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request DTO.
+        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
+        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
+        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

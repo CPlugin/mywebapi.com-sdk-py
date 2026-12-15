@@ -26,14 +26,14 @@ class MT5NotificationsSendRequest:
 
         Attributes:
             logins (list[int] | None | Unset): Logins of the accounts to notify; used instead of `MetaQuotesIds`.
+            message (None | str | Unset): Text of the notification.
             meta_quotes_ids (None | str | Unset): Comma-separated MetaQuotes identifiers of the mobile terminals; used
                 instead of `Logins`.
-            message (None | str | Unset): Text of the notification.
      """
 
     logins: list[int] | None | Unset = UNSET
-    meta_quotes_ids: None | str | Unset = UNSET
     message: None | str | Unset = UNSET
+    meta_quotes_ids: None | str | Unset = UNSET
 
 
 
@@ -50,17 +50,17 @@ class MT5NotificationsSendRequest:
         else:
             logins = self.logins
 
-        meta_quotes_ids: None | str | Unset
-        if isinstance(self.meta_quotes_ids, Unset):
-            meta_quotes_ids = UNSET
-        else:
-            meta_quotes_ids = self.meta_quotes_ids
-
         message: None | str | Unset
         if isinstance(self.message, Unset):
             message = UNSET
         else:
             message = self.message
+
+        meta_quotes_ids: None | str | Unset
+        if isinstance(self.meta_quotes_ids, Unset):
+            meta_quotes_ids = UNSET
+        else:
+            meta_quotes_ids = self.meta_quotes_ids
 
 
         field_dict: dict[str, Any] = {}
@@ -69,10 +69,10 @@ class MT5NotificationsSendRequest:
         })
         if logins is not UNSET:
             field_dict["logins"] = logins
-        if meta_quotes_ids is not UNSET:
-            field_dict["metaQuotesIds"] = meta_quotes_ids
         if message is not UNSET:
             field_dict["message"] = message
+        if meta_quotes_ids is not UNSET:
+            field_dict["metaQuotesIds"] = meta_quotes_ids
 
         return field_dict
 
@@ -99,16 +99,6 @@ class MT5NotificationsSendRequest:
         logins = _parse_logins(d.pop("logins", UNSET))
 
 
-        def _parse_meta_quotes_ids(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        meta_quotes_ids = _parse_meta_quotes_ids(d.pop("metaQuotesIds", UNSET))
-
-
         def _parse_message(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -119,10 +109,20 @@ class MT5NotificationsSendRequest:
         message = _parse_message(d.pop("message", UNSET))
 
 
+        def _parse_meta_quotes_ids(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        meta_quotes_ids = _parse_meta_quotes_ids(d.pop("metaQuotesIds", UNSET))
+
+
         mt5_notifications_send_request = cls(
             logins=logins,
-            meta_quotes_ids=meta_quotes_ids,
             message=message,
+            meta_quotes_ids=meta_quotes_ids,
         )
 
         return mt5_notifications_send_request

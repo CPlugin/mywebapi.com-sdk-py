@@ -28,8 +28,8 @@ class MT5LeverageRule:
     r""" One rule of a floating margin configuration.
 
         Attributes:
-            name (None | str | Unset): Rule name, unique inside its configuration.
             description (None | str | Unset): Free-form description of the rule.
+            name (None | str | Unset): Rule name, unique inside its configuration.
             path (None | str | Unset): Path the rule is limited to: a symbol or a group, including the subgroup
                 (`Forex\EURUSD`).
                 Empty means the rule applies to every symbol.
@@ -41,8 +41,8 @@ class MT5LeverageRule:
             tiers (list[MT5LeverageTier] | None | Unset): Tiers of the rule, ordered by range start.
      """
 
-    name: None | str | Unset = UNSET
     description: None | str | Unset = UNSET
+    name: None | str | Unset = UNSET
     path: None | str | Unset = UNSET
     range_mode: MT5LeverageRangeMode | None | Unset = UNSET
     range_value_currency: None | str | Unset = UNSET
@@ -54,17 +54,17 @@ class MT5LeverageRule:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.mt5_leverage_tier import MT5LeverageTier
-        name: None | str | Unset
-        if isinstance(self.name, Unset):
-            name = UNSET
-        else:
-            name = self.name
-
         description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
+
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
         path: None | str | Unset
         if isinstance(self.path, Unset):
@@ -104,10 +104,10 @@ class MT5LeverageRule:
 
         field_dict.update({
         })
-        if name is not UNSET:
-            field_dict["name"] = name
         if description is not UNSET:
             field_dict["description"] = description
+        if name is not UNSET:
+            field_dict["name"] = name
         if path is not UNSET:
             field_dict["path"] = path
         if range_mode is not UNSET:
@@ -125,16 +125,6 @@ class MT5LeverageRule:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.mt5_leverage_tier import MT5LeverageTier
         d = dict(src_dict)
-        def _parse_name(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        name = _parse_name(d.pop("name", UNSET))
-
-
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -143,6 +133,16 @@ class MT5LeverageRule:
             return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
+
+
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
 
 
         def _parse_path(data: object) -> None | str | Unset:
@@ -211,8 +211,8 @@ class MT5LeverageRule:
 
 
         mt5_leverage_rule = cls(
-            name=name,
             description=description,
+            name=name,
             path=path,
             range_mode=range_mode,
             range_value_currency=range_value_currency,

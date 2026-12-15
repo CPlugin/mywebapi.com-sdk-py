@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5Plugin):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -115,7 +115,7 @@ def sync_detailed(
     <br>
                 The trade server accepts the write only when the module is marked as editable through
     the
-                manager interface, when plugin settings are pumped on the connection, and when the
+                manager interface, when plugin settings are streamed on the connection, and when the
     account of
                 the API has the right to change plugin configurations; otherwise the platform error
     saying so is
@@ -190,7 +190,7 @@ def sync(
     <br>
                 The trade server accepts the write only when the module is marked as editable through
     the
-                manager interface, when plugin settings are pumped on the connection, and when the
+                manager interface, when plugin settings are streamed on the connection, and when the
     account of
                 the API has the right to change plugin configurations; otherwise the platform error
     saying so is
@@ -260,7 +260,7 @@ async def asyncio_detailed(
     <br>
                 The trade server accepts the write only when the module is marked as editable through
     the
-                manager interface, when plugin settings are pumped on the connection, and when the
+                manager interface, when plugin settings are streamed on the connection, and when the
     account of
                 the API has the right to change plugin configurations; otherwise the platform error
     saying so is
@@ -335,7 +335,7 @@ async def asyncio(
     <br>
                 The trade server accepts the write only when the module is marked as editable through
     the
-                manager interface, when plugin settings are pumped on the connection, and when the
+                manager interface, when plugin settings are streamed on the connection, and when the
     account of
                 the API has the right to change plugin configurations; otherwise the platform error
     saying so is

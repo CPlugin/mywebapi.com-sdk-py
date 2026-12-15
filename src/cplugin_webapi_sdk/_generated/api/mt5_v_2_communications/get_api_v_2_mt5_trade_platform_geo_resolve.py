@@ -18,7 +18,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    address: str | Unset = UNSET,
+    address: str,
     flags: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -81,7 +81,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    address: str | Unset = UNSET,
+    address: str,
     flags: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -102,7 +102,7 @@ def sync_detailed(
 
     Args:
         trade_platform (UUID):
-        address (str | Unset):
+        address (str):
         flags (int | Unset):
         x_request_timeout (float | Unset):
 
@@ -133,7 +133,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    address: str | Unset = UNSET,
+    address: str,
     flags: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -154,7 +154,7 @@ def sync(
 
     Args:
         trade_platform (UUID):
-        address (str | Unset):
+        address (str):
         flags (int | Unset):
         x_request_timeout (float | Unset):
 
@@ -180,7 +180,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    address: str | Unset = UNSET,
+    address: str,
     flags: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -201,7 +201,7 @@ async def asyncio_detailed(
 
     Args:
         trade_platform (UUID):
-        address (str | Unset):
+        address (str):
         flags (int | Unset):
         x_request_timeout (float | Unset):
 
@@ -232,7 +232,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    address: str | Unset = UNSET,
+    address: str,
     flags: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -253,7 +253,7 @@ async def asyncio(
 
     Args:
         trade_platform (UUID):
-        address (str | Unset):
+        address (str):
         flags (int | Unset):
         x_request_timeout (float | Unset):
 

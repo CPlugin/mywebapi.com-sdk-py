@@ -25,23 +25,23 @@ T = TypeVar("T", bound="TradeAccountSetRequest")
 
 @_attrs_define
 class TradeAccountSetRequest:
-    """ State of an account taken from an external trading system, v2 request DTO.
+    """ State of an account taken from an external trading system, v2 request record.
 
         Attributes:
-            request_id (int | None | Unset): Caller-side identifier used to tie the call to its completion event; optional.
-            login (int | Unset): Login of the account whose data is synchronised.
             balance (float | None | Unset): Balance the account must have after the synchronisation.
+            login (int | Unset): Login of the account whose data is synchronised.
             orders (list[MT5Order] | None | Unset): Orders the account must have; omitted means the orders are not
                 synchronised.
             positions (list[MT5Position] | None | Unset): Positions the account must have; omitted means the positions are
                 not synchronised.
+            request_id (int | None | Unset): Caller-side identifier used to tie the call to its completion event; optional.
      """
 
-    request_id: int | None | Unset = UNSET
-    login: int | Unset = UNSET
     balance: float | None | Unset = UNSET
+    login: int | Unset = UNSET
     orders: list[MT5Order] | None | Unset = UNSET
     positions: list[MT5Position] | None | Unset = UNSET
+    request_id: int | None | Unset = UNSET
 
 
 
@@ -50,19 +50,13 @@ class TradeAccountSetRequest:
     def to_dict(self) -> dict[str, Any]:
         from ..models.mt5_order import MT5Order
         from ..models.mt5_position import MT5Position
-        request_id: int | None | Unset
-        if isinstance(self.request_id, Unset):
-            request_id = UNSET
-        else:
-            request_id = self.request_id
-
-        login = self.login
-
         balance: float | None | Unset
         if isinstance(self.balance, Unset):
             balance = UNSET
         else:
             balance = self.balance
+
+        login = self.login
 
         orders: list[dict[str, Any]] | None | Unset
         if isinstance(self.orders, Unset):
@@ -90,21 +84,27 @@ class TradeAccountSetRequest:
         else:
             positions = self.positions
 
+        request_id: int | None | Unset
+        if isinstance(self.request_id, Unset):
+            request_id = UNSET
+        else:
+            request_id = self.request_id
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if request_id is not UNSET:
-            field_dict["requestId"] = request_id
-        if login is not UNSET:
-            field_dict["login"] = login
         if balance is not UNSET:
             field_dict["balance"] = balance
+        if login is not UNSET:
+            field_dict["login"] = login
         if orders is not UNSET:
             field_dict["orders"] = orders
         if positions is not UNSET:
             field_dict["positions"] = positions
+        if request_id is not UNSET:
+            field_dict["requestId"] = request_id
 
         return field_dict
 
@@ -115,18 +115,6 @@ class TradeAccountSetRequest:
         from ..models.mt5_order import MT5Order
         from ..models.mt5_position import MT5Position
         d = dict(src_dict)
-        def _parse_request_id(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        request_id = _parse_request_id(d.pop("requestId", UNSET))
-
-
-        login = d.pop("login", UNSET)
-
         def _parse_balance(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -136,6 +124,8 @@ class TradeAccountSetRequest:
 
         balance = _parse_balance(d.pop("balance", UNSET))
 
+
+        login = d.pop("login", UNSET)
 
         def _parse_orders(data: object) -> list[MT5Order] | None | Unset:
             if data is None:
@@ -187,12 +177,22 @@ class TradeAccountSetRequest:
         positions = _parse_positions(d.pop("positions", UNSET))
 
 
+        def _parse_request_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        request_id = _parse_request_id(d.pop("requestId", UNSET))
+
+
         trade_account_set_request = cls(
-            request_id=request_id,
-            login=login,
             balance=balance,
+            login=login,
             orders=orders,
             positions=positions,
+            request_id=request_id,
         )
 
         return trade_account_set_request

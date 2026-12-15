@@ -19,9 +19,9 @@ import datetime
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -37,19 +37,13 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_from_: str | Unset = UNSET
-    if not isinstance(from_, Unset):
-        json_from_ = from_.isoformat()
+    json_from_ = from_.isoformat()
     params["from"] = json_from_
 
-    json_to: str | Unset = UNSET
-    if not isinstance(to, Unset):
-        json_to = to.isoformat()
+    json_to = to.isoformat()
     params["to"] = json_to
 
-    json_logins: list[int] | Unset = UNSET
-    if not isinstance(logins, Unset):
-        json_logins = logins
+    json_logins = logins
 
 
     params["logins"] = json_logins
@@ -99,9 +93,9 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -111,7 +105,7 @@ def sync_detailed(
      Same data set as `DailyReportsRequest`, but server-side grouped by login. Convenience shape for
     clients that pivot the data per-account (per-day rollups, account dashboards).
 
-    Manager-live read — single round-trip to MT4 server, identical billing
+    Single round-trip to the trade server, identical billing
     cost to `DailyReportsRequest`. The platform returns a sorted-list
     of sorted-lists (by login, then by date); the v2 envelope flattens
     the inner list to a chronologically-ordered `MT4DailyReport`
@@ -126,9 +120,9 @@ def sync_detailed(
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
-        logins (list[int] | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
+        logins (list[int]):
         name (str | Unset):
         x_request_timeout (float | Unset):
 
@@ -161,9 +155,9 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -173,7 +167,7 @@ def sync(
      Same data set as `DailyReportsRequest`, but server-side grouped by login. Convenience shape for
     clients that pivot the data per-account (per-day rollups, account dashboards).
 
-    Manager-live read — single round-trip to MT4 server, identical billing
+    Single round-trip to the trade server, identical billing
     cost to `DailyReportsRequest`. The platform returns a sorted-list
     of sorted-lists (by login, then by date); the v2 envelope flattens
     the inner list to a chronologically-ordered `MT4DailyReport`
@@ -188,9 +182,9 @@ def sync(
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
-        logins (list[int] | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
+        logins (list[int]):
         name (str | Unset):
         x_request_timeout (float | Unset):
 
@@ -218,9 +212,9 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -230,7 +224,7 @@ async def asyncio_detailed(
      Same data set as `DailyReportsRequest`, but server-side grouped by login. Convenience shape for
     clients that pivot the data per-account (per-day rollups, account dashboards).
 
-    Manager-live read — single round-trip to MT4 server, identical billing
+    Single round-trip to the trade server, identical billing
     cost to `DailyReportsRequest`. The platform returns a sorted-list
     of sorted-lists (by login, then by date); the v2 envelope flattens
     the inner list to a chronologically-ordered `MT4DailyReport`
@@ -245,9 +239,9 @@ async def asyncio_detailed(
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
-        logins (list[int] | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
+        logins (list[int]):
         name (str | Unset):
         x_request_timeout (float | Unset):
 
@@ -280,9 +274,9 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
-    logins: list[int] | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
+    logins: list[int],
     name: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
@@ -292,7 +286,7 @@ async def asyncio(
      Same data set as `DailyReportsRequest`, but server-side grouped by login. Convenience shape for
     clients that pivot the data per-account (per-day rollups, account dashboards).
 
-    Manager-live read — single round-trip to MT4 server, identical billing
+    Single round-trip to the trade server, identical billing
     cost to `DailyReportsRequest`. The platform returns a sorted-list
     of sorted-lists (by login, then by date); the v2 envelope flattens
     the inner list to a chronologically-ordered `MT4DailyReport`
@@ -307,9 +301,9 @@ async def asyncio(
 
     Args:
         trade_platform (UUID):
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
-        logins (list[int] | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
+        logins (list[int]):
         name (str | Unset):
         x_request_timeout (float | Unset):
 

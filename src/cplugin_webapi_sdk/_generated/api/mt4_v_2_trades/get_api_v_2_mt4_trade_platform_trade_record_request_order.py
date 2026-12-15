@@ -79,10 +79,10 @@ def sync_detailed(
 
      Fresh-from-server fetch of a single trade record by ticket.
 
-    Manager (live) counterpart to `TradeRecordGet`. Where the pump
+    Server-side counterpart of `TradeRecordGet`. Where the live connection
     variant reads from local cache (may lag by milliseconds), this round-
     trips to the MT4 server every call — slower but authoritative.
-    Useful for reconciliation, post-close ticket lookups (pump may have
+    Useful for reconciliation, post-close ticket lookups (the cached copy may have
     flushed), or any flow where the caller can tolerate the latency cost
     in exchange for guaranteed freshness. Returns NotFound envelope when
     the ticket does not exist on the server.
@@ -129,10 +129,10 @@ def sync(
 
      Fresh-from-server fetch of a single trade record by ticket.
 
-    Manager (live) counterpart to `TradeRecordGet`. Where the pump
+    Server-side counterpart of `TradeRecordGet`. Where the live connection
     variant reads from local cache (may lag by milliseconds), this round-
     trips to the MT4 server every call — slower but authoritative.
-    Useful for reconciliation, post-close ticket lookups (pump may have
+    Useful for reconciliation, post-close ticket lookups (the cached copy may have
     flushed), or any flow where the caller can tolerate the latency cost
     in exchange for guaranteed freshness. Returns NotFound envelope when
     the ticket does not exist on the server.
@@ -174,10 +174,10 @@ async def asyncio_detailed(
 
      Fresh-from-server fetch of a single trade record by ticket.
 
-    Manager (live) counterpart to `TradeRecordGet`. Where the pump
+    Server-side counterpart of `TradeRecordGet`. Where the live connection
     variant reads from local cache (may lag by milliseconds), this round-
     trips to the MT4 server every call — slower but authoritative.
-    Useful for reconciliation, post-close ticket lookups (pump may have
+    Useful for reconciliation, post-close ticket lookups (the cached copy may have
     flushed), or any flow where the caller can tolerate the latency cost
     in exchange for guaranteed freshness. Returns NotFound envelope when
     the ticket does not exist on the server.
@@ -224,10 +224,10 @@ async def asyncio(
 
      Fresh-from-server fetch of a single trade record by ticket.
 
-    Manager (live) counterpart to `TradeRecordGet`. Where the pump
+    Server-side counterpart of `TradeRecordGet`. Where the live connection
     variant reads from local cache (may lag by milliseconds), this round-
     trips to the MT4 server every call — slower but authoritative.
-    Useful for reconciliation, post-close ticket lookups (pump may have
+    Useful for reconciliation, post-close ticket lookups (the cached copy may have
     flushed), or any flow where the caller can tolerate the latency cost
     in exchange for guaranteed freshness. Returns NotFound envelope when
     the ticket does not exist on the server.

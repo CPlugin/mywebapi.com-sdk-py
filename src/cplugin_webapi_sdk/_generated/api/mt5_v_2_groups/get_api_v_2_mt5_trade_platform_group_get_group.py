@@ -75,7 +75,7 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5ConGroupApiResponse]:
-    """ Get a group from the pump cache
+    """ Get a group from the cached copy
 
      The configuration of the group as the service already holds it, without a round trip
     to the trade server: cheap, and as fresh as the last update the connection applied.
@@ -121,7 +121,7 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5ConGroupApiResponse | None:
-    """ Get a group from the pump cache
+    """ Get a group from the cached copy
 
      The configuration of the group as the service already holds it, without a round trip
     to the trade server: cheap, and as fresh as the last update the connection applied.
@@ -162,7 +162,7 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5ConGroupApiResponse]:
-    """ Get a group from the pump cache
+    """ Get a group from the cached copy
 
      The configuration of the group as the service already holds it, without a round trip
     to the trade server: cheap, and as fresh as the last update the connection applied.
@@ -208,7 +208,7 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5ConGroupApiResponse | None:
-    """ Get a group from the pump cache
+    """ Get a group from the cached copy
 
      The configuration of the group as the service already holds it, without a round trip
     to the trade server: cheap, and as fresh as the last update the connection applied.

@@ -79,10 +79,9 @@ def sync_detailed(
 
      Account record for a single login — live round-trip to MT4 server.
 
-    Manager variant — bypasses the pump cache and asks the MT4 server
-    directly via `UserRecordsRequest` with a single-login array.
-    Slower than `UserRecordGet` but guarantees fresh data (just
-    changed group, balance fix, etc). Same curated DTO, same security
+    Asks the trade server directly instead of answering from the live connection's cache,
+    with a single-login array. Slower than `UserRecordGet` but always fresh (just
+    changed group, balance fix, etc). Same curated record, same security
     guarantees — passwords/OTP/API blob never cross the boundary.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -127,10 +126,9 @@ def sync(
 
      Account record for a single login — live round-trip to MT4 server.
 
-    Manager variant — bypasses the pump cache and asks the MT4 server
-    directly via `UserRecordsRequest` with a single-login array.
-    Slower than `UserRecordGet` but guarantees fresh data (just
-    changed group, balance fix, etc). Same curated DTO, same security
+    Asks the trade server directly instead of answering from the live connection's cache,
+    with a single-login array. Slower than `UserRecordGet` but always fresh (just
+    changed group, balance fix, etc). Same curated record, same security
     guarantees — passwords/OTP/API blob never cross the boundary.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -170,10 +168,9 @@ async def asyncio_detailed(
 
      Account record for a single login — live round-trip to MT4 server.
 
-    Manager variant — bypasses the pump cache and asks the MT4 server
-    directly via `UserRecordsRequest` with a single-login array.
-    Slower than `UserRecordGet` but guarantees fresh data (just
-    changed group, balance fix, etc). Same curated DTO, same security
+    Asks the trade server directly instead of answering from the live connection's cache,
+    with a single-login array. Slower than `UserRecordGet` but always fresh (just
+    changed group, balance fix, etc). Same curated record, same security
     guarantees — passwords/OTP/API blob never cross the boundary.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -218,10 +215,9 @@ async def asyncio(
 
      Account record for a single login — live round-trip to MT4 server.
 
-    Manager variant — bypasses the pump cache and asks the MT4 server
-    directly via `UserRecordsRequest` with a single-login array.
-    Slower than `UserRecordGet` but guarantees fresh data (just
-    changed group, balance fix, etc). Same curated DTO, same security
+    Asks the trade server directly instead of answering from the live connection's cache,
+    with a single-login array. Slower than `UserRecordGet` but always fresh (just
+    changed group, balance fix, etc). Same curated record, same security
     guarantees — passwords/OTP/API blob never cross the boundary.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

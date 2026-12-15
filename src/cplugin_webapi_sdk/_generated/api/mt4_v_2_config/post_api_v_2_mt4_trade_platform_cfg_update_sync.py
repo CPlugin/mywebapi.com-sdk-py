@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4Sync):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -96,14 +96,14 @@ def sync_detailed(
 ) -> Response[MT4SyncApiResponse]:
     r""" Update sync rule
 
-     Update a chart-history synchronization rule — Type 1 mutator.
+     Update a chart-history synchronization rule.
 
-    Manager (live) call. Sync configurations are paged on the read
+    Asks the trade server directly. Sync configurations are paged on the read
     side (see `CfgRequestSync`); the v2 contract identifies a
     rule by the composite key `(Server, Login)`. Flow:
     <list type=\"number\"><item>Read the current list via `CfgRequestSync`.</item><item>Find the entry
     whose `(Server, Login)` matches the
-            body. Missing entry → NotFound envelope.</item><item>Apply DTO overlay onto the matched
+            body. Missing entry → NotFound envelope.</item><item>Apply the request over the matched
     entry — the
             replication credential (`Password`) carried by the
             live struct is preserved.</item><item>Write the merged struct back.</item></list>
@@ -116,17 +116,17 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Sync | Unset): v2 DTO for a single MT4 chart-history synchronization rule.
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
             Curated
             subset of the platform's ConSync — drops the Reserved padding, the
             Next pointer chain, the unused port slot, AND the `Password`
             field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 DTO for a single MT4 chart-history synchronization rule.
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
             Curated
             subset of the platform's ConSync — drops the Reserved padding, the
             Next pointer chain, the unused port slot, AND the `Password`
             field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 DTO for a single MT4 chart-history synchronization rule.
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
             Curated
             subset of the platform's ConSync — drops the Reserved padding, the
             Next pointer chain, the unused port slot, AND the `Password`
@@ -164,14 +164,14 @@ def sync(
 ) -> MT4SyncApiResponse | None:
     r""" Update sync rule
 
-     Update a chart-history synchronization rule — Type 1 mutator.
+     Update a chart-history synchronization rule.
 
-    Manager (live) call. Sync configurations are paged on the read
+    Asks the trade server directly. Sync configurations are paged on the read
     side (see `CfgRequestSync`); the v2 contract identifies a
     rule by the composite key `(Server, Login)`. Flow:
     <list type=\"number\"><item>Read the current list via `CfgRequestSync`.</item><item>Find the entry
     whose `(Server, Login)` matches the
-            body. Missing entry → NotFound envelope.</item><item>Apply DTO overlay onto the matched
+            body. Missing entry → NotFound envelope.</item><item>Apply the request over the matched
     entry — the
             replication credential (`Password`) carried by the
             live struct is preserved.</item><item>Write the merged struct back.</item></list>
@@ -184,17 +184,17 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Sync | Unset): v2 DTO for a single MT4 chart-history synchronization rule.
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
             Curated
             subset of the platform's ConSync — drops the Reserved padding, the
             Next pointer chain, the unused port slot, AND the `Password`
             field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 DTO for a single MT4 chart-history synchronization rule.
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
             Curated
             subset of the platform's ConSync — drops the Reserved padding, the
             Next pointer chain, the unused port slot, AND the `Password`
             field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 DTO for a single MT4 chart-history synchronization rule.
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
             Curated
             subset of the platform's ConSync — drops the Reserved padding, the
             Next pointer chain, the unused port slot, AND the `Password`
@@ -227,14 +227,14 @@ async def asyncio_detailed(
 ) -> Response[MT4SyncApiResponse]:
     r""" Update sync rule
 
-     Update a chart-history synchronization rule — Type 1 mutator.
+     Update a chart-history synchronization rule.
 
-    Manager (live) call. Sync configurations are paged on the read
+    Asks the trade server directly. Sync configurations are paged on the read
     side (see `CfgRequestSync`); the v2 contract identifies a
     rule by the composite key `(Server, Login)`. Flow:
     <list type=\"number\"><item>Read the current list via `CfgRequestSync`.</item><item>Find the entry
     whose `(Server, Login)` matches the
-            body. Missing entry → NotFound envelope.</item><item>Apply DTO overlay onto the matched
+            body. Missing entry → NotFound envelope.</item><item>Apply the request over the matched
     entry — the
             replication credential (`Password`) carried by the
             live struct is preserved.</item><item>Write the merged struct back.</item></list>
@@ -247,17 +247,17 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Sync | Unset): v2 DTO for a single MT4 chart-history synchronization rule.
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
             Curated
             subset of the platform's ConSync — drops the Reserved padding, the
             Next pointer chain, the unused port slot, AND the `Password`
             field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 DTO for a single MT4 chart-history synchronization rule.
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
             Curated
             subset of the platform's ConSync — drops the Reserved padding, the
             Next pointer chain, the unused port slot, AND the `Password`
             field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 DTO for a single MT4 chart-history synchronization rule.
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
             Curated
             subset of the platform's ConSync — drops the Reserved padding, the
             Next pointer chain, the unused port slot, AND the `Password`
@@ -295,14 +295,14 @@ async def asyncio(
 ) -> MT4SyncApiResponse | None:
     r""" Update sync rule
 
-     Update a chart-history synchronization rule — Type 1 mutator.
+     Update a chart-history synchronization rule.
 
-    Manager (live) call. Sync configurations are paged on the read
+    Asks the trade server directly. Sync configurations are paged on the read
     side (see `CfgRequestSync`); the v2 contract identifies a
     rule by the composite key `(Server, Login)`. Flow:
     <list type=\"number\"><item>Read the current list via `CfgRequestSync`.</item><item>Find the entry
     whose `(Server, Login)` matches the
-            body. Missing entry → NotFound envelope.</item><item>Apply DTO overlay onto the matched
+            body. Missing entry → NotFound envelope.</item><item>Apply the request over the matched
     entry — the
             replication credential (`Password`) carried by the
             live struct is preserved.</item><item>Write the merged struct back.</item></list>
@@ -315,17 +315,17 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Sync | Unset): v2 DTO for a single MT4 chart-history synchronization rule.
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
             Curated
             subset of the platform's ConSync — drops the Reserved padding, the
             Next pointer chain, the unused port slot, AND the `Password`
             field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 DTO for a single MT4 chart-history synchronization rule.
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
             Curated
             subset of the platform's ConSync — drops the Reserved padding, the
             Next pointer chain, the unused port slot, AND the `Password`
             field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 DTO for a single MT4 chart-history synchronization rule.
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
             Curated
             subset of the platform's ConSync — drops the Reserved padding, the
             Next pointer chain, the unused port slot, AND the `Password`

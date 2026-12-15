@@ -52,7 +52,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5UserUpdate):
         
         if not isinstance(body, Unset):
@@ -64,7 +64,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -129,12 +129,12 @@ def sync_detailed(
         trade_platform (UUID):
         login (int | Unset):
         x_request_timeout (float | Unset):
-        body (MT5UserUpdate | Unset): MT5 user update DTO: the editable field set of an account,
-            every field optional.
-        body (MT5UserUpdate | Unset): MT5 user update DTO: the editable field set of an account,
-            every field optional.
-        body (MT5UserUpdate | Unset): MT5 user update DTO: the editable field set of an account,
-            every field optional.
+        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
+            account, every field optional.
+        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
+            account, every field optional.
+        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
+            account, every field optional.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -194,12 +194,12 @@ def sync(
         trade_platform (UUID):
         login (int | Unset):
         x_request_timeout (float | Unset):
-        body (MT5UserUpdate | Unset): MT5 user update DTO: the editable field set of an account,
-            every field optional.
-        body (MT5UserUpdate | Unset): MT5 user update DTO: the editable field set of an account,
-            every field optional.
-        body (MT5UserUpdate | Unset): MT5 user update DTO: the editable field set of an account,
-            every field optional.
+        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
+            account, every field optional.
+        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
+            account, every field optional.
+        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
+            account, every field optional.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -254,12 +254,12 @@ async def asyncio_detailed(
         trade_platform (UUID):
         login (int | Unset):
         x_request_timeout (float | Unset):
-        body (MT5UserUpdate | Unset): MT5 user update DTO: the editable field set of an account,
-            every field optional.
-        body (MT5UserUpdate | Unset): MT5 user update DTO: the editable field set of an account,
-            every field optional.
-        body (MT5UserUpdate | Unset): MT5 user update DTO: the editable field set of an account,
-            every field optional.
+        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
+            account, every field optional.
+        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
+            account, every field optional.
+        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
+            account, every field optional.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -319,12 +319,12 @@ async def asyncio(
         trade_platform (UUID):
         login (int | Unset):
         x_request_timeout (float | Unset):
-        body (MT5UserUpdate | Unset): MT5 user update DTO: the editable field set of an account,
-            every field optional.
-        body (MT5UserUpdate | Unset): MT5 user update DTO: the editable field set of an account,
-            every field optional.
-        body (MT5UserUpdate | Unset): MT5 user update DTO: the editable field set of an account,
-            every field optional.
+        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
+            account, every field optional.
+        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
+            account, every field optional.
+        body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
+            account, every field optional.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

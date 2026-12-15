@@ -58,7 +58,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4ChartWriteRequest):
         
         if not isinstance(body, Unset):
@@ -70,7 +70,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -114,10 +114,10 @@ def sync_detailed(
 
      Append OHLC bars to a symbol's chart history — POST destructive.
 
-    Manager (live) call that appends the provided bars to the symbol's
+    Asks the trade server to append the provided bars to the symbol's
     historical chart for the given `period`. The platform looks up the
     symbol's scale (`Multiply`/`Digits`) internally to encode the
-    float OHLC values back into native integer prices.
+    float OHLC values back into platform integer prices.
 
     Idempotency-Key strongly recommended — duplicate writes can corrupt the
     historical data series.
@@ -185,10 +185,10 @@ def sync(
 
      Append OHLC bars to a symbol's chart history — POST destructive.
 
-    Manager (live) call that appends the provided bars to the symbol's
+    Asks the trade server to append the provided bars to the symbol's
     historical chart for the given `period`. The platform looks up the
     symbol's scale (`Multiply`/`Digits`) internally to encode the
-    float OHLC values back into native integer prices.
+    float OHLC values back into platform integer prices.
 
     Idempotency-Key strongly recommended — duplicate writes can corrupt the
     historical data series.
@@ -251,10 +251,10 @@ async def asyncio_detailed(
 
      Append OHLC bars to a symbol's chart history — POST destructive.
 
-    Manager (live) call that appends the provided bars to the symbol's
+    Asks the trade server to append the provided bars to the symbol's
     historical chart for the given `period`. The platform looks up the
     symbol's scale (`Multiply`/`Digits`) internally to encode the
-    float OHLC values back into native integer prices.
+    float OHLC values back into platform integer prices.
 
     Idempotency-Key strongly recommended — duplicate writes can corrupt the
     historical data series.
@@ -322,10 +322,10 @@ async def asyncio(
 
      Append OHLC bars to a symbol's chart history — POST destructive.
 
-    Manager (live) call that appends the provided bars to the symbol's
+    Asks the trade server to append the provided bars to the symbol's
     historical chart for the given `period`. The platform looks up the
     symbol's scale (`Multiply`/`Digits`) internally to encode the
-    float OHLC values back into native integer prices.
+    float OHLC values back into platform integer prices.
 
     Idempotency-Key strongly recommended — duplicate writes can corrupt the
     historical data series.

@@ -77,7 +77,7 @@ def sync_detailed(
 
      List all mail messages currently stored on the MT4 server.
 
-    Manager (live) call to the platform's `MailsRequest()`.
+    Asks the trade server directly.
     Returns the server-side mailbox store as a flat list of
     `MT4MailBox` entries. Read-only; no batching parameters
     (the platform has no native pagination).
@@ -121,7 +121,7 @@ def sync(
 
      List all mail messages currently stored on the MT4 server.
 
-    Manager (live) call to the platform's `MailsRequest()`.
+    Asks the trade server directly.
     Returns the server-side mailbox store as a flat list of
     `MT4MailBox` entries. Read-only; no batching parameters
     (the platform has no native pagination).
@@ -160,7 +160,7 @@ async def asyncio_detailed(
 
      List all mail messages currently stored on the MT4 server.
 
-    Manager (live) call to the platform's `MailsRequest()`.
+    Asks the trade server directly.
     Returns the server-side mailbox store as a flat list of
     `MT4MailBox` entries. Read-only; no batching parameters
     (the platform has no native pagination).
@@ -204,7 +204,7 @@ async def asyncio(
 
      List all mail messages currently stored on the MT4 server.
 
-    Manager (live) call to the platform's `MailsRequest()`.
+    Asks the trade server directly.
     Returns the server-side mailbox store as a flat list of
     `MT4MailBox` entries. Read-only; no batching parameters
     (the platform has no native pagination).

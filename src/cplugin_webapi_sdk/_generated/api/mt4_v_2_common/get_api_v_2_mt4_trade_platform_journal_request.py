@@ -110,7 +110,7 @@ def sync_detailed(
 
      Server journal (log) entries for a date window.
 
-    Manager (live) call — round-trips to MT4 server. Returns log entries
+    Round-trips to the trade server. Returns log entries
     in `[from, to]` range filtered by `mode` and an optional
     free-text `filter`. Defaults: `mode = Full`, `to = now`
     (server time).
@@ -170,7 +170,7 @@ def sync(
 
      Server journal (log) entries for a date window.
 
-    Manager (live) call — round-trips to MT4 server. Returns log entries
+    Round-trips to the trade server. Returns log entries
     in `[from, to]` range filtered by `mode` and an optional
     free-text `filter`. Defaults: `mode = Full`, `to = now`
     (server time).
@@ -225,7 +225,7 @@ async def asyncio_detailed(
 
      Server journal (log) entries for a date window.
 
-    Manager (live) call — round-trips to MT4 server. Returns log entries
+    Round-trips to the trade server. Returns log entries
     in `[from, to]` range filtered by `mode` and an optional
     free-text `filter`. Defaults: `mode = Full`, `to = now`
     (server time).
@@ -285,7 +285,7 @@ async def asyncio(
 
      Server journal (log) entries for a date window.
 
-    Manager (live) call — round-trips to MT4 server. Returns log entries
+    Round-trips to the trade server. Returns log entries
     in `[from, to]` range filtered by `mode` and an optional
     free-text `filter`. Defaults: `mode = Full`, `to = now`
     (server time).

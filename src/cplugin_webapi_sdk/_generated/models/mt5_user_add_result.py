@@ -24,17 +24,23 @@ T = TypeVar("T", bound="MT5UserAddResult")
 
 @_attrs_define
 class MT5UserAddResult:
-    """ The created account and the passwords it was created with.
+    """ The created account, and the passwords only when the service generated them.
 
         Attributes:
+            password (None | str | Unset): The master password, when this answer carries passwords. Absent otherwise.
+            password_investor (None | str | Unset): The investor (read-only) password, when this answer carries passwords.
+                Absent otherwise.
+            passwords_available (bool | Unset): Whether MT5UserAddResult.Password and MT5UserAddResult.PasswordInvestor are
+                in this answer. They
+                are present only when the service generated them in this call; a repeated call answered from
+                the idempotent cache always reports `false` and carries no password.
             user (MT5User | None | Unset): The account as the trade server stored it, including the allocated login.
-            password (None | str | Unset): The master password the account was created with.
-            password_investor (None | str | Unset): The investor (read-only) password the account was created with.
      """
 
-    user: MT5User | None | Unset = UNSET
     password: None | str | Unset = UNSET
     password_investor: None | str | Unset = UNSET
+    passwords_available: bool | Unset = UNSET
+    user: MT5User | None | Unset = UNSET
 
 
 
@@ -42,14 +48,6 @@ class MT5UserAddResult:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.mt5_user import MT5User
-        user: dict[str, Any] | None | Unset
-        if isinstance(self.user, Unset):
-            user = UNSET
-        elif isinstance(self.user, MT5User):
-            user = self.user.to_dict()
-        else:
-            user = self.user
-
         password: None | str | Unset
         if isinstance(self.password, Unset):
             password = UNSET
@@ -62,17 +60,29 @@ class MT5UserAddResult:
         else:
             password_investor = self.password_investor
 
+        passwords_available = self.passwords_available
+
+        user: dict[str, Any] | None | Unset
+        if isinstance(self.user, Unset):
+            user = UNSET
+        elif isinstance(self.user, MT5User):
+            user = self.user.to_dict()
+        else:
+            user = self.user
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if user is not UNSET:
-            field_dict["user"] = user
         if password is not UNSET:
             field_dict["password"] = password
         if password_investor is not UNSET:
             field_dict["passwordInvestor"] = password_investor
+        if passwords_available is not UNSET:
+            field_dict["passwordsAvailable"] = passwords_available
+        if user is not UNSET:
+            field_dict["user"] = user
 
         return field_dict
 
@@ -82,26 +92,6 @@ class MT5UserAddResult:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.mt5_user import MT5User
         d = dict(src_dict)
-        def _parse_user(data: object) -> MT5User | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                user_type_1 = MT5User.from_dict(data)
-
-
-
-                return user_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(MT5User | None | Unset, data)
-
-        user = _parse_user(d.pop("user", UNSET))
-
-
         def _parse_password(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -122,10 +112,33 @@ class MT5UserAddResult:
         password_investor = _parse_password_investor(d.pop("passwordInvestor", UNSET))
 
 
+        passwords_available = d.pop("passwordsAvailable", UNSET)
+
+        def _parse_user(data: object) -> MT5User | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                user_type_1 = MT5User.from_dict(data)
+
+
+
+                return user_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MT5User | None | Unset, data)
+
+        user = _parse_user(d.pop("user", UNSET))
+
+
         mt5_user_add_result = cls(
-            user=user,
             password=password,
             password_investor=password_investor,
+            passwords_available=passwords_available,
+            user=user,
         )
 
         return mt5_user_add_result

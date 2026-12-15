@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT4NotificationsSendRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -98,7 +98,7 @@ def sync_detailed(
 
      Send a push notification to one or more MT4 mobile clients — admin write.
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `NotificationsSend2(int[] logins, string message)`. The MT4
     server fans the message out to each login's registered mobile
     device via the MetaQuotes push channel.
@@ -167,7 +167,7 @@ def sync(
 
      Send a push notification to one or more MT4 mobile clients — admin write.
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `NotificationsSend2(int[] logins, string message)`. The MT4
     server fans the message out to each login's registered mobile
     device via the MetaQuotes push channel.
@@ -231,7 +231,7 @@ async def asyncio_detailed(
 
      Send a push notification to one or more MT4 mobile clients — admin write.
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `NotificationsSend2(int[] logins, string message)`. The MT4
     server fans the message out to each login's registered mobile
     device via the MetaQuotes push channel.
@@ -300,7 +300,7 @@ async def asyncio(
 
      Send a push notification to one or more MT4 mobile clients — admin write.
 
-    Manager (live) call to the platform's
+    Server-side call to the platform's
     `NotificationsSend2(int[] logins, string message)`. The MT4
     server fans the message out to each login's registered mobile
     device via the MetaQuotes push channel.

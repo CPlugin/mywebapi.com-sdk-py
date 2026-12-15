@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5SymbolsRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -107,9 +107,9 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -154,9 +154,9 @@ def sync(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -196,9 +196,9 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -243,9 +243,9 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
-        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write DTO.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
+        body (MT5SymbolsRequest | Unset): Request body naming several symbols, v2 write record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

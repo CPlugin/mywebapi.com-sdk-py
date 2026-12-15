@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, TradeRateRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -106,11 +106,11 @@ def sync_detailed(
         trade_platform (UUID):
         x_request_timeout (float | Unset):
         body (TradeRateRequest | Unset): Conditions of a conversion rate calculation, v2 request
-            DTO.
+            record.
         body (TradeRateRequest | Unset): Conditions of a conversion rate calculation, v2 request
-            DTO.
+            record.
         body (TradeRateRequest | Unset): Conditions of a conversion rate calculation, v2 request
-            DTO.
+            record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -154,11 +154,11 @@ def sync(
         trade_platform (UUID):
         x_request_timeout (float | Unset):
         body (TradeRateRequest | Unset): Conditions of a conversion rate calculation, v2 request
-            DTO.
+            record.
         body (TradeRateRequest | Unset): Conditions of a conversion rate calculation, v2 request
-            DTO.
+            record.
         body (TradeRateRequest | Unset): Conditions of a conversion rate calculation, v2 request
-            DTO.
+            record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -197,11 +197,11 @@ async def asyncio_detailed(
         trade_platform (UUID):
         x_request_timeout (float | Unset):
         body (TradeRateRequest | Unset): Conditions of a conversion rate calculation, v2 request
-            DTO.
+            record.
         body (TradeRateRequest | Unset): Conditions of a conversion rate calculation, v2 request
-            DTO.
+            record.
         body (TradeRateRequest | Unset): Conditions of a conversion rate calculation, v2 request
-            DTO.
+            record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -245,11 +245,11 @@ async def asyncio(
         trade_platform (UUID):
         x_request_timeout (float | Unset):
         body (TradeRateRequest | Unset): Conditions of a conversion rate calculation, v2 request
-            DTO.
+            record.
         body (TradeRateRequest | Unset): Conditions of a conversion rate calculation, v2 request
-            DTO.
+            record.
         body (TradeRateRequest | Unset): Conditions of a conversion rate calculation, v2 request
-            DTO.
+            record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

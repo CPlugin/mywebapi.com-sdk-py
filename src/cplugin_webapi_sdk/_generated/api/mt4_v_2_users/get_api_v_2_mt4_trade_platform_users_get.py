@@ -73,17 +73,18 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4UserListApiResponse]:
-    """ List accounts (cached)
+    r""" List accounts (cached)
 
-     Every account stored in the pump cache of the connected trade platform.
+     Every account stored in the connected trade platform's pumping view.
 
-    Pump-cached read — instant local lookup, no MT4 round-trip. Accounts are
-    keyed by login; the response is the values-only list of the cache. Same
-    curated DTO as the single-account endpoints: passwords, OTP secret and
+    Served from the pumping connection, without opening a separate manager request. Accounts are
+    keyed by login; the response is the values-only list of that view. Same
+    curated record as the single-account endpoints: passwords, OTP secret and
     the API blob never cross the boundary.
 
-    A cold cache (fresh connection) answers with an empty list until the
-    pump has flushed its first snapshot — use `UsersRequest` when a
+    When the pumping connection cannot deliver the list (not yet in sync, or no
+    answer), the call is answered as `OutcomeUnknown` — an empty list always
+    means \"no accounts\", never \"nothing came back\". Use `UsersRequest` when a
     guaranteed live answer is required.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -121,17 +122,18 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4UserListApiResponse | None:
-    """ List accounts (cached)
+    r""" List accounts (cached)
 
-     Every account stored in the pump cache of the connected trade platform.
+     Every account stored in the connected trade platform's pumping view.
 
-    Pump-cached read — instant local lookup, no MT4 round-trip. Accounts are
-    keyed by login; the response is the values-only list of the cache. Same
-    curated DTO as the single-account endpoints: passwords, OTP secret and
+    Served from the pumping connection, without opening a separate manager request. Accounts are
+    keyed by login; the response is the values-only list of that view. Same
+    curated record as the single-account endpoints: passwords, OTP secret and
     the API blob never cross the boundary.
 
-    A cold cache (fresh connection) answers with an empty list until the
-    pump has flushed its first snapshot — use `UsersRequest` when a
+    When the pumping connection cannot deliver the list (not yet in sync, or no
+    answer), the call is answered as `OutcomeUnknown` — an empty list always
+    means \"no accounts\", never \"nothing came back\". Use `UsersRequest` when a
     guaranteed live answer is required.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -164,17 +166,18 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4UserListApiResponse]:
-    """ List accounts (cached)
+    r""" List accounts (cached)
 
-     Every account stored in the pump cache of the connected trade platform.
+     Every account stored in the connected trade platform's pumping view.
 
-    Pump-cached read — instant local lookup, no MT4 round-trip. Accounts are
-    keyed by login; the response is the values-only list of the cache. Same
-    curated DTO as the single-account endpoints: passwords, OTP secret and
+    Served from the pumping connection, without opening a separate manager request. Accounts are
+    keyed by login; the response is the values-only list of that view. Same
+    curated record as the single-account endpoints: passwords, OTP secret and
     the API blob never cross the boundary.
 
-    A cold cache (fresh connection) answers with an empty list until the
-    pump has flushed its first snapshot — use `UsersRequest` when a
+    When the pumping connection cannot deliver the list (not yet in sync, or no
+    answer), the call is answered as `OutcomeUnknown` — an empty list always
+    means \"no accounts\", never \"nothing came back\". Use `UsersRequest` when a
     guaranteed live answer is required.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -212,17 +215,18 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4UserListApiResponse | None:
-    """ List accounts (cached)
+    r""" List accounts (cached)
 
-     Every account stored in the pump cache of the connected trade platform.
+     Every account stored in the connected trade platform's pumping view.
 
-    Pump-cached read — instant local lookup, no MT4 round-trip. Accounts are
-    keyed by login; the response is the values-only list of the cache. Same
-    curated DTO as the single-account endpoints: passwords, OTP secret and
+    Served from the pumping connection, without opening a separate manager request. Accounts are
+    keyed by login; the response is the values-only list of that view. Same
+    curated record as the single-account endpoints: passwords, OTP secret and
     the API blob never cross the boundary.
 
-    A cold cache (fresh connection) answers with an empty list until the
-    pump has flushed its first snapshot — use `UsersRequest` when a
+    When the pumping connection cannot deliver the list (not yet in sync, or no
+    answer), the call is answered as `OutcomeUnknown` — an empty list always
+    means \"no accounts\", never \"nothing came back\". Use `UsersRequest` when a
     guaranteed live answer is required.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

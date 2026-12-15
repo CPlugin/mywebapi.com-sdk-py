@@ -59,7 +59,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, MT5MarketTickWriteRequest):
         
         if not isinstance(body, Unset):
@@ -71,7 +71,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -126,6 +126,13 @@ def sync_detailed(
                 The window is given in the trading time of the trade server and is inclusive of its
                 bounds. At least one record is required: the call replaces the window with what it is
                 given, so an empty list would only erase the period.
+
+    <br>
+                Every record must carry its quote time — `time` or `timeMsc`, after 1970 — and
+                finite bid and ask prices greater than zero, and a finite `last` price (zero means
+                there was no last trade). A record without a time would be stored in 1970 and a record
+                without a price would write zero over the stored one, so an incomplete record is refused
+                together with its position in the batch and the window is left untouched.
 
     <br>
                 The call changes the history of the trade server and is not reversible: the removed
@@ -205,6 +212,13 @@ def sync(
                 given, so an empty list would only erase the period.
 
     <br>
+                Every record must carry its quote time — `time` or `timeMsc`, after 1970 — and
+                finite bid and ask prices greater than zero, and a finite `last` price (zero means
+                there was no last trade). A record without a time would be stored in 1970 and a record
+                without a price would write zero over the stored one, so an incomplete record is refused
+                together with its position in the batch and the window is left untouched.
+
+    <br>
                 The call changes the history of the trade server and is not reversible: the removed
     ticks
                 are not kept anywhere, so keep a backup of the trade server before writing. The response
@@ -275,6 +289,13 @@ async def asyncio_detailed(
                 The window is given in the trading time of the trade server and is inclusive of its
                 bounds. At least one record is required: the call replaces the window with what it is
                 given, so an empty list would only erase the period.
+
+    <br>
+                Every record must carry its quote time — `time` or `timeMsc`, after 1970 — and
+                finite bid and ask prices greater than zero, and a finite `last` price (zero means
+                there was no last trade). A record without a time would be stored in 1970 and a record
+                without a price would write zero over the stored one, so an incomplete record is refused
+                together with its position in the batch and the window is left untouched.
 
     <br>
                 The call changes the history of the trade server and is not reversible: the removed
@@ -352,6 +373,13 @@ async def asyncio(
                 The window is given in the trading time of the trade server and is inclusive of its
                 bounds. At least one record is required: the call replaces the window with what it is
                 given, so an empty list would only erase the period.
+
+    <br>
+                Every record must carry its quote time — `time` or `timeMsc`, after 1970 — and
+                finite bid and ask prices greater than zero, and a finite `last` price (zero means
+                there was no last trade). A record without a time would be stored in 1970 and a record
+                without a price would write zero over the stored one, so an incomplete record is refused
+                together with its position in the batch and the window is left untouched.
 
     <br>
                 The call changes the history of the trade server and is not reversible: the removed

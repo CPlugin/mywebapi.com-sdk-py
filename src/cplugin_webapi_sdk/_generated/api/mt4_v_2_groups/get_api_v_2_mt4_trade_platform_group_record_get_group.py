@@ -77,9 +77,9 @@ def sync_detailed(
 ) -> Response[MT4GroupApiResponse]:
     """ Get trading group (cached)
 
-     Single trading group configuration by name (pump-cached).
+     Single trading group configuration by name (cached).
 
-    Pump-cached lookup. Returns NotFound envelope if no group with the
+    Cached lookup. Returns NotFound envelope if no group with the
     given name exists. Group names are case-sensitive — the platform does
     an exact dictionary lookup.
 
@@ -123,9 +123,9 @@ def sync(
 ) -> MT4GroupApiResponse | None:
     """ Get trading group (cached)
 
-     Single trading group configuration by name (pump-cached).
+     Single trading group configuration by name (cached).
 
-    Pump-cached lookup. Returns NotFound envelope if no group with the
+    Cached lookup. Returns NotFound envelope if no group with the
     given name exists. Group names are case-sensitive — the platform does
     an exact dictionary lookup.
 
@@ -164,9 +164,9 @@ async def asyncio_detailed(
 ) -> Response[MT4GroupApiResponse]:
     """ Get trading group (cached)
 
-     Single trading group configuration by name (pump-cached).
+     Single trading group configuration by name (cached).
 
-    Pump-cached lookup. Returns NotFound envelope if no group with the
+    Cached lookup. Returns NotFound envelope if no group with the
     given name exists. Group names are case-sensitive — the platform does
     an exact dictionary lookup.
 
@@ -210,9 +210,9 @@ async def asyncio(
 ) -> MT4GroupApiResponse | None:
     """ Get trading group (cached)
 
-     Single trading group configuration by name (pump-cached).
+     Single trading group configuration by name (cached).
 
-    Pump-cached lookup. Returns NotFound envelope if no group with the
+    Cached lookup. Returns NotFound envelope if no group with the
     given name exists. Group names are case-sensitive — the platform does
     an exact dictionary lookup.
 

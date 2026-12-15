@@ -45,7 +45,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, list[int]):
         
         if not isinstance(body, Unset):
@@ -61,7 +61,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -102,9 +102,9 @@ def sync_detailed(
     """ Delete positions in bulk
 
      Deletes the listed positions and returns one result code per ticket, in the same order.
-    `MT_RET_OK` means all were deleted, `MT_RET_ERR_PARTIAL` means only some —
-    inspect each entry. On partial success the array carries a result for every ticket and
-    the caller inspects them itself; on a complete failure no array is returned.
+    If the server processed the batch, the response carries no `error` in the
+    top-level envelope even when only part of it was applied; the result array is the
+    outcome to check, one code per ticket. On a complete failure no array is returned.
     Deleting positions does not touch the deal history, so the account may
     afterwards fail consistency checks.
 
@@ -152,9 +152,9 @@ def sync(
     """ Delete positions in bulk
 
      Deletes the listed positions and returns one result code per ticket, in the same order.
-    `MT_RET_OK` means all were deleted, `MT_RET_ERR_PARTIAL` means only some —
-    inspect each entry. On partial success the array carries a result for every ticket and
-    the caller inspects them itself; on a complete failure no array is returned.
+    If the server processed the batch, the response carries no `error` in the
+    top-level envelope even when only part of it was applied; the result array is the
+    outcome to check, one code per ticket. On a complete failure no array is returned.
     Deleting positions does not touch the deal history, so the account may
     afterwards fail consistency checks.
 
@@ -197,9 +197,9 @@ async def asyncio_detailed(
     """ Delete positions in bulk
 
      Deletes the listed positions and returns one result code per ticket, in the same order.
-    `MT_RET_OK` means all were deleted, `MT_RET_ERR_PARTIAL` means only some —
-    inspect each entry. On partial success the array carries a result for every ticket and
-    the caller inspects them itself; on a complete failure no array is returned.
+    If the server processed the batch, the response carries no `error` in the
+    top-level envelope even when only part of it was applied; the result array is the
+    outcome to check, one code per ticket. On a complete failure no array is returned.
     Deleting positions does not touch the deal history, so the account may
     afterwards fail consistency checks.
 
@@ -247,9 +247,9 @@ async def asyncio(
     """ Delete positions in bulk
 
      Deletes the listed positions and returns one result code per ticket, in the same order.
-    `MT_RET_OK` means all were deleted, `MT_RET_ERR_PARTIAL` means only some —
-    inspect each entry. On partial success the array carries a result for every ticket and
-    the caller inspects them itself; on a complete failure no array is returned.
+    If the server processed the batch, the response carries no `error` in the
+    top-level envelope even when only part of it was applied; the result array is the
+    outcome to check, one code per ticket. On a complete failure no array is returned.
     Deleting positions does not touch the deal history, so the account may
     afterwards fail consistency checks.
 

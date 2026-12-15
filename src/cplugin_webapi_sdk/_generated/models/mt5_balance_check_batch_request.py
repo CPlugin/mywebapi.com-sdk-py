@@ -25,18 +25,20 @@ class MT5BalanceCheckBatchRequest:
     """ Request to check, and optionally correct, the balance and credit of several accounts.
 
         Attributes:
-            logins (list[int] | None | Unset): Account logins to check.
             fix (bool | Unset): Whether the accounts are corrected to match their deals history after the check.
+            logins (list[int] | None | Unset): Account logins to check.
      """
 
-    logins: list[int] | None | Unset = UNSET
     fix: bool | Unset = UNSET
+    logins: list[int] | None | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        fix = self.fix
+
         logins: list[int] | None | Unset
         if isinstance(self.logins, Unset):
             logins = UNSET
@@ -47,17 +49,15 @@ class MT5BalanceCheckBatchRequest:
         else:
             logins = self.logins
 
-        fix = self.fix
-
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if logins is not UNSET:
-            field_dict["logins"] = logins
         if fix is not UNSET:
             field_dict["fix"] = fix
+        if logins is not UNSET:
+            field_dict["logins"] = logins
 
         return field_dict
 
@@ -66,6 +66,8 @@ class MT5BalanceCheckBatchRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        fix = d.pop("fix", UNSET)
+
         def _parse_logins(data: object) -> list[int] | None | Unset:
             if data is None:
                 return data
@@ -84,11 +86,9 @@ class MT5BalanceCheckBatchRequest:
         logins = _parse_logins(d.pop("logins", UNSET))
 
 
-        fix = d.pop("fix", UNSET)
-
         mt5_balance_check_batch_request = cls(
-            logins=logins,
             fix=fix,
+            logins=logins,
         )
 
         return mt5_balance_check_batch_request

@@ -22,17 +22,17 @@ T = TypeVar("T", bound="MT5BookItem")
 
 @_attrs_define
 class MT5BookItem:
-    """ One entry of the Depth of Market, v2 read DTO.
+    """ One entry of the Depth of Market, v2 read record.
 
         Attributes:
-            type_ (None | str | Unset): Kind of the request: `Sell`, `Buy`, `SellMarket` or `BuyMarket`.
             price (float | Unset): Price of the entry.
+            type_ (None | str | Unset): Kind of the request: `Sell`, `Buy`, `SellMarket` or `BuyMarket`.
             volume (int | Unset): Volume in the units the data provider supplies, as the trade server shows it.
             volume_ext (int | Unset): Volume with extended precision — eight decimal places.
      """
 
-    type_: None | str | Unset = UNSET
     price: float | Unset = UNSET
+    type_: None | str | Unset = UNSET
     volume: int | Unset = UNSET
     volume_ext: int | Unset = UNSET
 
@@ -41,13 +41,13 @@ class MT5BookItem:
 
 
     def to_dict(self) -> dict[str, Any]:
+        price = self.price
+
         type_: None | str | Unset
         if isinstance(self.type_, Unset):
             type_ = UNSET
         else:
             type_ = self.type_
-
-        price = self.price
 
         volume = self.volume
 
@@ -58,10 +58,10 @@ class MT5BookItem:
 
         field_dict.update({
         })
-        if type_ is not UNSET:
-            field_dict["type"] = type_
         if price is not UNSET:
             field_dict["price"] = price
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if volume is not UNSET:
             field_dict["volume"] = volume
         if volume_ext is not UNSET:
@@ -74,6 +74,8 @@ class MT5BookItem:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        price = d.pop("price", UNSET)
+
         def _parse_type_(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -84,15 +86,13 @@ class MT5BookItem:
         type_ = _parse_type_(d.pop("type", UNSET))
 
 
-        price = d.pop("price", UNSET)
-
         volume = d.pop("volume", UNSET)
 
         volume_ext = d.pop("volumeExt", UNSET)
 
         mt5_book_item = cls(
-            type_=type_,
             price=price,
+            type_=type_,
             volume=volume,
             volume_ext=volume_ext,
         )

@@ -57,7 +57,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, list[MT4UserRestoreInput]):
         
         if not isinstance(body, Unset):
@@ -79,7 +79,7 @@ def _get_kwargs(
 
 
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -122,11 +122,11 @@ def sync_detailed(
 
      Restore user records into the live MT4 database. Destructive — requires `?confirm=true`.
 
-    Manager (live) call to the platform's
-    `BackupRestoreUsers(UserRecord[] users)`. Each input
-    `MT4UserRestoreInput` is mapped to a fresh `UserRecord`
+    Server-side call to the platform's
+    `BackupRestoreUsers(UserRecordUnsafe[] users)`. Each input
+    `MT4UserRestoreInput` is mapped to a fresh `UserRecordUnsafe`
     with the narrow restore field set — secrets, OTP, server-managed
-    timestamps, and reserved blobs are NOT carried (see DTO docs).
+    timestamps, and reserved blobs are NOT carried (the §MT4User fields are listed on the users page).
     <br>
     Idempotency-Key header is <b>strongly recommended</b>: a network
     blip during a multi-user restore can leave the client uncertain
@@ -183,11 +183,11 @@ def sync(
 
      Restore user records into the live MT4 database. Destructive — requires `?confirm=true`.
 
-    Manager (live) call to the platform's
-    `BackupRestoreUsers(UserRecord[] users)`. Each input
-    `MT4UserRestoreInput` is mapped to a fresh `UserRecord`
+    Server-side call to the platform's
+    `BackupRestoreUsers(UserRecordUnsafe[] users)`. Each input
+    `MT4UserRestoreInput` is mapped to a fresh `UserRecordUnsafe`
     with the narrow restore field set — secrets, OTP, server-managed
-    timestamps, and reserved blobs are NOT carried (see DTO docs).
+    timestamps, and reserved blobs are NOT carried (the §MT4User fields are listed on the users page).
     <br>
     Idempotency-Key header is <b>strongly recommended</b>: a network
     blip during a multi-user restore can leave the client uncertain
@@ -239,11 +239,11 @@ async def asyncio_detailed(
 
      Restore user records into the live MT4 database. Destructive — requires `?confirm=true`.
 
-    Manager (live) call to the platform's
-    `BackupRestoreUsers(UserRecord[] users)`. Each input
-    `MT4UserRestoreInput` is mapped to a fresh `UserRecord`
+    Server-side call to the platform's
+    `BackupRestoreUsers(UserRecordUnsafe[] users)`. Each input
+    `MT4UserRestoreInput` is mapped to a fresh `UserRecordUnsafe`
     with the narrow restore field set — secrets, OTP, server-managed
-    timestamps, and reserved blobs are NOT carried (see DTO docs).
+    timestamps, and reserved blobs are NOT carried (the §MT4User fields are listed on the users page).
     <br>
     Idempotency-Key header is <b>strongly recommended</b>: a network
     blip during a multi-user restore can leave the client uncertain
@@ -300,11 +300,11 @@ async def asyncio(
 
      Restore user records into the live MT4 database. Destructive — requires `?confirm=true`.
 
-    Manager (live) call to the platform's
-    `BackupRestoreUsers(UserRecord[] users)`. Each input
-    `MT4UserRestoreInput` is mapped to a fresh `UserRecord`
+    Server-side call to the platform's
+    `BackupRestoreUsers(UserRecordUnsafe[] users)`. Each input
+    `MT4UserRestoreInput` is mapped to a fresh `UserRecordUnsafe`
     with the narrow restore field set — secrets, OTP, server-managed
-    timestamps, and reserved blobs are NOT carried (see DTO docs).
+    timestamps, and reserved blobs are NOT carried (the §MT4User fields are listed on the users page).
     <br>
     Idempotency-Key header is <b>strongly recommended</b>: a network
     blip during a multi-user restore can leave the client uncertain

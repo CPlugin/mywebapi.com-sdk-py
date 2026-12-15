@@ -79,7 +79,7 @@ def sync_detailed(
 
      Returns the trading state of the account — balance, credit, margin, equity and
     stop-out values — requested directly from the trade server instead of the local cache.
-    The call only reads and changes nothing. It requires the pumping connection of users,
+    The call only reads and changes nothing. It requires the live connection of users,
     orders and positions; without it the platform answers with an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -124,7 +124,7 @@ def sync(
 
      Returns the trading state of the account — balance, credit, margin, equity and
     stop-out values — requested directly from the trade server instead of the local cache.
-    The call only reads and changes nothing. It requires the pumping connection of users,
+    The call only reads and changes nothing. It requires the live connection of users,
     orders and positions; without it the platform answers with an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -164,7 +164,7 @@ async def asyncio_detailed(
 
      Returns the trading state of the account — balance, credit, margin, equity and
     stop-out values — requested directly from the trade server instead of the local cache.
-    The call only reads and changes nothing. It requires the pumping connection of users,
+    The call only reads and changes nothing. It requires the live connection of users,
     orders and positions; without it the platform answers with an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -209,7 +209,7 @@ async def asyncio(
 
      Returns the trading state of the account — balance, credit, margin, equity and
     stop-out values — requested directly from the trade server instead of the local cache.
-    The call only reads and changes nothing. It requires the pumping connection of users,
+    The call only reads and changes nothing. It requires the live connection of users,
     orders and positions; without it the platform answers with an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

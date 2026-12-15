@@ -44,7 +44,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json-patch+json"
+        headers["Content-Type"] = "application/*+json"
     if isinstance(body, DealerBalanceRequest):
         
         if not isinstance(body, Unset):
@@ -56,7 +56,7 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
+        headers["Content-Type"] = "application/json-patch+json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -105,6 +105,15 @@ def sync_detailed(
                 The operation is validated by the server against the standard credit and margin rules.
                 On success the response carries the identifier of the created deal; a rejection is
                 returned as the platform error that explains it.
+
+    <br>
+      `MT_RET_REQUEST_DONE` is success: this is the normal answer of a created balance deal
+                and it carries the identifier of that deal. `MT_RET_REQUEST_DONE_PARTIAL` is answered
+                as `OutcomeUnknown` with a wording that the operation was executed; check the account
+                before repeating the request. A repeat with the same idempotency key answers that the
+                request is still in progress, so once the account has been checked a deliberate retry
+    needs
+                a new key.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -160,6 +169,15 @@ def sync(
                 On success the response carries the identifier of the created deal; a rejection is
                 returned as the platform error that explains it.
 
+    <br>
+      `MT_RET_REQUEST_DONE` is success: this is the normal answer of a created balance deal
+                and it carries the identifier of that deal. `MT_RET_REQUEST_DONE_PARTIAL` is answered
+                as `OutcomeUnknown` with a wording that the operation was executed; check the account
+                before repeating the request. A repeat with the same idempotency key answers that the
+                request is still in progress, so once the account has been checked a deliberate retry
+    needs
+                a new key.
+
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: The operation may still be completed by the server
@@ -208,6 +226,15 @@ async def asyncio_detailed(
                 The operation is validated by the server against the standard credit and margin rules.
                 On success the response carries the identifier of the created deal; a rejection is
                 returned as the platform error that explains it.
+
+    <br>
+      `MT_RET_REQUEST_DONE` is success: this is the normal answer of a created balance deal
+                and it carries the identifier of that deal. `MT_RET_REQUEST_DONE_PARTIAL` is answered
+                as `OutcomeUnknown` with a wording that the operation was executed; check the account
+                before repeating the request. A repeat with the same idempotency key answers that the
+                request is still in progress, so once the account has been checked a deliberate retry
+    needs
+                a new key.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -262,6 +289,15 @@ async def asyncio(
                 The operation is validated by the server against the standard credit and margin rules.
                 On success the response carries the identifier of the created deal; a rejection is
                 returned as the platform error that explains it.
+
+    <br>
+      `MT_RET_REQUEST_DONE` is success: this is the normal answer of a created balance deal
+                and it carries the identifier of that deal. `MT_RET_REQUEST_DONE_PARTIAL` is answered
+                as `OutcomeUnknown` with a wording that the operation was executed; check the account
+                before repeating the request. A repeat with the same idempotency key answers that the
+                request is still in progress, so once the account has been checked a deliberate retry
+    needs
+                a new key.
 
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the

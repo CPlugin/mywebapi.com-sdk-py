@@ -107,7 +107,9 @@ def sync_detailed(
 
      Returns deals for all logins in groups matching the mask, ordered by Deal ID ascending.
     Both window bounds are optional: without them the whole history since 01.01.1970 is
-    read. Use the cursor for the next page.
+    read. Use the cursor for the next page; a cursor that was not issued by this
+    call is answered as a `Validation` error. `limit` is optional and
+    must be between 1 and 5000.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -163,7 +165,9 @@ def sync(
 
      Returns deals for all logins in groups matching the mask, ordered by Deal ID ascending.
     Both window bounds are optional: without them the whole history since 01.01.1970 is
-    read. Use the cursor for the next page.
+    read. Use the cursor for the next page; a cursor that was not issued by this
+    call is answered as a `Validation` error. `limit` is optional and
+    must be between 1 and 5000.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -214,7 +218,9 @@ async def asyncio_detailed(
 
      Returns deals for all logins in groups matching the mask, ordered by Deal ID ascending.
     Both window bounds are optional: without them the whole history since 01.01.1970 is
-    read. Use the cursor for the next page.
+    read. Use the cursor for the next page; a cursor that was not issued by this
+    call is answered as a `Validation` error. `limit` is optional and
+    must be between 1 and 5000.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -270,7 +276,9 @@ async def asyncio(
 
      Returns deals for all logins in groups matching the mask, ordered by Deal ID ascending.
     Both window bounds are optional: without them the whole history since 01.01.1970 is
-    read. Use the cursor for the next page.
+    read. Use the cursor for the next page; a cursor that was not issued by this
+    call is answered as a `Validation` error. `limit` is optional and
+    must be between 1 and 5000.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

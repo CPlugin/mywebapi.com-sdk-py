@@ -26,17 +26,17 @@ class MT5EmailSendRequest:
 
         Attributes:
             account (None | str | Unset): Name of the mail configuration used for sending.
+            body (None | str | Unset): Message body.
+            subject (None | str | Unset): Subject line.
             to (None | str | Unset): Recipient address.
             to_name (None | str | Unset): Recipient name shown by the mail client.
-            subject (None | str | Unset): Subject line.
-            body (None | str | Unset): Message body.
      """
 
     account: None | str | Unset = UNSET
+    body: None | str | Unset = UNSET
+    subject: None | str | Unset = UNSET
     to: None | str | Unset = UNSET
     to_name: None | str | Unset = UNSET
-    subject: None | str | Unset = UNSET
-    body: None | str | Unset = UNSET
 
 
 
@@ -48,6 +48,18 @@ class MT5EmailSendRequest:
             account = UNSET
         else:
             account = self.account
+
+        body: None | str | Unset
+        if isinstance(self.body, Unset):
+            body = UNSET
+        else:
+            body = self.body
+
+        subject: None | str | Unset
+        if isinstance(self.subject, Unset):
+            subject = UNSET
+        else:
+            subject = self.subject
 
         to: None | str | Unset
         if isinstance(self.to, Unset):
@@ -61,18 +73,6 @@ class MT5EmailSendRequest:
         else:
             to_name = self.to_name
 
-        subject: None | str | Unset
-        if isinstance(self.subject, Unset):
-            subject = UNSET
-        else:
-            subject = self.subject
-
-        body: None | str | Unset
-        if isinstance(self.body, Unset):
-            body = UNSET
-        else:
-            body = self.body
-
 
         field_dict: dict[str, Any] = {}
 
@@ -80,14 +80,14 @@ class MT5EmailSendRequest:
         })
         if account is not UNSET:
             field_dict["account"] = account
+        if body is not UNSET:
+            field_dict["body"] = body
+        if subject is not UNSET:
+            field_dict["subject"] = subject
         if to is not UNSET:
             field_dict["to"] = to
         if to_name is not UNSET:
             field_dict["toName"] = to_name
-        if subject is not UNSET:
-            field_dict["subject"] = subject
-        if body is not UNSET:
-            field_dict["body"] = body
 
         return field_dict
 
@@ -104,6 +104,26 @@ class MT5EmailSendRequest:
             return cast(None | str | Unset, data)
 
         account = _parse_account(d.pop("account", UNSET))
+
+
+        def _parse_body(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        body = _parse_body(d.pop("body", UNSET))
+
+
+        def _parse_subject(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        subject = _parse_subject(d.pop("subject", UNSET))
 
 
         def _parse_to(data: object) -> None | str | Unset:
@@ -126,32 +146,12 @@ class MT5EmailSendRequest:
         to_name = _parse_to_name(d.pop("toName", UNSET))
 
 
-        def _parse_subject(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        subject = _parse_subject(d.pop("subject", UNSET))
-
-
-        def _parse_body(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        body = _parse_body(d.pop("body", UNSET))
-
-
         mt5_email_send_request = cls(
             account=account,
+            body=body,
+            subject=subject,
             to=to,
             to_name=to_name,
-            subject=subject,
-            body=body,
         )
 
         return mt5_email_send_request
