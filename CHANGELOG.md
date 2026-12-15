@@ -2,14 +2,14 @@
 
 All notable changes to `mywebapi-sdk` (import name `cplugin_webapi_sdk`). The package follows [semver](https://semver.org/); while it is at `0.x`, a minor release may contain breaking changes.
 
-## [0.9.0] (unreleased)
+## [0.9.0] - 2026-12-15
 
-Regenerated from the WebAPI v2 specification of 14.12.2026. The vendored document is still the union of the main service and the MT4 x86 sidecar. The surface changes below are breaking. Versions move together with the JavaScript, .NET and PowerShell SDKs; this section is prepared and not yet released.
+Regenerated from the WebAPI v2 specification of 15.12.2026. The vendored document is still the union of the main service and the MT4 x86 sidecar. The surface changes below are breaking. Versions move together with the JavaScript, .NET and PowerShell SDKs.
 
 ### Added
 
 - `MT4MailBox.body_state` (`Mt4BodyState`) and `reported_body_byte_length` — what the trade server proved about the body, sent as `bodyState` and `reportedBodyByteLength`. `Mt4BodyState.Available` with an empty `body` is a genuinely empty body; `NotReported` means the record attached nothing and `NotIncluded` that a body exists but was not part of the record, so neither confirms an empty body, and `Malformed` does not occur in a successful answer. `reported_body_byte_length` is the raw declared length (`bodylen`), diagnostic only — do not use it to infer the state.
-- `MT4ServerFeed` — one datafeed DLL description of the server (`file`, `module`, `name`, `modes`, `copyright`, `email`, `description`, `server`), listed by `GET SrvFeeders` as `MT4ServerFeedListApiResponse`. A different source than `MT4Feeder`, which is a `ConFeeder` projection without the DLL description block.
+- `MT4ServerFeed` — one datafeed DLL description of the server (`name`, `file`, `module`, `modes`, `description`, `copyright`, `email`, `web`, `server`, `username`, `version`), listed by `GET SrvFeeders` as `MT4ServerFeedListApiResponse`. A different source than `MT4Feeder`, which is a `ConFeeder` projection without the DLL description block.
 - `client.mt5.geo_resolve(trade_platform, address, flags=0)` — describe an IPv4 or IPv6 address from the geo database of the platform; `flags` is the bit mask of the requested fields.
 
 ### Changed
@@ -20,7 +20,7 @@ Regenerated from the WebAPI v2 specification of 14.12.2026. The vendored documen
 - `MT5TickV2` is gone: the schema was a field-for-field duplicate of `MT5MarketTickShort` (the same JSON names and types, no operation referenced it), so it is consolidated into `MT5MarketTickShort`.
 - `data` of the value-type generic envelopes is nullable, matching the wire: a failed call that answers HTTP 200 sends `data: null` next to the error. Affected models: `BooleanApiResponse`, `DateTimeApiResponse`, `DoubleApiResponse`, `Int32ApiResponse`, `MT5ConManagerApiResponse`, `MT5ResultApiResponse` and `UInt64ApiResponse`; a decoded error answer carries `None` there instead of a value-type annotation. `tests/test_generated_smoke.py` covers both the error shape and a successful `DateTimeApiResponse` that keeps its value.
 - **Breaking — `client.mt5.setting_get` requires `section` and `key`.** The server answers a `Validation` error when either is missing, so the SDK now asks for both before sending; a call that omitted them failed on the server anyway.
-- **Breaking — 44 query parameters the server always required are now marked required in the contract.** Generated modules no longer default them, and two facade methods require them: `client.mt4.get_symbol_info(trade_platform, symbol)` and `client.mt5.symbol_exist(trade_platform, symbol, *, group)`. Affected operations include `MT4 DailyReportsRequest`/`DailyReportsRequestEx`/`PerformanceRequest`/`ReportsRequest` (`from`, `to`, `logins`), `SymbolInfoGet`, `TradesGetBySymbol`, `MT5 ClientRequestByGroup`, `GeoResolve`/`GeoResolveBatch`, `LoggerServerRequest`, `SymbolExist` (`group`), `SettingGet`/`SettingDelete`, `TickHistoryRequestRaw`/`TicksHistory`/`TickHistoryReplace`/`ChartReplace` (`from`, `to`), `CfgDelete*`/`CfgShift*`/`CfgUpdate*` keys and the `CfgShift*` row keys.
+- **Breaking — 44 query parameters the server always required are now marked required in the contract.** Generated modules no longer default them, and two facade methods require them: `client.mt4.get_symbol_info(trade_platform, symbol)` and `client.mt5.symbol_exist(trade_platform, symbol, *, group)`. Affected operations include `MT4 DailyReportsRequest`/`DailyReportsRequestEx`/`PerformanceRequest`/`ReportsRequest` (`from`, `to`, `logins`), `SymbolInfoGet`, `TradesGetBySymbol`, `MT5 ClientRequestByGroup`, `GeoResolve`/`GeoResolveBatch`, `LoggerServerRequest`, `SymbolExist` (`group`), `SettingGet`/`SettingDelete`, and the `CfgDelete*`/`CfgShift*`/`CfgUpdate*` row keys.
 - MT5 colour fields are 64-bit integers in the contract (`MT5Symbol.color`/`colorBackground`, `MT5User.color`, `MT5UserAddRequest.color`, `MT5UserUpdate.color`); ARGB values above the signed 32-bit range decode unchanged.
 
 ### Fixed
