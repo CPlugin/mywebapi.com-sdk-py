@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4ManagerRights  |     MT4ManagerRights  |     MT4ManagerRights  | Unset = UNSET,
+    body: MT4ManagerRights | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/CfgUpdateManager".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT4ManagerRights):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4ManagerRights):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4ManagerRights):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4ManagerRights  |     MT4ManagerRights  |     MT4ManagerRights  | Unset = UNSET,
+    body: MT4ManagerRights | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4ManagerRightsApiResponse]:
@@ -112,31 +99,20 @@ def sync_detailed(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
-            Curated subset
-            of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
-            the 19 boolean permission rights, IP-filter fields, and InfoDepth.
-            Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
-            IPFrom/IPTo are widened from uint to long so the JSON-serialized value
-            fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
-            Curated subset
-            of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
-            the 19 boolean permission rights, IP-filter fields, and InfoDepth.
-            Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
-            IPFrom/IPTo are widened from uint to long so the JSON-serialized value
-            fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
-            Curated subset
-            of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
-            the 19 boolean permission rights, IP-filter fields, and InfoDepth.
-            Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry:
+            the full platform
+            `ConManager` struct — identity, mailbox, the 19 boolean permission
+            rights, the 32-entry per-security-group permission table, the account
+            expiry time, IP-filter fields, InfoDepth and the reserved blocks.
             IPFrom/IPTo are widened from uint to long so the JSON-serialized value
             fits inside JS Number safely (no precision loss).
 
@@ -166,7 +142,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4ManagerRights  |     MT4ManagerRights  |     MT4ManagerRights  | Unset = UNSET,
+    body: MT4ManagerRights | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4ManagerRightsApiResponse | None:
@@ -188,31 +164,20 @@ def sync(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
-            Curated subset
-            of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
-            the 19 boolean permission rights, IP-filter fields, and InfoDepth.
-            Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
-            IPFrom/IPTo are widened from uint to long so the JSON-serialized value
-            fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
-            Curated subset
-            of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
-            the 19 boolean permission rights, IP-filter fields, and InfoDepth.
-            Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
-            IPFrom/IPTo are widened from uint to long so the JSON-serialized value
-            fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
-            Curated subset
-            of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
-            the 19 boolean permission rights, IP-filter fields, and InfoDepth.
-            Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry:
+            the full platform
+            `ConManager` struct — identity, mailbox, the 19 boolean permission
+            rights, the 32-entry per-security-group permission table, the account
+            expiry time, IP-filter fields, InfoDepth and the reserved blocks.
             IPFrom/IPTo are widened from uint to long so the JSON-serialized value
             fits inside JS Number safely (no precision loss).
 
@@ -237,7 +202,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4ManagerRights  |     MT4ManagerRights  |     MT4ManagerRights  | Unset = UNSET,
+    body: MT4ManagerRights | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4ManagerRightsApiResponse]:
@@ -259,31 +224,20 @@ async def asyncio_detailed(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
-            Curated subset
-            of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
-            the 19 boolean permission rights, IP-filter fields, and InfoDepth.
-            Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
-            IPFrom/IPTo are widened from uint to long so the JSON-serialized value
-            fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
-            Curated subset
-            of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
-            the 19 boolean permission rights, IP-filter fields, and InfoDepth.
-            Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
-            IPFrom/IPTo are widened from uint to long so the JSON-serialized value
-            fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
-            Curated subset
-            of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
-            the 19 boolean permission rights, IP-filter fields, and InfoDepth.
-            Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry:
+            the full platform
+            `ConManager` struct — identity, mailbox, the 19 boolean permission
+            rights, the 32-entry per-security-group permission table, the account
+            expiry time, IP-filter fields, InfoDepth and the reserved blocks.
             IPFrom/IPTo are widened from uint to long so the JSON-serialized value
             fits inside JS Number safely (no precision loss).
 
@@ -313,7 +267,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4ManagerRights  |     MT4ManagerRights  |     MT4ManagerRights  | Unset = UNSET,
+    body: MT4ManagerRights | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4ManagerRightsApiResponse | None:
@@ -335,31 +289,20 @@ async def asyncio(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
-            Curated subset
-            of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
-            the 19 boolean permission rights, IP-filter fields, and InfoDepth.
-            Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
-            IPFrom/IPTo are widened from uint to long so the JSON-serialized value
-            fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
-            Curated subset
-            of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
-            the 19 boolean permission rights, IP-filter fields, and InfoDepth.
-            Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
-            IPFrom/IPTo are widened from uint to long so the JSON-serialized value
-            fits inside JS Number safely (no precision loss).
-        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry.
-            Curated subset
-            of the platform's ConManager struct — exposes Login/Name/Groups/MailBox,
-            the 19 boolean permission rights, IP-filter fields, and InfoDepth.
-            Drops internal fields: SecGroups, ExpTime, Unused, Reserved blocks.
+        body (MT4ManagerRights | Unset): v2 record for an MT4 manager-account configuration entry:
+            the full platform
+            `ConManager` struct — identity, mailbox, the 19 boolean permission
+            rights, the 32-entry per-security-group permission table, the account
+            expiry time, IP-filter fields, InfoDepth and the reserved blocks.
             IPFrom/IPTo are widened from uint to long so the JSON-serialized value
             fits inside JS Number safely (no precision loss).
 

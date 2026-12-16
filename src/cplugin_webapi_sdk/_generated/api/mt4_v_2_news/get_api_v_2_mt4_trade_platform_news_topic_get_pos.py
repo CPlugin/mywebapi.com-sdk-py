@@ -75,9 +75,11 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4NewsTopicApiResponse]:
-    """ Get news header by index
+    """ Get news topic by index
 
-     Single cached news topic header by zero-based index.
+     Single cached news topic by zero-based index, including the record's own
+    `Body`, `BodyState` and `ReportedBodyByteLength` (see
+    `NewsGet` for how to read the body state).
 
     Cached read — useful for paginating news without re-marshalling
     the whole array. Pair with `NewsTotal` to bound the index.
@@ -122,9 +124,11 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4NewsTopicApiResponse | None:
-    """ Get news header by index
+    """ Get news topic by index
 
-     Single cached news topic header by zero-based index.
+     Single cached news topic by zero-based index, including the record's own
+    `Body`, `BodyState` and `ReportedBodyByteLength` (see
+    `NewsGet` for how to read the body state).
 
     Cached read — useful for paginating news without re-marshalling
     the whole array. Pair with `NewsTotal` to bound the index.
@@ -164,9 +168,11 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4NewsTopicApiResponse]:
-    """ Get news header by index
+    """ Get news topic by index
 
-     Single cached news topic header by zero-based index.
+     Single cached news topic by zero-based index, including the record's own
+    `Body`, `BodyState` and `ReportedBodyByteLength` (see
+    `NewsGet` for how to read the body state).
 
     Cached read — useful for paginating news without re-marshalling
     the whole array. Pair with `NewsTotal` to bound the index.
@@ -211,9 +217,11 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4NewsTopicApiResponse | None:
-    """ Get news header by index
+    """ Get news topic by index
 
-     Single cached news topic header by zero-based index.
+     Single cached news topic by zero-based index, including the record's own
+    `Body`, `BodyState` and `ReportedBodyByteLength` (see
+    `NewsGet` for how to read the body state).
 
     Cached read — useful for paginating news without re-marshalling
     the whole array. Pair with `NewsTotal` to bound the index.

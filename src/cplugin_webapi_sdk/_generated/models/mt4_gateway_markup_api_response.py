@@ -32,8 +32,8 @@ class MT4GatewayMarkupApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4GatewayMarkup | None | Unset): v2 record for a single MT4 gateway markup rule. Curated subset of the
-                the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
+            data (MT4GatewayMarkup | None | Unset): v2 record for a single MT4 gateway markup rule: every member of the
+                platform's `ConGatewayMarkup`, including the reserved block.
                 Source describes the external symbol (or a wildcard/group mask)
                 being mapped onto Symbol on this server, with per-side spread
                 adjustments BidMarkup and AskMarkup expressed in pips.

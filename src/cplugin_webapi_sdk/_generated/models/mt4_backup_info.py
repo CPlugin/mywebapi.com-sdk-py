@@ -23,12 +23,12 @@ T = TypeVar("T", bound="MT4BackupInfo")
 
 @_attrs_define
 class MT4BackupInfo:
-    """ v2 record for a single MT4 backup file descriptor. Curated subset of
-    the platform's `BackupInfo` — drops the 6-int reserved blob and
-    keeps only the three consumer-facing fields.
+    """ v2 record for a single MT4 backup file descriptor: the file name, size and
+    modification time, plus the platform's reserved block.
 
         Attributes:
             file (None | str | Unset): Backup file name (basename, server-relative)
+            reserved (list[int] | None | Unset): Platform reserved block (6 ints)
             size (int | Unset): File size in bytes. Source field is a 32-bit signed int —
                 widened to `long` here to give the client JSON-safe
                 numeric range without re-shaping after a future platform fix.
@@ -36,6 +36,7 @@ class MT4BackupInfo:
      """
 
     file: None | str | Unset = UNSET
+    reserved: list[int] | None | Unset = UNSET
     size: int | Unset = UNSET
     time: datetime.datetime | Unset = UNSET
 
@@ -50,6 +51,16 @@ class MT4BackupInfo:
         else:
             file = self.file
 
+        reserved: list[int] | None | Unset
+        if isinstance(self.reserved, Unset):
+            reserved = UNSET
+        elif isinstance(self.reserved, list):
+            reserved = self.reserved
+
+
+        else:
+            reserved = self.reserved
+
         size = self.size
 
         time: str | Unset = UNSET
@@ -63,6 +74,8 @@ class MT4BackupInfo:
         })
         if file is not UNSET:
             field_dict["file"] = file
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
         if size is not UNSET:
             field_dict["size"] = size
         if time is not UNSET:
@@ -85,6 +98,24 @@ class MT4BackupInfo:
         file = _parse_file(d.pop("file", UNSET))
 
 
+        def _parse_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reserved_type_0 = cast(list[int], data)
+
+                return reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        reserved = _parse_reserved(d.pop("reserved", UNSET))
+
+
         size = d.pop("size", UNSET)
 
         _time = d.pop("time", UNSET)
@@ -99,6 +130,7 @@ class MT4BackupInfo:
 
         mt4_backup_info = cls(
             file=file,
+            reserved=reserved,
             size=size,
             time=time,
         )

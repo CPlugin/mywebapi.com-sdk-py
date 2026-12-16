@@ -91,7 +91,9 @@ def sync_detailed(
 
      Returns the cached records of the requested logins in one call, which is cheaper than
     reading them one by one. Logins that the cache does not hold are absent from the result.
-    The call only reads and changes nothing. It requires the live connection of users.
+    Each record is the complete platform record, readable credential fields included, so treat
+    the answer as sensitive. The call only reads and changes nothing. It requires the live
+    connection of users.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -135,7 +137,9 @@ def sync(
 
      Returns the cached records of the requested logins in one call, which is cheaper than
     reading them one by one. Logins that the cache does not hold are absent from the result.
-    The call only reads and changes nothing. It requires the live connection of users.
+    Each record is the complete platform record, readable credential fields included, so treat
+    the answer as sensitive. The call only reads and changes nothing. It requires the live
+    connection of users.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -174,7 +178,9 @@ async def asyncio_detailed(
 
      Returns the cached records of the requested logins in one call, which is cheaper than
     reading them one by one. Logins that the cache does not hold are absent from the result.
-    The call only reads and changes nothing. It requires the live connection of users.
+    Each record is the complete platform record, readable credential fields included, so treat
+    the answer as sensitive. The call only reads and changes nothing. It requires the live
+    connection of users.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -218,7 +224,9 @@ async def asyncio(
 
      Returns the cached records of the requested logins in one call, which is cheaper than
     reading them one by one. Logins that the cache does not hold are absent from the result.
-    The call only reads and changes nothing. It requires the live connection of users.
+    Each record is the complete platform record, readable credential fields included, so treat
+    the answer as sensitive. The call only reads and changes nothing. It requires the live
+    connection of users.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

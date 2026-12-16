@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4GatewayRule  |     MT4GatewayRule  |     MT4GatewayRule  | Unset = UNSET,
+    body: MT4GatewayRule | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/CfgUpdateGatewayRule".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT4GatewayRule):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4GatewayRule):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4GatewayRule):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4GatewayRule  |     MT4GatewayRule  |     MT4GatewayRule  | Unset = UNSET,
+    body: MT4GatewayRule | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4GatewayRuleApiResponse]:
@@ -105,34 +92,19 @@ def sync_detailed(
     `ExeReserved` 25-int) are preserved server-side.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
         body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
             execution routing
-            policy). Curated subset of the platform's ConGatewayRule — drops the
-            internal RequestRreserved/ExeReserved padding blocks.
-            <br>
-            Each rule selects orders by RequestSymbol and RequestGroup (each can
-            be an exact name, a wildcard mask, or a group identifier), then
-            routes them to ExeAccount (named externally), with execution limits
-            expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
-            execution routing
-            policy). Curated subset of the platform's ConGatewayRule — drops the
-            internal RequestRreserved/ExeReserved padding blocks.
-            <br>
-            Each rule selects orders by RequestSymbol and RequestGroup (each can
-            be an exact name, a wildcard mask, or a group identifier), then
-            routes them to ExeAccount (named externally), with execution limits
-            expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
-            execution routing
-            policy). Curated subset of the platform's ConGatewayRule — drops the
-            internal RequestRreserved/ExeReserved padding blocks.
+            policy): every member of the platform's `ConGatewayRule`, including
+            the request and execution reserved blocks.
             <br>
             Each rule selects orders by RequestSymbol and RequestGroup (each can
             be an exact name, a wildcard mask, or a group identifier), then
@@ -165,7 +137,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4GatewayRule  |     MT4GatewayRule  |     MT4GatewayRule  | Unset = UNSET,
+    body: MT4GatewayRule | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4GatewayRuleApiResponse | None:
@@ -180,34 +152,19 @@ def sync(
     `ExeReserved` 25-int) are preserved server-side.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
         body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
             execution routing
-            policy). Curated subset of the platform's ConGatewayRule — drops the
-            internal RequestRreserved/ExeReserved padding blocks.
-            <br>
-            Each rule selects orders by RequestSymbol and RequestGroup (each can
-            be an exact name, a wildcard mask, or a group identifier), then
-            routes them to ExeAccount (named externally), with execution limits
-            expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
-            execution routing
-            policy). Curated subset of the platform's ConGatewayRule — drops the
-            internal RequestRreserved/ExeReserved padding blocks.
-            <br>
-            Each rule selects orders by RequestSymbol and RequestGroup (each can
-            be an exact name, a wildcard mask, or a group identifier), then
-            routes them to ExeAccount (named externally), with execution limits
-            expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
-            execution routing
-            policy). Curated subset of the platform's ConGatewayRule — drops the
-            internal RequestRreserved/ExeReserved padding blocks.
+            policy): every member of the platform's `ConGatewayRule`, including
+            the request and execution reserved blocks.
             <br>
             Each rule selects orders by RequestSymbol and RequestGroup (each can
             be an exact name, a wildcard mask, or a group identifier), then
@@ -235,7 +192,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4GatewayRule  |     MT4GatewayRule  |     MT4GatewayRule  | Unset = UNSET,
+    body: MT4GatewayRule | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4GatewayRuleApiResponse]:
@@ -250,34 +207,19 @@ async def asyncio_detailed(
     `ExeReserved` 25-int) are preserved server-side.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
         body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
             execution routing
-            policy). Curated subset of the platform's ConGatewayRule — drops the
-            internal RequestRreserved/ExeReserved padding blocks.
-            <br>
-            Each rule selects orders by RequestSymbol and RequestGroup (each can
-            be an exact name, a wildcard mask, or a group identifier), then
-            routes them to ExeAccount (named externally), with execution limits
-            expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
-            execution routing
-            policy). Curated subset of the platform's ConGatewayRule — drops the
-            internal RequestRreserved/ExeReserved padding blocks.
-            <br>
-            Each rule selects orders by RequestSymbol and RequestGroup (each can
-            be an exact name, a wildcard mask, or a group identifier), then
-            routes them to ExeAccount (named externally), with execution limits
-            expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
-            execution routing
-            policy). Curated subset of the platform's ConGatewayRule — drops the
-            internal RequestRreserved/ExeReserved padding blocks.
+            policy): every member of the platform's `ConGatewayRule`, including
+            the request and execution reserved blocks.
             <br>
             Each rule selects orders by RequestSymbol and RequestGroup (each can
             be an exact name, a wildcard mask, or a group identifier), then
@@ -310,7 +252,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4GatewayRule  |     MT4GatewayRule  |     MT4GatewayRule  | Unset = UNSET,
+    body: MT4GatewayRule | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4GatewayRuleApiResponse | None:
@@ -325,34 +267,19 @@ async def asyncio(
     `ExeReserved` 25-int) are preserved server-side.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
         body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
             execution routing
-            policy). Curated subset of the platform's ConGatewayRule — drops the
-            internal RequestRreserved/ExeReserved padding blocks.
-            <br>
-            Each rule selects orders by RequestSymbol and RequestGroup (each can
-            be an exact name, a wildcard mask, or a group identifier), then
-            routes them to ExeAccount (named externally), with execution limits
-            expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
-            execution routing
-            policy). Curated subset of the platform's ConGatewayRule — drops the
-            internal RequestRreserved/ExeReserved padding blocks.
-            <br>
-            Each rule selects orders by RequestSymbol and RequestGroup (each can
-            be an exact name, a wildcard mask, or a group identifier), then
-            routes them to ExeAccount (named externally), with execution limits
-            expressed in pips and lots.
-        body (MT4GatewayRule | Unset): v2 record for a single MT4 gateway-rule entry (STP
-            execution routing
-            policy). Curated subset of the platform's ConGatewayRule — drops the
-            internal RequestRreserved/ExeReserved padding blocks.
+            policy): every member of the platform's `ConGatewayRule`, including
+            the request and execution reserved blocks.
             <br>
             Each rule selects orders by RequestSymbol and RequestGroup (each can
             be an exact name, a wildcard mask, or a group identifier), then

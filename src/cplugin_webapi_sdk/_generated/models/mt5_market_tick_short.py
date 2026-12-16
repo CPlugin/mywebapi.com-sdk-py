@@ -31,6 +31,11 @@ class MT5MarketTickShort:
             date_time (datetime.datetime | Unset): The same quote time as a date-time without offset, for direct reading.
             flags (None | str | Unset): Kind of the tick as the names of the set flags, for example `"Bid, Volume"`.
             last (float | Unset): Price of the last committed deal.
+            reserved (list[int] | None | Unset): Reserved words of the tick record, returned exactly as the trade server
+                holds them: the
+                platform sets the block aside for future use, and a broker build may put its own data in it.
+                Always 26 elements when read from the platform; null when the record is built by the caller
+                and the block is left out.
             time (int | Unset): Quote time — seconds since 01.01.1970 in the trading time of the trade server.
             time_msc (int | Unset): Quote time — milliseconds since 01.01.1970 in the trading time of the trade server.
             volume (int | Unset): Volume of the last deal, as the data provider passed it.
@@ -42,6 +47,7 @@ class MT5MarketTickShort:
     date_time: datetime.datetime | Unset = UNSET
     flags: None | str | Unset = UNSET
     last: float | Unset = UNSET
+    reserved: list[int] | None | Unset = UNSET
     time: int | Unset = UNSET
     time_msc: int | Unset = UNSET
     volume: int | Unset = UNSET
@@ -68,6 +74,16 @@ class MT5MarketTickShort:
 
         last = self.last
 
+        reserved: list[int] | None | Unset
+        if isinstance(self.reserved, Unset):
+            reserved = UNSET
+        elif isinstance(self.reserved, list):
+            reserved = self.reserved
+
+
+        else:
+            reserved = self.reserved
+
         time = self.time
 
         time_msc = self.time_msc
@@ -91,6 +107,8 @@ class MT5MarketTickShort:
             field_dict["flags"] = flags
         if last is not UNSET:
             field_dict["last"] = last
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
         if time is not UNSET:
             field_dict["time"] = time
         if time_msc is not UNSET:
@@ -133,6 +151,24 @@ class MT5MarketTickShort:
 
         last = d.pop("last", UNSET)
 
+        def _parse_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reserved_type_0 = cast(list[int], data)
+
+                return reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        reserved = _parse_reserved(d.pop("reserved", UNSET))
+
+
         time = d.pop("time", UNSET)
 
         time_msc = d.pop("timeMsc", UNSET)
@@ -147,6 +183,7 @@ class MT5MarketTickShort:
             date_time=date_time,
             flags=flags,
             last=last,
+            reserved=reserved,
             time=time,
             time_msc=time_msc,
             volume=volume,

@@ -2,6 +2,35 @@
 
 All notable changes to `mywebapi-sdk` (import name `cplugin_webapi_sdk`). The package follows [semver](https://semver.org/); while it is at `0.x`, a minor release may contain breaking changes.
 
+## [0.10.0] - 2026-12-15
+
+The realtime payloads now describe the whole records the v2 hubs send, credentials included, and the REST client is regenerated from the final canonical v2 document of 15.12.2026 (456 operations: 443 main + 13 MT4 x86 sidecar). Existing 0.9.0 method names and parameters are unchanged; the regenerated surface adds the group-symbol and external-account schemas below. Versions move together with the JavaScript, .NET and PowerShell SDKs.
+
+### Added
+
+- The MT4 and MT5 `TypedDict` payloads in `cplugin_webapi_sdk.realtime_payloads` cover every field of the server records. MT4 `stream_trades` gains a typed `MT4TradeUpdatePayload` with `state`, `reason` and `activationType` as the new `MT4TradeRecordState`, `MT4TradeRecordReason` and `MT4ActivationType` enums; `stream_user_updates` and `stream_symbol_updates` gain `MT4UserUpdatePayload` and the full `MT4SymbolUpdatePayload`, including the seven weekday session calendars. MT5 user, deal, order, position and symbol payloads gain the remaining record fields, including the symbol session calendars and the per-margin-type rate maps `marginRateInitial` / `marginRateMaintenance` (a dictionary keyed by margin type name).
+- MT4 user events carry the account credentials the trade server reports: the fixed 16-byte `password` and `passwordInvestor`, the 32-byte `otpSecret`, plus `passwordPhone`, `apiData`, `secureReserved`, the raw integer enable flags (`enableChangePassword`, `enableOtp`, `sendReports`) and the reserved blocks (`enableReserved`, and `reserved2` as Base64 of its 16 raw bytes). Byte blocks arrive as Base64 strings (the hub's JSON encoding), so `base64.b64decode(payload["password"])` gives the bytes.
+- MT5 user events carry `phonePassword` and `otpSecret`, and `apiData`: an array of `{appId, id, bits}` records (`bits` is exactly 16 lowercase hexadecimal digits), or `null` when the record has none. The same `apiData` shape is on the MT5 deal, order and position events.
+- MT5 user events also carry the external-system links and per-account limits: `externalAccounts` is a `null`-able list of `{gatewayId, account}`, `visitorID` is the platform visitor identifier, and `limitOrders` / `limitPositionsValue` are the per-account limits (zero means no limit). Both `gatewayId` and `visitorID` are unsigned 64-bit values sent as exact decimal strings (`"18446744073709551615"`), because a JSON number would lose precision in a JavaScript client; parse them as integers to get the platform value back.
+- The reserved blocks are published exactly as the trade server reported them: `MT5TickPayload.reserved` is 26 unsigned words and `MT4SymbolSessionPayload.align` is 7 signed 16-bit words.
+- REST: `GET /api/v2/MT5/{tradePlatform}/GroupSymbols/{group}` — symbol settings of a group, returned as `MT5GroupSymbolListApiResponse`. Its `MT5GroupSymbol` carries the session calendars and the per-margin-type rate maps; there is no facade method, so call it through `client.mt5.raw()` like the other unwrapped operations.
+- REST: the MT5 account record publishes its per-application ApiData store as `api_data` (`MT5ApiDataEntry`: `app_id`, `id`, `bits` — exactly 16 lowercase hexadecimal digits) and its external-system links as `external_accounts` (`MT5ExternalAccount`: `gateway_id` as an exact unsigned 64-bit decimal string, `account` as an opaque string); `visitor_id` is the platform visitor identifier as an exact decimal string.
+- REST: `MT4NewsTopic` carries the body of the topic itself: `body` (the text, or `None` when the record does not carry it), `body_state` (`Mt4BodyState`: `NotReported`, `NotIncluded`, `Available`; `Malformed` is refused by the trade server and does not occur in a successful answer) and `reported_body_byte_length` (nullable diagnostic declared length). `NewsBodyGet` documents `NotFound` when no cached body exists for the key.
+- REST: the MT4 user record and its restore input carry the reserved blocks as Base64 byte strings: `MT4User.reserved2` is 16 bytes, `MT4UserRestoreInput.reserved2` / `.unused` / `.api_data` are sent back verbatim, and `enable_reserved` stays a list of raw integers. The bits are never routed through a float, so signaling NaN payloads survive.
+- `py.typed` ships with the package, so a type checker reads the SDK instead of skipping it as untyped. On Python 3.10, `typing-extensions` provides `NotRequired` and the PEP 655 `TypedDict`.
+
+### Fixed
+
+- The documented contract of the realtime push callbacks now matches `signalrcore`: every callback receives the event's argument list as one positional argument (`args[0]` is the payload), including `on_mt4_connection_status`, whose docstring and type hint had described a bare payload. The list is not unwrapped, so multi-argument events and handlers written for the previous releases keep working; handler exceptions still propagate unchanged.
+- The generated docstrings of `UsersSyncRead` and `TradesSyncRead` describe their timeout correctly: a result that is unknown is reported as `OutcomeUnknown` with `X-Request-Outcome: unknown`, not as a safe-to-repeat `Timeout`. The operations, schemas and parameters are unchanged.
+- A POST action with an array body, such as `BackupRestoreUsers` or `BackupRestoreOrders`, no longer fails in the generated wrapper with a `TypeError` from an `isinstance(..., list[Model])` check. The generator reduces ASP.NET's duplicate JSON media types to one in its private generation copy; the vendored specification stays byte-identical.
+
+### Changed
+
+- Fields added after 0.9.0 in the existing payloads are `NotRequired`. An older trade server does not send them, so a typed payload literal written against 0.9.0 stays valid; the fields that existed in 0.9.0 remain required. A nullable added field is still typed `| None` inside the optional marker, for example `NotRequired[list[MT5ApiDataPayload] | None]`.
+- `on_user` and `on_symbol` of the MT5 client document the payload as the full record: the account event includes credentials, so `phonePassword` and `otpSecret` must be treated as secrets and never logged as is; the symbol event includes the session calendars.
+- The idempotency guidance documents `422 Validation` accurately: a reused key with a different request, a caller-binding mismatch, or a legacy key of unknown owner all answer it, and none proves that the original trade or change was not applied. The SDK never retries a 422; the caller checks the original request's result before repeating and does not switch to a new key blindly.
+
 ## [0.9.0] - 2026-12-15
 
 Regenerated from the WebAPI v2 specification of 15.12.2026. The vendored document is still the union of the main service and the MT4 x86 sidecar. The surface changes below are breaking. Versions move together with the JavaScript, .NET and PowerShell SDKs.

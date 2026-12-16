@@ -41,7 +41,14 @@ class MT5MarketTickStat:
             price_greeks_rho (float | Unset): Option rho — sensitivity of the theoretical price to the interest rate.
             price_greeks_theta (float | Unset): Option theta — sensitivity of the theoretical price to the time to expiry.
             price_greeks_vega (float | Unset): Option vega — sensitivity of the theoretical price to volatility.
+            price_obsolete (float | Unset): Deprecated session price, returned as stored. The trade server no longer accepts
+                a value
+                            for this field, so a value sent with statistics is ignored by the platform.
             price_open (float | Unset): Opening price of the session.
+            price_reserved (list[int] | None | Unset): Reserved words of the price part of the record, returned exactly as
+                the trade server holds
+                them. Always 14 elements when read from the platform; null when the record is built by the
+                caller and the block is left out.
             price_sensitivity (float | Unset): Sensitivity of the theoretical price used by the pricing model of the server.
             price_theoretical (float | Unset): Theoretical option price.
             price_volatility (float | Unset): Price volatility of the session.
@@ -54,6 +61,10 @@ class MT5MarketTickStat:
             trade_buy_volume_ext (int | Unset): Volume of buy orders of the session with extended accuracy.
             trade_deals (int | Unset): Number of deals of the session.
             trade_interest (int | Unset): Volume of the effective contracts of the session.
+            trade_reserved (list[int] | None | Unset): Reserved words of the trade part of the record, returned exactly as
+                the trade server holds
+                them. Always 20 elements when read from the platform; null when the record is built by the
+                caller and the block is left out.
             trade_sell_orders (int | Unset): Number of sell orders received during the session.
             trade_sell_volume (int | Unset): Volume of sell orders received during the session.
             trade_sell_volume_ext (int | Unset): Volume of sell orders of the session with extended accuracy.
@@ -81,7 +92,9 @@ class MT5MarketTickStat:
     price_greeks_rho: float | Unset = UNSET
     price_greeks_theta: float | Unset = UNSET
     price_greeks_vega: float | Unset = UNSET
+    price_obsolete: float | Unset = UNSET
     price_open: float | Unset = UNSET
+    price_reserved: list[int] | None | Unset = UNSET
     price_sensitivity: float | Unset = UNSET
     price_theoretical: float | Unset = UNSET
     price_volatility: float | Unset = UNSET
@@ -93,6 +106,7 @@ class MT5MarketTickStat:
     trade_buy_volume_ext: int | Unset = UNSET
     trade_deals: int | Unset = UNSET
     trade_interest: int | Unset = UNSET
+    trade_reserved: list[int] | None | Unset = UNSET
     trade_sell_orders: int | Unset = UNSET
     trade_sell_volume: int | Unset = UNSET
     trade_sell_volume_ext: int | Unset = UNSET
@@ -141,7 +155,19 @@ class MT5MarketTickStat:
 
         price_greeks_vega = self.price_greeks_vega
 
+        price_obsolete = self.price_obsolete
+
         price_open = self.price_open
+
+        price_reserved: list[int] | None | Unset
+        if isinstance(self.price_reserved, Unset):
+            price_reserved = UNSET
+        elif isinstance(self.price_reserved, list):
+            price_reserved = self.price_reserved
+
+
+        else:
+            price_reserved = self.price_reserved
 
         price_sensitivity = self.price_sensitivity
 
@@ -168,6 +194,16 @@ class MT5MarketTickStat:
         trade_deals = self.trade_deals
 
         trade_interest = self.trade_interest
+
+        trade_reserved: list[int] | None | Unset
+        if isinstance(self.trade_reserved, Unset):
+            trade_reserved = UNSET
+        elif isinstance(self.trade_reserved, list):
+            trade_reserved = self.trade_reserved
+
+
+        else:
+            trade_reserved = self.trade_reserved
 
         trade_sell_orders = self.trade_sell_orders
 
@@ -224,8 +260,12 @@ class MT5MarketTickStat:
             field_dict["priceGreeksTheta"] = price_greeks_theta
         if price_greeks_vega is not UNSET:
             field_dict["priceGreeksVega"] = price_greeks_vega
+        if price_obsolete is not UNSET:
+            field_dict["priceObsolete"] = price_obsolete
         if price_open is not UNSET:
             field_dict["priceOpen"] = price_open
+        if price_reserved is not UNSET:
+            field_dict["priceReserved"] = price_reserved
         if price_sensitivity is not UNSET:
             field_dict["priceSensitivity"] = price_sensitivity
         if price_theoretical is not UNSET:
@@ -248,6 +288,8 @@ class MT5MarketTickStat:
             field_dict["tradeDeals"] = trade_deals
         if trade_interest is not UNSET:
             field_dict["tradeInterest"] = trade_interest
+        if trade_reserved is not UNSET:
+            field_dict["tradeReserved"] = trade_reserved
         if trade_sell_orders is not UNSET:
             field_dict["tradeSellOrders"] = trade_sell_orders
         if trade_sell_volume is not UNSET:
@@ -314,7 +356,27 @@ class MT5MarketTickStat:
 
         price_greeks_vega = d.pop("priceGreeksVega", UNSET)
 
+        price_obsolete = d.pop("priceObsolete", UNSET)
+
         price_open = d.pop("priceOpen", UNSET)
+
+        def _parse_price_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                price_reserved_type_0 = cast(list[int], data)
+
+                return price_reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        price_reserved = _parse_price_reserved(d.pop("priceReserved", UNSET))
+
 
         price_sensitivity = d.pop("priceSensitivity", UNSET)
 
@@ -345,6 +407,24 @@ class MT5MarketTickStat:
         trade_deals = d.pop("tradeDeals", UNSET)
 
         trade_interest = d.pop("tradeInterest", UNSET)
+
+        def _parse_trade_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                trade_reserved_type_0 = cast(list[int], data)
+
+                return trade_reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        trade_reserved = _parse_trade_reserved(d.pop("tradeReserved", UNSET))
+
 
         trade_sell_orders = d.pop("tradeSellOrders", UNSET)
 
@@ -382,7 +462,9 @@ class MT5MarketTickStat:
             price_greeks_rho=price_greeks_rho,
             price_greeks_theta=price_greeks_theta,
             price_greeks_vega=price_greeks_vega,
+            price_obsolete=price_obsolete,
             price_open=price_open,
+            price_reserved=price_reserved,
             price_sensitivity=price_sensitivity,
             price_theoretical=price_theoretical,
             price_volatility=price_volatility,
@@ -394,6 +476,7 @@ class MT5MarketTickStat:
             trade_buy_volume_ext=trade_buy_volume_ext,
             trade_deals=trade_deals,
             trade_interest=trade_interest,
+            trade_reserved=trade_reserved,
             trade_sell_orders=trade_sell_orders,
             trade_sell_volume=trade_sell_volume,
             trade_sell_volume_ext=trade_sell_volume_ext,

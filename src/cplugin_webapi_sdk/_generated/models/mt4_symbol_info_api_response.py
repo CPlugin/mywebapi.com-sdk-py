@@ -32,15 +32,11 @@ class MT4SymbolInfoApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4SymbolInfo | None | Unset): v2 record describing a single symbol's market data and metadata as held in
-                the platform's cached copy. Curated subset of the platform's SymbolInfo:
-                covers what clients monitoring tick feeds / building a quote panel
-                actually need — current Bid/Ask, session High/Low, tick precision
-                (Digits, Point), current Spread (in points), last-tick direction, and
-                the last-tick timestamp. Internal bookkeeping (Count, UpdateFlag,
-                Visible, SpreadBalance, Commission, CommType) is intentionally omitted:
-                those are cache mechanics or broker-side commission config
-                that don't belong on a real-time market-data wire.
+            data (MT4SymbolInfo | None | Unset): v2 record describing a single symbol as held in the platform's cached
+                copy: the full platform `SymbolInfo`. Besides the live quote fields
+                (Bid/Ask, session High/Low, tick precision, spread, last-tick direction and
+                timestamp) it carries the record's cache counters, the client visibility
+                flag and the broker's commission configuration.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
                 Code is the
                 stable error category. ManagerCode is the raw result code of the trade server on MT4

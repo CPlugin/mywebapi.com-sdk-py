@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4LogsOutRequest  |     MT4LogsOutRequest  |     MT4LogsOutRequest  | Unset = UNSET,
+    body: MT4LogsOutRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/LogsOut".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT4LogsOutRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4LogsOutRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4LogsOutRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4LogsOutRequest  |     MT4LogsOutRequest  |     MT4LogsOutRequest  | Unset = UNSET,
+    body: MT4LogsOutRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -113,14 +100,6 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4LogsOutRequest | Unset): One record written to the trade server's Manager API
-            log. The entry is
-            filed under the connection that serves the request, with the result code
-            and source text supplied by the caller.
-        body (MT4LogsOutRequest | Unset): One record written to the trade server's Manager API
-            log. The entry is
-            filed under the connection that serves the request, with the result code
-            and source text supplied by the caller.
         body (MT4LogsOutRequest | Unset): One record written to the trade server's Manager API
             log. The entry is
             filed under the connection that serves the request, with the result code
@@ -152,7 +131,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4LogsOutRequest  |     MT4LogsOutRequest  |     MT4LogsOutRequest  | Unset = UNSET,
+    body: MT4LogsOutRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -179,14 +158,6 @@ def sync(
             log. The entry is
             filed under the connection that serves the request, with the result code
             and source text supplied by the caller.
-        body (MT4LogsOutRequest | Unset): One record written to the trade server's Manager API
-            log. The entry is
-            filed under the connection that serves the request, with the result code
-            and source text supplied by the caller.
-        body (MT4LogsOutRequest | Unset): One record written to the trade server's Manager API
-            log. The entry is
-            filed under the connection that serves the request, with the result code
-            and source text supplied by the caller.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -209,7 +180,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4LogsOutRequest  |     MT4LogsOutRequest  |     MT4LogsOutRequest  | Unset = UNSET,
+    body: MT4LogsOutRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[BooleanApiResponse]:
@@ -232,14 +203,6 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4LogsOutRequest | Unset): One record written to the trade server's Manager API
-            log. The entry is
-            filed under the connection that serves the request, with the result code
-            and source text supplied by the caller.
-        body (MT4LogsOutRequest | Unset): One record written to the trade server's Manager API
-            log. The entry is
-            filed under the connection that serves the request, with the result code
-            and source text supplied by the caller.
         body (MT4LogsOutRequest | Unset): One record written to the trade server's Manager API
             log. The entry is
             filed under the connection that serves the request, with the result code
@@ -271,7 +234,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4LogsOutRequest  |     MT4LogsOutRequest  |     MT4LogsOutRequest  | Unset = UNSET,
+    body: MT4LogsOutRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> BooleanApiResponse | None:
@@ -294,14 +257,6 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4LogsOutRequest | Unset): One record written to the trade server's Manager API
-            log. The entry is
-            filed under the connection that serves the request, with the result code
-            and source text supplied by the caller.
-        body (MT4LogsOutRequest | Unset): One record written to the trade server's Manager API
-            log. The entry is
-            filed under the connection that serves the request, with the result code
-            and source text supplied by the caller.
         body (MT4LogsOutRequest | Unset): One record written to the trade server's Manager API
             log. The entry is
             filed under the connection that serves the request, with the result code

@@ -78,9 +78,11 @@ def sync_detailed(
      Every account stored in the connected trade platform's pumping view.
 
     Served from the pumping connection, without opening a separate manager request. Accounts are
-    keyed by login; the response is the values-only list of that view. Same
-    curated record as the single-account endpoints: passwords, OTP secret and
-    the API blob never cross the boundary.
+    keyed by login; the response is the values-only list of that view. Each record is the complete
+    platform account, the same shape as the single-account endpoints, including its stored
+    password fields, one-time-password secret and API data blob. The answer can therefore contain
+    account credentials: treat it as sensitive, and do not log it or forward it to an untrusted
+    party.
 
     When the pumping connection cannot deliver the list (not yet in sync, or no
     answer), the call is answered as `OutcomeUnknown` — an empty list always
@@ -127,9 +129,11 @@ def sync(
      Every account stored in the connected trade platform's pumping view.
 
     Served from the pumping connection, without opening a separate manager request. Accounts are
-    keyed by login; the response is the values-only list of that view. Same
-    curated record as the single-account endpoints: passwords, OTP secret and
-    the API blob never cross the boundary.
+    keyed by login; the response is the values-only list of that view. Each record is the complete
+    platform account, the same shape as the single-account endpoints, including its stored
+    password fields, one-time-password secret and API data blob. The answer can therefore contain
+    account credentials: treat it as sensitive, and do not log it or forward it to an untrusted
+    party.
 
     When the pumping connection cannot deliver the list (not yet in sync, or no
     answer), the call is answered as `OutcomeUnknown` — an empty list always
@@ -171,9 +175,11 @@ async def asyncio_detailed(
      Every account stored in the connected trade platform's pumping view.
 
     Served from the pumping connection, without opening a separate manager request. Accounts are
-    keyed by login; the response is the values-only list of that view. Same
-    curated record as the single-account endpoints: passwords, OTP secret and
-    the API blob never cross the boundary.
+    keyed by login; the response is the values-only list of that view. Each record is the complete
+    platform account, the same shape as the single-account endpoints, including its stored
+    password fields, one-time-password secret and API data blob. The answer can therefore contain
+    account credentials: treat it as sensitive, and do not log it or forward it to an untrusted
+    party.
 
     When the pumping connection cannot deliver the list (not yet in sync, or no
     answer), the call is answered as `OutcomeUnknown` — an empty list always
@@ -220,9 +226,11 @@ async def asyncio(
      Every account stored in the connected trade platform's pumping view.
 
     Served from the pumping connection, without opening a separate manager request. Accounts are
-    keyed by login; the response is the values-only list of that view. Same
-    curated record as the single-account endpoints: passwords, OTP secret and
-    the API blob never cross the boundary.
+    keyed by login; the response is the values-only list of that view. Each record is the complete
+    platform account, the same shape as the single-account endpoints, including its stored
+    password fields, one-time-password secret and API data blob. The answer can therefore contain
+    account credentials: treat it as sensitive, and do not log it or forward it to an untrusted
+    party.
 
     When the pumping connection cannot deliver the list (not yet in sync, or no
     answer), the call is answered as `OutcomeUnknown` — an empty list always

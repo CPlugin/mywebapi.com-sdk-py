@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4GatewayMarkup  |     MT4GatewayMarkup  |     MT4GatewayMarkup  | Unset = UNSET,
+    body: MT4GatewayMarkup | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/CfgUpdateGatewayMarkup".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT4GatewayMarkup):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4GatewayMarkup):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4GatewayMarkup):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4GatewayMarkup  |     MT4GatewayMarkup  |     MT4GatewayMarkup  | Unset = UNSET,
+    body: MT4GatewayMarkup | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4GatewayMarkupApiResponse]:
@@ -106,27 +93,18 @@ def sync_detailed(
     padding is preserved.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
-            subset of the
-            the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
-            Source describes the external symbol (or a wildcard/group mask)
-            being mapped onto Symbol on this server, with per-side spread
-            adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
-            subset of the
-            the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
-            Source describes the external symbol (or a wildcard/group mask)
-            being mapped onto Symbol on this server, with per-side spread
-            adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
-            subset of the
-            the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule: every
+            member of the
+            platform's `ConGatewayMarkup`, including the reserved block.
             Source describes the external symbol (or a wildcard/group mask)
             being mapped onto Symbol on this server, with per-side spread
             adjustments BidMarkup and AskMarkup expressed in pips.
@@ -157,7 +135,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4GatewayMarkup  |     MT4GatewayMarkup  |     MT4GatewayMarkup  | Unset = UNSET,
+    body: MT4GatewayMarkup | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4GatewayMarkupApiResponse | None:
@@ -173,27 +151,18 @@ def sync(
     padding is preserved.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
-            subset of the
-            the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
-            Source describes the external symbol (or a wildcard/group mask)
-            being mapped onto Symbol on this server, with per-side spread
-            adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
-            subset of the
-            the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
-            Source describes the external symbol (or a wildcard/group mask)
-            being mapped onto Symbol on this server, with per-side spread
-            adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
-            subset of the
-            the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule: every
+            member of the
+            platform's `ConGatewayMarkup`, including the reserved block.
             Source describes the external symbol (or a wildcard/group mask)
             being mapped onto Symbol on this server, with per-side spread
             adjustments BidMarkup and AskMarkup expressed in pips.
@@ -219,7 +188,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4GatewayMarkup  |     MT4GatewayMarkup  |     MT4GatewayMarkup  | Unset = UNSET,
+    body: MT4GatewayMarkup | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4GatewayMarkupApiResponse]:
@@ -235,27 +204,18 @@ async def asyncio_detailed(
     padding is preserved.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
-            subset of the
-            the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
-            Source describes the external symbol (or a wildcard/group mask)
-            being mapped onto Symbol on this server, with per-side spread
-            adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
-            subset of the
-            the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
-            Source describes the external symbol (or a wildcard/group mask)
-            being mapped onto Symbol on this server, with per-side spread
-            adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
-            subset of the
-            the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule: every
+            member of the
+            platform's `ConGatewayMarkup`, including the reserved block.
             Source describes the external symbol (or a wildcard/group mask)
             being mapped onto Symbol on this server, with per-side spread
             adjustments BidMarkup and AskMarkup expressed in pips.
@@ -286,7 +246,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4GatewayMarkup  |     MT4GatewayMarkup  |     MT4GatewayMarkup  | Unset = UNSET,
+    body: MT4GatewayMarkup | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4GatewayMarkupApiResponse | None:
@@ -302,27 +262,18 @@ async def asyncio(
     padding is preserved.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
-            subset of the
-            the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
-            Source describes the external symbol (or a wildcard/group mask)
-            being mapped onto Symbol on this server, with per-side spread
-            adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
-            subset of the
-            the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
-            Source describes the external symbol (or a wildcard/group mask)
-            being mapped onto Symbol on this server, with per-side spread
-            adjustments BidMarkup and AskMarkup expressed in pips.
-        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule. Curated
-            subset of the
-            the platform's ConGatewayMarkup — drops the 16-int Reserved padding.
+        body (MT4GatewayMarkup | Unset): v2 record for a single MT4 gateway markup rule: every
+            member of the
+            platform's `ConGatewayMarkup`, including the reserved block.
             Source describes the external symbol (or a wildcard/group mask)
             being mapped onto Symbol on this server, with per-side spread
             adjustments BidMarkup and AskMarkup expressed in pips.

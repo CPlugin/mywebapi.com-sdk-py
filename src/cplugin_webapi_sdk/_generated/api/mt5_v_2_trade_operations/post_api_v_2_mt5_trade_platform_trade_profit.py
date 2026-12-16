@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    TradeProfitRequest  |     TradeProfitRequest  |     TradeProfitRequest  | Unset = UNSET,
+    body: TradeProfitRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT5/{trade_platform}/TradeProfit".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, TradeProfitRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, TradeProfitRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, TradeProfitRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    TradeProfitRequest  |     TradeProfitRequest  |     TradeProfitRequest  | Unset = UNSET,
+    body: TradeProfitRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[TradeProfitResultApiResponse]:
@@ -116,8 +103,6 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
         body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
 
     Raises:
@@ -146,7 +131,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    TradeProfitRequest  |     TradeProfitRequest  |     TradeProfitRequest  | Unset = UNSET,
+    body: TradeProfitRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> TradeProfitResultApiResponse | None:
@@ -173,8 +158,6 @@ def sync(
         trade_platform (UUID):
         x_request_timeout (float | Unset):
         body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -197,7 +180,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    TradeProfitRequest  |     TradeProfitRequest  |     TradeProfitRequest  | Unset = UNSET,
+    body: TradeProfitRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[TradeProfitResultApiResponse]:
@@ -223,8 +206,6 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
         body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
 
     Raises:
@@ -253,7 +234,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    TradeProfitRequest  |     TradeProfitRequest  |     TradeProfitRequest  | Unset = UNSET,
+    body: TradeProfitRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> TradeProfitResultApiResponse | None:
@@ -279,8 +260,6 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
-        body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
         body (TradeProfitRequest | Unset): Conditions of a profit calculation, v2 request record.
 
     Raises:

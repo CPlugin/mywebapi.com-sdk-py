@@ -23,11 +23,10 @@ T = TypeVar("T", bound="MT4GatewayAccount")
 
 @_attrs_define
 class MT4GatewayAccount:
-    """ v2 record for a single MT4 STP gateway-account configuration entry.
-    Curated subset of the platform's ConGatewayAccount — drops the
-    23-int Reserved block AND the `Password` field (STP MT4
-    credential to the external server). NotifyLogins is preserved
-    as int[8] because the platform exposes a fixed-size 8-slot array.
+    """ v2 record for a single MT4 STP gateway-account configuration entry: every
+    member of the platform's `ConGatewayAccount`, including the STP password
+    and the reserved block. NotifyLogins is preserved as int[8] because the
+    platform exposes a fixed-size 8-slot array.
 
         Attributes:
             address (None | str | Unset): External MT4 server address (host:port string)
@@ -38,6 +37,8 @@ class MT4GatewayAccount:
             name (None | str | Unset): Public name of the gateway account
             notify_logins (list[int] | None | Unset): Logins of broker managers receiving internal-email gateway
                 notifications (fixed-size 8 slots)
+            password (None | str | Unset): STP password on the external server
+            reserved (list[int] | None | Unset): Platform reserved block (23 ints)
             type_ (int | Unset): Gateway type (obsolete in modern MT4 builds — preserved for API completeness)
      """
 
@@ -48,6 +49,8 @@ class MT4GatewayAccount:
     login: int | Unset = UNSET
     name: None | str | Unset = UNSET
     notify_logins: list[int] | None | Unset = UNSET
+    password: None | str | Unset = UNSET
+    reserved: list[int] | None | Unset = UNSET
     type_: int | Unset = UNSET
 
 
@@ -88,6 +91,22 @@ class MT4GatewayAccount:
         else:
             notify_logins = self.notify_logins
 
+        password: None | str | Unset
+        if isinstance(self.password, Unset):
+            password = UNSET
+        else:
+            password = self.password
+
+        reserved: list[int] | None | Unset
+        if isinstance(self.reserved, Unset):
+            reserved = UNSET
+        elif isinstance(self.reserved, list):
+            reserved = self.reserved
+
+
+        else:
+            reserved = self.reserved
+
         type_ = self.type_
 
 
@@ -109,6 +128,10 @@ class MT4GatewayAccount:
             field_dict["name"] = name
         if notify_logins is not UNSET:
             field_dict["notifyLogins"] = notify_logins
+        if password is not UNSET:
+            field_dict["password"] = password
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
         if type_ is not UNSET:
             field_dict["type"] = type_
 
@@ -173,6 +196,34 @@ class MT4GatewayAccount:
         notify_logins = _parse_notify_logins(d.pop("notifyLogins", UNSET))
 
 
+        def _parse_password(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        password = _parse_password(d.pop("password", UNSET))
+
+
+        def _parse_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reserved_type_0 = cast(list[int], data)
+
+                return reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        reserved = _parse_reserved(d.pop("reserved", UNSET))
+
+
         type_ = d.pop("type", UNSET)
 
         mt4_gateway_account = cls(
@@ -183,6 +234,8 @@ class MT4GatewayAccount:
             login=login,
             name=name,
             notify_logins=notify_logins,
+            password=password,
+            reserved=reserved,
             type_=type_,
         )
 

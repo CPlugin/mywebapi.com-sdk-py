@@ -97,8 +97,9 @@ def sync_detailed(
 
     This is NOT the configuration catalogue of `CfgRequestFeeder`: it lists the feeds
     the server actually has loaded, several entries may share one DLL file, and the record
-    has no per-feeder enable flag, timeouts or configuration name. The datafeed password
-    (`Userpass`) and the reserved block are never returned.
+    has no per-feeder enable flag, timeouts or configuration name. The record also carries the
+    datafeed password the DLL reports (`Userpass`) and the reserved block; the answer can
+    therefore contain that credential, so treat it as sensitive.
     <br>
     Sorted by feed name, then file and module. Paged with the same cursor codec as the rest
     of the v2 paged endpoints; the page key is that same name/file/module identity.
@@ -156,8 +157,9 @@ def sync(
 
     This is NOT the configuration catalogue of `CfgRequestFeeder`: it lists the feeds
     the server actually has loaded, several entries may share one DLL file, and the record
-    has no per-feeder enable flag, timeouts or configuration name. The datafeed password
-    (`Userpass`) and the reserved block are never returned.
+    has no per-feeder enable flag, timeouts or configuration name. The record also carries the
+    datafeed password the DLL reports (`Userpass`) and the reserved block; the answer can
+    therefore contain that credential, so treat it as sensitive.
     <br>
     Sorted by feed name, then file and module. Paged with the same cursor codec as the rest
     of the v2 paged endpoints; the page key is that same name/file/module identity.
@@ -210,8 +212,9 @@ async def asyncio_detailed(
 
     This is NOT the configuration catalogue of `CfgRequestFeeder`: it lists the feeds
     the server actually has loaded, several entries may share one DLL file, and the record
-    has no per-feeder enable flag, timeouts or configuration name. The datafeed password
-    (`Userpass`) and the reserved block are never returned.
+    has no per-feeder enable flag, timeouts or configuration name. The record also carries the
+    datafeed password the DLL reports (`Userpass`) and the reserved block; the answer can
+    therefore contain that credential, so treat it as sensitive.
     <br>
     Sorted by feed name, then file and module. Paged with the same cursor codec as the rest
     of the v2 paged endpoints; the page key is that same name/file/module identity.
@@ -269,8 +272,9 @@ async def asyncio(
 
     This is NOT the configuration catalogue of `CfgRequestFeeder`: it lists the feeds
     the server actually has loaded, several entries may share one DLL file, and the record
-    has no per-feeder enable flag, timeouts or configuration name. The datafeed password
-    (`Userpass`) and the reserved block are never returned.
+    has no per-feeder enable flag, timeouts or configuration name. The record also carries the
+    datafeed password the DLL reports (`Userpass`) and the reserved block; the answer can
+    therefore contain that credential, so treat it as sensitive.
     <br>
     Sorted by feed name, then file and module. Paged with the same cursor codec as the rest
     of the v2 paged endpoints; the page key is that same name/file/module identity.

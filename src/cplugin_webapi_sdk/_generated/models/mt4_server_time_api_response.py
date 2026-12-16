@@ -33,14 +33,13 @@ class MT4ServerTimeApiResponse:
 
         Attributes:
             data (MT4ServerTime | None | Unset): v2 record for the MT4 server's per-hour access matrix (the platform's
-                `ConTime.Days` field). 168-element flat array; each element
-                is `0` (denied) or `1` (allowed) for one hour of the
-                week. Layout: `index = day * 24 + hour`, day-of-week 0..6
-                matches MT4's native convention where day 0 = Sunday.
+                `ConTime.Days` field) together with the schedule control mask and the
+                reserved block. 168-element flat array; each element is `0` (denied)
+                or `1` (allowed) for one hour of the week. Layout:
+                `index = day * 24 + hour`, day-of-week 0..6 matches MT4's native
+                convention where day 0 = Sunday.
                 <br>
                 Example: `AccessHours[24..47]` covers Monday's 24 hours.
-                Internal `DaysControl` and `Reserved` platform fields
-                are not part of the v2 contract.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
                 Code is the
                 stable error category. ManagerCode is the raw result code of the trade server on MT4

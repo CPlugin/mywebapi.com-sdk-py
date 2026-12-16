@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  | Unset = UNSET,
+    body: MT5SelectedDeleteRequest | Unset = UNSET,
     confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
@@ -47,24 +47,11 @@ def _get_kwargs(
         "params": params,
     }
 
-    if isinstance(body, MT5SelectedDeleteRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT5SelectedDeleteRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT5SelectedDeleteRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -98,7 +85,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  | Unset = UNSET,
+    body: MT5SelectedDeleteRequest | Unset = UNSET,
     confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
@@ -126,17 +113,16 @@ def sync_detailed(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
-        body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write record.
-        body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write record.
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
             selected list, v2 write record.
 
@@ -167,7 +153,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  | Unset = UNSET,
+    body: MT5SelectedDeleteRequest | Unset = UNSET,
     confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
@@ -195,17 +181,16 @@ def sync(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
-        body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write record.
-        body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write record.
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
             selected list, v2 write record.
 
@@ -231,7 +216,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  | Unset = UNSET,
+    body: MT5SelectedDeleteRequest | Unset = UNSET,
     confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
@@ -259,17 +244,16 @@ async def asyncio_detailed(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
-        body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write record.
-        body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write record.
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
             selected list, v2 write record.
 
@@ -300,7 +284,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  |     MT5SelectedDeleteRequest  | Unset = UNSET,
+    body: MT5SelectedDeleteRequest | Unset = UNSET,
     confirm: bool | Unset = False,
     x_request_timeout: float | Unset = UNSET,
 
@@ -328,17 +312,16 @@ async def asyncio(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         confirm (bool | Unset):  Default: False.
         x_request_timeout (float | Unset):
-        body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write record.
-        body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
-            selected list, v2 write record.
         body (MT5SelectedDeleteRequest | Unset): Request body removing one symbol from the
             selected list, v2 write record.
 

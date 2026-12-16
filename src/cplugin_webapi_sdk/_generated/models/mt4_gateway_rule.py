@@ -23,8 +23,8 @@ T = TypeVar("T", bound="MT4GatewayRule")
 @_attrs_define
 class MT4GatewayRule:
     """ v2 record for a single MT4 gateway-rule entry (STP execution routing
-    policy). Curated subset of the platform's ConGatewayRule — drops the
-    internal RequestRreserved/ExeReserved padding blocks.
+    policy): every member of the platform's `ConGatewayRule`, including
+    the request and execution reserved blocks.
     <br>
     Each rule selects orders by RequestSymbol and RequestGroup (each can
     be an exact name, a wildcard mask, or a group identifier), then
@@ -42,9 +42,11 @@ class MT4GatewayRule:
             exe_max_losing_slippage_lots (int | Unset): Maximum slippage volume in lots on losing-side execution
             exe_max_profit_slippage (int | Unset): Maximum slippage in pips on profit-side execution
             exe_max_profit_slippage_lots (int | Unset): Maximum slippage volume in lots on profit-side execution
+            exe_reserved (list[int] | None | Unset): Platform reserved block of the execution side (25 ints)
             exe_volume_percent (int | Unset): Coverage percentage (volume routed externally vs. internal book)
             name (None | str | Unset): Public name of the rule (assumed unique within the rules table — used as cursor key)
             request_group (None | str | Unset): Order-matching account group name or group mask
+            request_reserved (list[int] | None | Unset): Platform reserved block of the request side (32 ints)
             request_symbol (None | str | Unset): Order-matching symbol name, mask, or symbol-group identifier
      """
 
@@ -58,9 +60,11 @@ class MT4GatewayRule:
     exe_max_losing_slippage_lots: int | Unset = UNSET
     exe_max_profit_slippage: int | Unset = UNSET
     exe_max_profit_slippage_lots: int | Unset = UNSET
+    exe_reserved: list[int] | None | Unset = UNSET
     exe_volume_percent: int | Unset = UNSET
     name: None | str | Unset = UNSET
     request_group: None | str | Unset = UNSET
+    request_reserved: list[int] | None | Unset = UNSET
     request_symbol: None | str | Unset = UNSET
 
 
@@ -92,6 +96,16 @@ class MT4GatewayRule:
 
         exe_max_profit_slippage_lots = self.exe_max_profit_slippage_lots
 
+        exe_reserved: list[int] | None | Unset
+        if isinstance(self.exe_reserved, Unset):
+            exe_reserved = UNSET
+        elif isinstance(self.exe_reserved, list):
+            exe_reserved = self.exe_reserved
+
+
+        else:
+            exe_reserved = self.exe_reserved
+
         exe_volume_percent = self.exe_volume_percent
 
         name: None | str | Unset
@@ -105,6 +119,16 @@ class MT4GatewayRule:
             request_group = UNSET
         else:
             request_group = self.request_group
+
+        request_reserved: list[int] | None | Unset
+        if isinstance(self.request_reserved, Unset):
+            request_reserved = UNSET
+        elif isinstance(self.request_reserved, list):
+            request_reserved = self.request_reserved
+
+
+        else:
+            request_reserved = self.request_reserved
 
         request_symbol: None | str | Unset
         if isinstance(self.request_symbol, Unset):
@@ -137,12 +161,16 @@ class MT4GatewayRule:
             field_dict["exeMaxProfitSlippage"] = exe_max_profit_slippage
         if exe_max_profit_slippage_lots is not UNSET:
             field_dict["exeMaxProfitSlippageLots"] = exe_max_profit_slippage_lots
+        if exe_reserved is not UNSET:
+            field_dict["exeReserved"] = exe_reserved
         if exe_volume_percent is not UNSET:
             field_dict["exeVolumePercent"] = exe_volume_percent
         if name is not UNSET:
             field_dict["name"] = name
         if request_group is not UNSET:
             field_dict["requestGroup"] = request_group
+        if request_reserved is not UNSET:
+            field_dict["requestReserved"] = request_reserved
         if request_symbol is not UNSET:
             field_dict["requestSymbol"] = request_symbol
 
@@ -181,6 +209,24 @@ class MT4GatewayRule:
 
         exe_max_profit_slippage_lots = d.pop("exeMaxProfitSlippageLots", UNSET)
 
+        def _parse_exe_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                exe_reserved_type_0 = cast(list[int], data)
+
+                return exe_reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        exe_reserved = _parse_exe_reserved(d.pop("exeReserved", UNSET))
+
+
         exe_volume_percent = d.pop("exeVolumePercent", UNSET)
 
         def _parse_name(data: object) -> None | str | Unset:
@@ -201,6 +247,24 @@ class MT4GatewayRule:
             return cast(None | str | Unset, data)
 
         request_group = _parse_request_group(d.pop("requestGroup", UNSET))
+
+
+        def _parse_request_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                request_reserved_type_0 = cast(list[int], data)
+
+                return request_reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        request_reserved = _parse_request_reserved(d.pop("requestReserved", UNSET))
 
 
         def _parse_request_symbol(data: object) -> None | str | Unset:
@@ -224,9 +288,11 @@ class MT4GatewayRule:
             exe_max_losing_slippage_lots=exe_max_losing_slippage_lots,
             exe_max_profit_slippage=exe_max_profit_slippage,
             exe_max_profit_slippage_lots=exe_max_profit_slippage_lots,
+            exe_reserved=exe_reserved,
             exe_volume_percent=exe_volume_percent,
             name=name,
             request_group=request_group,
+            request_reserved=request_reserved,
             request_symbol=request_symbol,
         )
 

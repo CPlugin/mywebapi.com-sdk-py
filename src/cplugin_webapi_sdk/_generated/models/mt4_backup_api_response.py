@@ -32,9 +32,9 @@ class MT4BackupApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4Backup | None | Unset): Backup configuration of the MT4 server. All fields except the slave-server
-                password, which is never
-                returned. Enumerations are returned as their names.
+            data (MT4Backup | None | Unset): Backup configuration of the MT4 server: every member of the platform's
+                `ConBackup`, including the slave-server password. Enumerations are
+                returned as their names.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
                 Code is the
                 stable error category. ManagerCode is the raw result code of the trade server on MT4

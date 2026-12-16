@@ -80,8 +80,9 @@ def sync_detailed(
      All user accounts in a given group (admin scope) — the safe variant that honors permission checks
     server-side.
 
-    Asks the trade server directly. Returns the curated `MT4User` projection
-    for every account in the specified group. The platform checks the manager's `Admin`
+    Asks the trade server directly. Returns the complete `MT4User` record, credential
+    fields included, for every account in the specified group; treat the answer as sensitive.
+    The platform checks the manager's `Admin`
     right on this call: a manager without it receives an error instead of a dropped
     connection.
 
@@ -133,8 +134,9 @@ def sync(
      All user accounts in a given group (admin scope) — the safe variant that honors permission checks
     server-side.
 
-    Asks the trade server directly. Returns the curated `MT4User` projection
-    for every account in the specified group. The platform checks the manager's `Admin`
+    Asks the trade server directly. Returns the complete `MT4User` record, credential
+    fields included, for every account in the specified group; treat the answer as sensitive.
+    The platform checks the manager's `Admin`
     right on this call: a manager without it receives an error instead of a dropped
     connection.
 
@@ -181,8 +183,9 @@ async def asyncio_detailed(
      All user accounts in a given group (admin scope) — the safe variant that honors permission checks
     server-side.
 
-    Asks the trade server directly. Returns the curated `MT4User` projection
-    for every account in the specified group. The platform checks the manager's `Admin`
+    Asks the trade server directly. Returns the complete `MT4User` record, credential
+    fields included, for every account in the specified group; treat the answer as sensitive.
+    The platform checks the manager's `Admin`
     right on this call: a manager without it receives an error instead of a dropped
     connection.
 
@@ -234,8 +237,9 @@ async def asyncio(
      All user accounts in a given group (admin scope) — the safe variant that honors permission checks
     server-side.
 
-    Asks the trade server directly. Returns the curated `MT4User` projection
-    for every account in the specified group. The platform checks the manager's `Admin`
+    Asks the trade server directly. Returns the complete `MT4User` record, credential
+    fields included, for every account in the specified group; treat the answer as sensitive.
+    The platform checks the manager's `Admin`
     right on this call: a manager without it receives an error instead of a dropped
     connection.
 

@@ -79,8 +79,10 @@ def sync_detailed(
 
      Single trading group configuration by name (cached).
 
-    Cached lookup. Returns NotFound envelope if no group with the
-    given name exists. Group names are case-sensitive — the platform does
+    Cached lookup. Returns the complete platform group record, including the mail-server
+    settings with the SMTP password and the nested security and margin tables; the answer can
+    contain the broker's SMTP credential, so treat it as sensitive. Returns a NotFound envelope
+    if no group with the given name exists. Group names are case-sensitive — the platform does
     an exact dictionary lookup.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -125,8 +127,10 @@ def sync(
 
      Single trading group configuration by name (cached).
 
-    Cached lookup. Returns NotFound envelope if no group with the
-    given name exists. Group names are case-sensitive — the platform does
+    Cached lookup. Returns the complete platform group record, including the mail-server
+    settings with the SMTP password and the nested security and margin tables; the answer can
+    contain the broker's SMTP credential, so treat it as sensitive. Returns a NotFound envelope
+    if no group with the given name exists. Group names are case-sensitive — the platform does
     an exact dictionary lookup.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -166,8 +170,10 @@ async def asyncio_detailed(
 
      Single trading group configuration by name (cached).
 
-    Cached lookup. Returns NotFound envelope if no group with the
-    given name exists. Group names are case-sensitive — the platform does
+    Cached lookup. Returns the complete platform group record, including the mail-server
+    settings with the SMTP password and the nested security and margin tables; the answer can
+    contain the broker's SMTP credential, so treat it as sensitive. Returns a NotFound envelope
+    if no group with the given name exists. Group names are case-sensitive — the platform does
     an exact dictionary lookup.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -212,8 +218,10 @@ async def asyncio(
 
      Single trading group configuration by name (cached).
 
-    Cached lookup. Returns NotFound envelope if no group with the
-    given name exists. Group names are case-sensitive — the platform does
+    Cached lookup. Returns the complete platform group record, including the mail-server
+    settings with the SMTP password and the nested security and margin tables; the answer can
+    contain the broker's SMTP credential, so treat it as sensitive. Returns a NotFound envelope
+    if no group with the given name exists. Group names are case-sensitive — the platform does
     an exact dictionary lookup.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

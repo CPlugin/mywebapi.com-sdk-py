@@ -269,6 +269,7 @@ DEFAULTS: dict[str, float] = {
     "mt5_v_2_dealer.post_api_v_2_mt5_trade_platform_dealer_send": 5.0,
     "mt5_v_2_groups.get_api_v_2_mt5_trade_platform_group_get_group": 10.0,
     "mt5_v_2_groups.get_api_v_2_mt5_trade_platform_group_request_group": 10.0,
+    "mt5_v_2_groups.get_api_v_2_mt5_trade_platform_group_symbols_group": 10.0,
     "mt5_v_2_groups.patch_api_v_2_mt5_trade_platform_group_record_group": 15.0,
     "mt5_v_2_history_data.get_api_v_2_mt5_trade_platform_chart_request_symbol": 30.0,
     "mt5_v_2_history_data.get_api_v_2_mt5_trade_platform_ticks_history_symbol": 30.0,

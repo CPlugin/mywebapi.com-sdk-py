@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT5Comment  |     MT5Comment  |     MT5Comment  | Unset = UNSET,
+    body: MT5Comment | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT5/{trade_platform}/CommentUpdate".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT5Comment):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT5Comment):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT5Comment):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5Comment  |     MT5Comment  |     MT5Comment  | Unset = UNSET,
+    body: MT5Comment | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5CommentApiResponse]:
@@ -101,16 +88,15 @@ def sync_detailed(
     identified. A comment can only be changed from the server that holds its client.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5Comment | Unset): Comment on a client or on a client document — input and output
-            of the comment routes.
-        body (MT5Comment | Unset): Comment on a client or on a client document — input and output
-            of the comment routes.
         body (MT5Comment | Unset): Comment on a client or on a client document — input and output
             of the comment routes.
 
@@ -140,7 +126,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5Comment  |     MT5Comment  |     MT5Comment  | Unset = UNSET,
+    body: MT5Comment | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5CommentApiResponse | None:
@@ -151,16 +137,15 @@ def sync(
     identified. A comment can only be changed from the server that holds its client.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5Comment | Unset): Comment on a client or on a client document — input and output
-            of the comment routes.
-        body (MT5Comment | Unset): Comment on a client or on a client document — input and output
-            of the comment routes.
         body (MT5Comment | Unset): Comment on a client or on a client document — input and output
             of the comment routes.
 
@@ -185,7 +170,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5Comment  |     MT5Comment  |     MT5Comment  | Unset = UNSET,
+    body: MT5Comment | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5CommentApiResponse]:
@@ -196,16 +181,15 @@ async def asyncio_detailed(
     identified. A comment can only be changed from the server that holds its client.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5Comment | Unset): Comment on a client or on a client document — input and output
-            of the comment routes.
-        body (MT5Comment | Unset): Comment on a client or on a client document — input and output
-            of the comment routes.
         body (MT5Comment | Unset): Comment on a client or on a client document — input and output
             of the comment routes.
 
@@ -235,7 +219,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5Comment  |     MT5Comment  |     MT5Comment  | Unset = UNSET,
+    body: MT5Comment | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5CommentApiResponse | None:
@@ -246,16 +230,15 @@ async def asyncio(
     identified. A comment can only be changed from the server that holds its client.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT5Comment | Unset): Comment on a client or on a client document — input and output
-            of the comment routes.
-        body (MT5Comment | Unset): Comment on a client or on a client document — input and output
-            of the comment routes.
         body (MT5Comment | Unset): Comment on a client or on a client document — input and output
             of the comment routes.
 

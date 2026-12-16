@@ -32,10 +32,10 @@ class MT4SyncApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4Sync | None | Unset): v2 record for a single MT4 chart-history synchronization rule. Curated
-                subset of the platform's ConSync — drops the Reserved padding, the
-                Next pointer chain, the unused port slot, AND the `Password`
-                field (replication credentials to the upstream sync source).
+            data (MT4Sync | None | Unset): v2 record for a single MT4 chart-history synchronization rule: every member
+                of the platform's `ConSync` except the native next-record pointer,
+                including the replication password, the unused port slot and the reserved
+                block.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
                 Code is the
                 stable error category. ManagerCode is the raw result code of the trade server on MT4

@@ -73,15 +73,19 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4NewsTopicListApiResponse]:
-    """ List news headers
+    """ List news topics
 
-     All cached news topic headers (no body — fetch separately).
+     All cached news topics, each with the body text its record carries.
 
     Cached read — returns the full news topic table held by the
-    live connection. Each entry is a header (Key, Time, Topic,
-    Category, Keywords, Priority, LangId). Body text is fetched via
-    `NewsBodyGet(key)` after asking the live connection to populate it via
-    `NewsBodyRequest(key)`.
+    live connection. Each entry carries the header (Key, Time, Topic,
+    Category, Keywords, Priority, LangId), the read flag, the reserved word,
+    and the record's own `Body`, `BodyState` and
+    `ReportedBodyByteLength`. A record commonly declares a body length
+    without the text: `BodyState` is then `NotIncluded` and
+    `Body` is empty — that is not an empty news item. Fetch such a body
+    via `NewsBodyGet(key)` after asking the live connection to
+    populate it via `NewsBodyRequest(key)`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -118,15 +122,19 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4NewsTopicListApiResponse | None:
-    """ List news headers
+    """ List news topics
 
-     All cached news topic headers (no body — fetch separately).
+     All cached news topics, each with the body text its record carries.
 
     Cached read — returns the full news topic table held by the
-    live connection. Each entry is a header (Key, Time, Topic,
-    Category, Keywords, Priority, LangId). Body text is fetched via
-    `NewsBodyGet(key)` after asking the live connection to populate it via
-    `NewsBodyRequest(key)`.
+    live connection. Each entry carries the header (Key, Time, Topic,
+    Category, Keywords, Priority, LangId), the read flag, the reserved word,
+    and the record's own `Body`, `BodyState` and
+    `ReportedBodyByteLength`. A record commonly declares a body length
+    without the text: `BodyState` is then `NotIncluded` and
+    `Body` is empty — that is not an empty news item. Fetch such a body
+    via `NewsBodyGet(key)` after asking the live connection to
+    populate it via `NewsBodyRequest(key)`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -158,15 +166,19 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4NewsTopicListApiResponse]:
-    """ List news headers
+    """ List news topics
 
-     All cached news topic headers (no body — fetch separately).
+     All cached news topics, each with the body text its record carries.
 
     Cached read — returns the full news topic table held by the
-    live connection. Each entry is a header (Key, Time, Topic,
-    Category, Keywords, Priority, LangId). Body text is fetched via
-    `NewsBodyGet(key)` after asking the live connection to populate it via
-    `NewsBodyRequest(key)`.
+    live connection. Each entry carries the header (Key, Time, Topic,
+    Category, Keywords, Priority, LangId), the read flag, the reserved word,
+    and the record's own `Body`, `BodyState` and
+    `ReportedBodyByteLength`. A record commonly declares a body length
+    without the text: `BodyState` is then `NotIncluded` and
+    `Body` is empty — that is not an empty news item. Fetch such a body
+    via `NewsBodyGet(key)` after asking the live connection to
+    populate it via `NewsBodyRequest(key)`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -203,15 +215,19 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4NewsTopicListApiResponse | None:
-    """ List news headers
+    """ List news topics
 
-     All cached news topic headers (no body — fetch separately).
+     All cached news topics, each with the body text its record carries.
 
     Cached read — returns the full news topic table held by the
-    live connection. Each entry is a header (Key, Time, Topic,
-    Category, Keywords, Priority, LangId). Body text is fetched via
-    `NewsBodyGet(key)` after asking the live connection to populate it via
-    `NewsBodyRequest(key)`.
+    live connection. Each entry carries the header (Key, Time, Topic,
+    Category, Keywords, Priority, LangId), the read flag, the reserved word,
+    and the record's own `Body`, `BodyState` and
+    `ReportedBodyByteLength`. A record commonly declares a body length
+    without the text: `BodyState` is then `NotIncluded` and
+    `Body` is empty — that is not an empty news item. Fetch such a body
+    via `NewsBodyGet(key)` after asking the live connection to
+    populate it via `NewsBodyRequest(key)`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

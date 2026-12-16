@@ -86,14 +86,23 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4SymbolInfoListApiResponse]:
-    """ List updated symbols (cached)
+    """ List latest symbol records (cached)
 
-     Snapshot of the symbols the pump dequeued since the previous call, keyed by symbol name (values-only
-    on the wire).
+     Latest full record of every symbol the platform has quoted since this instance began
+    receiving its quotes, one entry per symbol, keyed by symbol name. This is the live state of each
+    symbol, not a log of every quote: a symbol quoted between two reads shows only its newest
+    record, and the answer is built from this instance's cache, so it can change between pages
+    and can differ between instances that serve the same trade platform.
 
-    Cached read — instant local lookup, no MT4 round-trip. Useful for
-    bulk refresh of a quote panel or watchlist. Sort key is the symbol
-    name; cursors are opaque base64 strings.
+    Cached read — instant local lookup, no trade-server round-trip, and it does not consume the
+    native symbol-update queue: it is filled by the same quotes the SignalR tick streams
+    deliver, so polling it takes nothing away from the stream or from `TickInfoLast`.
+    For every tick use SignalR; this call is for a one-shot refresh of a quote panel or
+    watchlist. Sort key is the symbol name; cursors are opaque base64 strings. A cursor selects
+    the position in the order, so a record updated between pages keeps its place and is not
+    returned twice; a symbol first quoted between pages appears in its sorted position, which
+    can be before the cursor and therefore not on a later page. An empty list means no quote
+    has been received yet; it is not an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -136,14 +145,23 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4SymbolInfoListApiResponse | None:
-    """ List updated symbols (cached)
+    """ List latest symbol records (cached)
 
-     Snapshot of the symbols the pump dequeued since the previous call, keyed by symbol name (values-only
-    on the wire).
+     Latest full record of every symbol the platform has quoted since this instance began
+    receiving its quotes, one entry per symbol, keyed by symbol name. This is the live state of each
+    symbol, not a log of every quote: a symbol quoted between two reads shows only its newest
+    record, and the answer is built from this instance's cache, so it can change between pages
+    and can differ between instances that serve the same trade platform.
 
-    Cached read — instant local lookup, no MT4 round-trip. Useful for
-    bulk refresh of a quote panel or watchlist. Sort key is the symbol
-    name; cursors are opaque base64 strings.
+    Cached read — instant local lookup, no trade-server round-trip, and it does not consume the
+    native symbol-update queue: it is filled by the same quotes the SignalR tick streams
+    deliver, so polling it takes nothing away from the stream or from `TickInfoLast`.
+    For every tick use SignalR; this call is for a one-shot refresh of a quote panel or
+    watchlist. Sort key is the symbol name; cursors are opaque base64 strings. A cursor selects
+    the position in the order, so a record updated between pages keeps its place and is not
+    returned twice; a symbol first quoted between pages appears in its sorted position, which
+    can be before the cursor and therefore not on a later page. An empty list means no quote
+    has been received yet; it is not an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -181,14 +199,23 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4SymbolInfoListApiResponse]:
-    """ List updated symbols (cached)
+    """ List latest symbol records (cached)
 
-     Snapshot of the symbols the pump dequeued since the previous call, keyed by symbol name (values-only
-    on the wire).
+     Latest full record of every symbol the platform has quoted since this instance began
+    receiving its quotes, one entry per symbol, keyed by symbol name. This is the live state of each
+    symbol, not a log of every quote: a symbol quoted between two reads shows only its newest
+    record, and the answer is built from this instance's cache, so it can change between pages
+    and can differ between instances that serve the same trade platform.
 
-    Cached read — instant local lookup, no MT4 round-trip. Useful for
-    bulk refresh of a quote panel or watchlist. Sort key is the symbol
-    name; cursors are opaque base64 strings.
+    Cached read — instant local lookup, no trade-server round-trip, and it does not consume the
+    native symbol-update queue: it is filled by the same quotes the SignalR tick streams
+    deliver, so polling it takes nothing away from the stream or from `TickInfoLast`.
+    For every tick use SignalR; this call is for a one-shot refresh of a quote panel or
+    watchlist. Sort key is the symbol name; cursors are opaque base64 strings. A cursor selects
+    the position in the order, so a record updated between pages keeps its place and is not
+    returned twice; a symbol first quoted between pages appears in its sorted position, which
+    can be before the cursor and therefore not on a later page. An empty list means no quote
+    has been received yet; it is not an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -231,14 +258,23 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4SymbolInfoListApiResponse | None:
-    """ List updated symbols (cached)
+    """ List latest symbol records (cached)
 
-     Snapshot of the symbols the pump dequeued since the previous call, keyed by symbol name (values-only
-    on the wire).
+     Latest full record of every symbol the platform has quoted since this instance began
+    receiving its quotes, one entry per symbol, keyed by symbol name. This is the live state of each
+    symbol, not a log of every quote: a symbol quoted between two reads shows only its newest
+    record, and the answer is built from this instance's cache, so it can change between pages
+    and can differ between instances that serve the same trade platform.
 
-    Cached read — instant local lookup, no MT4 round-trip. Useful for
-    bulk refresh of a quote panel or watchlist. Sort key is the symbol
-    name; cursors are opaque base64 strings.
+    Cached read — instant local lookup, no trade-server round-trip, and it does not consume the
+    native symbol-update queue: it is filled by the same quotes the SignalR tick streams
+    deliver, so polling it takes nothing away from the stream or from `TickInfoLast`.
+    For every tick use SignalR; this call is for a one-shot refresh of a quote panel or
+    watchlist. Sort key is the symbol name; cursors are opaque base64 strings. A cursor selects
+    the position in the order, so a record updated between pages keeps its place and is not
+    returned twice; a symbol first quoted between pages appears in its sorted position, which
+    can be before the cursor and therefore not on a later page. An empty list means no quote
+    has been received yet; it is not an error.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

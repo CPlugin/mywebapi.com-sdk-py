@@ -32,11 +32,10 @@ class MT4DataServerApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4DataServer | None | Unset): v2 record for a single MT4 access-server (DataServer) configuration entry.
-                Curated subset of the platform's ConDataServer — drops the internal
-                Reserved1/Reserved2 padding and the Next pointer chain. Loading and
-                IpInternal are widened from uint to long for JSON-safe numeric
-                serialization.
+            data (MT4DataServer | None | Unset): v2 record for a single MT4 access-server (DataServer) configuration entry:
+                every stored member of the platform's `ConDataServer`, including both
+                reserved blocks. Loading and IpInternal are widened from uint to long for
+                JSON-safe numeric serialization.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
                 Code is the
                 stable error category. ManagerCode is the raw result code of the trade server on MT4

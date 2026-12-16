@@ -79,7 +79,9 @@ def sync_detailed(
 
      Fetches the current user record of the given login directly from the trade server
     database. Unlike the cached read, this call reflects changes made on the server side
-    immediately. The call only reads and changes nothing. A login that does not exist is
+    immediately. The record is complete: it includes the credential fields the platform keeps
+    readable, such as the phone password and the one-time-password secret, so treat the answer
+    as sensitive. The call only reads and changes nothing. A login that does not exist is
     answered with the platform error `MT_RET_USR_LOGIN_NOT_FOUND`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -124,7 +126,9 @@ def sync(
 
      Fetches the current user record of the given login directly from the trade server
     database. Unlike the cached read, this call reflects changes made on the server side
-    immediately. The call only reads and changes nothing. A login that does not exist is
+    immediately. The record is complete: it includes the credential fields the platform keeps
+    readable, such as the phone password and the one-time-password secret, so treat the answer
+    as sensitive. The call only reads and changes nothing. A login that does not exist is
     answered with the platform error `MT_RET_USR_LOGIN_NOT_FOUND`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -164,7 +168,9 @@ async def asyncio_detailed(
 
      Fetches the current user record of the given login directly from the trade server
     database. Unlike the cached read, this call reflects changes made on the server side
-    immediately. The call only reads and changes nothing. A login that does not exist is
+    immediately. The record is complete: it includes the credential fields the platform keeps
+    readable, such as the phone password and the one-time-password secret, so treat the answer
+    as sensitive. The call only reads and changes nothing. A login that does not exist is
     answered with the platform error `MT_RET_USR_LOGIN_NOT_FOUND`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -209,7 +215,9 @@ async def asyncio(
 
      Fetches the current user record of the given login directly from the trade server
     database. Unlike the cached read, this call reflects changes made on the server side
-    immediately. The call only reads and changes nothing. A login that does not exist is
+    immediately. The record is complete: it includes the credential fields the platform keeps
+    readable, such as the phone password and the one-time-password secret, so treat the answer
+    as sensitive. The call only reads and changes nothing. A login that does not exist is
     answered with the platform error `MT_RET_USR_LOGIN_NOT_FOUND`.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the

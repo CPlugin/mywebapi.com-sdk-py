@@ -126,7 +126,7 @@ pip install mywebapi-sdk            # REST client
 pip install "mywebapi-sdk[signalr]" # plus the real-time client
 ```
 
-The package is on [PyPI](https://pypi.org/project/mywebapi-sdk/) and needs Python 3.10 or later. The distribution is `mywebapi-sdk`; the import name is `cplugin_webapi_sdk`. While it is at `0.x`, a minor release may break compatibility, so pin an exact version (`mywebapi-sdk==0.9.0`).
+The package is on [PyPI](https://pypi.org/project/mywebapi-sdk/) and needs Python 3.10 or later. The distribution is `mywebapi-sdk`; the import name is `cplugin_webapi_sdk`. While it is at `0.x`, a minor release may break compatibility, so pin an exact version (`mywebapi-sdk==0.10.0`).
 
 To work on the SDK itself, install from a checkout of this repository:
 
@@ -239,6 +239,8 @@ When the deadline passes, `ApiError` carries the code and the `X-Request-Outcome
 
 An answer outside 2xx is always an `ApiError`, never a silently empty result, and its code comes from the status: `Validation` for 400/422 (the server's `title` and field `errors` become the description), `Forbidden` for 401/403, `NotFound` for 404, otherwise `Internal`. A 2xx answer whose body is not a v2 envelope is an `InvalidResponse` error.
 
+A `422 Validation` on a write that carried an `Idempotency-Key` needs care. It can mean the key was reused with a different request, that the caller binding of the key does not match, or that the key predates caller scoping and its owner is unknown. **None of these prove that the original trade or change was not applied: it may already have executed.** The SDK never retries a 422 on its own. Check the result of the original request (orders, positions, balance, the changed record) before repeating; do not switch to a new key blindly, because a new key turns the repeat into a new operation.
+
 `e.applied_timeout` is the deadline the server used (`X-Request-Timeout-Applied`), `e.headers` all response headers. `is_safe_to_retry(e)` and `is_outcome_unknown(e)` (also `e.safe_to_retry` / `e.outcome_unknown`) classify an error; `ErrorCode` and `RequestOutcome` hold the values:
 
 ```python
@@ -261,7 +263,7 @@ except ApiError as e:
         raise
 ```
 
-After `OutcomeUnknown`, repeating with the same key returns the real result for at least one hour after the operation finished on the trading platform. (An answer that arrived in time is kept for the key for one minute.) Without an idempotency key, or when in doubt, check the result yourself (orders, positions, balance, the changed record) before repeating an `OutcomeUnknown` request. If the outcome of a timed-out operation cannot be determined, the server keeps the key taken for one hour; after that, check the outcome and use a new key.
+After `OutcomeUnknown`, repeating with the same key returns the real result for at least one hour after the operation finished on the trading platform. (An answer that arrived in time is kept for the key for one minute.) Without an idempotency key, or when in doubt, check the result yourself (orders, positions, balance, the changed record) before repeating an `OutcomeUnknown` request. If the outcome of a timed-out operation cannot be determined, the server keeps the key taken for one hour; after that, verify the outcome before using a new key.
 
 The SDK does not repeat a request because of a timeout or an error code. `retries=` (default 2) only repeats opening the connection, before any byte of the request is sent. With client-credentials auth, a request answered `401` is sent once more with a fresh token; the server refuses an unauthenticated request before running it. An `httpx` transport error (`httpx.ReadTimeout`, a dropped connection) or a non-2xx answer from a proxy page leaves a trade or change just as unknown as `OutcomeUnknown` does — treat it the same way.
 
@@ -364,6 +366,8 @@ Subscribe calls are plain methods (`rt.subscribe_to_*()`); each has a matching `
 MT4 candles carry `open`, `maximum`, `minimum` and `close` as bid/ask pairs, aggregated separately, so a pair may not come from one tick. Runnable examples are in [`examples/`](examples/): live ticks and MT5 deals and positions.
 
 Push callbacks are registered per platform: `rt.on_mt4_connection_status(handler)` for the MT4 hub (`OnMT4ConnectionStatus` events) and `rt.on_mt5_connection_status(handler)` for the MT5 hub (`OnMT5ConnectionStatus` events); both hubs also have `on_tick` and `on_ticks_batch`; the MT4 hub has the further callbacks listed above. The server sends one connection-status event right after each handshake.
+
+Every push callback receives one positional argument: the event's argument list exactly as `signalrcore` delivers it, so the payload is `args[0]` (for a status event, `{"connected": bool}`). The list is not unwrapped, so a handler that takes `args` works for both single- and multi-argument events. Stream `next` callbacks are different: they receive the item itself, not a list.
 
 ### Reconnect, resubscribe and streams
 

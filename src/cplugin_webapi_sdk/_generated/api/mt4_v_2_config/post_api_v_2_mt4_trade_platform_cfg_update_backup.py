@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4Backup  |     MT4Backup  |     MT4Backup  | Unset = UNSET,
+    body: MT4Backup | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/CfgUpdateBackup".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT4Backup):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4Backup):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4Backup):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Backup  |     MT4Backup  |     MT4Backup  | Unset = UNSET,
+    body: MT4Backup | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4BackupApiResponse]:
@@ -102,29 +89,27 @@ def sync_detailed(
     the fields in `MT4Backup` onto it, and writes back via
     `CfgUpdateBackup`. Two classes of preserved fields:
     <list type=\"bullet\"><item><b>Slave-server credential</b> — `WatchPassword` stays
-            whatever the platform read live. It is unreachable from the
-            v2 request body (the request does not carry it).</item><item><b>Last-completion
-    timestamps</b> — `FullBackupLastTime`,
+            whatever the platform read live. The body may carry the field, but this call
+            never writes it; send a new value by changing the configuration on the trade
+            server itself.</item><item><b>Last-completion timestamps</b> — `FullBackupLastTime`,
             `ArchiveLastTime`, `ExportLastTime`, `WatchTimestamp`.
             Server-derived runtime state that clients must not overwrite.</item></list>
     Echoes the merged `MT4Backup` in the response.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Backup | Unset): Backup configuration of the MT4 server. All fields except the
-            slave-server password, which is never
-            returned. Enumerations are returned as their names.
-        body (MT4Backup | Unset): Backup configuration of the MT4 server. All fields except the
-            slave-server password, which is never
-            returned. Enumerations are returned as their names.
-        body (MT4Backup | Unset): Backup configuration of the MT4 server. All fields except the
-            slave-server password, which is never
-            returned. Enumerations are returned as their names.
+        body (MT4Backup | Unset): Backup configuration of the MT4 server: every member of the
+            platform's
+            `ConBackup`, including the slave-server password. Enumerations are
+            returned as their names.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -152,7 +137,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Backup  |     MT4Backup  |     MT4Backup  | Unset = UNSET,
+    body: MT4Backup | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4BackupApiResponse | None:
@@ -164,29 +149,27 @@ def sync(
     the fields in `MT4Backup` onto it, and writes back via
     `CfgUpdateBackup`. Two classes of preserved fields:
     <list type=\"bullet\"><item><b>Slave-server credential</b> — `WatchPassword` stays
-            whatever the platform read live. It is unreachable from the
-            v2 request body (the request does not carry it).</item><item><b>Last-completion
-    timestamps</b> — `FullBackupLastTime`,
+            whatever the platform read live. The body may carry the field, but this call
+            never writes it; send a new value by changing the configuration on the trade
+            server itself.</item><item><b>Last-completion timestamps</b> — `FullBackupLastTime`,
             `ArchiveLastTime`, `ExportLastTime`, `WatchTimestamp`.
             Server-derived runtime state that clients must not overwrite.</item></list>
     Echoes the merged `MT4Backup` in the response.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Backup | Unset): Backup configuration of the MT4 server. All fields except the
-            slave-server password, which is never
-            returned. Enumerations are returned as their names.
-        body (MT4Backup | Unset): Backup configuration of the MT4 server. All fields except the
-            slave-server password, which is never
-            returned. Enumerations are returned as their names.
-        body (MT4Backup | Unset): Backup configuration of the MT4 server. All fields except the
-            slave-server password, which is never
-            returned. Enumerations are returned as their names.
+        body (MT4Backup | Unset): Backup configuration of the MT4 server: every member of the
+            platform's
+            `ConBackup`, including the slave-server password. Enumerations are
+            returned as their names.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -209,7 +192,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Backup  |     MT4Backup  |     MT4Backup  | Unset = UNSET,
+    body: MT4Backup | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4BackupApiResponse]:
@@ -221,29 +204,27 @@ async def asyncio_detailed(
     the fields in `MT4Backup` onto it, and writes back via
     `CfgUpdateBackup`. Two classes of preserved fields:
     <list type=\"bullet\"><item><b>Slave-server credential</b> — `WatchPassword` stays
-            whatever the platform read live. It is unreachable from the
-            v2 request body (the request does not carry it).</item><item><b>Last-completion
-    timestamps</b> — `FullBackupLastTime`,
+            whatever the platform read live. The body may carry the field, but this call
+            never writes it; send a new value by changing the configuration on the trade
+            server itself.</item><item><b>Last-completion timestamps</b> — `FullBackupLastTime`,
             `ArchiveLastTime`, `ExportLastTime`, `WatchTimestamp`.
             Server-derived runtime state that clients must not overwrite.</item></list>
     Echoes the merged `MT4Backup` in the response.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Backup | Unset): Backup configuration of the MT4 server. All fields except the
-            slave-server password, which is never
-            returned. Enumerations are returned as their names.
-        body (MT4Backup | Unset): Backup configuration of the MT4 server. All fields except the
-            slave-server password, which is never
-            returned. Enumerations are returned as their names.
-        body (MT4Backup | Unset): Backup configuration of the MT4 server. All fields except the
-            slave-server password, which is never
-            returned. Enumerations are returned as their names.
+        body (MT4Backup | Unset): Backup configuration of the MT4 server: every member of the
+            platform's
+            `ConBackup`, including the slave-server password. Enumerations are
+            returned as their names.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -271,7 +252,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Backup  |     MT4Backup  |     MT4Backup  | Unset = UNSET,
+    body: MT4Backup | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4BackupApiResponse | None:
@@ -283,29 +264,27 @@ async def asyncio(
     the fields in `MT4Backup` onto it, and writes back via
     `CfgUpdateBackup`. Two classes of preserved fields:
     <list type=\"bullet\"><item><b>Slave-server credential</b> — `WatchPassword` stays
-            whatever the platform read live. It is unreachable from the
-            v2 request body (the request does not carry it).</item><item><b>Last-completion
-    timestamps</b> — `FullBackupLastTime`,
+            whatever the platform read live. The body may carry the field, but this call
+            never writes it; send a new value by changing the configuration on the trade
+            server itself.</item><item><b>Last-completion timestamps</b> — `FullBackupLastTime`,
             `ArchiveLastTime`, `ExportLastTime`, `WatchTimestamp`.
             Server-derived runtime state that clients must not overwrite.</item></list>
     Echoes the merged `MT4Backup` in the response.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Backup | Unset): Backup configuration of the MT4 server. All fields except the
-            slave-server password, which is never
-            returned. Enumerations are returned as their names.
-        body (MT4Backup | Unset): Backup configuration of the MT4 server. All fields except the
-            slave-server password, which is never
-            returned. Enumerations are returned as their names.
-        body (MT4Backup | Unset): Backup configuration of the MT4 server. All fields except the
-            slave-server password, which is never
-            returned. Enumerations are returned as their names.
+        body (MT4Backup | Unset): Backup configuration of the MT4 server: every member of the
+            platform's
+            `ConBackup`, including the slave-server password. Enumerations are
+            returned as their names.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -22,8 +22,8 @@ T = TypeVar("T", bound="MT4Access")
 
 @_attrs_define
 class MT4Access:
-    """ v2 record for a single MT4 firewall (access) rule. Curated subset of
-    the platform's ConAccess struct — drops the 17-int Reserved padding.
+    """ v2 record for a single MT4 firewall (access) rule: the action, the address
+    range and the comment, plus the platform's reserved block.
     IpFrom/IpTo are widened from uint to long so the JSON-serialized
     numeric value fits inside JS Number safely (no precision loss).
 
@@ -34,12 +34,14 @@ class MT4Access:
             comment (None | str | Unset): Free-form comment for the rule
             ip_from (int | Unset): IP range start (uint widened to long for JSON safety)
             ip_to (int | Unset): IP range end (uint widened to long for JSON safety)
+            reserved (list[int] | None | Unset): Platform reserved block (17 ints)
      """
 
     action: int | Unset = UNSET
     comment: None | str | Unset = UNSET
     ip_from: int | Unset = UNSET
     ip_to: int | Unset = UNSET
+    reserved: list[int] | None | Unset = UNSET
 
 
 
@@ -58,6 +60,16 @@ class MT4Access:
 
         ip_to = self.ip_to
 
+        reserved: list[int] | None | Unset
+        if isinstance(self.reserved, Unset):
+            reserved = UNSET
+        elif isinstance(self.reserved, list):
+            reserved = self.reserved
+
+
+        else:
+            reserved = self.reserved
+
 
         field_dict: dict[str, Any] = {}
 
@@ -71,6 +83,8 @@ class MT4Access:
             field_dict["ipFrom"] = ip_from
         if ip_to is not UNSET:
             field_dict["ipTo"] = ip_to
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
 
         return field_dict
 
@@ -95,11 +109,30 @@ class MT4Access:
 
         ip_to = d.pop("ipTo", UNSET)
 
+        def _parse_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reserved_type_0 = cast(list[int], data)
+
+                return reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        reserved = _parse_reserved(d.pop("reserved", UNSET))
+
+
         mt4_access = cls(
             action=action,
             comment=comment,
             ip_from=ip_from,
             ip_to=ip_to,
+            reserved=reserved,
         )
 
         return mt4_access

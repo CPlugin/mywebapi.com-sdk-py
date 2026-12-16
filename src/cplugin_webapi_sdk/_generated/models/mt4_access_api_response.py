@@ -32,8 +32,8 @@ class MT4AccessApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4Access | None | Unset): v2 record for a single MT4 firewall (access) rule. Curated subset of
-                the platform's ConAccess struct — drops the 17-int Reserved padding.
+            data (MT4Access | None | Unset): v2 record for a single MT4 firewall (access) rule: the action, the address
+                range and the comment, plus the platform's reserved block.
                 IpFrom/IpTo are widened from uint to long so the JSON-serialized
                 numeric value fits inside JS Number safely (no precision loss).
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.

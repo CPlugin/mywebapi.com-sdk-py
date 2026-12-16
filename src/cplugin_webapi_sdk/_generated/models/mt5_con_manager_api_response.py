@@ -32,7 +32,9 @@ class MT5ConManagerApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT5ConManager | None | Unset):
+            data (MT5ConManager | None | Unset): The account the service uses to connect to the trade server, v2 read
+                record: the manager's
+                own fields together with the lists the platform keeps beside them.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
                 Code is the
                 stable error category. ManagerCode is the raw result code of the trade server on MT4

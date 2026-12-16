@@ -32,11 +32,11 @@ class MT4GatewayAccountApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (MT4GatewayAccount | None | Unset): v2 record for a single MT4 STP gateway-account configuration entry.
-                Curated subset of the platform's ConGatewayAccount — drops the
-                23-int Reserved block AND the `Password` field (STP MT4
-                credential to the external server). NotifyLogins is preserved
-                as int[8] because the platform exposes a fixed-size 8-slot array.
+            data (MT4GatewayAccount | None | Unset): v2 record for a single MT4 STP gateway-account configuration entry:
+                every
+                member of the platform's `ConGatewayAccount`, including the STP password
+                and the reserved block. NotifyLogins is preserved as int[8] because the
+                platform exposes a fixed-size 8-slot array.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
                 Code is the
                 stable error category. ManagerCode is the raw result code of the trade server on MT4

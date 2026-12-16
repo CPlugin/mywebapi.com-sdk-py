@@ -34,7 +34,9 @@ T = TypeVar("T", bound="MT5ConGroup")
 
 @_attrs_define
 class MT5ConGroup:
-    """ 
+    """ Group configuration, v2 read record: the whole v1 group record plus the fields the frozen v1
+    answer does not read.
+
         Attributes:
             auth_mode (EnAuthMode | None | Unset): EnAuthMode
             auth_otp_mode (EnAuthOTPMode | None | Unset): OTP authentication mode - EnAuthOTPMode
@@ -68,6 +70,9 @@ class MT5ConGroup:
             mail_mode (EnMailMode | None | Unset): EnMailMode
             margin_call (float | None | Unset): Margin Call level value
             margin_flags (None | str | Unset): margin calculation flags EnMarginFlags
+            margin_floating_leverage (None | str | Unset): Floating leverage tiers of the group, as the platform keeps them
+                (a textual
+                configuration, returned verbatim).
             margin_free_mode (EnFreeMarginMode | None | Unset): EnFreeMarginMode
             margin_free_profit_mode (int | None | Unset): margin free profit accounting mode
             margin_mode (EnMarginMode | None | Unset): group risk management mode - EnMarginMode
@@ -85,8 +90,10 @@ class MT5ConGroup:
             reports_flags (None | str | Unset): EnReportsFlags
             reports_mode (EnReportsMode | None | Unset): EnReportsMode
             reports_smtp (None | str | Unset): reports SMTP server address:ports
-            reports_smtp_login (None | str | Unset): reports SMTP server login
-            reports_smtp_pass (None | str | Unset): reports SMTP server password
+            reports_smtp_login (None | str | Unset): reports SMTP server login (a credential of the broker's mail server;
+                masked in logs)
+            reports_smtp_pass (None | str | Unset): reports SMTP server password (a credential of the broker's mail server;
+                masked in logs)
             server (int | None | Unset): group trade server ID
             trade_flags (None | str | Unset): EnTradeFlags
             trade_interest_rate (float | None | Unset): interest rate for free deposit money
@@ -119,6 +126,7 @@ class MT5ConGroup:
     mail_mode: EnMailMode | None | Unset = UNSET
     margin_call: float | None | Unset = UNSET
     margin_flags: None | str | Unset = UNSET
+    margin_floating_leverage: None | str | Unset = UNSET
     margin_free_mode: EnFreeMarginMode | None | Unset = UNSET
     margin_free_profit_mode: int | None | Unset = UNSET
     margin_mode: EnMarginMode | None | Unset = UNSET
@@ -305,6 +313,12 @@ class MT5ConGroup:
             margin_flags = UNSET
         else:
             margin_flags = self.margin_flags
+
+        margin_floating_leverage: None | str | Unset
+        if isinstance(self.margin_floating_leverage, Unset):
+            margin_floating_leverage = UNSET
+        else:
+            margin_floating_leverage = self.margin_floating_leverage
 
         margin_free_mode: None | str | Unset
         if isinstance(self.margin_free_mode, Unset):
@@ -497,6 +511,8 @@ class MT5ConGroup:
             field_dict["marginCall"] = margin_call
         if margin_flags is not UNSET:
             field_dict["marginFlags"] = margin_flags
+        if margin_floating_leverage is not UNSET:
+            field_dict["marginFloatingLeverage"] = margin_floating_leverage
         if margin_free_mode is not UNSET:
             field_dict["marginFreeMode"] = margin_free_mode
         if margin_free_profit_mode is not UNSET:
@@ -846,6 +862,16 @@ class MT5ConGroup:
         margin_flags = _parse_margin_flags(d.pop("marginFlags", UNSET))
 
 
+        def _parse_margin_floating_leverage(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        margin_floating_leverage = _parse_margin_floating_leverage(d.pop("marginFloatingLeverage", UNSET))
+
+
         def _parse_margin_free_mode(data: object) -> EnFreeMarginMode | None | Unset:
             if data is None:
                 return data
@@ -1140,6 +1166,7 @@ class MT5ConGroup:
             mail_mode=mail_mode,
             margin_call=margin_call,
             margin_flags=margin_flags,
+            margin_floating_leverage=margin_floating_leverage,
             margin_free_mode=margin_free_mode,
             margin_free_profit_mode=margin_free_profit_mode,
             margin_mode=margin_mode,

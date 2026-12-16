@@ -89,9 +89,10 @@ def sync_detailed(
     """ List messages of the internal mail
 
      Enumerates the mailbox of the account the API uses to connect to the trade server. Only the
-    headers are returned — subject, sender, recipient, time and sizes — so a mailbox with large
-    messages is enumerated without transferring their content. Request a single message by its
-    identifier to receive the body and the attachments.
+    headers are returned — subject, sender, recipient (with the ranges of logins a message is
+    addressed to), time and sizes — so a mailbox with large messages is enumerated without
+    transferring their content. Request a single message by its identifier to receive the body
+    and the attachments.
 
     The positions are counted from zero over the mailbox as it is held by the connection; the
     list grows as new messages arrive. Every entry of the page costs one native read, so the
@@ -142,9 +143,10 @@ def sync(
     """ List messages of the internal mail
 
      Enumerates the mailbox of the account the API uses to connect to the trade server. Only the
-    headers are returned — subject, sender, recipient, time and sizes — so a mailbox with large
-    messages is enumerated without transferring their content. Request a single message by its
-    identifier to receive the body and the attachments.
+    headers are returned — subject, sender, recipient (with the ranges of logins a message is
+    addressed to), time and sizes — so a mailbox with large messages is enumerated without
+    transferring their content. Request a single message by its identifier to receive the body
+    and the attachments.
 
     The positions are counted from zero over the mailbox as it is held by the connection; the
     list grows as new messages arrive. Every entry of the page costs one native read, so the
@@ -190,9 +192,10 @@ async def asyncio_detailed(
     """ List messages of the internal mail
 
      Enumerates the mailbox of the account the API uses to connect to the trade server. Only the
-    headers are returned — subject, sender, recipient, time and sizes — so a mailbox with large
-    messages is enumerated without transferring their content. Request a single message by its
-    identifier to receive the body and the attachments.
+    headers are returned — subject, sender, recipient (with the ranges of logins a message is
+    addressed to), time and sizes — so a mailbox with large messages is enumerated without
+    transferring their content. Request a single message by its identifier to receive the body
+    and the attachments.
 
     The positions are counted from zero over the mailbox as it is held by the connection; the
     list grows as new messages arrive. Every entry of the page costs one native read, so the
@@ -243,9 +246,10 @@ async def asyncio(
     """ List messages of the internal mail
 
      Enumerates the mailbox of the account the API uses to connect to the trade server. Only the
-    headers are returned — subject, sender, recipient, time and sizes — so a mailbox with large
-    messages is enumerated without transferring their content. Request a single message by its
-    identifier to receive the body and the attachments.
+    headers are returned — subject, sender, recipient (with the ranges of logins a message is
+    addressed to), time and sizes — so a mailbox with large messages is enumerated without
+    transferring their content. Request a single message by its identifier to receive the body
+    and the attachments.
 
     The positions are counted from zero over the mailbox as it is held by the connection; the
     list grows as new messages arrive. Every entry of the page costs one native read, so the

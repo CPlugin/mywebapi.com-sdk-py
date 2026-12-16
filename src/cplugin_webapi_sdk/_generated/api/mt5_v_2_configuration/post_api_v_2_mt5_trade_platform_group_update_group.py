@@ -20,7 +20,7 @@ def _get_kwargs(
     trade_platform: UUID,
     group: str,
     *,
-    body:    MT5GroupUpdateRequest  |     MT5GroupUpdateRequest  |     MT5GroupUpdateRequest  | Unset = UNSET,
+    body: MT5GroupUpdateRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -40,24 +40,11 @@ def _get_kwargs(
         "url": "/api/v2/MT5/{trade_platform}/GroupUpdate/{group}".format(trade_platform=quote(str(trade_platform), safe=""),group=quote(str(group), safe=""),),
     }
 
-    if isinstance(body, MT5GroupUpdateRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT5GroupUpdateRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT5GroupUpdateRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -92,7 +79,7 @@ def sync_detailed(
     group: str,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5GroupUpdateRequest  |     MT5GroupUpdateRequest  |     MT5GroupUpdateRequest  | Unset = UNSET,
+    body: MT5GroupUpdateRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5ConGroupApiResponse]:
@@ -121,19 +108,16 @@ def sync_detailed(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         group (str):
         x_request_timeout (float | Unset):
-        body (MT5GroupUpdateRequest | Unset): Fields of a group configuration to change. Every
-            field is optional: a field left out keeps
-            its current server value, so the same body is safe to send repeatedly.
-        body (MT5GroupUpdateRequest | Unset): Fields of a group configuration to change. Every
-            field is optional: a field left out keeps
-            its current server value, so the same body is safe to send repeatedly.
         body (MT5GroupUpdateRequest | Unset): Fields of a group configuration to change. Every
             field is optional: a field left out keeps
             its current server value, so the same body is safe to send repeatedly.
@@ -166,7 +150,7 @@ def sync(
     group: str,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5GroupUpdateRequest  |     MT5GroupUpdateRequest  |     MT5GroupUpdateRequest  | Unset = UNSET,
+    body: MT5GroupUpdateRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5ConGroupApiResponse | None:
@@ -195,19 +179,16 @@ def sync(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         group (str):
         x_request_timeout (float | Unset):
-        body (MT5GroupUpdateRequest | Unset): Fields of a group configuration to change. Every
-            field is optional: a field left out keeps
-            its current server value, so the same body is safe to send repeatedly.
-        body (MT5GroupUpdateRequest | Unset): Fields of a group configuration to change. Every
-            field is optional: a field left out keeps
-            its current server value, so the same body is safe to send repeatedly.
         body (MT5GroupUpdateRequest | Unset): Fields of a group configuration to change. Every
             field is optional: a field left out keeps
             its current server value, so the same body is safe to send repeatedly.
@@ -235,7 +216,7 @@ async def asyncio_detailed(
     group: str,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5GroupUpdateRequest  |     MT5GroupUpdateRequest  |     MT5GroupUpdateRequest  | Unset = UNSET,
+    body: MT5GroupUpdateRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5ConGroupApiResponse]:
@@ -264,19 +245,16 @@ async def asyncio_detailed(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         group (str):
         x_request_timeout (float | Unset):
-        body (MT5GroupUpdateRequest | Unset): Fields of a group configuration to change. Every
-            field is optional: a field left out keeps
-            its current server value, so the same body is safe to send repeatedly.
-        body (MT5GroupUpdateRequest | Unset): Fields of a group configuration to change. Every
-            field is optional: a field left out keeps
-            its current server value, so the same body is safe to send repeatedly.
         body (MT5GroupUpdateRequest | Unset): Fields of a group configuration to change. Every
             field is optional: a field left out keeps
             its current server value, so the same body is safe to send repeatedly.
@@ -309,7 +287,7 @@ async def asyncio(
     group: str,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5GroupUpdateRequest  |     MT5GroupUpdateRequest  |     MT5GroupUpdateRequest  | Unset = UNSET,
+    body: MT5GroupUpdateRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5ConGroupApiResponse | None:
@@ -338,19 +316,16 @@ async def asyncio(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         group (str):
         x_request_timeout (float | Unset):
-        body (MT5GroupUpdateRequest | Unset): Fields of a group configuration to change. Every
-            field is optional: a field left out keeps
-            its current server value, so the same body is safe to send repeatedly.
-        body (MT5GroupUpdateRequest | Unset): Fields of a group configuration to change. Every
-            field is optional: a field left out keeps
-            its current server value, so the same body is safe to send repeatedly.
         body (MT5GroupUpdateRequest | Unset): Fields of a group configuration to change. Every
             field is optional: a field left out keeps
             its current server value, so the same body is safe to send repeatedly.

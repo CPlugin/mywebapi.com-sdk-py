@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4DataServer  |     MT4DataServer  |     MT4DataServer  | Unset = UNSET,
+    body: MT4DataServer | Unset = UNSET,
     server: str,
     x_request_timeout: float | Unset = UNSET,
 
@@ -47,24 +47,11 @@ def _get_kwargs(
         "params": params,
     }
 
-    if isinstance(body, MT4DataServer):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4DataServer):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4DataServer):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -98,7 +85,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4DataServer  |     MT4DataServer  |     MT4DataServer  | Unset = UNSET,
+    body: MT4DataServer | Unset = UNSET,
     server: str,
     x_request_timeout: float | Unset = UNSET,
 
@@ -117,31 +104,21 @@ def sync_detailed(
     `[0, uint.MaxValue]`.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         server (str):
         x_request_timeout (float | Unset):
         body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
-            configuration entry.
-            Curated subset of the platform's ConDataServer — drops the internal
-            Reserved1/Reserved2 padding and the Next pointer chain. Loading and
-            IpInternal are widened from uint to long for JSON-safe numeric
-            serialization.
-        body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
-            configuration entry.
-            Curated subset of the platform's ConDataServer — drops the internal
-            Reserved1/Reserved2 padding and the Next pointer chain. Loading and
-            IpInternal are widened from uint to long for JSON-safe numeric
-            serialization.
-        body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
-            configuration entry.
-            Curated subset of the platform's ConDataServer — drops the internal
-            Reserved1/Reserved2 padding and the Next pointer chain. Loading and
-            IpInternal are widened from uint to long for JSON-safe numeric
-            serialization.
+            configuration entry:
+            every stored member of the platform's `ConDataServer`, including both
+            reserved blocks. Loading and IpInternal are widened from uint to long for
+            JSON-safe numeric serialization.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -170,7 +147,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4DataServer  |     MT4DataServer  |     MT4DataServer  | Unset = UNSET,
+    body: MT4DataServer | Unset = UNSET,
     server: str,
     x_request_timeout: float | Unset = UNSET,
 
@@ -189,31 +166,21 @@ def sync(
     `[0, uint.MaxValue]`.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         server (str):
         x_request_timeout (float | Unset):
         body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
-            configuration entry.
-            Curated subset of the platform's ConDataServer — drops the internal
-            Reserved1/Reserved2 padding and the Next pointer chain. Loading and
-            IpInternal are widened from uint to long for JSON-safe numeric
-            serialization.
-        body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
-            configuration entry.
-            Curated subset of the platform's ConDataServer — drops the internal
-            Reserved1/Reserved2 padding and the Next pointer chain. Loading and
-            IpInternal are widened from uint to long for JSON-safe numeric
-            serialization.
-        body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
-            configuration entry.
-            Curated subset of the platform's ConDataServer — drops the internal
-            Reserved1/Reserved2 padding and the Next pointer chain. Loading and
-            IpInternal are widened from uint to long for JSON-safe numeric
-            serialization.
+            configuration entry:
+            every stored member of the platform's `ConDataServer`, including both
+            reserved blocks. Loading and IpInternal are widened from uint to long for
+            JSON-safe numeric serialization.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -237,7 +204,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4DataServer  |     MT4DataServer  |     MT4DataServer  | Unset = UNSET,
+    body: MT4DataServer | Unset = UNSET,
     server: str,
     x_request_timeout: float | Unset = UNSET,
 
@@ -256,31 +223,21 @@ async def asyncio_detailed(
     `[0, uint.MaxValue]`.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         server (str):
         x_request_timeout (float | Unset):
         body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
-            configuration entry.
-            Curated subset of the platform's ConDataServer — drops the internal
-            Reserved1/Reserved2 padding and the Next pointer chain. Loading and
-            IpInternal are widened from uint to long for JSON-safe numeric
-            serialization.
-        body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
-            configuration entry.
-            Curated subset of the platform's ConDataServer — drops the internal
-            Reserved1/Reserved2 padding and the Next pointer chain. Loading and
-            IpInternal are widened from uint to long for JSON-safe numeric
-            serialization.
-        body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
-            configuration entry.
-            Curated subset of the platform's ConDataServer — drops the internal
-            Reserved1/Reserved2 padding and the Next pointer chain. Loading and
-            IpInternal are widened from uint to long for JSON-safe numeric
-            serialization.
+            configuration entry:
+            every stored member of the platform's `ConDataServer`, including both
+            reserved blocks. Loading and IpInternal are widened from uint to long for
+            JSON-safe numeric serialization.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -309,7 +266,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4DataServer  |     MT4DataServer  |     MT4DataServer  | Unset = UNSET,
+    body: MT4DataServer | Unset = UNSET,
     server: str,
     x_request_timeout: float | Unset = UNSET,
 
@@ -328,31 +285,21 @@ async def asyncio(
     `[0, uint.MaxValue]`.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         server (str):
         x_request_timeout (float | Unset):
         body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
-            configuration entry.
-            Curated subset of the platform's ConDataServer — drops the internal
-            Reserved1/Reserved2 padding and the Next pointer chain. Loading and
-            IpInternal are widened from uint to long for JSON-safe numeric
-            serialization.
-        body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
-            configuration entry.
-            Curated subset of the platform's ConDataServer — drops the internal
-            Reserved1/Reserved2 padding and the Next pointer chain. Loading and
-            IpInternal are widened from uint to long for JSON-safe numeric
-            serialization.
-        body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
-            configuration entry.
-            Curated subset of the platform's ConDataServer — drops the internal
-            Reserved1/Reserved2 padding and the Next pointer chain. Loading and
-            IpInternal are widened from uint to long for JSON-safe numeric
-            serialization.
+            configuration entry:
+            every stored member of the platform's `ConDataServer`, including both
+            reserved blocks. Loading and IpInternal are widened from uint to long for
+            JSON-safe numeric serialization.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

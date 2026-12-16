@@ -30,6 +30,9 @@ class MT5MarketTick:
             bid (float | None | Unset): Bid price.
             flags (None | str | Unset): Direction of the last deal: `None`, `Buy` or `Sell`.
             last (float | None | Unset): Price of the last committed deal.
+            reserved (list[int] | None | Unset): Reserved words of the tick record, passed to the trade server as given.
+                Omit or send 26
+                elements; the platform starts the record with a zeroed block when none are given.
             symbol (None | str | Unset): Name of the trading instrument the quote belongs to. Mandatory.
             time (int | None | Unset): Quote time — seconds since 01.01.1970 in the trading time of the trade server.
             time_msc (int | None | Unset): Quote time — milliseconds since 01.01.1970 in the trading time of the trade
@@ -44,6 +47,7 @@ class MT5MarketTick:
     bid: float | None | Unset = UNSET
     flags: None | str | Unset = UNSET
     last: float | None | Unset = UNSET
+    reserved: list[int] | None | Unset = UNSET
     symbol: None | str | Unset = UNSET
     time: int | None | Unset = UNSET
     time_msc: int | None | Unset = UNSET
@@ -84,6 +88,16 @@ class MT5MarketTick:
             last = UNSET
         else:
             last = self.last
+
+        reserved: list[int] | None | Unset
+        if isinstance(self.reserved, Unset):
+            reserved = UNSET
+        elif isinstance(self.reserved, list):
+            reserved = self.reserved
+
+
+        else:
+            reserved = self.reserved
 
         symbol: None | str | Unset
         if isinstance(self.symbol, Unset):
@@ -130,6 +144,8 @@ class MT5MarketTick:
             field_dict["flags"] = flags
         if last is not UNSET:
             field_dict["last"] = last
+        if reserved is not UNSET:
+            field_dict["reserved"] = reserved
         if symbol is not UNSET:
             field_dict["symbol"] = symbol
         if time is not UNSET:
@@ -198,6 +214,24 @@ class MT5MarketTick:
         last = _parse_last(d.pop("last", UNSET))
 
 
+        def _parse_reserved(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reserved_type_0 = cast(list[int], data)
+
+                return reserved_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        reserved = _parse_reserved(d.pop("reserved", UNSET))
+
+
         def _parse_symbol(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -254,6 +288,7 @@ class MT5MarketTick:
             bid=bid,
             flags=flags,
             last=last,
+            reserved=reserved,
             symbol=symbol,
             time=time,
             time_msc=time_msc,

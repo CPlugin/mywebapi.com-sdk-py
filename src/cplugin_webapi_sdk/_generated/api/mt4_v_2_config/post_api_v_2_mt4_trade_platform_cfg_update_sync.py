@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    MT4Sync  |     MT4Sync  |     MT4Sync  | Unset = UNSET,
+    body: MT4Sync | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -39,24 +39,11 @@ def _get_kwargs(
         "url": "/api/v2/MT4/{trade_platform}/CfgUpdateSync".format(trade_platform=quote(str(trade_platform), safe=""),),
     }
 
-    if isinstance(body, MT4Sync):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT4Sync):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT4Sync):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -90,7 +77,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Sync  |     MT4Sync  |     MT4Sync  | Unset = UNSET,
+    body: MT4Sync | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4SyncApiResponse]:
@@ -110,27 +97,20 @@ def sync_detailed(
     Echoes the merged `MT4Sync` in the response.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
-            Curated
-            subset of the platform's ConSync — drops the Reserved padding, the
-            Next pointer chain, the unused port slot, AND the `Password`
-            field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
-            Curated
-            subset of the platform's ConSync — drops the Reserved padding, the
-            Next pointer chain, the unused port slot, AND the `Password`
-            field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
-            Curated
-            subset of the platform's ConSync — drops the Reserved padding, the
-            Next pointer chain, the unused port slot, AND the `Password`
-            field (replication credentials to the upstream sync source).
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule:
+            every member
+            of the platform's `ConSync` except the native next-record pointer,
+            including the replication password, the unused port slot and the reserved
+            block.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -158,7 +138,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Sync  |     MT4Sync  |     MT4Sync  | Unset = UNSET,
+    body: MT4Sync | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4SyncApiResponse | None:
@@ -178,27 +158,20 @@ def sync(
     Echoes the merged `MT4Sync` in the response.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
-            Curated
-            subset of the platform's ConSync — drops the Reserved padding, the
-            Next pointer chain, the unused port slot, AND the `Password`
-            field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
-            Curated
-            subset of the platform's ConSync — drops the Reserved padding, the
-            Next pointer chain, the unused port slot, AND the `Password`
-            field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
-            Curated
-            subset of the platform's ConSync — drops the Reserved padding, the
-            Next pointer chain, the unused port slot, AND the `Password`
-            field (replication credentials to the upstream sync source).
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule:
+            every member
+            of the platform's `ConSync` except the native next-record pointer,
+            including the replication password, the unused port slot and the reserved
+            block.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -221,7 +194,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Sync  |     MT4Sync  |     MT4Sync  | Unset = UNSET,
+    body: MT4Sync | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT4SyncApiResponse]:
@@ -241,27 +214,20 @@ async def asyncio_detailed(
     Echoes the merged `MT4Sync` in the response.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
-            Curated
-            subset of the platform's ConSync — drops the Reserved padding, the
-            Next pointer chain, the unused port slot, AND the `Password`
-            field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
-            Curated
-            subset of the platform's ConSync — drops the Reserved padding, the
-            Next pointer chain, the unused port slot, AND the `Password`
-            field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
-            Curated
-            subset of the platform's ConSync — drops the Reserved padding, the
-            Next pointer chain, the unused port slot, AND the `Password`
-            field (replication credentials to the upstream sync source).
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule:
+            every member
+            of the platform's `ConSync` except the native next-record pointer,
+            including the replication password, the unused port slot and the reserved
+            block.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -289,7 +255,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT4Sync  |     MT4Sync  |     MT4Sync  | Unset = UNSET,
+    body: MT4Sync | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT4SyncApiResponse | None:
@@ -309,27 +275,20 @@ async def asyncio(
     Echoes the merged `MT4Sync` in the response.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
-        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
-            Curated
-            subset of the platform's ConSync — drops the Reserved padding, the
-            Next pointer chain, the unused port slot, AND the `Password`
-            field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
-            Curated
-            subset of the platform's ConSync — drops the Reserved padding, the
-            Next pointer chain, the unused port slot, AND the `Password`
-            field (replication credentials to the upstream sync source).
-        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule.
-            Curated
-            subset of the platform's ConSync — drops the Reserved padding, the
-            Next pointer chain, the unused port slot, AND the `Password`
-            field (replication credentials to the upstream sync source).
+        body (MT4Sync | Unset): v2 record for a single MT4 chart-history synchronization rule:
+            every member
+            of the platform's `ConSync` except the native next-record pointer,
+            including the replication password, the unused port slot and the reserved
+            block.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

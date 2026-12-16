@@ -93,10 +93,9 @@ def sync_detailed(
     Each entry describes an external
     MT4 server connection used for STP order routing: public Name, an
     internal Id (stable identifier — used as the cursor key), the
-    external server Login + Address, a NotifyLogins fixed-size array
-    of 8 broker-side recipients, and a Flags bitmap. The platform's
-    `Password` field (STP MT4 credential) is intentionally
-    excluded from the v2 contract.
+    external server Login + Address, the STP credential (`Password`),
+    a NotifyLogins fixed-size array of 8 broker-side recipients, and a Flags bitmap.
+    The answer can contain that credential, so treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -146,10 +145,9 @@ def sync(
     Each entry describes an external
     MT4 server connection used for STP order routing: public Name, an
     internal Id (stable identifier — used as the cursor key), the
-    external server Login + Address, a NotifyLogins fixed-size array
-    of 8 broker-side recipients, and a Flags bitmap. The platform's
-    `Password` field (STP MT4 credential) is intentionally
-    excluded from the v2 contract.
+    external server Login + Address, the STP credential (`Password`),
+    a NotifyLogins fixed-size array of 8 broker-side recipients, and a Flags bitmap.
+    The answer can contain that credential, so treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -194,10 +192,9 @@ async def asyncio_detailed(
     Each entry describes an external
     MT4 server connection used for STP order routing: public Name, an
     internal Id (stable identifier — used as the cursor key), the
-    external server Login + Address, a NotifyLogins fixed-size array
-    of 8 broker-side recipients, and a Flags bitmap. The platform's
-    `Password` field (STP MT4 credential) is intentionally
-    excluded from the v2 contract.
+    external server Login + Address, the STP credential (`Password`),
+    a NotifyLogins fixed-size array of 8 broker-side recipients, and a Flags bitmap.
+    The answer can contain that credential, so treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -247,10 +244,9 @@ async def asyncio(
     Each entry describes an external
     MT4 server connection used for STP order routing: public Name, an
     internal Id (stable identifier — used as the cursor key), the
-    external server Login + Address, a NotifyLogins fixed-size array
-    of 8 broker-side recipients, and a Flags bitmap. The platform's
-    `Password` field (STP MT4 credential) is intentionally
-    excluded from the v2 contract.
+    external server Login + Address, the STP credential (`Password`),
+    a NotifyLogins fixed-size array of 8 broker-side recipients, and a Flags bitmap.
+    The answer can contain that credential, so treat it as sensitive.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

@@ -18,7 +18,7 @@ from uuid import UUID
 def _get_kwargs(
     trade_platform: UUID,
     *,
-    body:    list[int]  |     list[int]  |     list[int]  | Unset = UNSET,
+    body: list[int] | Unset = UNSET,
     from_: int | Unset = UNSET,
     to: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
@@ -49,30 +49,13 @@ def _get_kwargs(
         "params": params,
     }
 
-    if isinstance(body, list[int]):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body
 
 
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, list[int]):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body
-
-
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, list[int]):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body
-
-
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -106,7 +89,7 @@ def sync_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[int]  |     list[int]  |     list[int]  | Unset = UNSET,
+    body: list[int] | Unset = UNSET,
     from_: int | Unset = UNSET,
     to: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
@@ -127,8 +110,6 @@ def sync_detailed(
         from_ (int | Unset):
         to (int | Unset):
         x_request_timeout (float | Unset):
-        body (list[int] | Unset):
-        body (list[int] | Unset):
         body (list[int] | Unset):
 
     Raises:
@@ -159,7 +140,7 @@ def sync(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[int]  |     list[int]  |     list[int]  | Unset = UNSET,
+    body: list[int] | Unset = UNSET,
     from_: int | Unset = UNSET,
     to: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
@@ -180,8 +161,6 @@ def sync(
         from_ (int | Unset):
         to (int | Unset):
         x_request_timeout (float | Unset):
-        body (list[int] | Unset):
-        body (list[int] | Unset):
         body (list[int] | Unset):
 
     Raises:
@@ -207,7 +186,7 @@ async def asyncio_detailed(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[int]  |     list[int]  |     list[int]  | Unset = UNSET,
+    body: list[int] | Unset = UNSET,
     from_: int | Unset = UNSET,
     to: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
@@ -228,8 +207,6 @@ async def asyncio_detailed(
         from_ (int | Unset):
         to (int | Unset):
         x_request_timeout (float | Unset):
-        body (list[int] | Unset):
-        body (list[int] | Unset):
         body (list[int] | Unset):
 
     Raises:
@@ -260,7 +237,7 @@ async def asyncio(
     trade_platform: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body:    list[int]  |     list[int]  |     list[int]  | Unset = UNSET,
+    body: list[int] | Unset = UNSET,
     from_: int | Unset = UNSET,
     to: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
@@ -281,8 +258,6 @@ async def asyncio(
         from_ (int | Unset):
         to (int | Unset):
         x_request_timeout (float | Unset):
-        body (list[int] | Unset):
-        body (list[int] | Unset):
         body (list[int] | Unset):
 
     Raises:

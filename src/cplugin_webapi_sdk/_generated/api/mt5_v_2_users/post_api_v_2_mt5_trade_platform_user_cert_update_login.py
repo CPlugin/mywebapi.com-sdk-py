@@ -20,7 +20,7 @@ def _get_kwargs(
     trade_platform: UUID,
     login: int,
     *,
-    body:    MT5CertificateRequest  |     MT5CertificateRequest  |     MT5CertificateRequest  | Unset = UNSET,
+    body: MT5CertificateRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -40,24 +40,11 @@ def _get_kwargs(
         "url": "/api/v2/MT5/{trade_platform}/UserCertUpdate/{login}".format(trade_platform=quote(str(trade_platform), safe=""),login=quote(str(login), safe=""),),
     }
 
-    if isinstance(body, MT5CertificateRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/*+json"
-    if isinstance(body, MT5CertificateRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, MT5CertificateRequest):
-        
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
-
-        headers["Content-Type"] = "application/json-patch+json"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -92,7 +79,7 @@ def sync_detailed(
     login: int,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5CertificateRequest  |     MT5CertificateRequest  |     MT5CertificateRequest  | Unset = UNSET,
+    body: MT5CertificateRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5ResultApiResponse]:
@@ -112,17 +99,16 @@ def sync_detailed(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         login (int):
         x_request_timeout (float | Unset):
-        body (MT5CertificateRequest | Unset): Replacement certificate for an account, sent as the
-            file contents.
-        body (MT5CertificateRequest | Unset): Replacement certificate for an account, sent as the
-            file contents.
         body (MT5CertificateRequest | Unset): Replacement certificate for an account, sent as the
             file contents.
 
@@ -154,7 +140,7 @@ def sync(
     login: int,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5CertificateRequest  |     MT5CertificateRequest  |     MT5CertificateRequest  | Unset = UNSET,
+    body: MT5CertificateRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5ResultApiResponse | None:
@@ -174,17 +160,16 @@ def sync(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         login (int):
         x_request_timeout (float | Unset):
-        body (MT5CertificateRequest | Unset): Replacement certificate for an account, sent as the
-            file contents.
-        body (MT5CertificateRequest | Unset): Replacement certificate for an account, sent as the
-            file contents.
         body (MT5CertificateRequest | Unset): Replacement certificate for an account, sent as the
             file contents.
 
@@ -211,7 +196,7 @@ async def asyncio_detailed(
     login: int,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5CertificateRequest  |     MT5CertificateRequest  |     MT5CertificateRequest  | Unset = UNSET,
+    body: MT5CertificateRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> Response[MT5ResultApiResponse]:
@@ -231,17 +216,16 @@ async def asyncio_detailed(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         login (int):
         x_request_timeout (float | Unset):
-        body (MT5CertificateRequest | Unset): Replacement certificate for an account, sent as the
-            file contents.
-        body (MT5CertificateRequest | Unset): Replacement certificate for an account, sent as the
-            file contents.
         body (MT5CertificateRequest | Unset): Replacement certificate for an account, sent as the
             file contents.
 
@@ -273,7 +257,7 @@ async def asyncio(
     login: int,
     *,
     client: AuthenticatedClient | Client,
-    body:    MT5CertificateRequest  |     MT5CertificateRequest  |     MT5CertificateRequest  | Unset = UNSET,
+    body: MT5CertificateRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> MT5ResultApiResponse | None:
@@ -293,17 +277,16 @@ async def asyncio(
 
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: The operation may still be completed by the server
-    (`X-Request-Outcome: unknown`): check its result before repeating it.
+    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
+    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
+    unknown` means it had already started: the trade server may still complete it, or it may have
+    consumed what it read. Check the result before repeating the request: a blind retry can apply it
+    twice or lose what was read.
 
     Args:
         trade_platform (UUID):
         login (int):
         x_request_timeout (float | Unset):
-        body (MT5CertificateRequest | Unset): Replacement certificate for an account, sent as the
-            file contents.
-        body (MT5CertificateRequest | Unset): Replacement certificate for an account, sent as the
-            file contents.
         body (MT5CertificateRequest | Unset): Replacement certificate for an account, sent as the
             file contents.
 
