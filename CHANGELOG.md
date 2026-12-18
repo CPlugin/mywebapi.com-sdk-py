@@ -2,6 +2,21 @@
 
 All notable changes to `mywebapi-sdk` (import name `cplugin_webapi_sdk`). The package follows [semver](https://semver.org/); while it is at `0.x`, a minor release may contain breaking changes.
 
+## [0.11.0] - 2026-12-18
+
+MT4 v2 calls can choose the text encoding of their 8-bit strings, and the REST client is regenerated from the current canonical v2 document. Existing method names and parameters are unchanged; the default API address is unchanged too (`https://cloud.mywebapi.com` for `env="prod"`, `https://pre.mywebapi.com` for `env="staging"`).
+
+### Added
+
+- `mt4_text_encoding` on `CPluginWebApiClient` and `CPluginWebApiAsyncClient`: the default text encoding for MT4 v2 calls, for example `"windows-1251"` or `"utf-8"`. It is sent as the `X-MT4-Text-Encoding` header on MT4 v2 calls only and never on MT5 calls. Without it the header is not sent and the trade platform connection's configured encoding is used.
+- Every `client.mt4.*` method (sync and async) and `client.mt4.raw()` take a per-call `mt4_text_encoding=` that replaces the client default for that call. The choice applies to the text you send and to the text you get back in the same call. The SDK does not check the name: the API answers `Validation` for an empty or unsupported one (UTF-16 and UTF-32 included), and does not fall back to another encoding.
+- The generated MT4 v2 operation functions (175 of them) take the optional header as `x_mt4_text_encoding`; `raw()` accepts either name.
+
+### Changed
+
+- The vendored OpenAPI document now lists the production and sandbox servers, and many operation descriptions are reworded. This changes only generated docstrings: the SDK still takes its API address from `env` / `api_base_url`.
+- Repeating an `Idempotency-Key` with a different text encoding is a `Conflict`, because the encoding is part of the request the key is checked against.
+
 ## [0.10.0] - 2026-12-15
 
 The realtime payloads now describe the whole records the v2 hubs send, credentials included, and the REST client is regenerated from the final canonical v2 document of 15.12.2026 (456 operations: 443 main + 13 MT4 x86 sidecar). Existing 0.9.0 method names and parameters are unchanged; the regenerated surface adds the group-symbol and external-account schemas below. Versions move together with the JavaScript, .NET and PowerShell SDKs.

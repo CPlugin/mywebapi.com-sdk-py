@@ -87,8 +87,13 @@ def sync_detailed(
     They take effect on the next connection: a connection that is already established keeps the
     route it was opened with.
 
-    The address and the authentication string are limited to 63 characters each; a longer value
-    is refused as invalid. The authentication string is never returned by any read.
+    The address is `host:port` (an IPv6 address in brackets, `[2001:db8::1]:1080`) and
+    must be a public address: a host name is resolved when the call is made, and an address in a
+    private, loopback, link-local or reserved range is refused as invalid. It is required while the
+    proxy is enabled; an empty address with the proxy disabled clears it. The protocol is one of the
+    listed names, never a number. The address and the authentication string are limited to 63
+    characters each; a longer value is refused as invalid. The authentication string is never
+    returned by any read.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -139,8 +144,13 @@ def sync(
     They take effect on the next connection: a connection that is already established keeps the
     route it was opened with.
 
-    The address and the authentication string are limited to 63 characters each; a longer value
-    is refused as invalid. The authentication string is never returned by any read.
+    The address is `host:port` (an IPv6 address in brackets, `[2001:db8::1]:1080`) and
+    must be a public address: a host name is resolved when the call is made, and an address in a
+    private, loopback, link-local or reserved range is refused as invalid. It is required while the
+    proxy is enabled; an empty address with the proxy disabled clears it. The protocol is one of the
+    listed names, never a number. The address and the authentication string are limited to 63
+    characters each; a longer value is refused as invalid. The authentication string is never
+    returned by any read.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -186,8 +196,13 @@ async def asyncio_detailed(
     They take effect on the next connection: a connection that is already established keeps the
     route it was opened with.
 
-    The address and the authentication string are limited to 63 characters each; a longer value
-    is refused as invalid. The authentication string is never returned by any read.
+    The address is `host:port` (an IPv6 address in brackets, `[2001:db8::1]:1080`) and
+    must be a public address: a host name is resolved when the call is made, and an address in a
+    private, loopback, link-local or reserved range is refused as invalid. It is required while the
+    proxy is enabled; an empty address with the proxy disabled clears it. The protocol is one of the
+    listed names, never a number. The address and the authentication string are limited to 63
+    characters each; a longer value is refused as invalid. The authentication string is never
+    returned by any read.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -238,8 +253,13 @@ async def asyncio(
     They take effect on the next connection: a connection that is already established keeps the
     route it was opened with.
 
-    The address and the authentication string are limited to 63 characters each; a longer value
-    is refused as invalid. The authentication string is never returned by any read.
+    The address is `host:port` (an IPv6 address in brackets, `[2001:db8::1]:1080`) and
+    must be a public address: a host name is resolved when the call is made, and an address in a
+    private, loopback, link-local or reserved range is refused as invalid. It is required while the
+    proxy is enabled; an empty address with the proxy disabled clears it. The protocol is one of the
+    listed names, never a number. The address and the authentication string are limited to 63
+    characters each; a longer value is refused as invalid. The authentication string is never
+    returned by any read.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached

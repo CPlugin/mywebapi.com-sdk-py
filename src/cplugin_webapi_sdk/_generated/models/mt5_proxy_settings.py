@@ -25,8 +25,9 @@ class MT5ProxySettings:
     """ Proxy server through which the manager connection to the trade server is established.
 
         Attributes:
-            address (None | str | Unset): Address of the proxy server, up to 64 characters.
-            auth (None | str | Unset): Authentication string of the proxy server, up to 64 characters.
+            address (None | str | Unset): Address of the proxy server as host:port (IPv6 in brackets), up to 63 characters;
+                a public address only.
+            auth (None | str | Unset): Authentication string of the proxy server, up to 63 characters.
             enabled (bool | Unset): Whether the connection goes through a proxy server.
             type_ (None | str | Unset): Proxy protocol name.<br/>One of: Socks4, Socks5, Http. Case-insensitive; the numeric
                 value is accepted too. Any other value is refused with error code Validation.

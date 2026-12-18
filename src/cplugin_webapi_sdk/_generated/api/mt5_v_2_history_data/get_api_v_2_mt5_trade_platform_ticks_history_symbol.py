@@ -113,8 +113,10 @@ def sync_detailed(
     <br>
       `from` is required — ticks are far denser than bars, and a window without a
                 start would scan the whole stored history. `to` is optional and defaults to
-                the current server time. `limit` is 0 by default and returns the whole window;
-                a positive value caps the returned ticks and sets `truncated`. There is no
+                the current server time. The window is limited to one day and `from` must not
+                be later than `to`; otherwise the call is refused as invalid. `limit` is 0
+                by default and returns the whole window; a positive value, at most 1,000,000, caps the
+                returned ticks and sets `truncated`. There is no
                 pagination: to read further, repeat the request with `from` moved past the last
                 returned tick.
 
@@ -188,8 +190,10 @@ def sync(
     <br>
       `from` is required — ticks are far denser than bars, and a window without a
                 start would scan the whole stored history. `to` is optional and defaults to
-                the current server time. `limit` is 0 by default and returns the whole window;
-                a positive value caps the returned ticks and sets `truncated`. There is no
+                the current server time. The window is limited to one day and `from` must not
+                be later than `to`; otherwise the call is refused as invalid. `limit` is 0
+                by default and returns the whole window; a positive value, at most 1,000,000, caps the
+                returned ticks and sets `truncated`. There is no
                 pagination: to read further, repeat the request with `from` moved past the last
                 returned tick.
 
@@ -258,8 +262,10 @@ async def asyncio_detailed(
     <br>
       `from` is required — ticks are far denser than bars, and a window without a
                 start would scan the whole stored history. `to` is optional and defaults to
-                the current server time. `limit` is 0 by default and returns the whole window;
-                a positive value caps the returned ticks and sets `truncated`. There is no
+                the current server time. The window is limited to one day and `from` must not
+                be later than `to`; otherwise the call is refused as invalid. `limit` is 0
+                by default and returns the whole window; a positive value, at most 1,000,000, caps the
+                returned ticks and sets `truncated`. There is no
                 pagination: to read further, repeat the request with `from` moved past the last
                 returned tick.
 
@@ -333,8 +339,10 @@ async def asyncio(
     <br>
       `from` is required — ticks are far denser than bars, and a window without a
                 start would scan the whole stored history. `to` is optional and defaults to
-                the current server time. `limit` is 0 by default and returns the whole window;
-                a positive value caps the returned ticks and sets `truncated`. There is no
+                the current server time. The window is limited to one day and `from` must not
+                be later than `to`; otherwise the call is refused as invalid. `limit` is 0
+                by default and returns the whole window; a positive value, at most 1,000,000, caps the
+                returned ticks and sets `truncated`. There is no
                 pagination: to read further, repeat the request with `from` moved past the last
                 returned tick.
 

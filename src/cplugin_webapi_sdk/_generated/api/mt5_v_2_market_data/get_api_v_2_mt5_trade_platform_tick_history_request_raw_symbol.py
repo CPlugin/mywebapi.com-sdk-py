@@ -119,7 +119,8 @@ def sync_detailed(
                 saying the history is not synchronized — such a request may be repeated later.
 
     <br>
-                The window is limited to one day and the answer to one million ticks, because the whole
+                The window is limited to one day, `from` must not be later than `to`, and the
+                answer is limited to one million ticks, because the whole
                 history of that window is materialised by the trade server interface before the
                 `limit` is applied. Ask for a day at a time and continue from the last tick returned;
                 a longer window is refused rather than served at the risk of the service's memory.
@@ -194,7 +195,8 @@ def sync(
                 saying the history is not synchronized — such a request may be repeated later.
 
     <br>
-                The window is limited to one day and the answer to one million ticks, because the whole
+                The window is limited to one day, `from` must not be later than `to`, and the
+                answer is limited to one million ticks, because the whole
                 history of that window is materialised by the trade server interface before the
                 `limit` is applied. Ask for a day at a time and continue from the last tick returned;
                 a longer window is refused rather than served at the risk of the service's memory.
@@ -264,7 +266,8 @@ async def asyncio_detailed(
                 saying the history is not synchronized — such a request may be repeated later.
 
     <br>
-                The window is limited to one day and the answer to one million ticks, because the whole
+                The window is limited to one day, `from` must not be later than `to`, and the
+                answer is limited to one million ticks, because the whole
                 history of that window is materialised by the trade server interface before the
                 `limit` is applied. Ask for a day at a time and continue from the last tick returned;
                 a longer window is refused rather than served at the risk of the service's memory.
@@ -339,7 +342,8 @@ async def asyncio(
                 saying the history is not synchronized — such a request may be repeated later.
 
     <br>
-                The window is limited to one day and the answer to one million ticks, because the whole
+                The window is limited to one day, `from` must not be later than `to`, and the
+                answer is limited to one million ticks, because the whole
                 history of that window is materialised by the trade server interface before the
                 `limit` is applied. Ask for a day at a time and continue from the last tick returned;
                 a longer window is refused rather than served at the risk of the service's memory.

@@ -164,6 +164,11 @@ from ._generated.models.trade_profit_request import TradeProfitRequest as _MT5Tr
 # Internal helpers
 # ---------------------------------------------------------------------------
 
+# * Header that selects the text encoding of 8-bit strings on MT4 v2 calls, and the route prefix it applies to.
+MT4_TEXT_ENCODING_HEADER = "X-MT4-Text-Encoding"
+_MT4_V2_PATH_PREFIX = "/api/v2/MT4/"
+
+
 class _RawResponse:
     """Minimal duck-typed response object for ``unwrap`` / ``unwrap_with_meta``.
 
@@ -187,6 +192,7 @@ def _request_kwargs(
     request_timeout: float | None,
     idempotency_key: str | None,
     kwargs: dict[str, Any],
+    mt4_text_encoding: str | None = None,
 ) -> dict[str, Any]:
     """Build the httpx request for a generated op, with timeout and idempotency headers.
 
@@ -195,6 +201,10 @@ def _request_kwargs(
     stretched past the server's deadline — the one requested, else the operation's
     default from the spec — so the client does not give up before the server has
     said whether the operation was applied.
+
+    ``mt4_text_encoding`` (or the generated name ``x_mt4_text_encoding``) falls back to the
+    client-wide default; the header is sent on MT4 v2 routes only, never on MT5 or v1 calls.
+    The name is passed to the server as given: the server validates it.
     """
     # Q-3: Guard against op_module that is not a generated endpoint module.
     if not callable(getattr(op_module, "_get_kwargs", None)):
@@ -212,6 +222,13 @@ def _request_kwargs(
     if seconds is None:
         seconds = owner._request_timeout
     key = validate_idempotency_key(idempotency_key)
+    generated_encoding = kwargs.pop("x_mt4_text_encoding", None)
+    if generated_encoding is not None and not isinstance(generated_encoding, Unset):
+        if mt4_text_encoding is not None and mt4_text_encoding != generated_encoding:
+            raise ValueError("mt4_text_encoding and x_mt4_text_encoding disagree; pass only one")
+        mt4_text_encoding = generated_encoding
+    if mt4_text_encoding is None:
+        mt4_text_encoding = owner._mt4_text_encoding
 
     # ! _get_kwargs is a PRIVATE symbol of openapi-python-client. If a generator
     # ! upgrade renames it, this raises AttributeError at call time. Re-verify after
@@ -222,6 +239,9 @@ def _request_kwargs(
         k: v for k, v in (req_kwargs.get("headers") or {}).items()
         if k.lower() != REQUEST_TIMEOUT_HEADER.lower()
     }
+    # * Only MT4 v2 routes read the header; v1 and MT5 ignore it, so it is not sent there.
+    if mt4_text_encoding is not None and str(req_kwargs.get("url", "")).startswith(_MT4_V2_PATH_PREFIX):
+        headers[MT4_TEXT_ENCODING_HEADER] = mt4_text_encoding
     if seconds is not None:
         headers[REQUEST_TIMEOUT_HEADER] = format_seconds(seconds)
     server_timeout = seconds if seconds is not None else operation_default_timeout(op_module)
@@ -238,6 +258,7 @@ def _call_sync(
     *,
     request_timeout: float | None = None,
     idempotency_key: str | None = None,
+    mt4_text_encoding: str | None = None,
     **kwargs: Any,
 ) -> _RawResponse:
     """Invoke a generated op by calling its ``_get_kwargs`` + the owner's shared httpx client.
@@ -251,7 +272,7 @@ def _call_sync(
     !   byte of the request is sent; the auth flow re-sends only after a 401, which
     !   the server answers before running the action.
     """
-    req_kwargs = _request_kwargs(owner, op_module, request_timeout, idempotency_key, kwargs)
+    req_kwargs = _request_kwargs(owner, op_module, request_timeout, idempotency_key, kwargs, mt4_text_encoding)
     raw = owner._http.request(**req_kwargs)
     return _RawResponse(raw)
 
@@ -262,10 +283,11 @@ async def _call_async(
     *,
     request_timeout: float | None = None,
     idempotency_key: str | None = None,
+    mt4_text_encoding: str | None = None,
     **kwargs: Any,
 ) -> _RawResponse:
     """Async variant of ``_call_sync``."""
-    req_kwargs = _request_kwargs(owner, op_module, request_timeout, idempotency_key, kwargs)
+    req_kwargs = _request_kwargs(owner, op_module, request_timeout, idempotency_key, kwargs, mt4_text_encoding)
     raw = await owner._http.request(**req_kwargs)
     return _RawResponse(raw)
 
@@ -328,7 +350,9 @@ class _MT4Namespace:
     ``uuid.UUID`` — both are normalised internally, and a keyword-only
     ``request_timeout`` (seconds, 1–300) that overrides the server deadline for
     that call (default: the client's ``request_timeout``, else the server's
-    default for the operation). Write methods also take ``idempotency_key``.
+    default for the operation). Write methods also take ``idempotency_key``. Every method
+    also takes ``mt4_text_encoding`` (for example ``"windows-1251"``), which overrides the
+    client's ``mt4_text_encoding`` default for that call and is sent as ``X-MT4-Text-Encoding``.
 
     Implementation note: we call ``_get_kwargs`` + the shared ``httpx.Client``
     directly (via ``_call_sync``), bypassing the generated ``_build_response`` /
@@ -344,23 +368,25 @@ class _MT4Namespace:
 
     # * ----- common -----
 
-    def get_server_time(self, trade_platform: str | UUID, *, request_timeout: float | None = None) -> Any:
+    def get_server_time(self, trade_platform: str | UUID, *, request_timeout: float | None = None, mt4_text_encoding: str | None = None) -> Any:
         """Return current MT4 server time (ISO 8601 string)."""
         return unwrap(
             _call_sync(
                 self._o, _mt4_server_time,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
             )
         )
 
-    def get_manager_common(self, trade_platform: str | UUID, *, request_timeout: float | None = None) -> Any:
+    def get_manager_common(self, trade_platform: str | UUID, *, request_timeout: float | None = None, mt4_text_encoding: str | None = None) -> Any:
         """Return server-wide MT4 common settings (name, broker, version, tz)."""
         return unwrap(
             _call_sync(
                 self._o, _mt4_manager_common,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
             )
         )
 
@@ -373,6 +399,7 @@ class _MT4Namespace:
         cursor: str | None = None,
         limit: int | None = None,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> tuple[Any, Any]:
         """Return ``(data, meta)`` for a paged list of MT4 user accounts.
 
@@ -386,6 +413,7 @@ class _MT4Namespace:
                 self._o, _mt4_users_request,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 limit=limit if limit is not None else UNSET,
                 cursor=cursor if cursor is not None else UNSET,
             )
@@ -397,6 +425,7 @@ class _MT4Namespace:
         login: int,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return a single MT4 user account record from the pump cache."""
         return unwrap(
@@ -404,6 +433,7 @@ class _MT4Namespace:
                 self._o, _mt4_user_record_get,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 login=login,
             )
         )
@@ -415,6 +445,7 @@ class _MT4Namespace:
         changes: Mapping[str, Any],
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
         idempotency_key: str | None = None,
     ) -> Any:
         """Change the given fields of a user record (JSON Merge Patch) and return the merged record.
@@ -430,6 +461,7 @@ class _MT4Namespace:
                 self._o, _mt4_user_record_patch,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 idempotency_key=idempotency_key,
                 login=login,
                 body=_patch_body(changes),
@@ -444,6 +476,7 @@ class _MT4Namespace:
         group: str,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return ``True`` if ``group`` is configured on the MT4 server."""
         return unwrap(
@@ -451,19 +484,21 @@ class _MT4Namespace:
                 self._o, _mt4_group_exists,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 group=group,
             )
         )
 
     # * ----- symbols -----
 
-    def list_symbol_configs(self, trade_platform: str | UUID, *, request_timeout: float | None = None) -> Any:
+    def list_symbol_configs(self, trade_platform: str | UUID, *, request_timeout: float | None = None, mt4_text_encoding: str | None = None) -> Any:
         """Return all symbol configuration records from the MT4 server."""
         return unwrap(
             _call_sync(
                 self._o, _mt4_symbols_list,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
             )
         )
 
@@ -473,6 +508,7 @@ class _MT4Namespace:
         symbol: str,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return live symbol info snapshot (spread, digits, sessions).
 
@@ -484,6 +520,7 @@ class _MT4Namespace:
                 self._o, _mt4_symbol_info,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 symbol=symbol,
             )
         )
@@ -498,6 +535,7 @@ class _MT4Namespace:
         limit: int | None = None,
         group: str | None = None,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> tuple[Any, Any]:
         """Return ``(data, meta)`` for a paged list of open trades.
 
@@ -511,6 +549,7 @@ class _MT4Namespace:
                 self._o, _mt4_trades_request,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 limit=limit if limit is not None else UNSET,
                 cursor=cursor if cursor is not None else UNSET,
                 group=group if group is not None else UNSET,
@@ -524,6 +563,7 @@ class _MT4Namespace:
         trade_platform: str | UUID,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return the dealer's open-interest summary for every symbol."""
         return unwrap(
@@ -531,6 +571,7 @@ class _MT4Namespace:
                 self._o, _mt4_summary_get_all,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
             )
         )
 
@@ -540,6 +581,7 @@ class _MT4Namespace:
         symbol: str,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return the dealer's open-interest summary for one symbol."""
         return unwrap(
@@ -547,6 +589,7 @@ class _MT4Namespace:
                 self._o, _mt4_summary_get,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 symbol=symbol,
             )
         )
@@ -556,6 +599,7 @@ class _MT4Namespace:
         trade_platform: str | UUID,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return the dealer's summary expressed in the server base currency."""
         return unwrap(
@@ -563,6 +607,7 @@ class _MT4Namespace:
                 self._o, _mt4_summary_currency,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
             )
         )
 
@@ -571,6 +616,7 @@ class _MT4Namespace:
         trade_platform: str | UUID,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return the broker's currency exposure over all open client positions."""
         return unwrap(
@@ -578,6 +624,7 @@ class _MT4Namespace:
                 self._o, _mt4_exposure_get,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
             )
         )
 
@@ -587,6 +634,7 @@ class _MT4Namespace:
         currency: str,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return the exposure of one currency."""
         return unwrap(
@@ -594,6 +642,7 @@ class _MT4Namespace:
                 self._o, _mt4_exposure_value,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 currency=currency,
             )
         )
@@ -604,6 +653,7 @@ class _MT4Namespace:
         body: Mapping[str, Any] | Any,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Calculate profit for a hypothetical trade without executing it.
 
@@ -615,6 +665,7 @@ class _MT4Namespace:
                 self._o, _mt4_trade_calc_profit,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 body=_body(_MT4TradeCalcProfitBody, body),
             )
         )
@@ -626,6 +677,7 @@ class _MT4Namespace:
         op_module: Any,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
         idempotency_key: str | None = None,
         **kwargs: Any,
     ) -> Any:
@@ -636,7 +688,9 @@ class _MT4Namespace:
 
         ``request_timeout`` (seconds, 1–300) sets the server deadline for this call;
         ``idempotency_key`` sends ``Idempotency-Key`` so a repeat after
-        ``OutcomeUnknown`` returns the original result instead of executing again.
+        ``OutcomeUnknown`` returns the original result instead of executing again;
+        ``mt4_text_encoding`` (or the generated ``x_mt4_text_encoding``) sets
+        ``X-MT4-Text-Encoding`` for this call, overriding the client default.
 
         Example::
 
@@ -649,7 +703,8 @@ class _MT4Namespace:
         """
         return _call_sync(
             self._o, op_module,
-            request_timeout=request_timeout, idempotency_key=idempotency_key, **kwargs,
+            request_timeout=request_timeout, idempotency_key=idempotency_key,
+            mt4_text_encoding=mt4_text_encoding, **kwargs,
         )
 
 
@@ -1571,6 +1626,7 @@ class _MT4AsyncNamespace:
         trade_platform: str | UUID,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return current MT4 server time (ISO 8601 string)."""
         return unwrap(
@@ -1578,6 +1634,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_server_time,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
             )
         )
 
@@ -1586,6 +1643,7 @@ class _MT4AsyncNamespace:
         trade_platform: str | UUID,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return server-wide MT4 common settings."""
         return unwrap(
@@ -1593,6 +1651,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_manager_common,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
             )
         )
 
@@ -1603,6 +1662,7 @@ class _MT4AsyncNamespace:
         cursor: str | None = None,
         limit: int | None = None,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> tuple[Any, Any]:
         """Return ``(data, meta)`` for a paged list of MT4 user accounts."""
         from ._generated.types import UNSET
@@ -1612,6 +1672,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_users_request,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 limit=limit if limit is not None else UNSET,
                 cursor=cursor if cursor is not None else UNSET,
             )
@@ -1623,6 +1684,7 @@ class _MT4AsyncNamespace:
         login: int,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return a single MT4 user account record from the pump cache."""
         return unwrap(
@@ -1630,6 +1692,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_user_record_get,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 login=login,
             )
         )
@@ -1641,6 +1704,7 @@ class _MT4AsyncNamespace:
         changes: Mapping[str, Any],
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
         idempotency_key: str | None = None,
     ) -> Any:
         """Change the given fields of a user record; see the sync ``patch_user_record``."""
@@ -1649,6 +1713,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_user_record_patch,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 idempotency_key=idempotency_key,
                 login=login,
                 body=_patch_body(changes),
@@ -1661,6 +1726,7 @@ class _MT4AsyncNamespace:
         group: str,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return ``True`` if ``group`` is configured on the MT4 server."""
         return unwrap(
@@ -1668,6 +1734,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_group_exists,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 group=group,
             )
         )
@@ -1677,6 +1744,7 @@ class _MT4AsyncNamespace:
         trade_platform: str | UUID,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return all symbol configuration records from the MT4 server."""
         return unwrap(
@@ -1684,6 +1752,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_symbols_list,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
             )
         )
 
@@ -1693,6 +1762,7 @@ class _MT4AsyncNamespace:
         symbol: str,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return live symbol info snapshot (spread, digits, sessions).
 
@@ -1704,6 +1774,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_symbol_info,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 symbol=symbol,
             )
         )
@@ -1716,6 +1787,7 @@ class _MT4AsyncNamespace:
         limit: int | None = None,
         group: str | None = None,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> tuple[Any, Any]:
         """Return ``(data, meta)`` for a paged list of open trades."""
         from ._generated.types import UNSET
@@ -1725,6 +1797,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_trades_request,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 limit=limit if limit is not None else UNSET,
                 cursor=cursor if cursor is not None else UNSET,
                 group=group if group is not None else UNSET,
@@ -1738,6 +1811,7 @@ class _MT4AsyncNamespace:
         trade_platform: str | UUID,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return the dealer's open-interest summary for every symbol."""
         return unwrap(
@@ -1745,6 +1819,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_summary_get_all,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
             )
         )
 
@@ -1754,6 +1829,7 @@ class _MT4AsyncNamespace:
         symbol: str,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return the dealer's open-interest summary for one symbol."""
         return unwrap(
@@ -1761,6 +1837,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_summary_get,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 symbol=symbol,
             )
         )
@@ -1770,6 +1847,7 @@ class _MT4AsyncNamespace:
         trade_platform: str | UUID,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return the dealer's summary expressed in the server base currency."""
         return unwrap(
@@ -1777,6 +1855,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_summary_currency,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
             )
         )
 
@@ -1785,6 +1864,7 @@ class _MT4AsyncNamespace:
         trade_platform: str | UUID,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return the broker's currency exposure over all open client positions."""
         return unwrap(
@@ -1792,6 +1872,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_exposure_get,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
             )
         )
 
@@ -1801,6 +1882,7 @@ class _MT4AsyncNamespace:
         currency: str,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Return the exposure of one currency."""
         return unwrap(
@@ -1808,6 +1890,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_exposure_value,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 currency=currency,
             )
         )
@@ -1818,6 +1901,7 @@ class _MT4AsyncNamespace:
         body: Mapping[str, Any] | Any,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
     ) -> Any:
         """Calculate profit for a hypothetical trade; see the sync method."""
         return unwrap(
@@ -1825,6 +1909,7 @@ class _MT4AsyncNamespace:
                 self._o, _mt4_trade_calc_profit,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                mt4_text_encoding=mt4_text_encoding,
                 body=_body(_MT4TradeCalcProfitBody, body),
             )
         )
@@ -1834,6 +1919,7 @@ class _MT4AsyncNamespace:
         op_module: Any,
         *,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
         idempotency_key: str | None = None,
         **kwargs: Any,
     ) -> Any:
@@ -1844,7 +1930,8 @@ class _MT4AsyncNamespace:
         """
         return await _call_async(
             self._o, op_module,
-            request_timeout=request_timeout, idempotency_key=idempotency_key, **kwargs,
+            request_timeout=request_timeout, idempotency_key=idempotency_key,
+            mt4_text_encoding=mt4_text_encoding, **kwargs,
         )
 
 
@@ -2774,6 +2861,14 @@ class CPluginWebApiClient:
                       sent as ``X-Request-Timeout``. ``None`` (default): the server's
                       own per-operation default (trade 5 s, read 10 s, change 15 s,
                       history 30 s, maintenance 60 s).
+        mt4_text_encoding: Default text encoding of the 8-bit strings MT4 v2 calls read and
+                      write, for example ``"windows-1251"`` or ``"utf-8"``, sent as
+                      ``X-MT4-Text-Encoding`` on MT4 v2 calls only (never on MT5 or v1
+                      calls). ``None`` (default): the header is not sent and the trade
+                      platform connection's configured codec is used. A call can override
+                      it with its own ``mt4_text_encoding=``. The name is not checked
+                      by the SDK; the server answers ``Validation`` for an empty or
+                      unsupported one.
         retries:      Transport-level retry count for opening a connection (default: 2).
                       Only connection attempts are repeated, never a sent request:
                       a repeated trade could be applied twice.
@@ -2799,6 +2894,7 @@ class CPluginWebApiClient:
         scopes: list[str] | None = None,
         timeout: float | None = DEFAULT_TRANSPORT_TIMEOUT,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
         retries: int = 2,
         transport: httpx.BaseTransport | None = None,
     ) -> None:
@@ -2807,6 +2903,8 @@ class CPluginWebApiClient:
         # * Validated up front: a bad client-wide default fails here, not on the first call.
         self._request_timeout: float | None = validate_request_timeout(request_timeout)
         self._timeout: float | None = timeout
+        # * Default for the X-MT4-Text-Encoding header; sent on MT4 v2 calls only.
+        self._mt4_text_encoding: str | None = mt4_text_encoding
 
         # * Resolved base URL — stored for Task 9 realtime wiring.
         self._api_base: str = resolved.api_base_url
@@ -2934,6 +3032,7 @@ class CPluginWebApiAsyncClient:
         scopes: list[str] | None = None,
         timeout: float | None = DEFAULT_TRANSPORT_TIMEOUT,
         request_timeout: float | None = None,
+        mt4_text_encoding: str | None = None,
         retries: int = 2,
         transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
@@ -2942,6 +3041,8 @@ class CPluginWebApiAsyncClient:
         # * Validated up front: a bad client-wide default fails here, not on the first call.
         self._request_timeout: float | None = validate_request_timeout(request_timeout)
         self._timeout: float | None = timeout
+        # * Default for the X-MT4-Text-Encoding header; sent on MT4 v2 calls only.
+        self._mt4_text_encoding: str | None = mt4_text_encoding
 
         # * Resolved base URL — stored for Task 9 realtime wiring.
         self._api_base: str = resolved.api_base_url

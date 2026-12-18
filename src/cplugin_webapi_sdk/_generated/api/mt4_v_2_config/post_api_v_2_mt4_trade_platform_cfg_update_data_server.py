@@ -22,12 +22,16 @@ def _get_kwargs(
     body: MT4DataServer | Unset = UNSET,
     server: str,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_timeout, Unset):
         headers["X-Request-Timeout"] = str(x_request_timeout)
 
+
+    if not isinstance(x_mt4_text_encoding, Unset):
+        headers["X-MT4-Text-Encoding"] = x_mt4_text_encoding
 
 
 
@@ -88,6 +92,7 @@ def sync_detailed(
     body: MT4DataServer | Unset = UNSET,
     server: str,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> Response[MT4DataServerApiResponse]:
     """ Update data-server entry
@@ -110,10 +115,19 @@ def sync_detailed(
     consumed what it read. Check the result before repeating the request: a blind retry can apply it
     twice or lose what was read.
 
+    **Text encoding (MT4 v2):** send `X-MT4-Text-Encoding` to choose how this call's 8-bit native
+    strings are interpreted; without it the trade platform connection's configured codec applies. The
+    choice is request-scoped and never changes another caller's answer or the connection. One answer
+    decodes with one codec only: a value written by a caller under a different encoding may come back
+    distorted — wrong but valid characters, or U+FFFD where its bytes are invalid in the chosen codec. A
+    partial update encodes only the fields it carries and leaves every other native field byte-for-byte
+    untouched.
+
     Args:
         trade_platform (UUID):
         server (str):
         x_request_timeout (float | Unset):
+        x_mt4_text_encoding (str | Unset):  Example: windows-1251.
         body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
             configuration entry:
             every stored member of the platform's `ConDataServer`, including both
@@ -134,6 +148,7 @@ def sync_detailed(
 body=body,
 server=server,
 x_request_timeout=x_request_timeout,
+x_mt4_text_encoding=x_mt4_text_encoding,
 
     )
 
@@ -150,6 +165,7 @@ def sync(
     body: MT4DataServer | Unset = UNSET,
     server: str,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> MT4DataServerApiResponse | None:
     """ Update data-server entry
@@ -172,10 +188,19 @@ def sync(
     consumed what it read. Check the result before repeating the request: a blind retry can apply it
     twice or lose what was read.
 
+    **Text encoding (MT4 v2):** send `X-MT4-Text-Encoding` to choose how this call's 8-bit native
+    strings are interpreted; without it the trade platform connection's configured codec applies. The
+    choice is request-scoped and never changes another caller's answer or the connection. One answer
+    decodes with one codec only: a value written by a caller under a different encoding may come back
+    distorted — wrong but valid characters, or U+FFFD where its bytes are invalid in the chosen codec. A
+    partial update encodes only the fields it carries and leaves every other native field byte-for-byte
+    untouched.
+
     Args:
         trade_platform (UUID):
         server (str):
         x_request_timeout (float | Unset):
+        x_mt4_text_encoding (str | Unset):  Example: windows-1251.
         body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
             configuration entry:
             every stored member of the platform's `ConDataServer`, including both
@@ -197,6 +222,7 @@ client=client,
 body=body,
 server=server,
 x_request_timeout=x_request_timeout,
+x_mt4_text_encoding=x_mt4_text_encoding,
 
     ).parsed
 
@@ -207,6 +233,7 @@ async def asyncio_detailed(
     body: MT4DataServer | Unset = UNSET,
     server: str,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> Response[MT4DataServerApiResponse]:
     """ Update data-server entry
@@ -229,10 +256,19 @@ async def asyncio_detailed(
     consumed what it read. Check the result before repeating the request: a blind retry can apply it
     twice or lose what was read.
 
+    **Text encoding (MT4 v2):** send `X-MT4-Text-Encoding` to choose how this call's 8-bit native
+    strings are interpreted; without it the trade platform connection's configured codec applies. The
+    choice is request-scoped and never changes another caller's answer or the connection. One answer
+    decodes with one codec only: a value written by a caller under a different encoding may come back
+    distorted — wrong but valid characters, or U+FFFD where its bytes are invalid in the chosen codec. A
+    partial update encodes only the fields it carries and leaves every other native field byte-for-byte
+    untouched.
+
     Args:
         trade_platform (UUID):
         server (str):
         x_request_timeout (float | Unset):
+        x_mt4_text_encoding (str | Unset):  Example: windows-1251.
         body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
             configuration entry:
             every stored member of the platform's `ConDataServer`, including both
@@ -253,6 +289,7 @@ async def asyncio_detailed(
 body=body,
 server=server,
 x_request_timeout=x_request_timeout,
+x_mt4_text_encoding=x_mt4_text_encoding,
 
     )
 
@@ -269,6 +306,7 @@ async def asyncio(
     body: MT4DataServer | Unset = UNSET,
     server: str,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> MT4DataServerApiResponse | None:
     """ Update data-server entry
@@ -291,10 +329,19 @@ async def asyncio(
     consumed what it read. Check the result before repeating the request: a blind retry can apply it
     twice or lose what was read.
 
+    **Text encoding (MT4 v2):** send `X-MT4-Text-Encoding` to choose how this call's 8-bit native
+    strings are interpreted; without it the trade platform connection's configured codec applies. The
+    choice is request-scoped and never changes another caller's answer or the connection. One answer
+    decodes with one codec only: a value written by a caller under a different encoding may come back
+    distorted — wrong but valid characters, or U+FFFD where its bytes are invalid in the chosen codec. A
+    partial update encodes only the fields it carries and leaves every other native field byte-for-byte
+    untouched.
+
     Args:
         trade_platform (UUID):
         server (str):
         x_request_timeout (float | Unset):
+        x_mt4_text_encoding (str | Unset):  Example: windows-1251.
         body (MT4DataServer | Unset): v2 record for a single MT4 access-server (DataServer)
             configuration entry:
             every stored member of the platform's `ConDataServer`, including both
@@ -316,5 +363,6 @@ client=client,
 body=body,
 server=server,
 x_request_timeout=x_request_timeout,
+x_mt4_text_encoding=x_mt4_text_encoding,
 
     )).parsed
