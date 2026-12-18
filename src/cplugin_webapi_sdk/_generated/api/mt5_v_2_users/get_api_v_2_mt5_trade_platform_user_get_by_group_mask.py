@@ -44,7 +44,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5UserListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5UserListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5UserListApiResponse.from_dict(response.json())
 
@@ -52,13 +52,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5UserListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5UserListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -74,7 +86,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5UserListApiResponse]:
+) -> Response[Any | MT5UserListApiResponse]:
     """ Read users of a group mask from the cached copy
 
      Returns the cached records of all accounts that match the group mask. The mask accepts
@@ -96,7 +108,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5UserListApiResponse]
+        Response[Any | MT5UserListApiResponse]
      """
 
 
@@ -120,7 +132,7 @@ def sync(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5UserListApiResponse | None:
+) -> Any | MT5UserListApiResponse | None:
     """ Read users of a group mask from the cached copy
 
      Returns the cached records of all accounts that match the group mask. The mask accepts
@@ -142,7 +154,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5UserListApiResponse
+        Any | MT5UserListApiResponse
      """
 
 
@@ -161,7 +173,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5UserListApiResponse]:
+) -> Response[Any | MT5UserListApiResponse]:
     """ Read users of a group mask from the cached copy
 
      Returns the cached records of all accounts that match the group mask. The mask accepts
@@ -183,7 +195,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5UserListApiResponse]
+        Response[Any | MT5UserListApiResponse]
      """
 
 
@@ -207,7 +219,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5UserListApiResponse | None:
+) -> Any | MT5UserListApiResponse | None:
     """ Read users of a group mask from the cached copy
 
      Returns the cached records of all accounts that match the group mask. The mask accepts
@@ -229,7 +241,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5UserListApiResponse
+        Any | MT5UserListApiResponse
      """
 
 

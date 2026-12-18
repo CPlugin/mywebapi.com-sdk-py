@@ -28,9 +28,10 @@ class MT4UsersGroupOp:
         Attributes:
             command (None | str | Unset): Bulk operation.<br/>One of: Delete, Enable, Disable, Leverage, SetGroup. Case-
                 insensitive; the numeric value is accepted too. Any other value is refused with error code Validation.
-            leverage (int | Unset): New leverage value (e.g. 100, 200, 500). Only used by `Leverage`.
+            leverage (int | Unset): New leverage value (e.g. 100, 200, 500); must be greater than 0. Only used by
+                `Leverage`.
             logins (list[int] | None | Unset): List of account logins (account numbers) to apply the operation to. Must be
-                non-empty.
+                non-empty, at most 1000 entries.
             new_group (None | str | Unset): Target group name (max 15 chars + NUL). Only used by `SetGroup`.
      """
 

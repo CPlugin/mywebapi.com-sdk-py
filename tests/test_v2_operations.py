@@ -326,3 +326,39 @@ async def test_async_mt4_summary_get_all_route():
     finally:
         await c.aclose()
     assert route.called
+
+
+# ---------------------------------------------------------------------------
+# Report currency (0.12.0)
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "method, args, path",
+    [
+        ("summary_get_all", (), "SummaryGetAll"),
+        ("summary_get", ("EURUSD",), "SummaryGet/EURUSD"),
+        ("exposure_get_all", (), "ExposureGetAll"),
+        ("exposure_get", ("EURUSD",), "ExposureGet/EURUSD"),
+    ],
+)
+@respx.mock
+def test_mt5_report_currency_is_sent_only_when_given(method, args, path):
+    route = respx.get(f"{API}/api/v2/MT5/{TP}/{path}").mock(
+        return_value=httpx.Response(200, json=envelope_ok([]))
+    )
+    with _client() as c:
+        getattr(c.mt5, method)(TP, *args)
+        assert "currency" not in route.calls.last.request.url.params
+        getattr(c.mt5, method)(TP, *args, currency="EUR")
+        assert route.calls.last.request.url.params["currency"] == "EUR"
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_mt5_async_report_currency_is_sent():
+    route = respx.get(f"{API}/api/v2/MT5/{TP}/ExposureGetAll").mock(
+        return_value=httpx.Response(200, json=envelope_ok([]))
+    )
+    async with _async_client() as c:
+        await c.mt5.exposure_get_all(TP, currency="GBP")
+    assert route.calls.last.request.url.params["currency"] == "GBP"

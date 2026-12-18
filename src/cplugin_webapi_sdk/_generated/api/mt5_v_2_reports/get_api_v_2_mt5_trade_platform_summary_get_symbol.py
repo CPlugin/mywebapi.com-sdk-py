@@ -19,6 +19,7 @@ def _get_kwargs(
     trade_platform: UUID,
     symbol: str,
     *,
+    currency: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -31,11 +32,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["currency"] = currency
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/api/v2/MT5/{trade_platform}/SummaryGet/{symbol}".format(trade_platform=quote(str(trade_platform), safe=""),symbol=quote(str(symbol), safe=""),),
+        "params": params,
     }
 
 
@@ -44,7 +52,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5SummaryApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5SummaryApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5SummaryApiResponse.from_dict(response.json())
 
@@ -52,13 +60,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5SummaryApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5SummaryApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -72,14 +92,17 @@ def sync_detailed(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
+    currency: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5SummaryApiResponse]:
+) -> Response[Any | MT5SummaryApiResponse]:
     """ Summary of client and hedging positions for one symbol
 
      Returns the summary record of the symbol: the client open interest, the hedging position of
     the company and the profit of both. An unknown symbol answers with the platform error that
-    explains it rather than an empty record.
+    explains it rather than an empty record. The record carries the currency its profit is
+    expressed in; `currency` reads in another currency for this request only, as for the
+    whole table.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -87,6 +110,7 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         symbol (str):
+        currency (str | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -94,13 +118,14 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5SummaryApiResponse]
+        Response[Any | MT5SummaryApiResponse]
      """
 
 
     kwargs = _get_kwargs(
         trade_platform=trade_platform,
 symbol=symbol,
+currency=currency,
 x_request_timeout=x_request_timeout,
 
     )
@@ -116,14 +141,17 @@ def sync(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
+    currency: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5SummaryApiResponse | None:
+) -> Any | MT5SummaryApiResponse | None:
     """ Summary of client and hedging positions for one symbol
 
      Returns the summary record of the symbol: the client open interest, the hedging position of
     the company and the profit of both. An unknown symbol answers with the platform error that
-    explains it rather than an empty record.
+    explains it rather than an empty record. The record carries the currency its profit is
+    expressed in; `currency` reads in another currency for this request only, as for the
+    whole table.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -131,6 +159,7 @@ def sync(
     Args:
         trade_platform (UUID):
         symbol (str):
+        currency (str | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -138,7 +167,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5SummaryApiResponse
+        Any | MT5SummaryApiResponse
      """
 
 
@@ -146,6 +175,7 @@ def sync(
         trade_platform=trade_platform,
 symbol=symbol,
 client=client,
+currency=currency,
 x_request_timeout=x_request_timeout,
 
     ).parsed
@@ -155,14 +185,17 @@ async def asyncio_detailed(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
+    currency: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5SummaryApiResponse]:
+) -> Response[Any | MT5SummaryApiResponse]:
     """ Summary of client and hedging positions for one symbol
 
      Returns the summary record of the symbol: the client open interest, the hedging position of
     the company and the profit of both. An unknown symbol answers with the platform error that
-    explains it rather than an empty record.
+    explains it rather than an empty record. The record carries the currency its profit is
+    expressed in; `currency` reads in another currency for this request only, as for the
+    whole table.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -170,6 +203,7 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         symbol (str):
+        currency (str | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -177,13 +211,14 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5SummaryApiResponse]
+        Response[Any | MT5SummaryApiResponse]
      """
 
 
     kwargs = _get_kwargs(
         trade_platform=trade_platform,
 symbol=symbol,
+currency=currency,
 x_request_timeout=x_request_timeout,
 
     )
@@ -199,14 +234,17 @@ async def asyncio(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
+    currency: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5SummaryApiResponse | None:
+) -> Any | MT5SummaryApiResponse | None:
     """ Summary of client and hedging positions for one symbol
 
      Returns the summary record of the symbol: the client open interest, the hedging position of
     the company and the profit of both. An unknown symbol answers with the platform error that
-    explains it rather than an empty record.
+    explains it rather than an empty record. The record carries the currency its profit is
+    expressed in; `currency` reads in another currency for this request only, as for the
+    whole table.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -214,6 +252,7 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         symbol (str):
+        currency (str | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -221,7 +260,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5SummaryApiResponse
+        Any | MT5SummaryApiResponse
      """
 
 
@@ -229,6 +268,7 @@ async def asyncio(
         trade_platform=trade_platform,
 symbol=symbol,
 client=client,
+currency=currency,
 x_request_timeout=x_request_timeout,
 
     )).parsed

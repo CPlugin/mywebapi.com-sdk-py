@@ -37,14 +37,17 @@ class MT4TradeTransaction:
         Attributes:
             comment (None | str | Unset): Free-form comment (broker-visible)
             crc (int | Unset): CRC for transaction integrity; usually 0 (server fills).
-            expiration (datetime.datetime | Unset): Pending order expiration time. Default value means GTC.
-            ie_deviation (int | Unset): Instant-execution price deviation tolerance (points)
+            expiration (datetime.datetime | Unset): Pending order expiration time. Default value means GTC. A later date
+                than 2038-01-19 is refused: the platform stores the time in 32 bits.
+            ie_deviation (int | Unset): Instant-execution price deviation tolerance (points); 0 or greater.
             order (int | Unset): Order ticket. 0 on Open requests; server fills this on success.
             order_by (int | Unset): Login (account number). Required for Balance/Credit operations.
-            price (float | Unset): Order price
-            sl (float | Unset): Stop-loss price (0 = none)
+            price (float | Unset): Order price; a finite number. For a `BrBalance` operation (trade command `Balance` or
+                `Credit`) this field is the amount, in the currency of the account's group: a positive amount deposits, a
+                negative one withdraws; 0 is refused.
+            sl (float | Unset): Stop-loss price (0 = none); a finite number.
             symbol (None | str | Unset): Symbol (max 12 chars)
-            tp (float | Unset): Take-profit price (0 = none)
+            tp (float | Unset): Take-profit price (0 = none); a finite number.
             trade_command (None | str | Unset): Trade command. Empty means `Buy`.<br/>One of: Buy, Sell, BuyLimit,
                 SellLimit, BuyStop, SellStop, Balance, Credit. Case-insensitive; the numeric value is accepted too. Any other
                 value is refused with error code Validation.
@@ -56,7 +59,8 @@ class MT4TradeTransaction:
                 CloseMarket, Modify, Delete, CloseBy, CloseAll, BrOpen, BrClose, BrDelete, BrCloseBy, BrCloseAll, BrModify,
                 BrActivate, BrComment, BrBalance. Case-insensitive; the numeric value is accepted too. Any other value is
                 refused with error code Validation.
-            volume (int | Unset): Volume in MT4 internal units. 1 lot = 100, so e.g. 250 = 2.5 lots.
+            volume (int | Unset): Volume in MT4 internal units. 1 lot = 100, so e.g. 250 = 2.5 lots. Must be greater than 0
+                when opening or closing a position; never negative.
      """
 
     comment: None | str | Unset = UNSET

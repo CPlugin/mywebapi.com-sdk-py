@@ -29,7 +29,9 @@ class TradeAccountSetRequest:
 
         Attributes:
             balance (float | None | Unset): Balance the account must have after the synchronisation.
-            login (int | Unset): Login of the account whose data is synchronised.
+            login (int | Unset): Login of the account whose data is synchronised. A whole number up to 18446744073709551615.
+                A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             orders (list[MT5Order] | None | Unset): Orders the account must have; omitted means the orders are not
                 synchronised.
             positions (list[MT5Position] | None | Unset): Positions the account must have; omitted means the positions are

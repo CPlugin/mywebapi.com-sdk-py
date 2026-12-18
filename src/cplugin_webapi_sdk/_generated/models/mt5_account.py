@@ -26,7 +26,9 @@ T = TypeVar("T", bound="MT5Account")
 class MT5Account:
     """ 
         Attributes:
-            login (int): Get and set the login of the client, to whom the trading account belongs.
+            login (int): Get and set the login of the client, to whom the trading account belongs. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             assets (float | None | Unset): Get and set the current total amount of assets on a trading account.
             balance (float | None | Unset): Get and set the balance of a trading account.
             blocked_commission (float | None | Unset): Get and set the amount of the standard commission locked on the

@@ -47,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT4MailBoxListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT4MailBoxListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT4MailBoxListApiResponse.from_dict(response.json())
 
@@ -55,13 +55,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT4MailBoxListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT4MailBoxListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -77,7 +89,7 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4MailBoxListApiResponse]:
+) -> Response[Any | MT4MailBoxListApiResponse]:
     """ List server mail
 
      List all mail messages currently stored on the MT4 server.
@@ -111,7 +123,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4MailBoxListApiResponse]
+        Response[Any | MT4MailBoxListApiResponse]
      """
 
 
@@ -135,7 +147,7 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4MailBoxListApiResponse | None:
+) -> Any | MT4MailBoxListApiResponse | None:
     """ List server mail
 
      List all mail messages currently stored on the MT4 server.
@@ -169,7 +181,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4MailBoxListApiResponse
+        Any | MT4MailBoxListApiResponse
      """
 
 
@@ -188,7 +200,7 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4MailBoxListApiResponse]:
+) -> Response[Any | MT4MailBoxListApiResponse]:
     """ List server mail
 
      List all mail messages currently stored on the MT4 server.
@@ -222,7 +234,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4MailBoxListApiResponse]
+        Response[Any | MT4MailBoxListApiResponse]
      """
 
 
@@ -246,7 +258,7 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4MailBoxListApiResponse | None:
+) -> Any | MT4MailBoxListApiResponse | None:
     """ List server mail
 
      List all mail messages currently stored on the MT4 server.
@@ -280,7 +292,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4MailBoxListApiResponse
+        Any | MT4MailBoxListApiResponse
      """
 
 

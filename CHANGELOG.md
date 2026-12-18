@@ -2,6 +2,21 @@
 
 All notable changes to `mywebapi-sdk` (import name `cplugin_webapi_sdk`). The package follows [semver](https://semver.org/); while it is at `0.x`, a minor release may contain breaking changes.
 
+## [0.12.0] - 2026-12-18
+
+MT5 summary and exposure reports can be read in a report currency, and the REST client is regenerated from the current canonical v2 document of 18.12.2026 (456 operations). Existing method names and parameters are unchanged; the default API address and the way the SDK signs in are unchanged too. Versions move together with the JavaScript, .NET and PowerShell SDKs.
+
+### Added
+
+- `currency=` on `client.mt5.summary_get_all`, `summary_get`, `exposure_get_all` and `exposure_get` (sync and async), and on the matching generated operations: the report currency, for example `"EUR"`. Without it the answer uses the manager's current currency, as before; the parameter is sent only when you give it.
+- `MT5Exposure` and `MT5Summary` carry a `currency` field naming the currency the figures are expressed in.
+
+### Changed
+
+- The API now describes its sign-in as an HTTP bearer token (JWT) plus OAuth2 client credentials. Nothing changes for you: the SDK still obtains tokens by client credentials and sends `Authorization: Bearer <token>` on every call.
+- Identifiers that are unsigned 64-bit numbers (logins, tickets, deal and order ids and similar, 350 fields and parameters in all) are now marked as such in the documentation of the generated models. They stay `int` in Python, so existing code is unaffected and no precision is lost. Only a JavaScript client reading JSON numbers above 2^53 loses precision.
+- Reworded operation descriptions: a request takes at most 1,000 ids; paged v2 answers always carry `meta.paging` (the SDK paging helpers work as before); an MT4 user record update answers `Conflict` when the record changed in the meantime.
+
 ## [0.11.0] - 2026-12-18
 
 MT4 v2 calls can choose the text encoding of their 8-bit strings, and the REST client is regenerated from the current canonical v2 document. Existing method names and parameters are unchanged; the default API address is unchanged too (`https://cloud.mywebapi.com` for `env="prod"`, `https://pre.mywebapi.com` for `env="staging"`).

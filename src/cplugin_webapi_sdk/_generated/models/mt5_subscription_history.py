@@ -31,12 +31,25 @@ class MT5SubscriptionHistory:
                 refused with error code Validation.
             amount (float | None | Unset): Amount charged or returned by the action.
             amount_deal (int | None | Unset): Ticket of the balance deal through which the payment was made; zero when there
-                was no payment.
+                was no payment. A whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON
+                numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a
+                parser that keeps 64-bit integers.
             amount_digits (int | None | Unset): Number of decimal places in `amount`.
-            id (int | None | Unset): Identifier of the action record. Required when an existing action is updated.
-            login (int | None | Unset): Login of the account the subscription belongs to.
-            record (int | None | Unset): Identifier of the subscription record the action was performed on.
-            subscription (int | None | Unset): Identifier of the subscription configuration the action was performed with.
+            id (int | None | Unset): Identifier of the action record. Required when an existing action is updated. A whole
+                number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
+            login (int | None | Unset): Login of the account the subscription belongs to. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            record (int | None | Unset): Identifier of the subscription record the action was performed on. A whole number
+                up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating
+                point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit
+                integers.
+            subscription (int | None | Unset): Identifier of the subscription configuration the action was performed with. A
+                whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
             time (int | None | Unset): Time of the action, in seconds since 1970-01-01.
      """
 

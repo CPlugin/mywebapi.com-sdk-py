@@ -55,7 +55,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5CommentListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5CommentListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5CommentListApiResponse.from_dict(response.json())
 
@@ -63,13 +63,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5CommentListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5CommentListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -87,19 +99,22 @@ def sync_detailed(
     total: int | Unset = 0,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5CommentListApiResponse]:
+) -> Response[Any | MT5CommentListApiResponse]:
     """ Comments on a client document
 
      Returns a slice of the comments stored on the document, in the order the server keeps them. The
     slice is set by `position` (zero-based index of the first comment) and `total` (number
     of comments to return), so a long thread is read page by page. Reading changes nothing.
+    `total` is at most 5,000.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        document_id (int):
+        document_id (int): A whole number up to 18446744073709551615. A JavaScript client, or any
+            reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         position (int | Unset):  Default: 0.
         total (int | Unset):  Default: 0.
         x_request_timeout (float | Unset):
@@ -109,7 +124,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5CommentListApiResponse]
+        Response[Any | MT5CommentListApiResponse]
      """
 
 
@@ -137,19 +152,22 @@ def sync(
     total: int | Unset = 0,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5CommentListApiResponse | None:
+) -> Any | MT5CommentListApiResponse | None:
     """ Comments on a client document
 
      Returns a slice of the comments stored on the document, in the order the server keeps them. The
     slice is set by `position` (zero-based index of the first comment) and `total` (number
     of comments to return), so a long thread is read page by page. Reading changes nothing.
+    `total` is at most 5,000.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        document_id (int):
+        document_id (int): A whole number up to 18446744073709551615. A JavaScript client, or any
+            reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         position (int | Unset):  Default: 0.
         total (int | Unset):  Default: 0.
         x_request_timeout (float | Unset):
@@ -159,7 +177,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5CommentListApiResponse
+        Any | MT5CommentListApiResponse
      """
 
 
@@ -182,19 +200,22 @@ async def asyncio_detailed(
     total: int | Unset = 0,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5CommentListApiResponse]:
+) -> Response[Any | MT5CommentListApiResponse]:
     """ Comments on a client document
 
      Returns a slice of the comments stored on the document, in the order the server keeps them. The
     slice is set by `position` (zero-based index of the first comment) and `total` (number
     of comments to return), so a long thread is read page by page. Reading changes nothing.
+    `total` is at most 5,000.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        document_id (int):
+        document_id (int): A whole number up to 18446744073709551615. A JavaScript client, or any
+            reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         position (int | Unset):  Default: 0.
         total (int | Unset):  Default: 0.
         x_request_timeout (float | Unset):
@@ -204,7 +225,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5CommentListApiResponse]
+        Response[Any | MT5CommentListApiResponse]
      """
 
 
@@ -232,19 +253,22 @@ async def asyncio(
     total: int | Unset = 0,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5CommentListApiResponse | None:
+) -> Any | MT5CommentListApiResponse | None:
     """ Comments on a client document
 
      Returns a slice of the comments stored on the document, in the order the server keeps them. The
     slice is set by `position` (zero-based index of the first comment) and `total` (number
     of comments to return), so a long thread is read page by page. Reading changes nothing.
+    `total` is at most 5,000.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        document_id (int):
+        document_id (int): A whole number up to 18446744073709551615. A JavaScript client, or any
+            reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         position (int | Unset):  Default: 0.
         total (int | Unset):  Default: 0.
         x_request_timeout (float | Unset):
@@ -254,7 +278,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5CommentListApiResponse
+        Any | MT5CommentListApiResponse
      """
 
 

@@ -70,7 +70,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT4TradeListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT4TradeListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT4TradeListApiResponse.from_dict(response.json())
 
@@ -78,13 +78,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT4TradeListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT4TradeListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -104,7 +116,7 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4TradeListApiResponse]:
+) -> Response[Any | MT4TradeListApiResponse]:
     r""" Get closed-trade reports
 
      Closed-trade reports for a batch of account logins within a time window — the data set that drives
@@ -128,6 +140,12 @@ def sync_detailed(
     indirectly via the API-side `ResourceAccess` check, but a broker
     that mis-configured the underlying manager rights can still observe
     transient connection bounces.
+
+    At most 1000 `logins` per request; a longer list is refused with `Validation` — split it into
+    several requests.
+
+    `to` must be later than `from`, and both must lie between 1901-12-13 and 2038-01-19 (the platform
+    stores the time in 32 bits); otherwise the call is refused with `Validation`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -154,7 +172,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4TradeListApiResponse]
+        Response[Any | MT4TradeListApiResponse]
      """
 
 
@@ -186,7 +204,7 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4TradeListApiResponse | None:
+) -> Any | MT4TradeListApiResponse | None:
     r""" Get closed-trade reports
 
      Closed-trade reports for a batch of account logins within a time window — the data set that drives
@@ -210,6 +228,12 @@ def sync(
     indirectly via the API-side `ResourceAccess` check, but a broker
     that mis-configured the underlying manager rights can still observe
     transient connection bounces.
+
+    At most 1000 `logins` per request; a longer list is refused with `Validation` — split it into
+    several requests.
+
+    `to` must be later than `from`, and both must lie between 1901-12-13 and 2038-01-19 (the platform
+    stores the time in 32 bits); otherwise the call is refused with `Validation`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -236,7 +260,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4TradeListApiResponse
+        Any | MT4TradeListApiResponse
      """
 
 
@@ -263,7 +287,7 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4TradeListApiResponse]:
+) -> Response[Any | MT4TradeListApiResponse]:
     r""" Get closed-trade reports
 
      Closed-trade reports for a batch of account logins within a time window — the data set that drives
@@ -287,6 +311,12 @@ async def asyncio_detailed(
     indirectly via the API-side `ResourceAccess` check, but a broker
     that mis-configured the underlying manager rights can still observe
     transient connection bounces.
+
+    At most 1000 `logins` per request; a longer list is refused with `Validation` — split it into
+    several requests.
+
+    `to` must be later than `from`, and both must lie between 1901-12-13 and 2038-01-19 (the platform
+    stores the time in 32 bits); otherwise the call is refused with `Validation`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -313,7 +343,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4TradeListApiResponse]
+        Response[Any | MT4TradeListApiResponse]
      """
 
 
@@ -345,7 +375,7 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4TradeListApiResponse | None:
+) -> Any | MT4TradeListApiResponse | None:
     r""" Get closed-trade reports
 
      Closed-trade reports for a batch of account logins within a time window — the data set that drives
@@ -369,6 +399,12 @@ async def asyncio(
     indirectly via the API-side `ResourceAccess` check, but a broker
     that mis-configured the underlying manager rights can still observe
     transient connection bounces.
+
+    At most 1000 `logins` per request; a longer list is refused with `Validation` — split it into
+    several requests.
+
+    `to` must be later than `from`, and both must lie between 1901-12-13 and 2038-01-19 (the platform
+    stores the time in 32 bits); otherwise the call is refused with `Validation`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -395,7 +431,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4TradeListApiResponse
+        Any | MT4TradeListApiResponse
      """
 
 

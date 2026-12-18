@@ -839,14 +839,22 @@ class _MT5Namespace:
         self,
         trade_platform: str | UUID,
         *,
+        currency: str | None = None,
         request_timeout: float | None = None,
     ) -> Any:
-        """Return the dealer's open-interest summary for every symbol."""
+        """Return the dealer's open-interest summary for every symbol in a report currency.
+
+        ``currency`` names the report currency (for example ``"USD"``); without it the
+        manager's current currency is used.
+        """
+        from ._generated.types import UNSET
+
         return unwrap(
             _call_sync(
                 self._o, _mt5_summary_get_all,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                currency=currency if currency is not None else UNSET,
             )
         )
 
@@ -855,14 +863,22 @@ class _MT5Namespace:
         trade_platform: str | UUID,
         symbol: str,
         *,
+        currency: str | None = None,
         request_timeout: float | None = None,
     ) -> Any:
-        """Return the dealer's open-interest summary for one symbol."""
+        """Return the dealer's open-interest summary for one symbol in a report currency.
+
+        ``currency`` names the report currency (for example ``"USD"``); without it the
+        manager's current currency is used.
+        """
+        from ._generated.types import UNSET
+
         return unwrap(
             _call_sync(
                 self._o, _mt5_summary_get,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                currency=currency if currency is not None else UNSET,
                 symbol=symbol,
             )
         )
@@ -886,14 +902,22 @@ class _MT5Namespace:
         self,
         trade_platform: str | UUID,
         *,
+        currency: str | None = None,
         request_timeout: float | None = None,
     ) -> Any:
-        """Return the broker's currency exposure over all open client positions."""
+        """Return the broker's currency exposure over all open client positions in a report currency.
+
+        ``currency`` names the report currency (for example ``"USD"``); without it the
+        manager's current currency is used.
+        """
+        from ._generated.types import UNSET
+
         return unwrap(
             _call_sync(
                 self._o, _mt5_exposure_get_all,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                currency=currency if currency is not None else UNSET,
             )
         )
 
@@ -902,14 +926,22 @@ class _MT5Namespace:
         trade_platform: str | UUID,
         symbol: str,
         *,
+        currency: str | None = None,
         request_timeout: float | None = None,
     ) -> Any:
-        """Return the broker's exposure for one symbol."""
+        """Return the broker's exposure for one symbol in a report currency.
+
+        ``currency`` names the report currency (for example ``"USD"``); without it the
+        manager's current currency is used.
+        """
+        from ._generated.types import UNSET
+
         return unwrap(
             _call_sync(
                 self._o, _mt5_exposure_get,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                currency=currency if currency is not None else UNSET,
                 symbol=symbol,
             )
         )
@@ -2062,14 +2094,22 @@ class _MT5AsyncNamespace:
         self,
         trade_platform: str | UUID,
         *,
+        currency: str | None = None,
         request_timeout: float | None = None,
     ) -> Any:
-        """Return the dealer's open-interest summary for every symbol."""
+        """Return the dealer's open-interest summary for every symbol in a report currency.
+
+        ``currency`` names the report currency (for example ``"USD"``); without it the
+        manager's current currency is used.
+        """
+        from ._generated.types import UNSET
+
         return unwrap(
             await _call_async(
                 self._o, _mt5_summary_get_all,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                currency=currency if currency is not None else UNSET,
             )
         )
 
@@ -2078,14 +2118,22 @@ class _MT5AsyncNamespace:
         trade_platform: str | UUID,
         symbol: str,
         *,
+        currency: str | None = None,
         request_timeout: float | None = None,
     ) -> Any:
-        """Return the dealer's open-interest summary for one symbol."""
+        """Return the dealer's open-interest summary for one symbol in a report currency.
+
+        ``currency`` names the report currency (for example ``"USD"``); without it the
+        manager's current currency is used.
+        """
+        from ._generated.types import UNSET
+
         return unwrap(
             await _call_async(
                 self._o, _mt5_summary_get,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                currency=currency if currency is not None else UNSET,
                 symbol=symbol,
             )
         )
@@ -2109,14 +2157,22 @@ class _MT5AsyncNamespace:
         self,
         trade_platform: str | UUID,
         *,
+        currency: str | None = None,
         request_timeout: float | None = None,
     ) -> Any:
-        """Return the broker's currency exposure over all open client positions."""
+        """Return the broker's currency exposure over all open client positions in a report currency.
+
+        ``currency`` names the report currency (for example ``"USD"``); without it the
+        manager's current currency is used.
+        """
+        from ._generated.types import UNSET
+
         return unwrap(
             await _call_async(
                 self._o, _mt5_exposure_get_all,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                currency=currency if currency is not None else UNSET,
             )
         )
 
@@ -2125,14 +2181,22 @@ class _MT5AsyncNamespace:
         trade_platform: str | UUID,
         symbol: str,
         *,
+        currency: str | None = None,
         request_timeout: float | None = None,
     ) -> Any:
-        """Return the broker's exposure for one symbol."""
+        """Return the broker's exposure for one symbol in a report currency.
+
+        ``currency`` names the report currency (for example ``"USD"``); without it the
+        manager's current currency is used.
+        """
+        from ._generated.types import UNSET
+
         return unwrap(
             await _call_async(
                 self._o, _mt5_exposure_get,
                 trade_platform=_to_uuid(trade_platform),
                 request_timeout=request_timeout,
+                currency=currency if currency is not None else UNSET,
                 symbol=symbol,
             )
         )

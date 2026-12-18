@@ -31,18 +31,25 @@ class MT5Comment:
                 created by the attachment routes, and a value
                 sent here is ignored.
             comment_result (None | str | Unset): Result of the client contact the comment records.<br/>One of:
-                COMMENT_RESULT_UNDEFINED, COMMENT_RESULT_FIRST, COMMENT_RESULT_CALL_NO_ANSWER, COMMENT_RESULT_CALL_WRONG_NUMBER,
-                COMMENT_RESULT_CALL_NOT_INTERESTED, COMMENT_RESULT_CALL_SUCCESSFUL, COMMENT_RESULT_LAST. Case-insensitive; the
-                numeric value is accepted too. Any other value is refused with error code Validation.
-            comment_type (None | str | Unset): Comment type name.<br/>One of: COMMENT_TYPE_UNDEFINED, COMMENT_TYPE_FIRST,
-                COMMENT_TYPE_LOGRECORD, COMMENT_TYPE_CALLRECORD, COMMENT_TYPE_ROBOTRECORD, COMMENT_TYPE_LAST. Case-insensitive;
-                the numeric value is accepted too. Any other value is refused with error code Validation.
+                COMMENT_RESULT_UNDEFINED, COMMENT_RESULT_CALL_NO_ANSWER, COMMENT_RESULT_CALL_WRONG_NUMBER,
+                COMMENT_RESULT_CALL_NOT_INTERESTED, COMMENT_RESULT_CALL_SUCCESSFUL. Case-insensitive; the numeric value is
+                accepted too. Any other value is refused with error code Validation.
+            comment_type (None | str | Unset): Comment type name.<br/>One of: COMMENT_TYPE_UNDEFINED,
+                COMMENT_TYPE_LOGRECORD, COMMENT_TYPE_CALLRECORD, COMMENT_TYPE_ROBOTRECORD. Case-insensitive; the numeric value
+                is accepted too. Any other value is refused with error code Validation.
             extra (None | str | Unset): Reserved extra data of the comment.
             flags (None | str | Unset): Comment flags: which of the known marks the record carries.
-            record_id (int | None | Unset): Comment identifier. Assigned by the server on creation.
-            related_client (int | None | Unset): Identifier of the client the comment belongs to (required).
+            record_id (int | None | Unset): Comment identifier. Assigned by the server on creation. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            related_client (int | None | Unset): Identifier of the client the comment belongs to (required). A whole number
+                up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating
+                point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit
+                integers.
             related_document (int | None | Unset): Identifier of the document the comment belongs to; empty means the
-                comment is on the client.
+                comment is on the client. A whole number up to 18446744073709551615. A JavaScript client, or any reader that
+                parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger
+                values with a parser that keeps 64-bit integers.
             text (None | str | Unset): Comment text.
      """
 

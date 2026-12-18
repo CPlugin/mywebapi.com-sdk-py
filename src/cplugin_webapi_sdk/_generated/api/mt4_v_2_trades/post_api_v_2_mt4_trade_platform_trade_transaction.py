@@ -54,7 +54,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT4TradeTransactionApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT4TradeTransactionApiResponse | None:
     if response.status_code == 200:
         response_200 = MT4TradeTransactionApiResponse.from_dict(response.json())
 
@@ -62,13 +62,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT4TradeTransactionApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT4TradeTransactionApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -85,7 +97,7 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4TradeTransactionApiResponse]:
+) -> Response[Any | MT4TradeTransactionApiResponse]:
     r""" Submit trade transaction
 
      Submit a trade transaction — open / modify / close / balance op.
@@ -104,6 +116,17 @@ def sync_detailed(
     `tradeRequestFlags` value is refused with error code `Validation`
     and the list of valid values; nothing is sent to the trading platform.
     Names are case-insensitive; the numeric value of a member is accepted too.
+    <br>
+    The numbers are checked before anything is sent, and a value outside its range is refused with
+    `Validation` naming the field: `price`, `sl` and `tp` must be finite numbers;
+    `volume` must be greater than 0 when a position is opened, placed as a pending order or closed,
+    and is never negative; `ieDeviation` is 0 or greater; `expiration` must be the default value
+    (no expiration) or a date up to 2038-01-19, because the platform stores the time in 32 bits.
+    <br><b>Balance and credit operations.</b> With `tradeTransactionType``BrBalance` and trade
+    command `Balance` or `Credit`, `orderBy` is the account login and `price` is the
+    amount, in the currency of the account's group: a positive amount deposits, a negative one
+    withdraws, 0 is refused. `comment` is the payment reference shown in the account history; it
+    is limited to 31 ASCII characters and a longer one is refused instead of being cut.
     <br>
     On success the response echoes the platform's mutated structure — most
     importantly the `Order` field, which the server assigns on Open
@@ -164,7 +187,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4TradeTransactionApiResponse]
+        Response[Any | MT4TradeTransactionApiResponse]
      """
 
 
@@ -190,7 +213,7 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4TradeTransactionApiResponse | None:
+) -> Any | MT4TradeTransactionApiResponse | None:
     r""" Submit trade transaction
 
      Submit a trade transaction — open / modify / close / balance op.
@@ -209,6 +232,17 @@ def sync(
     `tradeRequestFlags` value is refused with error code `Validation`
     and the list of valid values; nothing is sent to the trading platform.
     Names are case-insensitive; the numeric value of a member is accepted too.
+    <br>
+    The numbers are checked before anything is sent, and a value outside its range is refused with
+    `Validation` naming the field: `price`, `sl` and `tp` must be finite numbers;
+    `volume` must be greater than 0 when a position is opened, placed as a pending order or closed,
+    and is never negative; `ieDeviation` is 0 or greater; `expiration` must be the default value
+    (no expiration) or a date up to 2038-01-19, because the platform stores the time in 32 bits.
+    <br><b>Balance and credit operations.</b> With `tradeTransactionType``BrBalance` and trade
+    command `Balance` or `Credit`, `orderBy` is the account login and `price` is the
+    amount, in the currency of the account's group: a positive amount deposits, a negative one
+    withdraws, 0 is refused. `comment` is the payment reference shown in the account history; it
+    is limited to 31 ASCII characters and a longer one is refused instead of being cut.
     <br>
     On success the response echoes the platform's mutated structure — most
     importantly the `Order` field, which the server assigns on Open
@@ -269,7 +303,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4TradeTransactionApiResponse
+        Any | MT4TradeTransactionApiResponse
      """
 
 
@@ -290,7 +324,7 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4TradeTransactionApiResponse]:
+) -> Response[Any | MT4TradeTransactionApiResponse]:
     r""" Submit trade transaction
 
      Submit a trade transaction — open / modify / close / balance op.
@@ -309,6 +343,17 @@ async def asyncio_detailed(
     `tradeRequestFlags` value is refused with error code `Validation`
     and the list of valid values; nothing is sent to the trading platform.
     Names are case-insensitive; the numeric value of a member is accepted too.
+    <br>
+    The numbers are checked before anything is sent, and a value outside its range is refused with
+    `Validation` naming the field: `price`, `sl` and `tp` must be finite numbers;
+    `volume` must be greater than 0 when a position is opened, placed as a pending order or closed,
+    and is never negative; `ieDeviation` is 0 or greater; `expiration` must be the default value
+    (no expiration) or a date up to 2038-01-19, because the platform stores the time in 32 bits.
+    <br><b>Balance and credit operations.</b> With `tradeTransactionType``BrBalance` and trade
+    command `Balance` or `Credit`, `orderBy` is the account login and `price` is the
+    amount, in the currency of the account's group: a positive amount deposits, a negative one
+    withdraws, 0 is refused. `comment` is the payment reference shown in the account history; it
+    is limited to 31 ASCII characters and a longer one is refused instead of being cut.
     <br>
     On success the response echoes the platform's mutated structure — most
     importantly the `Order` field, which the server assigns on Open
@@ -369,7 +414,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4TradeTransactionApiResponse]
+        Response[Any | MT4TradeTransactionApiResponse]
      """
 
 
@@ -395,7 +440,7 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4TradeTransactionApiResponse | None:
+) -> Any | MT4TradeTransactionApiResponse | None:
     r""" Submit trade transaction
 
      Submit a trade transaction — open / modify / close / balance op.
@@ -414,6 +459,17 @@ async def asyncio(
     `tradeRequestFlags` value is refused with error code `Validation`
     and the list of valid values; nothing is sent to the trading platform.
     Names are case-insensitive; the numeric value of a member is accepted too.
+    <br>
+    The numbers are checked before anything is sent, and a value outside its range is refused with
+    `Validation` naming the field: `price`, `sl` and `tp` must be finite numbers;
+    `volume` must be greater than 0 when a position is opened, placed as a pending order or closed,
+    and is never negative; `ieDeviation` is 0 or greater; `expiration` must be the default value
+    (no expiration) or a date up to 2038-01-19, because the platform stores the time in 32 bits.
+    <br><b>Balance and credit operations.</b> With `tradeTransactionType``BrBalance` and trade
+    command `Balance` or `Credit`, `orderBy` is the account login and `price` is the
+    amount, in the currency of the account's group: a positive amount deposits, a negative one
+    withdraws, 0 is refused. `comment` is the payment reference shown in the account history; it
+    is limited to 31 ASCII characters and a longer one is refused instead of being cut.
     <br>
     On success the response echoes the platform's mutated structure — most
     importantly the `Order` field, which the server assigns on Open
@@ -474,7 +530,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4TradeTransactionApiResponse
+        Any | MT4TradeTransactionApiResponse
      """
 
 

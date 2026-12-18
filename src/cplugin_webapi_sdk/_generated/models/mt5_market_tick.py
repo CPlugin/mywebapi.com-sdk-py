@@ -37,9 +37,13 @@ class MT5MarketTick:
             time (int | None | Unset): Quote time — seconds since 01.01.1970 in the trading time of the trade server.
             time_msc (int | None | Unset): Quote time — milliseconds since 01.01.1970 in the trading time of the trade
                 server.
-            volume (int | None | Unset): Volume of the last deal, as the data provider passed it.
+            volume (int | None | Unset): Volume of the last deal, as the data provider passed it. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             volume_ext (int | None | Unset): Volume of the last deal with extended accuracy; wins over `volume` when both
-                are given.
+                are given. A whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON
+                numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a
+                parser that keeps 64-bit integers.
      """
 
     ask: float | None | Unset = UNSET

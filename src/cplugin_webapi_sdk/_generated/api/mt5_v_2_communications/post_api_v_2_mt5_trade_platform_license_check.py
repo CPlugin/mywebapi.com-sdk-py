@@ -50,7 +50,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5LicenseCheckResultApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5LicenseCheckResultApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5LicenseCheckResultApiResponse.from_dict(response.json())
 
@@ -58,13 +58,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5LicenseCheckResultApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5LicenseCheckResultApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -80,7 +92,7 @@ def sync_detailed(
     body: MT5LicenseCheckRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5LicenseCheckResultApiResponse]:
+) -> Response[Any | MT5LicenseCheckResultApiResponse]:
     """ Check the application license on the trade server
 
      Asks the trade server whether the use of the named application is authorized in its platform
@@ -92,12 +104,8 @@ def sync_detailed(
     is refused as invalid. This check answers the licensing question alone — it changes nothing
     on the server.
 
-    **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
-    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
-    unknown` means it had already started: the trade server may still complete it, or it may have
-    consumed what it read. Check the result before repeating the request: a blind retry can apply it
-    twice or lose what was read.
+    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+    trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
@@ -110,7 +118,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5LicenseCheckResultApiResponse]
+        Response[Any | MT5LicenseCheckResultApiResponse]
      """
 
 
@@ -134,7 +142,7 @@ def sync(
     body: MT5LicenseCheckRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5LicenseCheckResultApiResponse | None:
+) -> Any | MT5LicenseCheckResultApiResponse | None:
     """ Check the application license on the trade server
 
      Asks the trade server whether the use of the named application is authorized in its platform
@@ -146,12 +154,8 @@ def sync(
     is refused as invalid. This check answers the licensing question alone — it changes nothing
     on the server.
 
-    **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
-    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
-    unknown` means it had already started: the trade server may still complete it, or it may have
-    consumed what it read. Check the result before repeating the request: a blind retry can apply it
-    twice or lose what was read.
+    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+    trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
@@ -164,7 +168,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5LicenseCheckResultApiResponse
+        Any | MT5LicenseCheckResultApiResponse
      """
 
 
@@ -183,7 +187,7 @@ async def asyncio_detailed(
     body: MT5LicenseCheckRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5LicenseCheckResultApiResponse]:
+) -> Response[Any | MT5LicenseCheckResultApiResponse]:
     """ Check the application license on the trade server
 
      Asks the trade server whether the use of the named application is authorized in its platform
@@ -195,12 +199,8 @@ async def asyncio_detailed(
     is refused as invalid. This check answers the licensing question alone — it changes nothing
     on the server.
 
-    **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
-    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
-    unknown` means it had already started: the trade server may still complete it, or it may have
-    consumed what it read. Check the result before repeating the request: a blind retry can apply it
-    twice or lose what was read.
+    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+    trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
@@ -213,7 +213,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5LicenseCheckResultApiResponse]
+        Response[Any | MT5LicenseCheckResultApiResponse]
      """
 
 
@@ -237,7 +237,7 @@ async def asyncio(
     body: MT5LicenseCheckRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5LicenseCheckResultApiResponse | None:
+) -> Any | MT5LicenseCheckResultApiResponse | None:
     """ Check the application license on the trade server
 
      Asks the trade server whether the use of the named application is authorized in its platform
@@ -249,12 +249,8 @@ async def asyncio(
     is refused as invalid. This check answers the licensing question alone — it changes nothing
     on the server.
 
-    **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
-    trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
-    the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
-    unknown` means it had already started: the trade server may still complete it, or it may have
-    consumed what it read. Check the result before repeating the request: a blind retry can apply it
-    twice or lose what was read.
+    **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
+    trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
@@ -267,7 +263,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5LicenseCheckResultApiResponse
+        Any | MT5LicenseCheckResultApiResponse
      """
 
 

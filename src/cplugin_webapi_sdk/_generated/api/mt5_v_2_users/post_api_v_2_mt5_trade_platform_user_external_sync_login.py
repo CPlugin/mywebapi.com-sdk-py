@@ -51,7 +51,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5ResultApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5ResultApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5ResultApiResponse.from_dict(response.json())
 
@@ -59,13 +59,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5ResultApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5ResultApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -82,7 +94,7 @@ def sync_detailed(
     body: MT5ExternalSyncRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5ResultApiResponse]:
+) -> Response[Any | MT5ResultApiResponse]:
     """ Synchronize an account with an external trading system
 
      <br>
@@ -110,7 +122,9 @@ def sync_detailed(
 
     Args:
         trade_platform (UUID):
-        login (int):
+        login (int): A whole number up to 18446744073709551615. A JavaScript client, or any reader
+            that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+            (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
         body (MT5ExternalSyncRequest | Unset): Request to synchronize an account with an external
             trading system through a gateway.
@@ -120,7 +134,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5ResultApiResponse]
+        Response[Any | MT5ResultApiResponse]
      """
 
 
@@ -146,7 +160,7 @@ def sync(
     body: MT5ExternalSyncRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5ResultApiResponse | None:
+) -> Any | MT5ResultApiResponse | None:
     """ Synchronize an account with an external trading system
 
      <br>
@@ -174,7 +188,9 @@ def sync(
 
     Args:
         trade_platform (UUID):
-        login (int):
+        login (int): A whole number up to 18446744073709551615. A JavaScript client, or any reader
+            that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+            (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
         body (MT5ExternalSyncRequest | Unset): Request to synchronize an account with an external
             trading system through a gateway.
@@ -184,7 +200,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5ResultApiResponse
+        Any | MT5ResultApiResponse
      """
 
 
@@ -205,7 +221,7 @@ async def asyncio_detailed(
     body: MT5ExternalSyncRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5ResultApiResponse]:
+) -> Response[Any | MT5ResultApiResponse]:
     """ Synchronize an account with an external trading system
 
      <br>
@@ -233,7 +249,9 @@ async def asyncio_detailed(
 
     Args:
         trade_platform (UUID):
-        login (int):
+        login (int): A whole number up to 18446744073709551615. A JavaScript client, or any reader
+            that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+            (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
         body (MT5ExternalSyncRequest | Unset): Request to synchronize an account with an external
             trading system through a gateway.
@@ -243,7 +261,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5ResultApiResponse]
+        Response[Any | MT5ResultApiResponse]
      """
 
 
@@ -269,7 +287,7 @@ async def asyncio(
     body: MT5ExternalSyncRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5ResultApiResponse | None:
+) -> Any | MT5ResultApiResponse | None:
     """ Synchronize an account with an external trading system
 
      <br>
@@ -297,7 +315,9 @@ async def asyncio(
 
     Args:
         trade_platform (UUID):
-        login (int):
+        login (int): A whole number up to 18446744073709551615. A JavaScript client, or any reader
+            that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+            (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
         body (MT5ExternalSyncRequest | Unset): Request to synchronize an account with an external
             trading system through a gateway.
@@ -307,7 +327,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5ResultApiResponse
+        Any | MT5ResultApiResponse
      """
 
 

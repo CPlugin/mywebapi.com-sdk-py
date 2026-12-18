@@ -26,20 +26,29 @@ class MT5Attachment:
 
         Attributes:
             comment_id (int | None | Unset): Comment the file is linked to. Used only when a file is stored; empty means no
-                comment link.
+                comment link. A whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON
+                numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a
+                parser that keeps 64-bit integers.
             document_id (int | None | Unset): Document the file is linked to. Used only when a file is stored; empty means
-                no document link.
+                no document link. A whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON
+                numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a
+                parser that keeps 64-bit integers.
             file_content (None | str | Unset): File content. Sent as base64 in JSON; the whole file travels in the request
                 and the response.
             file_flags (None | str | Unset): File flags: which of the known marks the record carries.
             file_name (None | str | Unset): File name.
             file_size (int | None | Unset): Size of the file in bytes. Read-only: filled by the server.
-            file_type (None | str | Unset): File type name.<br/>One of: FILE_TYPE_OTHER, FILE_TYPE_FIRST, FILE_TYPE_TXT,
-                FILE_TYPE_DOC, FILE_TYPE_PDF, FILE_TYPE_JPG, FILE_TYPE_PNG, FILE_TYPE_BMP, FILE_TYPE_ZIP, FILE_TYPE_LAST. Case-
-                insensitive; the numeric value is accepted too. Any other value is refused with error code Validation.
-            record_id (int | None | Unset): Attachment identifier. Assigned by the server when the file is stored.
+            file_type (None | str | Unset): File type name.<br/>One of: FILE_TYPE_OTHER, FILE_TYPE_TXT, FILE_TYPE_DOC,
+                FILE_TYPE_PDF, FILE_TYPE_JPG, FILE_TYPE_PNG, FILE_TYPE_BMP, FILE_TYPE_ZIP. Case-insensitive; the numeric value
+                is accepted too. Any other value is refused with error code Validation.
+            record_id (int | None | Unset): Attachment identifier. Assigned by the server when the file is stored. A whole
+                number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
             related_client (int | None | Unset): Identifier of the client the attachment belongs to (required when a file is
-                stored).
+                stored). A whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers
+                as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that
+                keeps 64-bit integers.
      """
 
     comment_id: int | None | Unset = UNSET

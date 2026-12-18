@@ -54,7 +54,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5SettingFileApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5SettingFileApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5SettingFileApiResponse.from_dict(response.json())
 
@@ -62,13 +62,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5SettingFileApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5SettingFileApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -85,7 +97,7 @@ def sync_detailed(
     key: str,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5SettingFileApiResponse]:
+) -> Response[Any | MT5SettingFileApiResponse]:
     """ Read a settings file of the manager account
 
      Returns the settings file stored in the directory of the manager account on the trade
@@ -109,7 +121,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5SettingFileApiResponse]
+        Response[Any | MT5SettingFileApiResponse]
      """
 
 
@@ -135,7 +147,7 @@ def sync(
     key: str,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5SettingFileApiResponse | None:
+) -> Any | MT5SettingFileApiResponse | None:
     """ Read a settings file of the manager account
 
      Returns the settings file stored in the directory of the manager account on the trade
@@ -159,7 +171,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5SettingFileApiResponse
+        Any | MT5SettingFileApiResponse
      """
 
 
@@ -180,7 +192,7 @@ async def asyncio_detailed(
     key: str,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5SettingFileApiResponse]:
+) -> Response[Any | MT5SettingFileApiResponse]:
     """ Read a settings file of the manager account
 
      Returns the settings file stored in the directory of the manager account on the trade
@@ -204,7 +216,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5SettingFileApiResponse]
+        Response[Any | MT5SettingFileApiResponse]
      """
 
 
@@ -230,7 +242,7 @@ async def asyncio(
     key: str,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5SettingFileApiResponse | None:
+) -> Any | MT5SettingFileApiResponse | None:
     """ Read a settings file of the manager account
 
      Returns the settings file stored in the directory of the manager account on the trade
@@ -254,7 +266,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5SettingFileApiResponse
+        Any | MT5SettingFileApiResponse
      """
 
 

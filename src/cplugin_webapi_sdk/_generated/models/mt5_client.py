@@ -43,10 +43,14 @@ class MT5Client:
             address_postcode (None | str | Unset): address postcode
             address_state (None | str | Unset): address state
             address_street (None | str | Unset): address street
-            assigned_manager (int | None | Unset): assigned manager
+            assigned_manager (int | None | Unset): assigned manager A whole number up to 18446744073709551615. A JavaScript
+                client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+                (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             client_external_id (None | str | Unset): external ID
             client_origin (ClientOrigins | None | Unset): client origin
-            client_origin_login (int | None | Unset): client origin login
+            client_origin_login (int | None | Unset): client origin login A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             client_status (ClientStatuses | None | Unset): client status
             client_type (ClientTypes | None | Unset): client type
             company_address (None | str | Unset): company address
@@ -61,7 +65,9 @@ class MT5Client:
             company_reg_number (None | str | Unset): company registration number
             company_vat (None | str | Unset): company VAT
             company_website (None | str | Unset): company website
-            compliance_approved_by (int | None | Unset): compliance approved by
+            compliance_approved_by (int | None | Unset): compliance approved by A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             compliance_client_category (None | str | Unset): compliance client category
             compliance_date_approval (datetime.datetime | None | Unset): compliance date approval
             compliance_date_termination (datetime.datetime | None | Unset): compliance date termination
@@ -105,7 +111,9 @@ class MT5Client:
             person_tax_id (None | str | Unset): person taxid
             person_title (None | str | Unset): person title
             person_wealth_source (None | Unset | WealthSource): person wealth source
-            record_id (int | None | Unset): record id
+            record_id (int | None | Unset): record id A whole number up to 18446744073709551615. A JavaScript client, or any
+                reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read
+                larger values with a parser that keeps 64-bit integers.
             trading_group (None | str | Unset): trading group
      """
 

@@ -62,7 +62,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5OrderListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5OrderListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5OrderListApiResponse.from_dict(response.json())
 
@@ -70,13 +70,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5OrderListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5OrderListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -94,19 +106,22 @@ def sync_detailed(
     to: datetime.datetime | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5OrderListApiResponse]:
+) -> Response[Any | MT5OrderListApiResponse]:
     """ Order history of an account
 
      Returns the orders of a single account within a time window, closed and still
     pending ones alike. Omitted bounds mean the whole history: from 01.01.1970 to the
     latest moment. The result is not paginated: the whole window is returned at once.
+    `from` must not be later than `to`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        login (int):
+        login (int): A whole number up to 18446744073709551615. A JavaScript client, or any reader
+            that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+            (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
         x_request_timeout (float | Unset):
@@ -116,7 +131,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5OrderListApiResponse]
+        Response[Any | MT5OrderListApiResponse]
      """
 
 
@@ -144,19 +159,22 @@ def sync(
     to: datetime.datetime | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5OrderListApiResponse | None:
+) -> Any | MT5OrderListApiResponse | None:
     """ Order history of an account
 
      Returns the orders of a single account within a time window, closed and still
     pending ones alike. Omitted bounds mean the whole history: from 01.01.1970 to the
     latest moment. The result is not paginated: the whole window is returned at once.
+    `from` must not be later than `to`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        login (int):
+        login (int): A whole number up to 18446744073709551615. A JavaScript client, or any reader
+            that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+            (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
         x_request_timeout (float | Unset):
@@ -166,7 +184,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5OrderListApiResponse
+        Any | MT5OrderListApiResponse
      """
 
 
@@ -189,19 +207,22 @@ async def asyncio_detailed(
     to: datetime.datetime | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5OrderListApiResponse]:
+) -> Response[Any | MT5OrderListApiResponse]:
     """ Order history of an account
 
      Returns the orders of a single account within a time window, closed and still
     pending ones alike. Omitted bounds mean the whole history: from 01.01.1970 to the
     latest moment. The result is not paginated: the whole window is returned at once.
+    `from` must not be later than `to`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        login (int):
+        login (int): A whole number up to 18446744073709551615. A JavaScript client, or any reader
+            that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+            (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
         x_request_timeout (float | Unset):
@@ -211,7 +232,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5OrderListApiResponse]
+        Response[Any | MT5OrderListApiResponse]
      """
 
 
@@ -239,19 +260,22 @@ async def asyncio(
     to: datetime.datetime | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5OrderListApiResponse | None:
+) -> Any | MT5OrderListApiResponse | None:
     """ Order history of an account
 
      Returns the orders of a single account within a time window, closed and still
     pending ones alike. Omitted bounds mean the whole history: from 01.01.1970 to the
     latest moment. The result is not paginated: the whole window is returned at once.
+    `from` must not be later than `to`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
     Args:
         trade_platform (UUID):
-        login (int):
+        login (int): A whole number up to 18446744073709551615. A JavaScript client, or any reader
+            that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+            (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
         x_request_timeout (float | Unset):
@@ -261,7 +285,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5OrderListApiResponse
+        Any | MT5OrderListApiResponse
      """
 
 

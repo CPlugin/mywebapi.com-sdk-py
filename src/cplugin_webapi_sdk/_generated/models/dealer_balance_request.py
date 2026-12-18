@@ -25,7 +25,9 @@ T = TypeVar("T", bound="DealerBalanceRequest")
 class DealerBalanceRequest:
     """ 
         Attributes:
-            login (int):
+            login (int): A whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON
+                numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a
+                parser that keeps 64-bit integers.
             value (float):
             comment (None | str | Unset):
             type_ (EnDealAction | None | Unset): if none specified - it will be Balance operation. Buy/Sell actions here -

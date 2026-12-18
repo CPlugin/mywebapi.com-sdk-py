@@ -25,6 +25,7 @@ class MT5Summary:
     """ Summary of the client and hedging positions of one symbol, v2 read record.
 
         Attributes:
+            currency (None | str | Unset): Currency the profit figures of the record are expressed in.
             digits (int | Unset): Number of decimal places in the weighted average prices.
             position_clients (int | Unset): Number of open client positions on the symbol.
             position_coverage (int | Unset): Number of hedging positions on the symbol.
@@ -42,18 +43,39 @@ class MT5Summary:
             profit_uncovered_full (float | Unset): Difference between the client and the hedging profit, including swaps and
                 commissions.
             symbol (None | str | Unset): Symbol the record is calculated for; empty in the total record.
-            volume_buy_clients (int | Unset): Total volume of client buy positions.
-            volume_buy_clients_ext (int | Unset): Total volume of client buy positions with extended precision.
-            volume_buy_coverage (int | Unset): Total volume of hedging buy positions.
-            volume_buy_coverage_ext (int | Unset): Total volume of hedging buy positions with extended precision.
+            volume_buy_clients (int | Unset): Total volume of client buy positions. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_buy_clients_ext (int | Unset): Total volume of client buy positions with extended precision. A whole
+                number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
+            volume_buy_coverage (int | Unset): Total volume of hedging buy positions. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_buy_coverage_ext (int | Unset): Total volume of hedging buy positions with extended precision. A whole
+                number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
             volume_net (float | Unset): Net total: client buy volume minus client sell volume, with the hedged amount
                 deducted.
-            volume_sell_clients (int | Unset): Total volume of client sell positions.
-            volume_sell_clients_ext (int | Unset): Total volume of client sell positions with extended precision.
-            volume_sell_coverage (int | Unset): Total volume of hedging sell positions.
-            volume_sell_coverage_ext (int | Unset): Total volume of hedging sell positions with extended precision.
+            volume_sell_clients (int | Unset): Total volume of client sell positions. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_sell_clients_ext (int | Unset): Total volume of client sell positions with extended precision. A whole
+                number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
+            volume_sell_coverage (int | Unset): Total volume of hedging sell positions. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_sell_coverage_ext (int | Unset): Total volume of hedging sell positions with extended precision. A whole
+                number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
      """
 
+    currency: None | str | Unset = UNSET
     digits: int | Unset = UNSET
     position_clients: int | Unset = UNSET
     position_coverage: int | Unset = UNSET
@@ -83,6 +105,12 @@ class MT5Summary:
 
 
     def to_dict(self) -> dict[str, Any]:
+        currency: None | str | Unset
+        if isinstance(self.currency, Unset):
+            currency = UNSET
+        else:
+            currency = self.currency
+
         digits = self.digits
 
         position_clients = self.position_clients
@@ -138,6 +166,8 @@ class MT5Summary:
 
         field_dict.update({
         })
+        if currency is not UNSET:
+            field_dict["currency"] = currency
         if digits is not UNSET:
             field_dict["digits"] = digits
         if position_clients is not UNSET:
@@ -192,6 +222,16 @@ class MT5Summary:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        def _parse_currency(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        currency = _parse_currency(d.pop("currency", UNSET))
+
+
         digits = d.pop("digits", UNSET)
 
         position_clients = d.pop("positionClients", UNSET)
@@ -247,6 +287,7 @@ class MT5Summary:
         volume_sell_coverage_ext = d.pop("volumeSellCoverageExt", UNSET)
 
         mt5_summary = cls(
+            currency=currency,
             digits=digits,
             position_clients=position_clients,
             position_coverage=position_coverage,

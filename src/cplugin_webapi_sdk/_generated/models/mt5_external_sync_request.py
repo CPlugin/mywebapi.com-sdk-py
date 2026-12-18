@@ -26,7 +26,9 @@ class MT5ExternalSyncRequest:
 
         Attributes:
             account (None | str | Unset): Account number in the external trading system.
-            gateway_id (int | Unset): Identifier of the gateway configuration.
+            gateway_id (int | Unset): Identifier of the gateway configuration. A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             sync_mode (None | str | Unset): Part of the trading state to synchronize.<br/>One of: All, Balance, Positions,
                 Orders. Case-insensitive; the numeric value is accepted too. Any other value is refused with error code
                 Validation.

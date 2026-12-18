@@ -48,7 +48,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT4PluginParamApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT4PluginParamApiResponse | None:
     if response.status_code == 200:
         response_200 = MT4PluginParamApiResponse.from_dict(response.json())
 
@@ -56,13 +56,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT4PluginParamApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT4PluginParamApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -79,7 +91,7 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4PluginParamApiResponse]:
+) -> Response[Any | MT4PluginParamApiResponse]:
     """ Get plugin parameters
 
      Get a single plugin's parameters by position in the `PluginsGet` list.
@@ -109,7 +121,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4PluginParamApiResponse]
+        Response[Any | MT4PluginParamApiResponse]
      """
 
 
@@ -135,7 +147,7 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4PluginParamApiResponse | None:
+) -> Any | MT4PluginParamApiResponse | None:
     """ Get plugin parameters
 
      Get a single plugin's parameters by position in the `PluginsGet` list.
@@ -165,7 +177,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4PluginParamApiResponse
+        Any | MT4PluginParamApiResponse
      """
 
 
@@ -186,7 +198,7 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4PluginParamApiResponse]:
+) -> Response[Any | MT4PluginParamApiResponse]:
     """ Get plugin parameters
 
      Get a single plugin's parameters by position in the `PluginsGet` list.
@@ -216,7 +228,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4PluginParamApiResponse]
+        Response[Any | MT4PluginParamApiResponse]
      """
 
 
@@ -242,7 +254,7 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4PluginParamApiResponse | None:
+) -> Any | MT4PluginParamApiResponse | None:
     """ Get plugin parameters
 
      Get a single plugin's parameters by position in the `PluginsGet` list.
@@ -272,7 +284,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4PluginParamApiResponse
+        Any | MT4PluginParamApiResponse
      """
 
 

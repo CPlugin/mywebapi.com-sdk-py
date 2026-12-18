@@ -238,7 +238,7 @@ DEFAULTS: dict[str, float] = {
     "mt5_v_2_communications.get_api_v_2_mt5_trade_platform_news_request": 30.0,
     "mt5_v_2_communications.get_api_v_2_mt5_trade_platform_setting_get": 10.0,
     "mt5_v_2_communications.post_api_v_2_mt5_trade_platform_custom_command": 15.0,
-    "mt5_v_2_communications.post_api_v_2_mt5_trade_platform_license_check": 15.0,
+    "mt5_v_2_communications.post_api_v_2_mt5_trade_platform_license_check": 10.0,
     "mt5_v_2_communications.post_api_v_2_mt5_trade_platform_logger_flush": 15.0,
     "mt5_v_2_communications.post_api_v_2_mt5_trade_platform_logger_out": 15.0,
     "mt5_v_2_communications.post_api_v_2_mt5_trade_platform_logger_out_string": 15.0,

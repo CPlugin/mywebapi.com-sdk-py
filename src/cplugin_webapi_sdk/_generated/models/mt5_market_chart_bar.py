@@ -32,9 +32,14 @@ class MT5MarketChartBar:
             open_ (float | Unset): Open price. Must be greater than zero and within the low-high range; a zero or missing
                 value is refused.
             spread (int | Unset): Lowest spread, in points, recorded while the minute was forming.
-            tick_volume (int | Unset): Tick volume — the number of incoming ticks that moved the quote during the minute.
+            tick_volume (int | Unset): Tick volume — the number of incoming ticks that moved the quote during the minute. A
+                whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
             time (datetime.datetime | None | Unset): Bar opening time as a trading time of the trade server. Mandatory.
-            volume (int | Unset): Real traded volume executed during the minute.
+            volume (int | Unset): Real traded volume executed during the minute. A whole number up to 18446744073709551615.
+                A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
      """
 
     close: float | Unset = UNSET

@@ -37,13 +37,17 @@ class MT5ConManager:
                 (full group paths). Empty when the manager processes none.
             limit_logs (EnManagerLimit | None | Unset): Period of the system logs available to the manager.
             limit_reports (EnManagerLimit | None | Unset): Period of the reports available to the manager.
-            login (int | None | Unset): Login of the manager.
+            login (int | None | Unset): Login of the manager. A whole number up to 18446744073709551615. A JavaScript
+                client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+                (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             mailbox (None | str | Unset): Name of the manager's mailbox in the internal mail system.
             reports (list[MT5ManagerReport] | None | Unset): Reports the manager is allowed to see, with the permissions and
                 the period of each.
             right (list[EnManagerRights] | None | Unset): Rights granted to the manager; a right that is not listed is not
                 permitted.
-            server (int | None | Unset): Identifier of the trade server the manager belongs to.
+            server (int | None | Unset): Identifier of the trade server the manager belongs to. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
      """
 
     access: list[MT5ManagerAccess] | None | Unset = UNSET

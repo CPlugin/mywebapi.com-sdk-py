@@ -43,7 +43,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5RequestApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5RequestApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5RequestApiResponse.from_dict(response.json())
 
@@ -51,13 +51,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5RequestApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5RequestApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -72,7 +84,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5RequestApiResponse]:
+) -> Response[Any | MT5RequestApiResponse]:
     """ Take the first request of the queue for processing
 
      <br>
@@ -104,7 +116,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5RequestApiResponse]
+        Response[Any | MT5RequestApiResponse]
      """
 
 
@@ -126,7 +138,7 @@ def sync(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5RequestApiResponse | None:
+) -> Any | MT5RequestApiResponse | None:
     """ Take the first request of the queue for processing
 
      <br>
@@ -158,7 +170,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5RequestApiResponse
+        Any | MT5RequestApiResponse
      """
 
 
@@ -175,7 +187,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5RequestApiResponse]:
+) -> Response[Any | MT5RequestApiResponse]:
     """ Take the first request of the queue for processing
 
      <br>
@@ -207,7 +219,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5RequestApiResponse]
+        Response[Any | MT5RequestApiResponse]
      """
 
 
@@ -229,7 +241,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5RequestApiResponse | None:
+) -> Any | MT5RequestApiResponse | None:
     """ Take the first request of the queue for processing
 
      <br>
@@ -261,7 +273,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5RequestApiResponse
+        Any | MT5RequestApiResponse
      """
 
 

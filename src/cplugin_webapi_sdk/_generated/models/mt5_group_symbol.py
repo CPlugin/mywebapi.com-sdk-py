@@ -67,12 +67,21 @@ class MT5GroupSymbol:
             ie_slip_profit_default (int | Unset): Allowed profit slippage without the group's override.
             ie_timeout (int | Unset): Instant execution timeout in the group, in milliseconds.
             ie_timeout_default (int | Unset): Instant execution timeout without the group's override.
-            ie_volume_max (int | Unset): Maximal volume of an instant execution order in the group.
-            ie_volume_max_default (int | Unset): Maximal instant execution volume without the group's override.
+            ie_volume_max (int | Unset): Maximal volume of an instant execution order in the group. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            ie_volume_max_default (int | Unset): Maximal instant execution volume without the group's override. A whole
+                number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
             ie_volume_max_ext (int | Unset): Maximal volume of an instant execution order with extended accuracy in the
-                group.
+                group. A whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as
+                64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that
+                keeps 64-bit integers.
             ie_volume_max_ext_default (int | Unset): Maximal instant execution volume with extended accuracy without the
-                group's override.
+                group's override. A whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON
+                numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a
+                parser that keeps 64-bit integers.
             margin_flags (str | Unset): Flags: names of the set bits joined by ", " ("CheckProcess, CheckSLTP"), "None" when
                 none is set; a set bit without a name is "Bit<n>" (bit number). Bits: CheckProcess = 0x1, CheckSLTP = 0x2,
                 HedgeLargeLeg = 0x4, ExcludePl = 0x8, RecalcRates = 0x10. Accepted on input, never written: All = CheckProcess,
@@ -159,22 +168,59 @@ class MT5GroupSymbol:
             swap_year_days_default (int | Unset): Number of days in a swap year without the group's override.
             trade_mode (EnTradeMode | Unset):
             trade_mode_default (EnTradeMode | Unset):
-            volume_limit (int | Unset): Maximal total volume of open orders and positions in the group.
-            volume_limit_default (int | Unset): Volume limit without the group's override.
-            volume_limit_ext (int | Unset): Volume limit with extended accuracy in the group.
-            volume_limit_ext_default (int | Unset): Volume limit with extended accuracy without the group's override.
-            volume_max (int | Unset): Maximal volume of a deal in the group.
-            volume_max_default (int | Unset): Maximal volume without the group's override.
-            volume_max_ext (int | Unset): Maximal volume with extended accuracy in the group.
-            volume_max_ext_default (int | Unset): Maximal volume with extended accuracy without the group's override.
-            volume_min (int | Unset): Minimal volume of a deal in the group, in the platform's integer units.
-            volume_min_default (int | Unset): Minimal volume without the group's override.
-            volume_min_ext (int | Unset): Minimal volume with extended accuracy in the group.
-            volume_min_ext_default (int | Unset): Minimal volume with extended accuracy without the group's override.
-            volume_step (int | Unset): Volume change step in the group.
-            volume_step_default (int | Unset): Volume change step without the group's override.
-            volume_step_ext (int | Unset): Volume change step with extended accuracy in the group.
-            volume_step_ext_default (int | Unset): Volume change step with extended accuracy without the group's override.
+            volume_limit (int | Unset): Maximal total volume of open orders and positions in the group. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_limit_default (int | Unset): Volume limit without the group's override. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_limit_ext (int | Unset): Volume limit with extended accuracy in the group. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_limit_ext_default (int | Unset): Volume limit with extended accuracy without the group's override. A
+                whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
+            volume_max (int | Unset): Maximal volume of a deal in the group. A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_max_default (int | Unset): Maximal volume without the group's override. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_max_ext (int | Unset): Maximal volume with extended accuracy in the group. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_max_ext_default (int | Unset): Maximal volume with extended accuracy without the group's override. A
+                whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
+            volume_min (int | Unset): Minimal volume of a deal in the group, in the platform's integer units. A whole number
+                up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating
+                point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit
+                integers.
+            volume_min_default (int | Unset): Minimal volume without the group's override. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_min_ext (int | Unset): Minimal volume with extended accuracy in the group. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_min_ext_default (int | Unset): Minimal volume with extended accuracy without the group's override. A
+                whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
+            volume_step (int | Unset): Volume change step in the group. A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_step_default (int | Unset): Volume change step without the group's override. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_step_ext (int | Unset): Volume change step with extended accuracy in the group. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_step_ext_default (int | Unset): Volume change step with extended accuracy without the group's override. A
+                whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
      """
 
     book_depth_limit: int | Unset = UNSET

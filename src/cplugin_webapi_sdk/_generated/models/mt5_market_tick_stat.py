@@ -56,25 +56,57 @@ class MT5MarketTickStat:
             time (int | Unset): Time the statistics refer to — seconds since 01.01.1970 in the trading time of the trade
                 server.
             time_msc (int | Unset): The same time in milliseconds since 01.01.1970.
-            trade_buy_orders (int | Unset): Number of buy orders received during the session.
-            trade_buy_volume (int | Unset): Volume of buy orders received during the session.
-            trade_buy_volume_ext (int | Unset): Volume of buy orders of the session with extended accuracy.
-            trade_deals (int | Unset): Number of deals of the session.
-            trade_interest (int | Unset): Volume of the effective contracts of the session.
+            trade_buy_orders (int | Unset): Number of buy orders received during the session. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            trade_buy_volume (int | Unset): Volume of buy orders received during the session. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            trade_buy_volume_ext (int | Unset): Volume of buy orders of the session with extended accuracy. A whole number
+                up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating
+                point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit
+                integers.
+            trade_deals (int | Unset): Number of deals of the session. A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            trade_interest (int | Unset): Volume of the effective contracts of the session. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             trade_reserved (list[int] | None | Unset): Reserved words of the trade part of the record, returned exactly as
                 the trade server holds
                 them. Always 20 elements when read from the platform; null when the record is built by the
                 caller and the block is left out.
-            trade_sell_orders (int | Unset): Number of sell orders received during the session.
-            trade_sell_volume (int | Unset): Volume of sell orders received during the session.
-            trade_sell_volume_ext (int | Unset): Volume of sell orders of the session with extended accuracy.
-            trade_turnover (int | Unset): Turnover of the session.
-            trade_volume (int | Unset): Volume of the deals of the session.
-            trade_volume_ext (int | Unset): Volume of the deals of the session with extended accuracy.
-            volume_high (int | Unset): Highest deal volume of the session.
-            volume_high_ext (int | Unset): Highest deal volume of the session with extended accuracy.
-            volume_low (int | Unset): Lowest deal volume of the session.
-            volume_low_ext (int | Unset): Lowest deal volume of the session with extended accuracy.
+            trade_sell_orders (int | Unset): Number of sell orders received during the session. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            trade_sell_volume (int | Unset): Volume of sell orders received during the session. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            trade_sell_volume_ext (int | Unset): Volume of sell orders of the session with extended accuracy. A whole number
+                up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating
+                point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit
+                integers.
+            trade_turnover (int | Unset): Turnover of the session. A whole number up to 18446744073709551615. A JavaScript
+                client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+                (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            trade_volume (int | Unset): Volume of the deals of the session. A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            trade_volume_ext (int | Unset): Volume of the deals of the session with extended accuracy. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_high (int | Unset): Highest deal volume of the session. A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_high_ext (int | Unset): Highest deal volume of the session with extended accuracy. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_low (int | Unset): Lowest deal volume of the session. A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_low_ext (int | Unset): Lowest deal volume of the session with extended accuracy. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
      """
 
     ask_high: float | Unset = UNSET

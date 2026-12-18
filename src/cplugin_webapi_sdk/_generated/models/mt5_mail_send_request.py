@@ -30,7 +30,9 @@ class MT5MailSendRequest:
             attachments (list[MT5MailAttachment] | None | Unset): Files to attach to the message.
             body (None | str | Unset): Body of the message. Transferred whole, without interpretation.
             subject (None | str | Unset): Subject of the message.
-            to (int | Unset): Login of the recipient.
+            to (int | Unset): Login of the recipient. A whole number up to 18446744073709551615. A JavaScript client, or any
+                reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read
+                larger values with a parser that keeps 64-bit integers.
             to_name (None | str | Unset): Name of the recipient.
      """
 

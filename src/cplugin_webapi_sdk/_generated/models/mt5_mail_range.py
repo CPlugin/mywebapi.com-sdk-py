@@ -25,8 +25,12 @@ class MT5MailRange:
     """ Range of logins a message of the internal mail system is addressed to.
 
         Attributes:
-            first_login (int | Unset): First login of the range.
-            last_login (int | Unset): Last login of the range.
+            first_login (int | Unset): First login of the range. A whole number up to 18446744073709551615. A JavaScript
+                client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+                (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            last_login (int | Unset): Last login of the range. A whole number up to 18446744073709551615. A JavaScript
+                client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+                (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             reserved (list[int] | None | Unset): Reserved words of the range record, returned exactly as the trade server
                 holds them.
                 Always 4 elements; empty when the record was not read from the platform.

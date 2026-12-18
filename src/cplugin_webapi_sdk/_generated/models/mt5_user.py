@@ -33,16 +33,22 @@ class MT5User:
         Attributes:
             account (None | str | Unset): Account ID string (external account identifier).
             address (None | str | Unset): Client postal/physical address.
-            agent (int | Unset): Introducing agent login.
+            agent (int | Unset): Introducing agent login. A whole number up to 18446744073709551615. A JavaScript client, or
+                any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1):
+                read larger values with a parser that keeps 64-bit integers.
             api_data (list[MT5ApiDataEntry] | None | Unset): Parameters the applications stored on the account, in table
                 order; `null` when the
                 store is empty. The platform provides at most sixteen slots for a user.
             balance (float | Unset): Current account balance.
             balance_prev_day (float | Unset): Balance at end of previous trading day.
             balance_prev_month (float | Unset): Balance at end of previous calendar month.
-            cert_serial_number (int | Unset): SSL certificate serial number (read-only).
+            cert_serial_number (int | Unset): SSL certificate serial number (read-only). A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             city (None | str | Unset): Client city.
-            client_id (int | Unset): External CRM client ID.
+            client_id (int | Unset): External CRM client ID. A whole number up to 18446744073709551615. A JavaScript client,
+                or any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 -
+                1): read larger values with a parser that keeps 64-bit integers.
             color (int | Unset): Colour tag assigned to the account in MT5 Manager (ARGB uint).
             comment (None | str | Unset): Internal comment on the account.
             commission_agent_daily (float | Unset): Agent commission accrued today.
@@ -76,7 +82,9 @@ class MT5User:
             limit_orders (int | Unset): Maximum number of open orders for the account; zero means no per-account limit.
             limit_positions_value (float | Unset): Maximum total value of open positions for the account; zero means no per-
                 account limit.
-            login (int | Unset): User login (identity, read-only).
+            login (int | Unset): User login (identity, read-only). A whole number up to 18446744073709551615. A JavaScript
+                client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+                (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             middle_name (None | str | Unset): Patronymic / middle name.
             mqid (None | str | Unset): MetaQuotes ID of the client's mobile terminal, used for push notifications. Usually
                 empty —

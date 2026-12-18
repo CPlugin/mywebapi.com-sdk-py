@@ -27,11 +27,19 @@ class MT5Subscription:
 
         Attributes:
             flags (None | str | Unset): Additional subscription property flags.
-            id (int | None | Unset): Identifier of the subscription record. Required when an existing record is updated.
-            login (int | None | Unset): Login of the account the subscription belongs to.
+            id (int | None | Unset): Identifier of the subscription record. Required when an existing record is updated. A
+                whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
+            login (int | None | Unset): Login of the account the subscription belongs to. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             status (MT5SubscriptionStatus | None | Unset): Subscription state.<br/>One of: Active, Suspended, Canceled.
                 Case-insensitive; the numeric value is accepted too. Any other value is refused with error code Validation.
-            subscription (int | None | Unset): Identifier of the subscription configuration the account is subscribed to.
+            subscription (int | None | Unset): Identifier of the subscription configuration the account is subscribed to. A
+                whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
             time_expire (int | None | Unset): End of the subscription, in seconds since 1970-01-01.
             time_renewal (int | None | Unset): Time of the last subscription renewal, in seconds since 1970-01-01.
             time_subscribe (int | None | Unset): Start of the subscription, in seconds since 1970-01-01.

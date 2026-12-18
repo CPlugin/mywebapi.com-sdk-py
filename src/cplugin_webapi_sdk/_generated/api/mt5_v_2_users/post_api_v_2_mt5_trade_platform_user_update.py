@@ -58,7 +58,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5UserApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5UserApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5UserApiResponse.from_dict(response.json())
 
@@ -66,13 +66,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5UserApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5UserApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -89,7 +101,7 @@ def sync_detailed(
     login: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5UserApiResponse]:
+) -> Response[Any | MT5UserApiResponse]:
     r""" Update a user record
 
      <br>
@@ -117,7 +129,9 @@ def sync_detailed(
 
     Args:
         trade_platform (UUID):
-        login (int | Unset):
+        login (int | Unset): A whole number up to 18446744073709551615. A JavaScript client, or
+            any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
         body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
             account, every field optional.
@@ -127,7 +141,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5UserApiResponse]
+        Response[Any | MT5UserApiResponse]
      """
 
 
@@ -153,7 +167,7 @@ def sync(
     login: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5UserApiResponse | None:
+) -> Any | MT5UserApiResponse | None:
     r""" Update a user record
 
      <br>
@@ -181,7 +195,9 @@ def sync(
 
     Args:
         trade_platform (UUID):
-        login (int | Unset):
+        login (int | Unset): A whole number up to 18446744073709551615. A JavaScript client, or
+            any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
         body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
             account, every field optional.
@@ -191,7 +207,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5UserApiResponse
+        Any | MT5UserApiResponse
      """
 
 
@@ -212,7 +228,7 @@ async def asyncio_detailed(
     login: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5UserApiResponse]:
+) -> Response[Any | MT5UserApiResponse]:
     r""" Update a user record
 
      <br>
@@ -240,7 +256,9 @@ async def asyncio_detailed(
 
     Args:
         trade_platform (UUID):
-        login (int | Unset):
+        login (int | Unset): A whole number up to 18446744073709551615. A JavaScript client, or
+            any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
         body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
             account, every field optional.
@@ -250,7 +268,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5UserApiResponse]
+        Response[Any | MT5UserApiResponse]
      """
 
 
@@ -276,7 +294,7 @@ async def asyncio(
     login: int | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5UserApiResponse | None:
+) -> Any | MT5UserApiResponse | None:
     r""" Update a user record
 
      <br>
@@ -304,7 +322,9 @@ async def asyncio(
 
     Args:
         trade_platform (UUID):
-        login (int | Unset):
+        login (int | Unset): A whole number up to 18446744073709551615. A JavaScript client, or
+            any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
         body (MT5UserUpdate | Unset): MT5 user update record: the editable field set of an
             account, every field optional.
@@ -314,7 +334,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5UserApiResponse
+        Any | MT5UserApiResponse
      """
 
 

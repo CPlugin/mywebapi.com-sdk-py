@@ -70,7 +70,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5OrderListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5OrderListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5OrderListApiResponse.from_dict(response.json())
 
@@ -78,13 +78,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5OrderListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5OrderListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -103,7 +115,7 @@ def sync_detailed(
     to: datetime.datetime | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5OrderListApiResponse]:
+) -> Response[Any | MT5OrderListApiResponse]:
     """ Order history of several accounts by symbol
 
      Returns the history orders of the given symbol for the given accounts within a time
@@ -128,7 +140,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5OrderListApiResponse]
+        Response[Any | MT5OrderListApiResponse]
      """
 
 
@@ -158,7 +170,7 @@ def sync(
     to: datetime.datetime | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5OrderListApiResponse | None:
+) -> Any | MT5OrderListApiResponse | None:
     """ Order history of several accounts by symbol
 
      Returns the history orders of the given symbol for the given accounts within a time
@@ -183,7 +195,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5OrderListApiResponse
+        Any | MT5OrderListApiResponse
      """
 
 
@@ -208,7 +220,7 @@ async def asyncio_detailed(
     to: datetime.datetime | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5OrderListApiResponse]:
+) -> Response[Any | MT5OrderListApiResponse]:
     """ Order history of several accounts by symbol
 
      Returns the history orders of the given symbol for the given accounts within a time
@@ -233,7 +245,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5OrderListApiResponse]
+        Response[Any | MT5OrderListApiResponse]
      """
 
 
@@ -263,7 +275,7 @@ async def asyncio(
     to: datetime.datetime | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5OrderListApiResponse | None:
+) -> Any | MT5OrderListApiResponse | None:
     """ Order history of several accounts by symbol
 
      Returns the history orders of the given symbol for the given accounts within a time
@@ -288,7 +300,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5OrderListApiResponse
+        Any | MT5OrderListApiResponse
      """
 
 

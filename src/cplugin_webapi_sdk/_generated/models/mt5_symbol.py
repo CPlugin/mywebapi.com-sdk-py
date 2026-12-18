@@ -91,8 +91,12 @@ class MT5Symbol:
             ie_slip_profit (int | None | Unset): instant execution profit slippage
             ie_timeout (int | None | Unset): Get and set the maximum allowed difference between the time of arrival of the
                 price, at which the client places an order, and the time of the last price.
-            ie_volume_max (int | None | Unset): instant execution max volume
-            ie_volume_max_ext (int | None | Unset): instant execution max volume with extended accuracy
+            ie_volume_max (int | None | Unset): instant execution max volume A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            ie_volume_max_ext (int | None | Unset): instant execution max volume with extended accuracy A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             industry (EnIndustries | None | Unset): Industry
             international (None | str | Unset): internation description
             isin (None | str | Unset): ISIN
@@ -169,14 +173,31 @@ class MT5Symbol:
             time_start (datetime.datetime | None | Unset): trade start date
             trade_flags (None | str | Unset): EnTradeFlags
             trade_mode (EnTradeMode | None | Unset): EnTradeMode
-            volume_limit (int | None | Unset): cumulative positions and orders limit
-            volume_limit_ext (int | None | Unset): cumulative positions and orders limit with extended accuracy
-            volume_max (int | None | Unset): maximal volume
-            volume_max_ext (int | None | Unset): maximal volume with extended accuracy
-            volume_min (int | None | Unset): minimal volume
-            volume_min_ext (int | None | Unset): minimal volume with extended accuracy
-            volume_step (int | None | Unset): volume step
-            volume_step_ext (int | None | Unset): volume step with extended accuracy
+            volume_limit (int | None | Unset): cumulative positions and orders limit A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_limit_ext (int | None | Unset): cumulative positions and orders limit with extended accuracy A whole
+                number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
+            volume_max (int | None | Unset): maximal volume A whole number up to 18446744073709551615. A JavaScript client,
+                or any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 -
+                1): read larger values with a parser that keeps 64-bit integers.
+            volume_max_ext (int | None | Unset): maximal volume with extended accuracy A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_min (int | None | Unset): minimal volume A whole number up to 18446744073709551615. A JavaScript client,
+                or any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 -
+                1): read larger values with a parser that keeps 64-bit integers.
+            volume_min_ext (int | None | Unset): minimal volume with extended accuracy A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_step (int | None | Unset): volume step A whole number up to 18446744073709551615. A JavaScript client, or
+                any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1):
+                read larger values with a parser that keeps 64-bit integers.
+            volume_step_ext (int | None | Unset): volume step with extended accuracy A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
      """
 
     accrued_interest: float | None | Unset = UNSET
