@@ -107,8 +107,10 @@ def sync_detailed(
     """ Order history of several accounts by symbol
 
      Returns the history orders of the given symbol for the given accounts within a time
-    window. Omitted bounds mean the whole history: from 01.01.1970 to the newest record. The
-    result is not paginated: the whole window is returned at once.
+    window. The result is not paginated: the whole window is returned at once.
+    The window is limited to 31 days: `from` is required, `to` defaults to the current
+    server time, and a missing start, a longer window or a start later than the end is refused
+    as invalid. At most 1,000 logins may be named in one request.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -160,8 +162,10 @@ def sync(
     """ Order history of several accounts by symbol
 
      Returns the history orders of the given symbol for the given accounts within a time
-    window. Omitted bounds mean the whole history: from 01.01.1970 to the newest record. The
-    result is not paginated: the whole window is returned at once.
+    window. The result is not paginated: the whole window is returned at once.
+    The window is limited to 31 days: `from` is required, `to` defaults to the current
+    server time, and a missing start, a longer window or a start later than the end is refused
+    as invalid. At most 1,000 logins may be named in one request.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -208,8 +212,10 @@ async def asyncio_detailed(
     """ Order history of several accounts by symbol
 
      Returns the history orders of the given symbol for the given accounts within a time
-    window. Omitted bounds mean the whole history: from 01.01.1970 to the newest record. The
-    result is not paginated: the whole window is returned at once.
+    window. The result is not paginated: the whole window is returned at once.
+    The window is limited to 31 days: `from` is required, `to` defaults to the current
+    server time, and a missing start, a longer window or a start later than the end is refused
+    as invalid. At most 1,000 logins may be named in one request.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -261,8 +267,10 @@ async def asyncio(
     """ Order history of several accounts by symbol
 
      Returns the history orders of the given symbol for the given accounts within a time
-    window. Omitted bounds mean the whole history: from 01.01.1970 to the newest record. The
-    result is not paginated: the whole window is returned at once.
+    window. The result is not paginated: the whole window is returned at once.
+    The window is limited to 31 days: `from` is required, `to` defaults to the current
+    server time, and a missing start, a longer window or a start later than the end is refused
+    as invalid. At most 1,000 logins may be named in one request.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

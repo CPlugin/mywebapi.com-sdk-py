@@ -19,12 +19,16 @@ def _get_kwargs(
     trade_platform: UUID,
     *,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_timeout, Unset):
         headers["X-Request-Timeout"] = str(x_request_timeout)
 
+
+    if not isinstance(x_mt4_text_encoding, Unset):
+        headers["X-MT4-Text-Encoding"] = x_mt4_text_encoding
 
 
 
@@ -71,6 +75,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> Response[MT4ExposureValueListApiResponse]:
     """ Get the exposure of every currency
@@ -85,9 +90,18 @@ def sync_detailed(
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
+    **Text encoding (MT4 v2):** send `X-MT4-Text-Encoding` to choose how this call's 8-bit native
+    strings are interpreted; without it the trade platform connection's configured codec applies. The
+    choice is request-scoped and never changes another caller's answer or the connection. One answer
+    decodes with one codec only: a value written by a caller under a different encoding may come back
+    distorted — wrong but valid characters, or U+FFFD where its bytes are invalid in the chosen codec. A
+    partial update encodes only the fields it carries and leaves every other native field byte-for-byte
+    untouched.
+
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
+        x_mt4_text_encoding (str | Unset):  Example: windows-1251.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -101,6 +115,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         trade_platform=trade_platform,
 x_request_timeout=x_request_timeout,
+x_mt4_text_encoding=x_mt4_text_encoding,
 
     )
 
@@ -115,6 +130,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> MT4ExposureValueListApiResponse | None:
     """ Get the exposure of every currency
@@ -129,9 +145,18 @@ def sync(
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
+    **Text encoding (MT4 v2):** send `X-MT4-Text-Encoding` to choose how this call's 8-bit native
+    strings are interpreted; without it the trade platform connection's configured codec applies. The
+    choice is request-scoped and never changes another caller's answer or the connection. One answer
+    decodes with one codec only: a value written by a caller under a different encoding may come back
+    distorted — wrong but valid characters, or U+FFFD where its bytes are invalid in the chosen codec. A
+    partial update encodes only the fields it carries and leaves every other native field byte-for-byte
+    untouched.
+
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
+        x_mt4_text_encoding (str | Unset):  Example: windows-1251.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -146,6 +171,7 @@ def sync(
         trade_platform=trade_platform,
 client=client,
 x_request_timeout=x_request_timeout,
+x_mt4_text_encoding=x_mt4_text_encoding,
 
     ).parsed
 
@@ -154,6 +180,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> Response[MT4ExposureValueListApiResponse]:
     """ Get the exposure of every currency
@@ -168,9 +195,18 @@ async def asyncio_detailed(
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
+    **Text encoding (MT4 v2):** send `X-MT4-Text-Encoding` to choose how this call's 8-bit native
+    strings are interpreted; without it the trade platform connection's configured codec applies. The
+    choice is request-scoped and never changes another caller's answer or the connection. One answer
+    decodes with one codec only: a value written by a caller under a different encoding may come back
+    distorted — wrong but valid characters, or U+FFFD where its bytes are invalid in the chosen codec. A
+    partial update encodes only the fields it carries and leaves every other native field byte-for-byte
+    untouched.
+
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
+        x_mt4_text_encoding (str | Unset):  Example: windows-1251.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -184,6 +220,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         trade_platform=trade_platform,
 x_request_timeout=x_request_timeout,
+x_mt4_text_encoding=x_mt4_text_encoding,
 
     )
 
@@ -198,6 +235,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> MT4ExposureValueListApiResponse | None:
     """ Get the exposure of every currency
@@ -212,9 +250,18 @@ async def asyncio(
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
 
+    **Text encoding (MT4 v2):** send `X-MT4-Text-Encoding` to choose how this call's 8-bit native
+    strings are interpreted; without it the trade platform connection's configured codec applies. The
+    choice is request-scoped and never changes another caller's answer or the connection. One answer
+    decodes with one codec only: a value written by a caller under a different encoding may come back
+    distorted — wrong but valid characters, or U+FFFD where its bytes are invalid in the chosen codec. A
+    partial update encodes only the fields it carries and leaves every other native field byte-for-byte
+    untouched.
+
     Args:
         trade_platform (UUID):
         x_request_timeout (float | Unset):
+        x_mt4_text_encoding (str | Unset):  Example: windows-1251.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -229,5 +276,6 @@ async def asyncio(
         trade_platform=trade_platform,
 client=client,
 x_request_timeout=x_request_timeout,
+x_mt4_text_encoding=x_mt4_text_encoding,
 
     )).parsed

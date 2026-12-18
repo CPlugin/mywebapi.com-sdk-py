@@ -126,9 +126,12 @@ def sync_detailed(
                 rescaling.
 
     <br>
-      `from` and `to` are optional: without `from` the window starts at
-                the beginning of the history, without `to` it ends at the current server
-                time. `limit` is 0 by default and returns the whole window; a positive value
+      `from` and `to` are optional: without `to` the window ends at the
+                current server time, without `from` it starts 366 days before the end. A window
+                longer than 366 days, or one whose `from` is later than `to`, is refused as
+                invalid: read longer history a year at a time. The start is moved back to the
+                beginning of its bar, so the first bar covers its whole period, not only the minutes
+                after `from`. `limit` is 0 by default and returns the whole window; a positive value
                 caps the returned bars and sets `truncated`. There is no pagination: to read
                 further, repeat the request with `from` moved past the last returned bar.
 
@@ -211,9 +214,12 @@ def sync(
                 rescaling.
 
     <br>
-      `from` and `to` are optional: without `from` the window starts at
-                the beginning of the history, without `to` it ends at the current server
-                time. `limit` is 0 by default and returns the whole window; a positive value
+      `from` and `to` are optional: without `to` the window ends at the
+                current server time, without `from` it starts 366 days before the end. A window
+                longer than 366 days, or one whose `from` is later than `to`, is refused as
+                invalid: read longer history a year at a time. The start is moved back to the
+                beginning of its bar, so the first bar covers its whole period, not only the minutes
+                after `from`. `limit` is 0 by default and returns the whole window; a positive value
                 caps the returned bars and sets `truncated`. There is no pagination: to read
                 further, repeat the request with `from` moved past the last returned bar.
 
@@ -291,9 +297,12 @@ async def asyncio_detailed(
                 rescaling.
 
     <br>
-      `from` and `to` are optional: without `from` the window starts at
-                the beginning of the history, without `to` it ends at the current server
-                time. `limit` is 0 by default and returns the whole window; a positive value
+      `from` and `to` are optional: without `to` the window ends at the
+                current server time, without `from` it starts 366 days before the end. A window
+                longer than 366 days, or one whose `from` is later than `to`, is refused as
+                invalid: read longer history a year at a time. The start is moved back to the
+                beginning of its bar, so the first bar covers its whole period, not only the minutes
+                after `from`. `limit` is 0 by default and returns the whole window; a positive value
                 caps the returned bars and sets `truncated`. There is no pagination: to read
                 further, repeat the request with `from` moved past the last returned bar.
 
@@ -376,9 +385,12 @@ async def asyncio(
                 rescaling.
 
     <br>
-      `from` and `to` are optional: without `from` the window starts at
-                the beginning of the history, without `to` it ends at the current server
-                time. `limit` is 0 by default and returns the whole window; a positive value
+      `from` and `to` are optional: without `to` the window ends at the
+                current server time, without `from` it starts 366 days before the end. A window
+                longer than 366 days, or one whose `from` is later than `to`, is refused as
+                invalid: read longer history a year at a time. The start is moved back to the
+                beginning of its bar, so the first bar covers its whole period, not only the minutes
+                after `from`. `limit` is 0 by default and returns the whole window; a positive value
                 caps the returned bars and sets `truncated`. There is no pagination: to read
                 further, repeat the request with `from` moved past the last returned bar.
 

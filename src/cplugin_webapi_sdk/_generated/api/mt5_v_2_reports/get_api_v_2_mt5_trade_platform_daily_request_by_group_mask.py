@@ -92,7 +92,10 @@ def sync_detailed(
 
      Returns the daily reports of every account in the groups matching the mask, for the
     requested period, with the positions and pending orders open at the end of each day.
-    The result is not paginated: the whole set is returned at once. Times are seconds since
+    The result is not paginated: the whole set is returned at once, so the window is limited
+    to 31 days: `from` is required, `to` defaults to the current server time, and a
+    missing start, a longer window or a start later than the end is refused as invalid. Times are
+    seconds since
     01.01.1970 as the trade server counts them.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -143,7 +146,10 @@ def sync(
 
      Returns the daily reports of every account in the groups matching the mask, for the
     requested period, with the positions and pending orders open at the end of each day.
-    The result is not paginated: the whole set is returned at once. Times are seconds since
+    The result is not paginated: the whole set is returned at once, so the window is limited
+    to 31 days: `from` is required, `to` defaults to the current server time, and a
+    missing start, a longer window or a start later than the end is refused as invalid. Times are
+    seconds since
     01.01.1970 as the trade server counts them.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -189,7 +195,10 @@ async def asyncio_detailed(
 
      Returns the daily reports of every account in the groups matching the mask, for the
     requested period, with the positions and pending orders open at the end of each day.
-    The result is not paginated: the whole set is returned at once. Times are seconds since
+    The result is not paginated: the whole set is returned at once, so the window is limited
+    to 31 days: `from` is required, `to` defaults to the current server time, and a
+    missing start, a longer window or a start later than the end is refused as invalid. Times are
+    seconds since
     01.01.1970 as the trade server counts them.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
@@ -240,7 +249,10 @@ async def asyncio(
 
      Returns the daily reports of every account in the groups matching the mask, for the
     requested period, with the positions and pending orders open at the end of each day.
-    The result is not paginated: the whole set is returned at once. Times are seconds since
+    The result is not paginated: the whole set is returned at once, so the window is limited
+    to 31 days: `from` is required, `to` defaults to the current server time, and a
+    missing start, a longer window or a start later than the end is refused as invalid. Times are
+    seconds since
     01.01.1970 as the trade server counts them.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the

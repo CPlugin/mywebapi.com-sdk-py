@@ -98,8 +98,10 @@ def sync_detailed(
     """ Order history by group
 
      Returns the orders of every login in the groups matching the mask within a time
-    window. Omitted bounds mean the whole history: from 01.01.1970 to the latest
-    moment. The result is not paginated: the whole window is returned at once.
+    window. The result is not paginated: the whole window is returned at once.
+    The window is limited to 31 days: `from` is required, `to` defaults to the current
+    server time, and a missing start, a longer window or a start later than the end is refused
+    as invalid.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -148,8 +150,10 @@ def sync(
     """ Order history by group
 
      Returns the orders of every login in the groups matching the mask within a time
-    window. Omitted bounds mean the whole history: from 01.01.1970 to the latest
-    moment. The result is not paginated: the whole window is returned at once.
+    window. The result is not paginated: the whole window is returned at once.
+    The window is limited to 31 days: `from` is required, `to` defaults to the current
+    server time, and a missing start, a longer window or a start later than the end is refused
+    as invalid.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -193,8 +197,10 @@ async def asyncio_detailed(
     """ Order history by group
 
      Returns the orders of every login in the groups matching the mask within a time
-    window. Omitted bounds mean the whole history: from 01.01.1970 to the latest
-    moment. The result is not paginated: the whole window is returned at once.
+    window. The result is not paginated: the whole window is returned at once.
+    The window is limited to 31 days: `from` is required, `to` defaults to the current
+    server time, and a missing start, a longer window or a start later than the end is refused
+    as invalid.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -243,8 +249,10 @@ async def asyncio(
     """ Order history by group
 
      Returns the orders of every login in the groups matching the mask within a time
-    window. Omitted bounds mean the whole history: from 01.01.1970 to the latest
-    moment. The result is not paginated: the whole window is returned at once.
+    window. The result is not paginated: the whole window is returned at once.
+    The window is limited to 31 days: `from` is required, `to` defaults to the current
+    server time, and a missing start, a longer window or a start later than the end is refused
+    as invalid.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.

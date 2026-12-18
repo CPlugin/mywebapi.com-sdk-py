@@ -91,6 +91,10 @@ def sync_detailed(
     that says so. The command is a request to the plugin, not a stored record: whether it is safe
     to repeat is decided by the plugin.
 
+    A plugin can do anything the trade server allows, including changing balances and orders, so
+    the call needs the sensitive-settings update permission. The data is limited to 1 MiB
+    (1,048,576 bytes); a larger request is refused as invalid before anything is sent.
+
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
     the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
@@ -144,6 +148,10 @@ def sync(
     that says so. The command is a request to the plugin, not a stored record: whether it is safe
     to repeat is decided by the plugin.
 
+    A plugin can do anything the trade server allows, including changing balances and orders, so
+    the call needs the sensitive-settings update permission. The data is limited to 1 MiB
+    (1,048,576 bytes); a larger request is refused as invalid before anything is sent.
+
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
     the trade server: nothing was changed and the request is safe to repeat. `X-Request-Outcome:
@@ -191,6 +199,10 @@ async def asyncio_detailed(
     A server without such a plugin refuses the command, which is answered with the platform error
     that says so. The command is a request to the plugin, not a stored record: whether it is safe
     to repeat is decided by the plugin.
+
+    A plugin can do anything the trade server allows, including changing balances and orders, so
+    the call needs the sensitive-settings update permission. The data is limited to 1 MiB
+    (1,048,576 bytes); a larger request is refused as invalid before anything is sent.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -244,6 +256,10 @@ async def asyncio(
     A server without such a plugin refuses the command, which is answered with the platform error
     that says so. The command is a request to the plugin, not a stored record: whether it is safe
     to repeat is decided by the plugin.
+
+    A plugin can do anything the trade server allows, including changing balances and orders, so
+    the call needs the sensitive-settings update permission. The data is limited to 1 MiB
+    (1,048,576 bytes); a larger request is refused as invalid before anything is sent.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached

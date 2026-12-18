@@ -22,12 +22,16 @@ def _get_kwargs(
     *,
     body: MT4TradeUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_timeout, Unset):
         headers["X-Request-Timeout"] = str(x_request_timeout)
 
+
+    if not isinstance(x_mt4_text_encoding, Unset):
+        headers["X-MT4-Text-Encoding"] = x_mt4_text_encoding
 
 
 
@@ -81,6 +85,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: MT4TradeUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> Response[MT4TradeApiResponse]:
     """ Modify trade record (admin)
@@ -113,10 +118,19 @@ def sync_detailed(
     consumed what it read. Check the result before repeating the request: a blind retry can apply it
     twice or lose what was read.
 
+    **Text encoding (MT4 v2):** send `X-MT4-Text-Encoding` to choose how this call's 8-bit native
+    strings are interpreted; without it the trade platform connection's configured codec applies. The
+    choice is request-scoped and never changes another caller's answer or the connection. One answer
+    decodes with one codec only: a value written by a caller under a different encoding may come back
+    distorted — wrong but valid characters, or U+FFFD where its bytes are invalid in the chosen codec. A
+    partial update encodes only the fields it carries and leaves every other native field byte-for-byte
+    untouched.
+
     Args:
         trade_platform (UUID):
         ticket (int):
         x_request_timeout (float | Unset):
+        x_mt4_text_encoding (str | Unset):  Example: windows-1251.
         body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
@@ -147,6 +161,7 @@ def sync_detailed(
 ticket=ticket,
 body=body,
 x_request_timeout=x_request_timeout,
+x_mt4_text_encoding=x_mt4_text_encoding,
 
     )
 
@@ -163,6 +178,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: MT4TradeUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> MT4TradeApiResponse | None:
     """ Modify trade record (admin)
@@ -195,10 +211,19 @@ def sync(
     consumed what it read. Check the result before repeating the request: a blind retry can apply it
     twice or lose what was read.
 
+    **Text encoding (MT4 v2):** send `X-MT4-Text-Encoding` to choose how this call's 8-bit native
+    strings are interpreted; without it the trade platform connection's configured codec applies. The
+    choice is request-scoped and never changes another caller's answer or the connection. One answer
+    decodes with one codec only: a value written by a caller under a different encoding may come back
+    distorted — wrong but valid characters, or U+FFFD where its bytes are invalid in the chosen codec. A
+    partial update encodes only the fields it carries and leaves every other native field byte-for-byte
+    untouched.
+
     Args:
         trade_platform (UUID):
         ticket (int):
         x_request_timeout (float | Unset):
+        x_mt4_text_encoding (str | Unset):  Example: windows-1251.
         body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
@@ -230,6 +255,7 @@ ticket=ticket,
 client=client,
 body=body,
 x_request_timeout=x_request_timeout,
+x_mt4_text_encoding=x_mt4_text_encoding,
 
     ).parsed
 
@@ -240,6 +266,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: MT4TradeUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> Response[MT4TradeApiResponse]:
     """ Modify trade record (admin)
@@ -272,10 +299,19 @@ async def asyncio_detailed(
     consumed what it read. Check the result before repeating the request: a blind retry can apply it
     twice or lose what was read.
 
+    **Text encoding (MT4 v2):** send `X-MT4-Text-Encoding` to choose how this call's 8-bit native
+    strings are interpreted; without it the trade platform connection's configured codec applies. The
+    choice is request-scoped and never changes another caller's answer or the connection. One answer
+    decodes with one codec only: a value written by a caller under a different encoding may come back
+    distorted — wrong but valid characters, or U+FFFD where its bytes are invalid in the chosen codec. A
+    partial update encodes only the fields it carries and leaves every other native field byte-for-byte
+    untouched.
+
     Args:
         trade_platform (UUID):
         ticket (int):
         x_request_timeout (float | Unset):
+        x_mt4_text_encoding (str | Unset):  Example: windows-1251.
         body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
@@ -306,6 +342,7 @@ async def asyncio_detailed(
 ticket=ticket,
 body=body,
 x_request_timeout=x_request_timeout,
+x_mt4_text_encoding=x_mt4_text_encoding,
 
     )
 
@@ -322,6 +359,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: MT4TradeUpdate | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
+    x_mt4_text_encoding: str | Unset = UNSET,
 
 ) -> MT4TradeApiResponse | None:
     """ Modify trade record (admin)
@@ -354,10 +392,19 @@ async def asyncio(
     consumed what it read. Check the result before repeating the request: a blind retry can apply it
     twice or lose what was read.
 
+    **Text encoding (MT4 v2):** send `X-MT4-Text-Encoding` to choose how this call's 8-bit native
+    strings are interpreted; without it the trade platform connection's configured codec applies. The
+    choice is request-scoped and never changes another caller's answer or the connection. One answer
+    decodes with one codec only: a value written by a caller under a different encoding may come back
+    distorted — wrong but valid characters, or U+FFFD where its bytes are invalid in the chosen codec. A
+    partial update encodes only the fields it carries and leaves every other native field byte-for-byte
+    untouched.
+
     Args:
         trade_platform (UUID):
         ticket (int):
         x_request_timeout (float | Unset):
+        x_mt4_text_encoding (str | Unset):  Example: windows-1251.
         body (MT4TradeUpdate | Unset): input for the admin direct-edit endpoint
             `AdmTradeRecordModify`. Only the fields a back-office tool would
             legitimately need to adjust are exposed; everything else (order id,
@@ -389,5 +436,6 @@ ticket=ticket,
 client=client,
 body=body,
 x_request_timeout=x_request_timeout,
+x_mt4_text_encoding=x_mt4_text_encoding,
 
     )).parsed

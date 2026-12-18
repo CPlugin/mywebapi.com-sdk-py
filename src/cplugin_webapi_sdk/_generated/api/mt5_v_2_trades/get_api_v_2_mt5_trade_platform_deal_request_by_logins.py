@@ -105,6 +105,9 @@ def sync_detailed(
     """ Deals by a list of logins
 
      Returns the deals of several accounts in one call, for the requested time window.
+    The window is limited to 31 days: `from` is required, `to` defaults to the current
+    server time, and a missing start, a longer window or a start later than the end is refused
+    as invalid. At most 1,000 logins may be named in one request.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -153,6 +156,9 @@ def sync(
     """ Deals by a list of logins
 
      Returns the deals of several accounts in one call, for the requested time window.
+    The window is limited to 31 days: `from` is required, `to` defaults to the current
+    server time, and a missing start, a longer window or a start later than the end is refused
+    as invalid. At most 1,000 logins may be named in one request.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -196,6 +202,9 @@ async def asyncio_detailed(
     """ Deals by a list of logins
 
      Returns the deals of several accounts in one call, for the requested time window.
+    The window is limited to 31 days: `from` is required, `to` defaults to the current
+    server time, and a missing start, a longer window or a start later than the end is refused
+    as invalid. At most 1,000 logins may be named in one request.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -244,6 +253,9 @@ async def asyncio(
     """ Deals by a list of logins
 
      Returns the deals of several accounts in one call, for the requested time window.
+    The window is limited to 31 days: `from` is required, `to` defaults to the current
+    server time, and a missing start, a longer window or a start later than the end is refused
+    as invalid. At most 1,000 logins may be named in one request.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
