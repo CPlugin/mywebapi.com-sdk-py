@@ -44,7 +44,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5GroupSymbolListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5GroupSymbolListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5GroupSymbolListApiResponse.from_dict(response.json())
 
@@ -52,13 +52,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5GroupSymbolListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5GroupSymbolListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -74,7 +86,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5GroupSymbolListApiResponse]:
+) -> Response[Any | MT5GroupSymbolListApiResponse]:
     """ Get the symbol settings of a group
 
      Returns every symbol entry the group holds, each as the whole platform record: the value in
@@ -95,7 +107,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5GroupSymbolListApiResponse]
+        Response[Any | MT5GroupSymbolListApiResponse]
      """
 
 
@@ -119,7 +131,7 @@ def sync(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5GroupSymbolListApiResponse | None:
+) -> Any | MT5GroupSymbolListApiResponse | None:
     """ Get the symbol settings of a group
 
      Returns every symbol entry the group holds, each as the whole platform record: the value in
@@ -140,7 +152,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5GroupSymbolListApiResponse
+        Any | MT5GroupSymbolListApiResponse
      """
 
 
@@ -159,7 +171,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5GroupSymbolListApiResponse]:
+) -> Response[Any | MT5GroupSymbolListApiResponse]:
     """ Get the symbol settings of a group
 
      Returns every symbol entry the group holds, each as the whole platform record: the value in
@@ -180,7 +192,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5GroupSymbolListApiResponse]
+        Response[Any | MT5GroupSymbolListApiResponse]
      """
 
 
@@ -204,7 +216,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5GroupSymbolListApiResponse | None:
+) -> Any | MT5GroupSymbolListApiResponse | None:
     """ Get the symbol settings of a group
 
      Returns every symbol entry the group holds, each as the whole platform record: the value in
@@ -225,7 +237,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5GroupSymbolListApiResponse
+        Any | MT5GroupSymbolListApiResponse
      """
 
 

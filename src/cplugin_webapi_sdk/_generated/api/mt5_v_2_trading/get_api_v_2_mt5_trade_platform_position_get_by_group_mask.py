@@ -44,7 +44,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5PositionListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5PositionListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5PositionListApiResponse.from_dict(response.json())
 
@@ -52,13 +52,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5PositionListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5PositionListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -74,7 +86,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5PositionListApiResponse]:
+) -> Response[Any | MT5PositionListApiResponse]:
     """ Open positions of a group
 
      Returns the open positions of every login in the groups matching the mask. The result is
@@ -93,7 +105,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5PositionListApiResponse]
+        Response[Any | MT5PositionListApiResponse]
      """
 
 
@@ -117,7 +129,7 @@ def sync(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5PositionListApiResponse | None:
+) -> Any | MT5PositionListApiResponse | None:
     """ Open positions of a group
 
      Returns the open positions of every login in the groups matching the mask. The result is
@@ -136,7 +148,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5PositionListApiResponse
+        Any | MT5PositionListApiResponse
      """
 
 
@@ -155,7 +167,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5PositionListApiResponse]:
+) -> Response[Any | MT5PositionListApiResponse]:
     """ Open positions of a group
 
      Returns the open positions of every login in the groups matching the mask. The result is
@@ -174,7 +186,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5PositionListApiResponse]
+        Response[Any | MT5PositionListApiResponse]
      """
 
 
@@ -198,7 +210,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5PositionListApiResponse | None:
+) -> Any | MT5PositionListApiResponse | None:
     """ Open positions of a group
 
      Returns the open positions of every login in the groups matching the mask. The result is
@@ -217,7 +229,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5PositionListApiResponse
+        Any | MT5PositionListApiResponse
      """
 
 

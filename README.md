@@ -87,6 +87,7 @@ at_risk = [m for m in margins if 0 < m["level"] < 100]
 summary = client.mt5.summary_get_all(tp)          # MT4: client.mt4.summary_get_all(tp)
 exposure = client.mt5.exposure_get_all(tp)        # MT4: client.mt4.exposure_get(tp)
 gold = client.mt5.summary_get(tp, "XAUUSD")
+in_eur = client.mt5.exposure_get_all(tp, currency="EUR")   # MT5 only: report currency; default = the manager's current one
 ```
 
 **Work with subscriptions and user certificates** (`SubscriptionCfgRequest`, `UserCertGet`):
@@ -126,7 +127,7 @@ pip install mywebapi-sdk            # REST client
 pip install "mywebapi-sdk[signalr]" # plus the real-time client
 ```
 
-The package is on [PyPI](https://pypi.org/project/mywebapi-sdk/) and needs Python 3.10 or later. The distribution is `mywebapi-sdk`; the import name is `cplugin_webapi_sdk`. While it is at `0.x`, a minor release may break compatibility, so pin an exact version (`mywebapi-sdk==0.11.0`).
+The package is on [PyPI](https://pypi.org/project/mywebapi-sdk/) and needs Python 3.10 or later. The distribution is `mywebapi-sdk`; the import name is `cplugin_webapi_sdk`. While it is at `0.x`, a minor release may break compatibility, so pin an exact version (`mywebapi-sdk==0.12.0`).
 
 To work on the SDK itself, install from a checkout of this repository:
 

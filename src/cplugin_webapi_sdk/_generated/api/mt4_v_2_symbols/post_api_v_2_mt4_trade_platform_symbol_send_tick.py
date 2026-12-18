@@ -61,7 +61,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> BooleanApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | BooleanApiResponse | None:
     if response.status_code == 200:
         response_200 = BooleanApiResponse.from_dict(response.json())
 
@@ -69,13 +69,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[BooleanApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | BooleanApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -94,7 +106,7 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[BooleanApiResponse]:
+) -> Response[Any | BooleanApiResponse]:
     """ Send synthetic tick
 
      Injects a synthetic tick into the MT4 server for the given symbol — used to keep the feed alive on
@@ -140,7 +152,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BooleanApiResponse]
+        Response[Any | BooleanApiResponse]
      """
 
 
@@ -170,7 +182,7 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> BooleanApiResponse | None:
+) -> Any | BooleanApiResponse | None:
     """ Send synthetic tick
 
      Injects a synthetic tick into the MT4 server for the given symbol — used to keep the feed alive on
@@ -216,7 +228,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BooleanApiResponse
+        Any | BooleanApiResponse
      """
 
 
@@ -241,7 +253,7 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[BooleanApiResponse]:
+) -> Response[Any | BooleanApiResponse]:
     """ Send synthetic tick
 
      Injects a synthetic tick into the MT4 server for the given symbol — used to keep the feed alive on
@@ -287,7 +299,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BooleanApiResponse]
+        Response[Any | BooleanApiResponse]
      """
 
 
@@ -317,7 +329,7 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> BooleanApiResponse | None:
+) -> Any | BooleanApiResponse | None:
     """ Send synthetic tick
 
      Injects a synthetic tick into the MT4 server for the given symbol — used to keep the feed alive on
@@ -363,7 +375,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BooleanApiResponse
+        Any | BooleanApiResponse
      """
 
 

@@ -69,7 +69,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT4TickRecordListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT4TickRecordListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT4TickRecordListApiResponse.from_dict(response.json())
 
@@ -77,13 +77,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT4TickRecordListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT4TickRecordListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -103,7 +115,7 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4TickRecordListApiResponse]:
+) -> Response[Any | MT4TickRecordListApiResponse]:
     """ Get historical ticks
 
      Historical ticks for a symbol over a date range.
@@ -112,6 +124,9 @@ def sync_detailed(
     `flags` controls whether raw and/or normalised ticks are
     included (defaults to `All`). Heavy endpoint — pair with
     `Idempotency-Key` for retry safety.
+
+    `end` must be later than `start`, and both must lie between 1901-12-13 and 2038-01-19 (the platform
+    stores the time in 32 bits); otherwise the call is refused with `Validation`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -140,7 +155,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4TickRecordListApiResponse]
+        Response[Any | MT4TickRecordListApiResponse]
      """
 
 
@@ -172,7 +187,7 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4TickRecordListApiResponse | None:
+) -> Any | MT4TickRecordListApiResponse | None:
     """ Get historical ticks
 
      Historical ticks for a symbol over a date range.
@@ -181,6 +196,9 @@ def sync(
     `flags` controls whether raw and/or normalised ticks are
     included (defaults to `All`). Heavy endpoint — pair with
     `Idempotency-Key` for retry safety.
+
+    `end` must be later than `start`, and both must lie between 1901-12-13 and 2038-01-19 (the platform
+    stores the time in 32 bits); otherwise the call is refused with `Validation`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -209,7 +227,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4TickRecordListApiResponse
+        Any | MT4TickRecordListApiResponse
      """
 
 
@@ -236,7 +254,7 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4TickRecordListApiResponse]:
+) -> Response[Any | MT4TickRecordListApiResponse]:
     """ Get historical ticks
 
      Historical ticks for a symbol over a date range.
@@ -245,6 +263,9 @@ async def asyncio_detailed(
     `flags` controls whether raw and/or normalised ticks are
     included (defaults to `All`). Heavy endpoint — pair with
     `Idempotency-Key` for retry safety.
+
+    `end` must be later than `start`, and both must lie between 1901-12-13 and 2038-01-19 (the platform
+    stores the time in 32 bits); otherwise the call is refused with `Validation`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -273,7 +294,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4TickRecordListApiResponse]
+        Response[Any | MT4TickRecordListApiResponse]
      """
 
 
@@ -305,7 +326,7 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4TickRecordListApiResponse | None:
+) -> Any | MT4TickRecordListApiResponse | None:
     """ Get historical ticks
 
      Historical ticks for a symbol over a date range.
@@ -314,6 +335,9 @@ async def asyncio(
     `flags` controls whether raw and/or normalised ticks are
     included (defaults to `All`). Heavy endpoint — pair with
     `Idempotency-Key` for retry safety.
+
+    `end` must be later than `start`, and both must lie between 1901-12-13 and 2038-01-19 (the platform
+    stores the time in 32 bits); otherwise the call is refused with `Validation`.
 
     **Timeout:** 30 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -342,7 +366,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4TickRecordListApiResponse
+        Any | MT4TickRecordListApiResponse
      """
 
 

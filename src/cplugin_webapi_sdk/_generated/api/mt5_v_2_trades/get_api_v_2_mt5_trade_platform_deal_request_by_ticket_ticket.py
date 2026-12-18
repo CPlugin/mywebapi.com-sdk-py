@@ -44,7 +44,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5DealApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5DealApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5DealApiResponse.from_dict(response.json())
 
@@ -52,13 +52,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5DealApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5DealApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -74,7 +86,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5DealApiResponse]:
+) -> Response[Any | MT5DealApiResponse]:
     """ Deal by a ticket
 
      Reads a single deal from the server history by its ticket number.
@@ -84,7 +96,9 @@ def sync_detailed(
 
     Args:
         trade_platform (UUID):
-        ticket (int):
+        ticket (int): A whole number up to 18446744073709551615. A JavaScript client, or any
+            reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
 
     Raises:
@@ -92,7 +106,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5DealApiResponse]
+        Response[Any | MT5DealApiResponse]
      """
 
 
@@ -116,7 +130,7 @@ def sync(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5DealApiResponse | None:
+) -> Any | MT5DealApiResponse | None:
     """ Deal by a ticket
 
      Reads a single deal from the server history by its ticket number.
@@ -126,7 +140,9 @@ def sync(
 
     Args:
         trade_platform (UUID):
-        ticket (int):
+        ticket (int): A whole number up to 18446744073709551615. A JavaScript client, or any
+            reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
 
     Raises:
@@ -134,7 +150,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5DealApiResponse
+        Any | MT5DealApiResponse
      """
 
 
@@ -153,7 +169,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5DealApiResponse]:
+) -> Response[Any | MT5DealApiResponse]:
     """ Deal by a ticket
 
      Reads a single deal from the server history by its ticket number.
@@ -163,7 +179,9 @@ async def asyncio_detailed(
 
     Args:
         trade_platform (UUID):
-        ticket (int):
+        ticket (int): A whole number up to 18446744073709551615. A JavaScript client, or any
+            reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
 
     Raises:
@@ -171,7 +189,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5DealApiResponse]
+        Response[Any | MT5DealApiResponse]
      """
 
 
@@ -195,7 +213,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5DealApiResponse | None:
+) -> Any | MT5DealApiResponse | None:
     """ Deal by a ticket
 
      Reads a single deal from the server history by its ticket number.
@@ -205,7 +223,9 @@ async def asyncio(
 
     Args:
         trade_platform (UUID):
-        ticket (int):
+        ticket (int): A whole number up to 18446744073709551615. A JavaScript client, or any
+            reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
 
     Raises:
@@ -213,7 +233,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5DealApiResponse
+        Any | MT5DealApiResponse
      """
 
 

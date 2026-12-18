@@ -32,7 +32,9 @@ class MT5News:
             body_size (int | Unset): Size of the body in bytes.
             category (None | str | Unset): Category of the news item, as set by the sender.
             flags (int | Unset): News item flags as a bit mask: priority, read state, absence of a body, economic calendar.
-            id (int | Unset): News item identifier.
+            id (int | Unset): News item identifier. A whole number up to 18446744073709551615. A JavaScript client, or any
+                reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read
+                larger values with a parser that keeps 64-bit integers.
             language (int | Unset): Language identifier of the news item.
             subject (None | str | Unset): Subject of the news item.
             time (datetime.datetime | None | Unset): Time the news item was sent, in the time zone of the trade server. The

@@ -50,7 +50,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5ResultApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5ResultApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5ResultApiResponse.from_dict(response.json())
 
@@ -58,13 +58,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5ResultApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5ResultApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -80,7 +92,7 @@ def sync_detailed(
     body: MT5MailSendRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5ResultApiResponse]:
+) -> Response[Any | MT5ResultApiResponse]:
     """ Send a message through the internal mail
 
      Sends a message to the account with the given login through the internal mail system of the
@@ -88,7 +100,9 @@ def sync_detailed(
     so it is not part of the request; the subject and the recipient are required, and a request
     without either is refused as invalid before the server is asked.
 
-    The body and the attachments travel whole and are stored as sent. The platform substitutes
+    The body and the attachments travel whole and are stored as sent. The body is limited to
+    1 MB, a message carries at most 10 files, and their contents together are limited to 10 MB; a
+    larger message is refused as invalid before the server is asked. The platform substitutes
     the account macros (login, name, currency, balance, credit, equity, margin, free margin,
     margin level, leverage) with the data of the recipient when the message is shown.
     Every call sends a new message: a repeated request after a timeout may deliver a second copy.
@@ -111,7 +125,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5ResultApiResponse]
+        Response[Any | MT5ResultApiResponse]
      """
 
 
@@ -135,7 +149,7 @@ def sync(
     body: MT5MailSendRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5ResultApiResponse | None:
+) -> Any | MT5ResultApiResponse | None:
     """ Send a message through the internal mail
 
      Sends a message to the account with the given login through the internal mail system of the
@@ -143,7 +157,9 @@ def sync(
     so it is not part of the request; the subject and the recipient are required, and a request
     without either is refused as invalid before the server is asked.
 
-    The body and the attachments travel whole and are stored as sent. The platform substitutes
+    The body and the attachments travel whole and are stored as sent. The body is limited to
+    1 MB, a message carries at most 10 files, and their contents together are limited to 10 MB; a
+    larger message is refused as invalid before the server is asked. The platform substitutes
     the account macros (login, name, currency, balance, credit, equity, margin, free margin,
     margin level, leverage) with the data of the recipient when the message is shown.
     Every call sends a new message: a repeated request after a timeout may deliver a second copy.
@@ -166,7 +182,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5ResultApiResponse
+        Any | MT5ResultApiResponse
      """
 
 
@@ -185,7 +201,7 @@ async def asyncio_detailed(
     body: MT5MailSendRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5ResultApiResponse]:
+) -> Response[Any | MT5ResultApiResponse]:
     """ Send a message through the internal mail
 
      Sends a message to the account with the given login through the internal mail system of the
@@ -193,7 +209,9 @@ async def asyncio_detailed(
     so it is not part of the request; the subject and the recipient are required, and a request
     without either is refused as invalid before the server is asked.
 
-    The body and the attachments travel whole and are stored as sent. The platform substitutes
+    The body and the attachments travel whole and are stored as sent. The body is limited to
+    1 MB, a message carries at most 10 files, and their contents together are limited to 10 MB; a
+    larger message is refused as invalid before the server is asked. The platform substitutes
     the account macros (login, name, currency, balance, credit, equity, margin, free margin,
     margin level, leverage) with the data of the recipient when the message is shown.
     Every call sends a new message: a repeated request after a timeout may deliver a second copy.
@@ -216,7 +234,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5ResultApiResponse]
+        Response[Any | MT5ResultApiResponse]
      """
 
 
@@ -240,7 +258,7 @@ async def asyncio(
     body: MT5MailSendRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5ResultApiResponse | None:
+) -> Any | MT5ResultApiResponse | None:
     """ Send a message through the internal mail
 
      Sends a message to the account with the given login through the internal mail system of the
@@ -248,7 +266,9 @@ async def asyncio(
     so it is not part of the request; the subject and the recipient are required, and a request
     without either is refused as invalid before the server is asked.
 
-    The body and the attachments travel whole and are stored as sent. The platform substitutes
+    The body and the attachments travel whole and are stored as sent. The body is limited to
+    1 MB, a message carries at most 10 files, and their contents together are limited to 10 MB; a
+    larger message is refused as invalid before the server is asked. The platform substitutes
     the account macros (login, name, currency, balance, credit, equity, margin, free margin,
     margin level, leverage) with the data of the recipient when the message is shown.
     Every call sends a new message: a repeated request after a timeout may deliver a second copy.
@@ -271,7 +291,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5ResultApiResponse
+        Any | MT5ResultApiResponse
      """
 
 

@@ -36,7 +36,9 @@ class MT5Plugin:
             module (None | str | Unset): Module the configuration belongs to, as the plugin file names it.
             name (None | str | Unset): Configuration name; it identifies the record on the trade server.
             parameters (list[MT5PluginParameter] | None | Unset): Parameters of the module, in storage order.
-            server (int | None | Unset): Identifier of the trade server the module runs on.
+            server (int | None | Unset): Identifier of the trade server the module runs on. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
      """
 
     flags: None | str | Unset = UNSET

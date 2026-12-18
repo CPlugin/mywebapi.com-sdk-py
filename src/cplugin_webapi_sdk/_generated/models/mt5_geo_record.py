@@ -25,13 +25,17 @@ class MT5GeoRecord:
     """ Description of an IP address resolved by the trade server.
 
         Attributes:
-            asn (int | Unset): Autonomous system number.
+            asn (int | Unset): Autonomous system number. A whole number up to 18446744073709551615. A JavaScript client, or
+                any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1):
+                read larger values with a parser that keeps 64-bit integers.
             asn_organization (None | str | Unset): Name of the autonomous system.
             city (None | str | Unset): City.
             continent (None | str | Unset): Continent.
             country (None | str | Unset): Country.
             details (int | Unset): Additional characteristics of the address as a bit mask: proxy, VPN, data centre, host of
-                attacks or spam, botnet member, search engine bot, blacklisted address, headless browser.
+                attacks or spam, botnet member, search engine bot, blacklisted address, headless browser. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             i_pv_4_from (None | str | Unset): Beginning of the address range the address belongs to, in dotted IPv4
                 notation.
             i_pv_4_to (None | str | Unset): End of the address range the address belongs to, in dotted IPv4 notation.

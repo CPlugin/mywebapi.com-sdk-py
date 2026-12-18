@@ -19,6 +19,7 @@ def _get_kwargs(
     trade_platform: UUID,
     symbol: str,
     *,
+    currency: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -31,11 +32,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["currency"] = currency
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/api/v2/MT5/{trade_platform}/ExposureGet/{symbol}".format(trade_platform=quote(str(trade_platform), safe=""),symbol=quote(str(symbol), safe=""),),
+        "params": params,
     }
 
 
@@ -44,7 +52,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5ExposureApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5ExposureApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5ExposureApiResponse.from_dict(response.json())
 
@@ -52,13 +60,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5ExposureApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5ExposureApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -72,14 +92,17 @@ def sync_detailed(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
+    currency: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5ExposureApiResponse]:
+) -> Response[Any | MT5ExposureApiResponse]:
     """ Exposure of the company for one asset
 
      Returns the exposure record of the asset: the volume the clients hold, the volume the
     company holds on its hedging account and the conversion rate of the net total. An unknown
-    asset answers with the platform error that explains it rather than an empty record.
+    asset answers with the platform error that explains it rather than an empty record. The
+    record carries the currency its net total is expressed in; `currency` reads in another
+    currency for this request only, as for the whole table.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -87,6 +110,7 @@ def sync_detailed(
     Args:
         trade_platform (UUID):
         symbol (str):
+        currency (str | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -94,13 +118,14 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5ExposureApiResponse]
+        Response[Any | MT5ExposureApiResponse]
      """
 
 
     kwargs = _get_kwargs(
         trade_platform=trade_platform,
 symbol=symbol,
+currency=currency,
 x_request_timeout=x_request_timeout,
 
     )
@@ -116,14 +141,17 @@ def sync(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
+    currency: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5ExposureApiResponse | None:
+) -> Any | MT5ExposureApiResponse | None:
     """ Exposure of the company for one asset
 
      Returns the exposure record of the asset: the volume the clients hold, the volume the
     company holds on its hedging account and the conversion rate of the net total. An unknown
-    asset answers with the platform error that explains it rather than an empty record.
+    asset answers with the platform error that explains it rather than an empty record. The
+    record carries the currency its net total is expressed in; `currency` reads in another
+    currency for this request only, as for the whole table.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -131,6 +159,7 @@ def sync(
     Args:
         trade_platform (UUID):
         symbol (str):
+        currency (str | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -138,7 +167,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5ExposureApiResponse
+        Any | MT5ExposureApiResponse
      """
 
 
@@ -146,6 +175,7 @@ def sync(
         trade_platform=trade_platform,
 symbol=symbol,
 client=client,
+currency=currency,
 x_request_timeout=x_request_timeout,
 
     ).parsed
@@ -155,14 +185,17 @@ async def asyncio_detailed(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
+    currency: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5ExposureApiResponse]:
+) -> Response[Any | MT5ExposureApiResponse]:
     """ Exposure of the company for one asset
 
      Returns the exposure record of the asset: the volume the clients hold, the volume the
     company holds on its hedging account and the conversion rate of the net total. An unknown
-    asset answers with the platform error that explains it rather than an empty record.
+    asset answers with the platform error that explains it rather than an empty record. The
+    record carries the currency its net total is expressed in; `currency` reads in another
+    currency for this request only, as for the whole table.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -170,6 +203,7 @@ async def asyncio_detailed(
     Args:
         trade_platform (UUID):
         symbol (str):
+        currency (str | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -177,13 +211,14 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5ExposureApiResponse]
+        Response[Any | MT5ExposureApiResponse]
      """
 
 
     kwargs = _get_kwargs(
         trade_platform=trade_platform,
 symbol=symbol,
+currency=currency,
 x_request_timeout=x_request_timeout,
 
     )
@@ -199,14 +234,17 @@ async def asyncio(
     symbol: str,
     *,
     client: AuthenticatedClient | Client,
+    currency: str | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5ExposureApiResponse | None:
+) -> Any | MT5ExposureApiResponse | None:
     """ Exposure of the company for one asset
 
      Returns the exposure record of the asset: the volume the clients hold, the volume the
     company holds on its hedging account and the conversion rate of the net total. An unknown
-    asset answers with the platform error that explains it rather than an empty record.
+    asset answers with the platform error that explains it rather than an empty record. The
+    record carries the currency its net total is expressed in; `currency` reads in another
+    currency for this request only, as for the whole table.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -214,6 +252,7 @@ async def asyncio(
     Args:
         trade_platform (UUID):
         symbol (str):
+        currency (str | Unset):
         x_request_timeout (float | Unset):
 
     Raises:
@@ -221,7 +260,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5ExposureApiResponse
+        Any | MT5ExposureApiResponse
      """
 
 
@@ -229,6 +268,7 @@ async def asyncio(
         trade_platform=trade_platform,
 symbol=symbol,
 client=client,
+currency=currency,
 x_request_timeout=x_request_timeout,
 
     )).parsed

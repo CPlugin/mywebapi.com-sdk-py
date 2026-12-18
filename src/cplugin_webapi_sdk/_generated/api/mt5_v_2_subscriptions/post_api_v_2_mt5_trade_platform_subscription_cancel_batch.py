@@ -55,7 +55,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5SubscriptionBatchResultApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5SubscriptionBatchResultApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5SubscriptionBatchResultApiResponse.from_dict(response.json())
 
@@ -63,13 +63,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5SubscriptionBatchResultApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5SubscriptionBatchResultApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -85,7 +97,7 @@ def sync_detailed(
     body: list[MT5SubscriptionTarget] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5SubscriptionBatchResultApiResponse]:
+) -> Response[Any | MT5SubscriptionBatchResultApiResponse]:
     """ Cancel subscriptions of several accounts
 
      <br>
@@ -116,7 +128,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5SubscriptionBatchResultApiResponse]
+        Response[Any | MT5SubscriptionBatchResultApiResponse]
      """
 
 
@@ -140,7 +152,7 @@ def sync(
     body: list[MT5SubscriptionTarget] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5SubscriptionBatchResultApiResponse | None:
+) -> Any | MT5SubscriptionBatchResultApiResponse | None:
     """ Cancel subscriptions of several accounts
 
      <br>
@@ -171,7 +183,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5SubscriptionBatchResultApiResponse
+        Any | MT5SubscriptionBatchResultApiResponse
      """
 
 
@@ -190,7 +202,7 @@ async def asyncio_detailed(
     body: list[MT5SubscriptionTarget] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5SubscriptionBatchResultApiResponse]:
+) -> Response[Any | MT5SubscriptionBatchResultApiResponse]:
     """ Cancel subscriptions of several accounts
 
      <br>
@@ -221,7 +233,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5SubscriptionBatchResultApiResponse]
+        Response[Any | MT5SubscriptionBatchResultApiResponse]
      """
 
 
@@ -245,7 +257,7 @@ async def asyncio(
     body: list[MT5SubscriptionTarget] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5SubscriptionBatchResultApiResponse | None:
+) -> Any | MT5SubscriptionBatchResultApiResponse | None:
     """ Cancel subscriptions of several accounts
 
      <br>
@@ -276,7 +288,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5SubscriptionBatchResultApiResponse
+        Any | MT5SubscriptionBatchResultApiResponse
      """
 
 

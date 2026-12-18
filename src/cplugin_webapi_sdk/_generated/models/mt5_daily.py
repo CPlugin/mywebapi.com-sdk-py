@@ -66,7 +66,9 @@ class MT5Daily:
             equity_prev_month (float | Unset): Equity of the account at the end of the previous month.
             group (None | str | Unset): Group of the account.
             interest_rate (float | Unset): Annual interest rate of the account, in percent.
-            login (int | Unset): Login of the account the report belongs to.
+            login (int | Unset): Login of the account the report belongs to. A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             margin (float | Unset): Margin reserved for the open positions of the account.
             margin_free (float | Unset): Free margin of the account.
             margin_level (float | Unset): Margin level of the account, in percent.

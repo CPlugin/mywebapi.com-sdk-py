@@ -56,7 +56,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5AttachmentListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5AttachmentListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5AttachmentListApiResponse.from_dict(response.json())
 
@@ -64,13 +64,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5AttachmentListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5AttachmentListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -86,11 +98,12 @@ def sync_detailed(
     ids: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5AttachmentListApiResponse]:
+) -> Response[Any | MT5AttachmentListApiResponse]:
     """ Read attachments by identifiers
 
      Returns the listed files together with their content. An identifier that does not exist is
     answered with a platform error. Reading changes nothing.
+    At most 1,000 items in `ids` per request; split a longer list into several requests.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -105,7 +118,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5AttachmentListApiResponse]
+        Response[Any | MT5AttachmentListApiResponse]
      """
 
 
@@ -129,11 +142,12 @@ def sync(
     ids: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5AttachmentListApiResponse | None:
+) -> Any | MT5AttachmentListApiResponse | None:
     """ Read attachments by identifiers
 
      Returns the listed files together with their content. An identifier that does not exist is
     answered with a platform error. Reading changes nothing.
+    At most 1,000 items in `ids` per request; split a longer list into several requests.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -148,7 +162,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5AttachmentListApiResponse
+        Any | MT5AttachmentListApiResponse
      """
 
 
@@ -167,11 +181,12 @@ async def asyncio_detailed(
     ids: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5AttachmentListApiResponse]:
+) -> Response[Any | MT5AttachmentListApiResponse]:
     """ Read attachments by identifiers
 
      Returns the listed files together with their content. An identifier that does not exist is
     answered with a platform error. Reading changes nothing.
+    At most 1,000 items in `ids` per request; split a longer list into several requests.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -186,7 +201,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5AttachmentListApiResponse]
+        Response[Any | MT5AttachmentListApiResponse]
      """
 
 
@@ -210,11 +225,12 @@ async def asyncio(
     ids: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5AttachmentListApiResponse | None:
+) -> Any | MT5AttachmentListApiResponse | None:
     """ Read attachments by identifiers
 
      Returns the listed files together with their content. An identifier that does not exist is
     answered with a platform error. Reading changes nothing.
+    At most 1,000 items in `ids` per request; split a longer list into several requests.
 
     **Timeout:** 10 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: Nothing was changed; the request is safe to repeat.
@@ -229,7 +245,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5AttachmentListApiResponse
+        Any | MT5AttachmentListApiResponse
      """
 
 

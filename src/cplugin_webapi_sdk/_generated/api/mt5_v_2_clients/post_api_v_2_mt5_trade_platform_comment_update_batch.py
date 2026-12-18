@@ -55,7 +55,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5BatchResultListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5BatchResultListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5BatchResultListApiResponse.from_dict(response.json())
 
@@ -63,13 +63,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5BatchResultListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5BatchResultListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -85,11 +97,12 @@ def sync_detailed(
     body: list[MT5Comment] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5BatchResultListApiResponse]:
+) -> Response[Any | MT5BatchResultListApiResponse]:
     """ Change comments in bulk
 
      Writes several changed comments back in one call with the same rules as the single change:
     every record must be complete. One entry per comment is returned.
+    At most 1,000 items in `comments` per request; split a longer list into several requests.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -108,7 +121,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5BatchResultListApiResponse]
+        Response[Any | MT5BatchResultListApiResponse]
      """
 
 
@@ -132,11 +145,12 @@ def sync(
     body: list[MT5Comment] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5BatchResultListApiResponse | None:
+) -> Any | MT5BatchResultListApiResponse | None:
     """ Change comments in bulk
 
      Writes several changed comments back in one call with the same rules as the single change:
     every record must be complete. One entry per comment is returned.
+    At most 1,000 items in `comments` per request; split a longer list into several requests.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -155,7 +169,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5BatchResultListApiResponse
+        Any | MT5BatchResultListApiResponse
      """
 
 
@@ -174,11 +188,12 @@ async def asyncio_detailed(
     body: list[MT5Comment] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5BatchResultListApiResponse]:
+) -> Response[Any | MT5BatchResultListApiResponse]:
     """ Change comments in bulk
 
      Writes several changed comments back in one call with the same rules as the single change:
     every record must be complete. One entry per comment is returned.
+    At most 1,000 items in `comments` per request; split a longer list into several requests.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -197,7 +212,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5BatchResultListApiResponse]
+        Response[Any | MT5BatchResultListApiResponse]
      """
 
 
@@ -221,11 +236,12 @@ async def asyncio(
     body: list[MT5Comment] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5BatchResultListApiResponse | None:
+) -> Any | MT5BatchResultListApiResponse | None:
     """ Change comments in bulk
 
      Writes several changed comments back in one call with the same rules as the single change:
     every record must be complete. One entry per comment is returned.
+    At most 1,000 items in `comments` per request; split a longer list into several requests.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -244,7 +260,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5BatchResultListApiResponse
+        Any | MT5BatchResultListApiResponse
      """
 
 

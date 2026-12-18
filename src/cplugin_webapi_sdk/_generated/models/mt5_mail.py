@@ -37,13 +37,22 @@ class MT5Mail:
                 message by its identifier to receive it. The platform treats the body as arbitrary data,
                 so it is transferred without interpretation.
             body_size (int | Unset): Size of the body in bytes.
-            from_ (int | Unset): Login of the sender.
+            from_ (int | Unset): Login of the sender. A whole number up to 18446744073709551615. A JavaScript client, or any
+                reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read
+                larger values with a parser that keeps 64-bit integers.
             from_name (None | str | Unset): Name of the sender.
-            id (int | Unset): Message identifier.
-            parent (int | Unset): Identifier of the message this one answers; zero when it starts a thread.
+            id (int | Unset): Message identifier. A whole number up to 18446744073709551615. A JavaScript client, or any
+                reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read
+                larger values with a parser that keeps 64-bit integers.
+            parent (int | Unset): Identifier of the message this one answers; zero when it starts a thread. A whole number
+                up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating
+                point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit
+                integers.
             subject (None | str | Unset): Subject of the message.
             time (datetime.datetime | None | Unset): Time the message was sent, in UTC.
-            to (int | Unset): Login of the recipient.
+            to (int | Unset): Login of the recipient. A whole number up to 18446744073709551615. A JavaScript client, or any
+                reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read
+                larger values with a parser that keeps 64-bit integers.
             to_name (None | str | Unset): Name of the recipient.
             to_ranges (list[MT5MailRange] | None | Unset): Ranges of logins the message is addressed to, when it was sent to
                 a range instead of a

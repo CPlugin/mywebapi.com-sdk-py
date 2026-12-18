@@ -54,7 +54,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT4GatewayAccountApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT4GatewayAccountApiResponse | None:
     if response.status_code == 200:
         response_200 = MT4GatewayAccountApiResponse.from_dict(response.json())
 
@@ -62,13 +62,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT4GatewayAccountApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT4GatewayAccountApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -85,7 +97,7 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4GatewayAccountApiResponse]:
+) -> Response[Any | MT4GatewayAccountApiResponse]:
     r""" Update gateway account
 
      Update an STP gateway-account entry.
@@ -131,7 +143,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4GatewayAccountApiResponse]
+        Response[Any | MT4GatewayAccountApiResponse]
      """
 
 
@@ -157,7 +169,7 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4GatewayAccountApiResponse | None:
+) -> Any | MT4GatewayAccountApiResponse | None:
     r""" Update gateway account
 
      Update an STP gateway-account entry.
@@ -203,7 +215,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4GatewayAccountApiResponse
+        Any | MT4GatewayAccountApiResponse
      """
 
 
@@ -224,7 +236,7 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4GatewayAccountApiResponse]:
+) -> Response[Any | MT4GatewayAccountApiResponse]:
     r""" Update gateway account
 
      Update an STP gateway-account entry.
@@ -270,7 +282,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4GatewayAccountApiResponse]
+        Response[Any | MT4GatewayAccountApiResponse]
      """
 
 
@@ -296,7 +308,7 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4GatewayAccountApiResponse | None:
+) -> Any | MT4GatewayAccountApiResponse | None:
     r""" Update gateway account
 
      Update an STP gateway-account entry.
@@ -342,7 +354,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4GatewayAccountApiResponse
+        Any | MT4GatewayAccountApiResponse
      """
 
 

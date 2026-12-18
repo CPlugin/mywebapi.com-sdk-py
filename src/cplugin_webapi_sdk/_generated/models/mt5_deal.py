@@ -31,7 +31,9 @@ class MT5Deal:
     """ Deal, v2 read record: the whole v1 deal record plus the per-application ApiData store.
 
         Attributes:
-            deal (int): deal ticket
+            deal (int): deal ticket A whole number up to 18446744073709551615. A JavaScript client, or any reader that
+                parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger
+                values with a parser that keeps 64-bit integers.
             action (DealAction | None | Unset): DealAction
             action_gateway (int | None | Unset): action performed on the gateway side
             api_data (list[MT5ApiDataEntry] | None | Unset): Parameters the applications stored on the deal, in table order;
@@ -40,16 +42,24 @@ class MT5Deal:
             comment (None | str | Unset): deal comment
             commission (float | None | Unset): deal commission
             contract_size (float | None | Unset): symbol contract size
-            dealer (int | None | Unset): processed dealer login (0-means auto)
+            dealer (int | None | Unset): processed dealer login (0-means auto) A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             digits (int | None | Unset): price digits
             digits_currency (int | None | Unset): currency digits
             entry (EntryFlag | None | Unset): EntryFlags
-            expert_id (int | None | Unset): expert id (filled by expert advisor)
+            expert_id (int | None | Unset): expert id (filled by expert advisor) A whole number up to 18446744073709551615.
+                A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             external_id (None | str | Unset): deal ticket in external system (exchange, ECN, etc)
             fee (float | None | Unset): fee
-            flags (int | None | Unset): flags
+            flags (int | None | Unset): flags A whole number up to 18446744073709551615. A JavaScript client, or any reader
+                that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger
+                values with a parser that keeps 64-bit integers.
             gateway (None | str | Unset): source gateway name
-            login (int | None | Unset): client login
+            login (int | None | Unset): client login A whole number up to 18446744073709551615. A JavaScript client, or any
+                reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read
+                larger values with a parser that keeps 64-bit integers.
             market_ask (float | None | Unset): Get the market Ask price as at the time of deal execution by the server
             market_bid (float | None | Unset): Get the market Bid price as at the time of deal execution by the server
             market_last (float | None | Unset): Get the market Last price as at the time of deal execution by the server
@@ -59,9 +69,15 @@ class MT5Deal:
                 <br />
                             modification flags
             obsolete_value (float | None | Unset): obsolete value
-            order (int | None | Unset): deal order ticket
-            party_id (int | None | Unset): counterparty identification
-            position_id (int | None | Unset): position id
+            order (int | None | Unset): deal order ticket A whole number up to 18446744073709551615. A JavaScript client, or
+                any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1):
+                read larger values with a parser that keeps 64-bit integers.
+            party_id (int | None | Unset): counterparty identification A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            position_id (int | None | Unset): position id A whole number up to 18446744073709551615. A JavaScript client, or
+                any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1):
+                read larger values with a parser that keeps 64-bit integers.
             price (float | None | Unset): deal price
             price_gateway (float | None | Unset): deal price on gateway
             price_position (float | None | Unset): closed position  price
@@ -81,11 +97,22 @@ class MT5Deal:
             time_msc (datetime.datetime | None | Unset): deal creation datetime in msc since 1970.01.01. If the value of
                 this field is specified, the Time value will be filled in automatically
             value (float | None | Unset): value
-            volume (int | None | Unset): deal volume in units of 1/10,000 lot
-            volume_closed (int | None | Unset): closed volume in units of 1/10,000 lot
-            volume_closed_ext (int | None | Unset): closed volume in units of 1/100,000,000 lot
-            volume_ext (int | None | Unset): deal volume in units of 1/100,000,000 lot
-            volume_gateway_ext (int | None | Unset): deal volume on gateway with extended accuracy (1/100000000 lot)
+            volume (int | None | Unset): deal volume in units of 1/10,000 lot A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_closed (int | None | Unset): closed volume in units of 1/10,000 lot A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_closed_ext (int | None | Unset): closed volume in units of 1/100,000,000 lot A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_ext (int | None | Unset): deal volume in units of 1/100,000,000 lot A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_gateway_ext (int | None | Unset): deal volume on gateway with extended accuracy (1/100000000 lot) A whole
+                number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
      """
 
     deal: int

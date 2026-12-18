@@ -51,7 +51,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5OnlineDisconnectResultListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5OnlineDisconnectResultListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5OnlineDisconnectResultListApiResponse.from_dict(response.json())
 
@@ -59,13 +59,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5OnlineDisconnectResultListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5OnlineDisconnectResultListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -81,17 +93,19 @@ def sync_detailed(
     body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5OnlineDisconnectResultListApiResponse]:
+) -> Response[Any | MT5OnlineDisconnectResultListApiResponse]:
     r""" Disconnect several clients from the trade server
 
      <br>
                 Drops every open session of every login in the body. Each login is processed on its own:
                 the answer carries its outcome, so one login that could not be dropped does not hide the
-                result of the others. Duplicates in the body are collapsed, and logins without open
-                sessions are reported as \"not found\".
+                result of the others. Duplicates in the body are collapsed, logins without open
+                sessions are reported as \"not found\", and a login of 0 is refused as invalid.
 
     <br>
-                The answer is a list with one entry per requested login, in request order. The call is
+                The answer is a list with one entry per distinct requested login, in the order each
+    first
+                appears in the body. The call is
                 safe to repeat: a login that was already dropped answers \"not found\" and changes
     nothing.
 
@@ -113,7 +127,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5OnlineDisconnectResultListApiResponse]
+        Response[Any | MT5OnlineDisconnectResultListApiResponse]
      """
 
 
@@ -137,17 +151,19 @@ def sync(
     body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5OnlineDisconnectResultListApiResponse | None:
+) -> Any | MT5OnlineDisconnectResultListApiResponse | None:
     r""" Disconnect several clients from the trade server
 
      <br>
                 Drops every open session of every login in the body. Each login is processed on its own:
                 the answer carries its outcome, so one login that could not be dropped does not hide the
-                result of the others. Duplicates in the body are collapsed, and logins without open
-                sessions are reported as \"not found\".
+                result of the others. Duplicates in the body are collapsed, logins without open
+                sessions are reported as \"not found\", and a login of 0 is refused as invalid.
 
     <br>
-                The answer is a list with one entry per requested login, in request order. The call is
+                The answer is a list with one entry per distinct requested login, in the order each
+    first
+                appears in the body. The call is
                 safe to repeat: a login that was already dropped answers \"not found\" and changes
     nothing.
 
@@ -169,7 +185,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5OnlineDisconnectResultListApiResponse
+        Any | MT5OnlineDisconnectResultListApiResponse
      """
 
 
@@ -188,17 +204,19 @@ async def asyncio_detailed(
     body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5OnlineDisconnectResultListApiResponse]:
+) -> Response[Any | MT5OnlineDisconnectResultListApiResponse]:
     r""" Disconnect several clients from the trade server
 
      <br>
                 Drops every open session of every login in the body. Each login is processed on its own:
                 the answer carries its outcome, so one login that could not be dropped does not hide the
-                result of the others. Duplicates in the body are collapsed, and logins without open
-                sessions are reported as \"not found\".
+                result of the others. Duplicates in the body are collapsed, logins without open
+                sessions are reported as \"not found\", and a login of 0 is refused as invalid.
 
     <br>
-                The answer is a list with one entry per requested login, in request order. The call is
+                The answer is a list with one entry per distinct requested login, in the order each
+    first
+                appears in the body. The call is
                 safe to repeat: a login that was already dropped answers \"not found\" and changes
     nothing.
 
@@ -220,7 +238,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5OnlineDisconnectResultListApiResponse]
+        Response[Any | MT5OnlineDisconnectResultListApiResponse]
      """
 
 
@@ -244,17 +262,19 @@ async def asyncio(
     body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5OnlineDisconnectResultListApiResponse | None:
+) -> Any | MT5OnlineDisconnectResultListApiResponse | None:
     r""" Disconnect several clients from the trade server
 
      <br>
                 Drops every open session of every login in the body. Each login is processed on its own:
                 the answer carries its outcome, so one login that could not be dropped does not hide the
-                result of the others. Duplicates in the body are collapsed, and logins without open
-                sessions are reported as \"not found\".
+                result of the others. Duplicates in the body are collapsed, logins without open
+                sessions are reported as \"not found\", and a login of 0 is refused as invalid.
 
     <br>
-                The answer is a list with one entry per requested login, in request order. The call is
+                The answer is a list with one entry per distinct requested login, in the order each
+    first
+                appears in the body. The call is
                 safe to repeat: a login that was already dropped answers \"not found\" and changes
     nothing.
 
@@ -276,7 +296,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5OnlineDisconnectResultListApiResponse
+        Any | MT5OnlineDisconnectResultListApiResponse
      """
 
 

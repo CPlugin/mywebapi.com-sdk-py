@@ -28,7 +28,9 @@ class MT5BalanceCheckResult:
             balance_user (float | Unset): Balance stored in the account record at the time of the check.
             credit_history (float | Unset): Credit the deals history adds up to.
             credit_user (float | Unset): Credit stored in the account record at the time of the check.
-            login (int | Unset): Account login the result belongs to.
+            login (int | Unset): Account login the result belongs to. A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             mismatch (bool | Unset): Whether the stored balance or credit differs from the history.
      """
 

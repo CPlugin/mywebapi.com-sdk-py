@@ -28,7 +28,9 @@ class MT5Document:
     """ Client document record — input and output of the document routes.
 
         Attributes:
-            approved_by (int | None | Unset): Login of the manager account that approved the document.
+            approved_by (int | None | Unset): Login of the manager account that approved the document. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             approved_date (datetime.datetime | None | Unset): Date the document was approved.
             attachments (list[MT5AttachmentInfo] | None | Unset): Attachments linked to the document. Read-only: a link is
                 created by the attachment routes, and a value
@@ -38,26 +40,29 @@ class MT5Document:
             document_comment (None | str | Unset): Comment on the document.
             document_name (None | str | Unset): File name of the document.
             document_status (None | str | Unset): Document status name.<br/>One of: DOCUMENT_STATUS_NEW,
-                DOCUMENT_STATUS_FIRST, DOCUMENT_STATUS_APPROVED, DOCUMENT_STATUS_REJECTED, DOCUMENT_STATUS_ARCHIVED,
-                DOCUMENT_STATUS_DELETED, DOCUMENT_STATUS_LAST. Case-insensitive; the numeric value is accepted too. Any other
-                value is refused with error code Validation.
+                DOCUMENT_STATUS_APPROVED, DOCUMENT_STATUS_REJECTED, DOCUMENT_STATUS_ARCHIVED, DOCUMENT_STATUS_DELETED. Case-
+                insensitive; the numeric value is accepted too. Any other value is refused with error code Validation.
             document_subtype (None | str | Unset): Document subtype name.<br/>One of: DOCUMENT_SUBTYPE_OTHER,
-                DOCUMENT_SUBTYPE_FIRST, DOCUMENT_SUBTYPE_ID_CARD, DOCUMENT_SUBTYPE_PASSPORT, DOCUMENT_SUBTYPE_DRIVERS,
-                DOCUMENT_SUBTYPE_BANK_CARD, DOCUMENT_SUBTYPE_UTILITY_BILL, DOCUMENT_SUBTYPE_BANK_STATEMENT,
-                DOCUMENT_SUBTYPE_TAX_STATEMENT, DOCUMENT_SUBTYPE_SELFIE, DOCUMENT_SUBTYPE_PROFILE_IMAGE,
-                DOCUMENT_SUBTYPE_ID_DOC_PHOTO, DOCUMENT_SUBTYPE_AGREEMENT, DOCUMENT_SUBTYPE_CONTRACT,
-                DOCUMENT_SUBTYPE_RESIDENCE_PERMIT, DOCUMENT_SUBTYPE_EMPLOYMENT_CERTIFICATE,
-                DOCUMENT_SUBTYPE_DRIVERS_TRANSLATION, DOCUMENT_SUBTYPE_INVESTOR_DOC, DOCUMENT_SUBTYPE_VEHICLE_REG_CERTIFICATE,
-                DOCUMENT_SUBTYPE_INCOME_SOURCE, DOCUMENT_SUBTYPE_PAYMENT_METHOD, DOCUMENT_SUBTYPE_LAST. Case-insensitive; the
-                numeric value is accepted too. Any other value is refused with error code Validation.
-            document_type (None | str | Unset): Document type name.<br/>One of: DOCUMENT_TYPE_OTHER, DOCUMENT_TYPE_FIRST,
+                DOCUMENT_SUBTYPE_ID_CARD, DOCUMENT_SUBTYPE_PASSPORT, DOCUMENT_SUBTYPE_DRIVERS, DOCUMENT_SUBTYPE_BANK_CARD,
+                DOCUMENT_SUBTYPE_UTILITY_BILL, DOCUMENT_SUBTYPE_BANK_STATEMENT, DOCUMENT_SUBTYPE_TAX_STATEMENT,
+                DOCUMENT_SUBTYPE_SELFIE, DOCUMENT_SUBTYPE_PROFILE_IMAGE, DOCUMENT_SUBTYPE_ID_DOC_PHOTO,
+                DOCUMENT_SUBTYPE_AGREEMENT, DOCUMENT_SUBTYPE_CONTRACT, DOCUMENT_SUBTYPE_RESIDENCE_PERMIT,
+                DOCUMENT_SUBTYPE_EMPLOYMENT_CERTIFICATE, DOCUMENT_SUBTYPE_DRIVERS_TRANSLATION, DOCUMENT_SUBTYPE_INVESTOR_DOC,
+                DOCUMENT_SUBTYPE_VEHICLE_REG_CERTIFICATE, DOCUMENT_SUBTYPE_INCOME_SOURCE, DOCUMENT_SUBTYPE_PAYMENT_METHOD. Case-
+                insensitive; the numeric value is accepted too. Any other value is refused with error code Validation.
+            document_type (None | str | Unset): Document type name.<br/>One of: DOCUMENT_TYPE_OTHER,
                 DOCUMENT_TYPE_PERSONAL_IDENTITY, DOCUMENT_TYPE_PERSONAL_ADDRESS, DOCUMENT_TYPE_REGISTERED_ADDRESS,
                 DOCUMENT_TYPE_DIRECTORS_PASSPORT, DOCUMENT_TYPE_CERTIFICATE_OF_INCORPORATION,
-                DOCUMENT_TYPE_CERTIFICATE_OF_DIRECTORS, DOCUMENT_TYPE_CERTIFICATE_OF_GOOD_STANDING, DOCUMENT_TYPE_LAST. Case-
-                insensitive; the numeric value is accepted too. Any other value is refused with error code Validation.
+                DOCUMENT_TYPE_CERTIFICATE_OF_DIRECTORS, DOCUMENT_TYPE_CERTIFICATE_OF_GOOD_STANDING. Case-insensitive; the
+                numeric value is accepted too. Any other value is refused with error code Validation.
             record_id (int | None | Unset): Document identifier. Assigned by the server on creation; sent to address an
-                existing document.
-            related_client (int | None | Unset): Identifier of the client the document belongs to (required).
+                existing document. A whole number up to 18446744073709551615. A JavaScript client, or any reader that parses
+                JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with
+                a parser that keeps 64-bit integers.
+            related_client (int | None | Unset): Identifier of the client the document belongs to (required). A whole number
+                up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating
+                point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit
+                integers.
      """
 
     approved_by: int | None | Unset = UNSET

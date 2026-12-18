@@ -31,7 +31,9 @@ class UInt64ApiResponse:
     only transport failures (401, 403, 404, 400, 5xx) use other status codes.
 
         Attributes:
-            data (int | None | Unset):
+            data (int | None | Unset): A whole number up to 18446744073709551615. A JavaScript client, or any reader that
+                parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger
+                values with a parser that keeps 64-bit integers.
             error (ApiError | None | Unset): v2 error body, present when a call failed even though it answered HTTP 200.
                 Code is the
                 stable error category. ManagerCode is the raw result code of the trade server on MT4

@@ -94,7 +94,9 @@ class MT5ConGroup:
                 masked in logs)
             reports_smtp_pass (None | str | Unset): reports SMTP server password (a credential of the broker's mail server;
                 masked in logs)
-            server (int | None | Unset): group trade server ID
+            server (int | None | Unset): group trade server ID A whole number up to 18446744073709551615. A JavaScript
+                client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+                (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             trade_flags (None | str | Unset): EnTradeFlags
             trade_interest_rate (float | None | Unset): interest rate for free deposit money
             trade_transfer_mode (EnTransferMode | None | Unset): deposit transfer mode - EnTransferMode

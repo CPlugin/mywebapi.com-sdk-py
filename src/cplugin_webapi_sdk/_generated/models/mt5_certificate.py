@@ -35,7 +35,9 @@ class MT5Certificate:
             name_organization (None | str | Unset): Organization (O) of the certificate subject.
             name_organization_unit (None | str | Unset): Organizational unit (OU) of the certificate subject.
             raw_size (int | Unset): Size of the stored certificate blob in bytes.
-            serial_number (int | Unset): Serial number of the certificate.
+            serial_number (int | Unset): Serial number of the certificate. A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             valid_from (datetime.datetime | None | Unset): Start of the validity period, or `null` when the certificate is
                 not opened.
             valid_to (datetime.datetime | None | Unset): End of the validity period, or `null` when the certificate is not

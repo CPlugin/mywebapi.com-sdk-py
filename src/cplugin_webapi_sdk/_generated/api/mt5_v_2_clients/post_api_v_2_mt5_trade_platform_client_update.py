@@ -50,7 +50,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5ClientApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5ClientApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5ClientApiResponse.from_dict(response.json())
 
@@ -58,13 +58,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5ClientApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5ClientApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -80,7 +92,7 @@ def sync_detailed(
     body: MT5Client | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5ClientApiResponse]:
+) -> Response[Any | MT5ClientApiResponse]:
     """ Update a client
 
      Writes the changed client record back to the server database. Send the whole record, not only
@@ -106,7 +118,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5ClientApiResponse]
+        Response[Any | MT5ClientApiResponse]
      """
 
 
@@ -130,7 +142,7 @@ def sync(
     body: MT5Client | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5ClientApiResponse | None:
+) -> Any | MT5ClientApiResponse | None:
     """ Update a client
 
      Writes the changed client record back to the server database. Send the whole record, not only
@@ -156,7 +168,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5ClientApiResponse
+        Any | MT5ClientApiResponse
      """
 
 
@@ -175,7 +187,7 @@ async def asyncio_detailed(
     body: MT5Client | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5ClientApiResponse]:
+) -> Response[Any | MT5ClientApiResponse]:
     """ Update a client
 
      Writes the changed client record back to the server database. Send the whole record, not only
@@ -201,7 +213,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5ClientApiResponse]
+        Response[Any | MT5ClientApiResponse]
      """
 
 
@@ -225,7 +237,7 @@ async def asyncio(
     body: MT5Client | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5ClientApiResponse | None:
+) -> Any | MT5ClientApiResponse | None:
     """ Update a client
 
      Writes the changed client record back to the server database. Send the whole record, not only
@@ -251,7 +263,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5ClientApiResponse
+        Any | MT5ClientApiResponse
      """
 
 

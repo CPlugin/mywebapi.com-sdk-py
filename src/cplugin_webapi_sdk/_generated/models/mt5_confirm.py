@@ -39,9 +39,16 @@ class MT5Confirm:
             tick_ask (float | None | Unset): confirmed tick ask
             tick_bid (float | None | Unset): confirmed tick bid
             tick_last (float | None | Unset): confirmed tick last
-            volume (int | None | Unset): confirmed volume
-            volume_ext (int | None | Unset):
-            volume_gateway_ext (int | None | Unset): confirmed volume on gateway with extended accuracy (1/100000000 lot)
+            volume (int | None | Unset): confirmed volume A whole number up to 18446744073709551615. A JavaScript client, or
+                any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1):
+                read larger values with a parser that keeps 64-bit integers.
+            volume_ext (int | None | Unset): A whole number up to 18446744073709551615. A JavaScript client, or any reader
+                that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger
+                values with a parser that keeps 64-bit integers.
+            volume_gateway_ext (int | None | Unset): confirmed volume on gateway with extended accuracy (1/100000000 lot) A
+                whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
      """
 
     action_gateway: int | None | Unset = UNSET

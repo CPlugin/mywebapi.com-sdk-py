@@ -29,9 +29,13 @@ class MT5UserAddRequest:
         Attributes:
             account (None | str | Unset): Account ID string (external account identifier).
             address (None | str | Unset): Client postal/physical address.
-            agent (int | None | Unset): Introducing agent login.
+            agent (int | None | Unset): Introducing agent login. A whole number up to 18446744073709551615. A JavaScript
+                client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+                (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             city (None | str | Unset): Client city.
-            client_id (int | None | Unset): External CRM client ID.
+            client_id (int | None | Unset): External CRM client ID. A whole number up to 18446744073709551615. A JavaScript
+                client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+                (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             color (int | None | Unset): Colour tag assigned to the account in MT5 Manager (ARGB uint).
             comment (None | str | Unset): Internal comment on the account.
             company (None | str | Unset): Company or organisation name.
@@ -45,7 +49,10 @@ class MT5UserAddRequest:
             lead_campaign (None | str | Unset): Marketing lead campaign name.
             lead_source (None | str | Unset): Marketing lead source name.
             leverage (int | None | Unset): Account leverage (e.g. 100 = 1:100).
-            login (int | None | Unset): Account login to create. Omit or send zero to let the trade server allocate one.
+            login (int | None | Unset): Account login to create. Omit or send zero to let the trade server allocate one. A
+                whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
             middle_name (None | str | Unset): Patronymic / middle name.
             name (None | str | Unset): Full display name of the account holder.
             otp_secret (None | str | Unset): Shared secret for two-factor authentication (OTP).

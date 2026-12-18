@@ -47,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT4MarginLevelListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT4MarginLevelListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT4MarginLevelListApiResponse.from_dict(response.json())
 
@@ -55,13 +55,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT4MarginLevelListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT4MarginLevelListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -77,7 +89,7 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4MarginLevelListApiResponse]:
+) -> Response[Any | MT4MarginLevelListApiResponse]:
     """ List account margins (cached)
 
      Margin levels for all accounts from the cached copy.
@@ -108,7 +120,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4MarginLevelListApiResponse]
+        Response[Any | MT4MarginLevelListApiResponse]
      """
 
 
@@ -132,7 +144,7 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4MarginLevelListApiResponse | None:
+) -> Any | MT4MarginLevelListApiResponse | None:
     """ List account margins (cached)
 
      Margin levels for all accounts from the cached copy.
@@ -163,7 +175,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4MarginLevelListApiResponse
+        Any | MT4MarginLevelListApiResponse
      """
 
 
@@ -182,7 +194,7 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4MarginLevelListApiResponse]:
+) -> Response[Any | MT4MarginLevelListApiResponse]:
     """ List account margins (cached)
 
      Margin levels for all accounts from the cached copy.
@@ -213,7 +225,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4MarginLevelListApiResponse]
+        Response[Any | MT4MarginLevelListApiResponse]
      """
 
 
@@ -237,7 +249,7 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4MarginLevelListApiResponse | None:
+) -> Any | MT4MarginLevelListApiResponse | None:
     """ List account margins (cached)
 
      Margin levels for all accounts from the cached copy.
@@ -268,7 +280,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4MarginLevelListApiResponse
+        Any | MT4MarginLevelListApiResponse
      """
 
 

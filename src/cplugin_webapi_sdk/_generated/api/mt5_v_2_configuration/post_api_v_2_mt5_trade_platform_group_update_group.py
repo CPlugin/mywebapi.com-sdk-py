@@ -51,7 +51,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5ConGroupApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5ConGroupApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5ConGroupApiResponse.from_dict(response.json())
 
@@ -59,13 +59,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5ConGroupApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5ConGroupApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -82,14 +94,16 @@ def sync_detailed(
     body: MT5GroupUpdateRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5ConGroupApiResponse]:
+) -> Response[Any | MT5ConGroupApiResponse]:
     """ Change a group configuration
 
      <br>
                 Writes the fields present in the body to the group with the given name. Only the fields
                 the trading platform lets a manager change are accepted: the margin call level, the stop
                 out level, the mode used to check them and the group trade options. A field left out of
-                the body keeps its current value, and a body without any field is rejected.
+                the body keeps its current value, and a body without any field is rejected. A stop out
+    mode
+                or a trade option that is not one of the published values is refused as invalid.
 
     <br>
                 The configuration is read from the trade server first, the body is applied over it and
@@ -127,7 +141,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5ConGroupApiResponse]
+        Response[Any | MT5ConGroupApiResponse]
      """
 
 
@@ -153,14 +167,16 @@ def sync(
     body: MT5GroupUpdateRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5ConGroupApiResponse | None:
+) -> Any | MT5ConGroupApiResponse | None:
     """ Change a group configuration
 
      <br>
                 Writes the fields present in the body to the group with the given name. Only the fields
                 the trading platform lets a manager change are accepted: the margin call level, the stop
                 out level, the mode used to check them and the group trade options. A field left out of
-                the body keeps its current value, and a body without any field is rejected.
+                the body keeps its current value, and a body without any field is rejected. A stop out
+    mode
+                or a trade option that is not one of the published values is refused as invalid.
 
     <br>
                 The configuration is read from the trade server first, the body is applied over it and
@@ -198,7 +214,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5ConGroupApiResponse
+        Any | MT5ConGroupApiResponse
      """
 
 
@@ -219,14 +235,16 @@ async def asyncio_detailed(
     body: MT5GroupUpdateRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5ConGroupApiResponse]:
+) -> Response[Any | MT5ConGroupApiResponse]:
     """ Change a group configuration
 
      <br>
                 Writes the fields present in the body to the group with the given name. Only the fields
                 the trading platform lets a manager change are accepted: the margin call level, the stop
                 out level, the mode used to check them and the group trade options. A field left out of
-                the body keeps its current value, and a body without any field is rejected.
+                the body keeps its current value, and a body without any field is rejected. A stop out
+    mode
+                or a trade option that is not one of the published values is refused as invalid.
 
     <br>
                 The configuration is read from the trade server first, the body is applied over it and
@@ -264,7 +282,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5ConGroupApiResponse]
+        Response[Any | MT5ConGroupApiResponse]
      """
 
 
@@ -290,14 +308,16 @@ async def asyncio(
     body: MT5GroupUpdateRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5ConGroupApiResponse | None:
+) -> Any | MT5ConGroupApiResponse | None:
     """ Change a group configuration
 
      <br>
                 Writes the fields present in the body to the group with the given name. Only the fields
                 the trading platform lets a manager change are accepted: the margin call level, the stop
                 out level, the mode used to check them and the group trade options. A field left out of
-                the body keeps its current value, and a body without any field is rejected.
+                the body keeps its current value, and a body without any field is rejected. A stop out
+    mode
+                or a trade option that is not one of the published values is refused as invalid.
 
     <br>
                 The configuration is read from the trade server first, the body is applied over it and
@@ -335,7 +355,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5ConGroupApiResponse
+        Any | MT5ConGroupApiResponse
      """
 
 

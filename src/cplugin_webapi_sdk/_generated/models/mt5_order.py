@@ -42,17 +42,31 @@ class MT5Order:
                 store is empty. The platform provides at most eight slots for an order.
             comment (None | str | Unset): order comment
             contract_size (float | None | Unset): contract size
-            dealer (int | None | Unset): processed dealer login (0-means auto)
+            dealer (int | None | Unset): processed dealer login (0-means auto) A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             digits (int | None | Unset): price digits
             digits_currency (int | None | Unset): currency digits
-            expert_id (int | None | Unset): expert id (filled by expert advisor)
+            expert_id (int | None | Unset): expert id (filled by expert advisor) A whole number up to 18446744073709551615.
+                A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             external_id (None | str | Unset): order ticket in external system (exchange, ECN, etc)
-            login (int | None | Unset): client login
+            login (int | None | Unset): client login A whole number up to 18446744073709551615. A JavaScript client, or any
+                reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read
+                larger values with a parser that keeps 64-bit integers.
             modification_flags (None | str | Unset): modification flags
-            order (int | None | Unset): order ticket
-            party_id (int | None | Unset): counterparty identification
-            position_by_id (int | None | Unset): position by id
-            position_id (int | None | Unset): position id
+            order (int | None | Unset): order ticket A whole number up to 18446744073709551615. A JavaScript client, or any
+                reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read
+                larger values with a parser that keeps 64-bit integers.
+            party_id (int | None | Unset): counterparty identification A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            position_by_id (int | None | Unset): position by id A whole number up to 18446744073709551615. A JavaScript
+                client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991
+                (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            position_id (int | None | Unset): position id A whole number up to 18446744073709551615. A JavaScript client, or
+                any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1):
+                read larger values with a parser that keeps 64-bit integers.
             price_current (float | None | Unset): order current price
             price_order (float | None | Unset): order price
             price_sl (float | None | Unset): order SL
@@ -76,10 +90,18 @@ class MT5Order:
             type_ (None | OrderType | Unset): OrderType
             type_fill (None | OrderFilling | Unset): OrderFilling
             type_time (None | OrderTime | Unset): OrderTime
-            volume_current (int | None | Unset): order current volume in units of 1/10,000 lot
-            volume_current_ext (int | None | Unset): order current volume in units of 1/100,000,000 lot
-            volume_initial (int | None | Unset): order initial volume in units of 1/10,000 lot
-            volume_initial_ext (int | None | Unset): order initial volume in units of 1/100,000,000 lot
+            volume_current (int | None | Unset): order current volume in units of 1/10,000 lot A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_current_ext (int | None | Unset): order current volume in units of 1/100,000,000 lot A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_initial (int | None | Unset): order initial volume in units of 1/10,000 lot A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            volume_initial_ext (int | None | Unset): order initial volume in units of 1/100,000,000 lot A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
      """
 
     activation_flags: None | str | Unset = UNSET

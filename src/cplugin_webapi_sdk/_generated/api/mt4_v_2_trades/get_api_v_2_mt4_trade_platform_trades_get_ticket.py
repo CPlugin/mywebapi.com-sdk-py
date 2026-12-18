@@ -48,7 +48,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT4TradeApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT4TradeApiResponse | None:
     if response.status_code == 200:
         response_200 = MT4TradeApiResponse.from_dict(response.json())
 
@@ -56,13 +56,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT4TradeApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT4TradeApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -79,7 +91,7 @@ def sync_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4TradeApiResponse]:
+) -> Response[Any | MT4TradeApiResponse]:
     """ Get trade by ticket (cached)
 
      Open trade by ticket from the cached copy (dictionary lookup variant).
@@ -113,7 +125,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4TradeApiResponse]
+        Response[Any | MT4TradeApiResponse]
      """
 
 
@@ -139,7 +151,7 @@ def sync(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4TradeApiResponse | None:
+) -> Any | MT4TradeApiResponse | None:
     """ Get trade by ticket (cached)
 
      Open trade by ticket from the cached copy (dictionary lookup variant).
@@ -173,7 +185,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4TradeApiResponse
+        Any | MT4TradeApiResponse
      """
 
 
@@ -194,7 +206,7 @@ async def asyncio_detailed(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> Response[MT4TradeApiResponse]:
+) -> Response[Any | MT4TradeApiResponse]:
     """ Get trade by ticket (cached)
 
      Open trade by ticket from the cached copy (dictionary lookup variant).
@@ -228,7 +240,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT4TradeApiResponse]
+        Response[Any | MT4TradeApiResponse]
      """
 
 
@@ -254,7 +266,7 @@ async def asyncio(
     x_request_timeout: float | Unset = UNSET,
     x_mt4_text_encoding: str | Unset = UNSET,
 
-) -> MT4TradeApiResponse | None:
+) -> Any | MT4TradeApiResponse | None:
     """ Get trade by ticket (cached)
 
      Open trade by ticket from the cached copy (dictionary lookup variant).
@@ -288,7 +300,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT4TradeApiResponse
+        Any | MT4TradeApiResponse
      """
 
 

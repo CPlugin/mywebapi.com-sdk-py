@@ -27,7 +27,9 @@ class MT5AttachmentInfo:
         Attributes:
             file_name (None | str | Unset): File name.
             file_size (int | Unset): Size of the file in bytes.
-            record_id (int | Unset): Attachment identifier.
+            record_id (int | Unset): Attachment identifier. A whole number up to 18446744073709551615. A JavaScript client,
+                or any reader that parses JSON numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 -
+                1): read larger values with a parser that keeps 64-bit integers.
      """
 
     file_name: None | str | Unset = UNSET

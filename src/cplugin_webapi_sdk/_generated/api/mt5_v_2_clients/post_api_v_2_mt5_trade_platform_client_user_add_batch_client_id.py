@@ -52,7 +52,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5BatchResultListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5BatchResultListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5BatchResultListApiResponse.from_dict(response.json())
 
@@ -60,13 +60,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5BatchResultListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5BatchResultListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -83,12 +95,13 @@ def sync_detailed(
     body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5BatchResultListApiResponse]:
+) -> Response[Any | MT5BatchResultListApiResponse]:
     """ Bind trading accounts to a client in bulk
 
      Binds the listed accounts to the client record in one call. The accounts must already exist —
     the call does not create them — and the account data is not copied into the client. One entry
     per login is returned, so a partial failure names the accounts that stayed unbound.
+    At most 1,000 items in `logins` per request; split a longer list into several requests.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -99,7 +112,9 @@ def sync_detailed(
 
     Args:
         trade_platform (UUID):
-        client_id (int):
+        client_id (int): A whole number up to 18446744073709551615. A JavaScript client, or any
+            reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
         body (list[int] | Unset):
 
@@ -108,7 +123,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5BatchResultListApiResponse]
+        Response[Any | MT5BatchResultListApiResponse]
      """
 
 
@@ -134,12 +149,13 @@ def sync(
     body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5BatchResultListApiResponse | None:
+) -> Any | MT5BatchResultListApiResponse | None:
     """ Bind trading accounts to a client in bulk
 
      Binds the listed accounts to the client record in one call. The accounts must already exist —
     the call does not create them — and the account data is not copied into the client. One entry
     per login is returned, so a partial failure names the accounts that stayed unbound.
+    At most 1,000 items in `logins` per request; split a longer list into several requests.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -150,7 +166,9 @@ def sync(
 
     Args:
         trade_platform (UUID):
-        client_id (int):
+        client_id (int): A whole number up to 18446744073709551615. A JavaScript client, or any
+            reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
         body (list[int] | Unset):
 
@@ -159,7 +177,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5BatchResultListApiResponse
+        Any | MT5BatchResultListApiResponse
      """
 
 
@@ -180,12 +198,13 @@ async def asyncio_detailed(
     body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5BatchResultListApiResponse]:
+) -> Response[Any | MT5BatchResultListApiResponse]:
     """ Bind trading accounts to a client in bulk
 
      Binds the listed accounts to the client record in one call. The accounts must already exist —
     the call does not create them — and the account data is not copied into the client. One entry
     per login is returned, so a partial failure names the accounts that stayed unbound.
+    At most 1,000 items in `logins` per request; split a longer list into several requests.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -196,7 +215,9 @@ async def asyncio_detailed(
 
     Args:
         trade_platform (UUID):
-        client_id (int):
+        client_id (int): A whole number up to 18446744073709551615. A JavaScript client, or any
+            reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
         body (list[int] | Unset):
 
@@ -205,7 +226,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5BatchResultListApiResponse]
+        Response[Any | MT5BatchResultListApiResponse]
      """
 
 
@@ -231,12 +252,13 @@ async def asyncio(
     body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5BatchResultListApiResponse | None:
+) -> Any | MT5BatchResultListApiResponse | None:
     """ Bind trading accounts to a client in bulk
 
      Binds the listed accounts to the client record in one call. The accounts must already exist —
     the call does not create them — and the account data is not copied into the client. One entry
     per login is returned, so a partial failure names the accounts that stayed unbound.
+    At most 1,000 items in `logins` per request; split a longer list into several requests.
 
     **Timeout:** 15 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -247,7 +269,9 @@ async def asyncio(
 
     Args:
         trade_platform (UUID):
-        client_id (int):
+        client_id (int): A whole number up to 18446744073709551615. A JavaScript client, or any
+            reader that parses JSON numbers as 64-bit floating point, is exact only up to
+            9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
         x_request_timeout (float | Unset):
         body (list[int] | Unset):
 
@@ -256,7 +280,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5BatchResultListApiResponse
+        Any | MT5BatchResultListApiResponse
      """
 
 

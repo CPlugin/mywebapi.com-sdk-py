@@ -50,7 +50,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5ResultListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5ResultListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5ResultListApiResponse.from_dict(response.json())
 
@@ -58,13 +58,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5ResultListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5ResultListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -80,13 +92,15 @@ def sync_detailed(
     body: MT5PositionSplitRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5ResultListApiResponse]:
+) -> Response[Any | MT5ResultListApiResponse]:
     """ Split or consolidate positions
 
      Converts the volumes and prices of the listed positions by the ratio of the request (a
     corporate action, for example) and answers one result code per ticket, at the same index
     as in the request. Omit `adjustments` to let the server calculate the balance
-    adjustments itself; pass an array of zeros to skip them. A partial failure answers the
+    adjustments itself; pass an array of zeros to skip them. `newShares` and `oldShares`
+    must be greater than zero, their ratio at most 10,000 to 1 either way, and every adjustment a finite
+    number. A partial failure answers the
     array as well.
     The operation is not idempotent — a repeat after an unclear outcome splits the positions a
     second time by the same ratio.
@@ -110,7 +124,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5ResultListApiResponse]
+        Response[Any | MT5ResultListApiResponse]
      """
 
 
@@ -134,13 +148,15 @@ def sync(
     body: MT5PositionSplitRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5ResultListApiResponse | None:
+) -> Any | MT5ResultListApiResponse | None:
     """ Split or consolidate positions
 
      Converts the volumes and prices of the listed positions by the ratio of the request (a
     corporate action, for example) and answers one result code per ticket, at the same index
     as in the request. Omit `adjustments` to let the server calculate the balance
-    adjustments itself; pass an array of zeros to skip them. A partial failure answers the
+    adjustments itself; pass an array of zeros to skip them. `newShares` and `oldShares`
+    must be greater than zero, their ratio at most 10,000 to 1 either way, and every adjustment a finite
+    number. A partial failure answers the
     array as well.
     The operation is not idempotent — a repeat after an unclear outcome splits the positions a
     second time by the same ratio.
@@ -164,7 +180,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5ResultListApiResponse
+        Any | MT5ResultListApiResponse
      """
 
 
@@ -183,13 +199,15 @@ async def asyncio_detailed(
     body: MT5PositionSplitRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5ResultListApiResponse]:
+) -> Response[Any | MT5ResultListApiResponse]:
     """ Split or consolidate positions
 
      Converts the volumes and prices of the listed positions by the ratio of the request (a
     corporate action, for example) and answers one result code per ticket, at the same index
     as in the request. Omit `adjustments` to let the server calculate the balance
-    adjustments itself; pass an array of zeros to skip them. A partial failure answers the
+    adjustments itself; pass an array of zeros to skip them. `newShares` and `oldShares`
+    must be greater than zero, their ratio at most 10,000 to 1 either way, and every adjustment a finite
+    number. A partial failure answers the
     array as well.
     The operation is not idempotent — a repeat after an unclear outcome splits the positions a
     second time by the same ratio.
@@ -213,7 +231,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5ResultListApiResponse]
+        Response[Any | MT5ResultListApiResponse]
      """
 
 
@@ -237,13 +255,15 @@ async def asyncio(
     body: MT5PositionSplitRequest | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5ResultListApiResponse | None:
+) -> Any | MT5ResultListApiResponse | None:
     """ Split or consolidate positions
 
      Converts the volumes and prices of the listed positions by the ratio of the request (a
     corporate action, for example) and answers one result code per ticket, at the same index
     as in the request. Omit `adjustments` to let the server calculate the balance
-    adjustments itself; pass an array of zeros to skip them. A partial failure answers the
+    adjustments itself; pass an array of zeros to skip them. `newShares` and `oldShares`
+    must be greater than zero, their ratio at most 10,000 to 1 either way, and every adjustment a finite
+    number. A partial failure answers the
     array as well.
     The operation is not idempotent — a repeat after an unclear outcome splits the positions a
     second time by the same ratio.
@@ -267,7 +287,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5ResultListApiResponse
+        Any | MT5ResultListApiResponse
      """
 
 

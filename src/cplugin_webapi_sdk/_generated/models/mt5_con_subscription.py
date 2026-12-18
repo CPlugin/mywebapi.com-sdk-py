@@ -36,14 +36,21 @@ class MT5ConSubscription:
                 accepted too. Any other value is refused with error code Validation.
             countries (list[str] | None | Unset): Countries the subscription is available in.
             depends_id (int | None | Unset): Identifier of the configuration this one depends on; zero means no dependency.
+                A whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
             description (None | str | Unset): Description of the subscription.
             flags (None | str | Unset): Additional subscription property flags.
             groups (list[str] | None | Unset): Account groups the subscription is available in.
-            id (int | None | Unset): Unique configuration identifier assigned by the server.
+            id (int | None | Unset): Unique configuration identifier assigned by the server. A whole number up to
+                18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is
+                exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
             image (int | None | Unset): Logo shown for the subscription.
             name (None | str | Unset): Configuration name.
             parent_id (int | None | Unset): Identifier of the directory the configuration is placed in; zero means the root
-                directory.
+                directory. A whole number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON
+                numbers as 64-bit floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a
+                parser that keeps 64-bit integers.
             period_custom (int | None | Unset): Custom subscription period in days, used when `periodMode` selects a custom
                 period.
             period_free_custom (int | None | Unset): Custom trial period value, used when `periodFreeMode` selects a custom

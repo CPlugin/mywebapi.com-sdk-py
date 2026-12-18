@@ -32,8 +32,13 @@ class MT5Online:
             connection_type (None | str | Unset): Kind of the connected application — a trading terminal, a mobile app, a
                 manager terminal or an API client.
             group (None | str | Unset): Group of the account at the time of the connection.
-            login (int | Unset): Login of the account the session belongs to.
-            session_id (int | Unset): Session identifier, unique for the trade server while the session lives.
+            login (int | Unset): Login of the account the session belongs to. A whole number up to 18446744073709551615. A
+                JavaScript client, or any reader that parses JSON numbers as 64-bit floating point, is exact only up to
+                9007199254740991 (2^53 - 1): read larger values with a parser that keeps 64-bit integers.
+            session_id (int | Unset): Session identifier, unique for the trade server while the session lives. A whole
+                number up to 18446744073709551615. A JavaScript client, or any reader that parses JSON numbers as 64-bit
+                floating point, is exact only up to 9007199254740991 (2^53 - 1): read larger values with a parser that keeps
+                64-bit integers.
             time (datetime.datetime | None | Unset): Connection time, as the trade server counts it. Absent when the server
                 sent no time.
      """

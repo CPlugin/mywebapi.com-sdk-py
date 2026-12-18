@@ -51,7 +51,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MT5ResultListApiResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | MT5ResultListApiResponse | None:
     if response.status_code == 200:
         response_200 = MT5ResultListApiResponse.from_dict(response.json())
 
@@ -59,13 +59,25 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MT5ResultListApiResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | MT5ResultListApiResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -81,7 +93,7 @@ def sync_detailed(
     body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5ResultListApiResponse]:
+) -> Response[Any | MT5ResultListApiResponse]:
     """ Cancel several orders
 
      Cancels every ticket of the body and answers one result code per ticket, at the same index
@@ -89,6 +101,7 @@ def sync_detailed(
     the error code only. An empty body is rejected as invalid input.
     The operation is not idempotent — a repeat after an unclear outcome is refused for the
     tickets already cancelled.
+    At most 1,000 items in `tickets` per request; split a longer list into several requests.
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -107,7 +120,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5ResultListApiResponse]
+        Response[Any | MT5ResultListApiResponse]
      """
 
 
@@ -131,7 +144,7 @@ def sync(
     body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5ResultListApiResponse | None:
+) -> Any | MT5ResultListApiResponse | None:
     """ Cancel several orders
 
      Cancels every ticket of the body and answers one result code per ticket, at the same index
@@ -139,6 +152,7 @@ def sync(
     the error code only. An empty body is rejected as invalid input.
     The operation is not idempotent — a repeat after an unclear outcome is refused for the
     tickets already cancelled.
+    At most 1,000 items in `tickets` per request; split a longer list into several requests.
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -157,7 +171,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5ResultListApiResponse
+        Any | MT5ResultListApiResponse
      """
 
 
@@ -176,7 +190,7 @@ async def asyncio_detailed(
     body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> Response[MT5ResultListApiResponse]:
+) -> Response[Any | MT5ResultListApiResponse]:
     """ Cancel several orders
 
      Cancels every ticket of the body and answers one result code per ticket, at the same index
@@ -184,6 +198,7 @@ async def asyncio_detailed(
     the error code only. An empty body is rejected as invalid input.
     The operation is not idempotent — a repeat after an unclear outcome is refused for the
     tickets already cancelled.
+    At most 1,000 items in `tickets` per request; split a longer list into several requests.
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -202,7 +217,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MT5ResultListApiResponse]
+        Response[Any | MT5ResultListApiResponse]
      """
 
 
@@ -226,7 +241,7 @@ async def asyncio(
     body: list[int] | Unset = UNSET,
     x_request_timeout: float | Unset = UNSET,
 
-) -> MT5ResultListApiResponse | None:
+) -> Any | MT5ResultListApiResponse | None:
     """ Cancel several orders
 
      Cancels every ticket of the body and answers one result code per ticket, at the same index
@@ -234,6 +249,7 @@ async def asyncio(
     the error code only. An empty body is rejected as invalid input.
     The operation is not idempotent — a repeat after an unclear outcome is refused for the
     tickets already cancelled.
+    At most 1,000 items in `tickets` per request; split a longer list into several requests.
 
     **Timeout:** 5 s by default, adjustable per request with the `X-Request-Timeout` header. When the
     trade server does not answer in time: `X-Request-Outcome: not-started` means the call never reached
@@ -252,7 +268,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MT5ResultListApiResponse
+        Any | MT5ResultListApiResponse
      """
 
 
