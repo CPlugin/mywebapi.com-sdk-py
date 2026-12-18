@@ -126,7 +126,7 @@ pip install mywebapi-sdk            # REST client
 pip install "mywebapi-sdk[signalr]" # plus the real-time client
 ```
 
-The package is on [PyPI](https://pypi.org/project/mywebapi-sdk/) and needs Python 3.10 or later. The distribution is `mywebapi-sdk`; the import name is `cplugin_webapi_sdk`. While it is at `0.x`, a minor release may break compatibility, so pin an exact version (`mywebapi-sdk==0.10.0`).
+The package is on [PyPI](https://pypi.org/project/mywebapi-sdk/) and needs Python 3.10 or later. The distribution is `mywebapi-sdk`; the import name is `cplugin_webapi_sdk`. While it is at `0.x`, a minor release may break compatibility, so pin an exact version (`mywebapi-sdk==0.11.0`).
 
 To work on the SDK itself, install from a checkout of this repository:
 
@@ -210,6 +210,22 @@ async def main():
 
 asyncio.run(main())
 ```
+
+## MT4 text encoding
+
+MT4 stores names, comments and similar fields as 8-bit text. By default the API reads and writes them with the text encoding configured on the trade platform connection. To choose another one, set `mt4_text_encoding` for the whole client or for one call:
+
+```python
+from cplugin_webapi_sdk import CPluginWebApiClient
+
+client = CPluginWebApiClient(env="staging", client_id=..., client_secret=..., mt4_text_encoding="windows-1251")
+
+client.mt4.get_user_record(tp, 1001)                              # read and written as windows-1251
+client.mt4.get_user_record(tp, 1001, mt4_text_encoding="utf-8")   # this call only, utf-8
+resp = client.mt4.raw(op_module, trade_platform=tp, mt4_text_encoding="utf-8")  # any generated operation
+```
+
+The value is sent as the `X-MT4-Text-Encoding` header, only on MT4 v2 calls; it is never sent on MT5 calls, where the API ignores it. A per-call value replaces the client-wide one. It applies to what you send and to what you get back in that call. Without it, the header is not sent and the connection's configured encoding is used. The SDK does not check the name: the API answers `Validation` for an empty or unsupported one (UTF-16 and UTF-32 included) and never falls back to another encoding. The header is part of the `Idempotency-Key` check, so repeating a key with a different encoding is a `Conflict`. The generated operation functions take the same value as `x_mt4_text_encoding`.
 
 ## Timeouts and retries
 
